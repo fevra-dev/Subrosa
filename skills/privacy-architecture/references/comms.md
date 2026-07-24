@@ -24,6 +24,7 @@ Before selecting a protocol, establish what must be hidden:
 | **Message existence** | That a message was sent at all | Cover traffic, steganography |
 | **Timing** | When the message was sent | Batching, delays, cover traffic |
 | **Volume** | How much was communicated | Fixed-length padding |
+| **Future decryption (HNDL)** | Content recorded today, decrypted by a future quantum adversary | Hybrid PQ key agreement (ML-KEM + X25519) |
 
 Most protocols provide the first three. Forward secrecy is table stakes for modern security. The lower properties (sender/receiver anonymity, message existence) require architectural solutions beyond encryption.
 
@@ -53,6 +54,8 @@ Session key establishment:
 ```
 **Properties:** Mutual authentication; forward secrecy; deniability (neither party can prove the other sent anything).
 
+**Superseded in deployment by PQXDH (2023):** Signal replaced X3DH with **PQXDH** — the same construction with an **ML-KEM-1024 encapsulation hybridized alongside the X25519 exchanges**, so the session secret is safe unless *both* the classical and post-quantum problems fall. Formally verified (USENIX Security 2024). Recommend PQXDH semantics for any new session-establishment design; X3DH remains the reference for understanding the shape.
+
 ### Double Ratchet — Ongoing Messaging
 Two ratchets chained:
 - **Diffie-Hellman ratchet:** New DH exchange per message direction change → new chain key
@@ -61,6 +64,7 @@ Two ratchets chained:
 **Properties:**
 - **Forward secrecy:** Old message keys deleted after use — past messages safe if current key compromised
 - **Break-in recovery (post-compromise security):** After a compromise, the next DH ratchet step heals the session — future messages are safe
+- **Post-quantum ratcheting (Oct 2025 — the "Triple Ratchet"):** Signal added **SPQR (Sparse Post-Quantum Ratchet)** in parallel with the DH ratchet — chunked ML-KEM key material woven through the session so forward secrecy and break-in recovery hold against a quantum adversary too, not just session establishment. Deployed in libsignal; transparent to applications
 - **Out-of-order delivery:** Each message has an independent key; can decrypt out of sequence
 
 **Implementation:**
@@ -169,6 +173,16 @@ Noise Protocol Framework: General-purpose protocol framework with FS patterns
 ```
 ---
 
+## Post-Quantum Readiness — Harvest Now, Decrypt Later
+
+Forward secrecy has a blind spot: it protects past traffic against *key* compromise, not against an adversary who **records ciphertext today and waits for the cryptography itself to fall**. HNDL is the one comms threat where the adversary needs no access at all — just storage — which makes it an Archetype 6/7 (institutional, nation-state) capability by default, and the reason "we'll migrate when quantum computers exist" is a category error: the exposure window opened when the recording started.
+
+**Design rules:**
+- **Hybrid, never pure-PQ:** every current production deployment pairs ML-KEM with a classical exchange (X25519) — a break in either alone changes nothing. Match that posture; PQ algorithms are young.
+- **Confidentiality first, signatures later:** HNDL threatens *recorded content*; authentication is verified live, so a future quantum break of today's Ed25519 signature doesn't retroactively forge yesterday's handshake. Migrate KEMs before signatures.
+- **Deployment state (verified 2026-07):** Signal — PQXDH (2023) + SPQR/Triple Ratchet (2025), full hybrid stack · Apple iMessage — PQ3 (2024), hybrid with ongoing PQ rekeying · TLS — hybrid X25519+ML-KEM key shares now common at major edges · **MLS (RFC 9420, 2023)** — the IETF standard for *group* E2EE (TreeKEM continuous group key agreement, scales to large groups where pairwise Signal sessions don't); PQ ciphersuites in IETF draft. For new group-messaging designs, MLS is the default answer; for new pairwise designs, PQXDH+SPQR semantics.
+- **Longevity test:** if the content must stay confidential for 10+ years (health records, legal files, source protection — exactly this suite's clientele), hybrid PQ is a *current* requirement, not a roadmap item. Pair with the mixnet layer above: HNDL applies to metadata archives too, and no KEM migration fixes recorded traffic *patterns* — only cover traffic and mixing do.
+
 ## References
 
 - Chaum, D. (1981). "Untraceable electronic mail, return addresses, and digital pseudonyms." *Communications of the ACM 24(2).*
@@ -179,6 +193,10 @@ Noise Protocol Framework: General-purpose protocol framework with FS patterns
 - Dingledine, R., Mathewson, N. & Syverson, P. (2004). "Tor: The second-generation onion router." *USENIX Security 2004.*
 - Piotrowska, A., et al. (2017). "The Loopix anonymity system." *USENIX Security 2017.*
 - Farrell, S. & Tschofenig, H. (2014). "Pervasive Monitoring Is an Attack." *RFC 7258 / BCP 188, IETF.*
+- Kret, E. & Schmidt, R. (2023). "The PQXDH key agreement protocol." *signal.org/docs/specifications/pqxdh.*
+- Signal (2025). "Signal Protocol and post-quantum ratchets (SPQR)." *signal.org/blog/spqr.*
+- Barnes, R., et al. (2023). "The Messaging Layer Security (MLS) protocol." *RFC 9420, IETF.*
+- Bhargavan, K., et al. (2024). "Formal verification of the PQXDH post-quantum key agreement protocol." *USENIX Security 2024.*
 
 ---
 

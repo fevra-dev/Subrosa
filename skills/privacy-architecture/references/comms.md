@@ -27,6 +27,8 @@ Before selecting a protocol, establish what must be hidden:
 
 Most protocols provide the first three. Forward secrecy is table stakes for modern security. The lower properties (sender/receiver anonymity, message existence) require architectural solutions beyond encryption.
 
+The global passive adversary is the *design baseline*, not an exotic case: IETF BCP 188 (RFC 7258, 2014) makes this normative — pervasive monitoring is an attack, and protocol designs must mitigate it. A comms threat model that treats bulk collection as unlikely is out of date by standards-body consensus, not just by cypherpunk conviction.
+
 ---
 
 ## Signal Protocol
@@ -176,6 +178,7 @@ Noise Protocol Framework: General-purpose protocol framework with FS patterns
 - Marlinspike, M. & Perrin, T. (2016). "The X3DH key agreement protocol." *signal.org/docs/specifications/x3dh.*
 - Dingledine, R., Mathewson, N. & Syverson, P. (2004). "Tor: The second-generation onion router." *USENIX Security 2004.*
 - Piotrowska, A., et al. (2017). "The Loopix anonymity system." *USENIX Security 2017.*
+- Farrell, S. & Tschofenig, H. (2014). "Pervasive Monitoring Is an Attack." *RFC 7258 / BCP 188, IETF.*
 
 ---
 

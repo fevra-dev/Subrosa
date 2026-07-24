@@ -66,7 +66,7 @@ Subrosa's design principle — privacy must be structural, not procedural — ha
 | "Trusted Third Parties are Security Holes" | Nick Szabo | 2001 | Architectural principle for trust minimization |
 | "Bitcoin: A Peer-to-Peer Electronic Cash System" | Satoshi Nakamoto | 2008 | Implementation of the cypherpunk program |
 
-Full text-by-text mapping — each canonical work tied to the cryptographic primitive it authorizes and its place in the suite — is `skills/privacy-architecture/references/lineage.md`. Narrative exposition: `skills/privacy-suite/SKILL.md` §The Intellectual Lineage. Per-primitive epigraphs anchor each architecture reference (Chaum 1982 → blind signatures; GMR 1985 / May 1988 → ZKPs; Nakamoto 2008 §10 → Web3 privacy; Szabo 2001 → the TEE-as-minimized-TTP framing; Diffie–Hellman 1976 → everything).
+The canon does not close in 2008. The post-Nakamoto continuation — Assange et al. (2012), RFC 7258's "pervasive monitoring is an attack" (2014), Rogaway's *Moral Character of Cryptographic Work* (2015), CryptoNote → Zerocash → Bulletproofs, Privacy Pools (2023), and Buterin's *Why I Support Privacy* (2025) — is mapped in the same text-by-text way, each work tied to the cryptographic primitive it authorizes and its place in the suite: `skills/privacy-architecture/references/lineage.md`. Narrative exposition: `skills/privacy-suite/SKILL.md` §The Intellectual Lineage. Per-primitive epigraphs anchor each architecture reference (Chaum 1982 → blind signatures; GMR 1985 / May 1988 → ZKPs; Nakamoto 2008 §10 → Web3 privacy; Szabo 2001 → the TEE-as-minimized-TTP framing; Diffie–Hellman 1976 → everything).
 
 ## Using the skills
 

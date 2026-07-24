@@ -1,2 +1,5 @@
 .DS_Store
 .serena/
+
+# Local Claude Code state
+.claude/settings.local.json

@@ -156,6 +156,7 @@ The Tornado Cash and Samourai prosecutions (conflict **C8** in `taxonomy/regulat
 - An **Association Set Provider (ASP)** curates the set (excluding sanctioned/illicit deposits). Honest users prove membership in the clean set; illicit funds cannot.
 - This is the **exact inverse of Tornado Cash's undifferentiated anonymity**: same ZK unlinkability, plus a cryptographic answer to "are these funds clean?"
 - Deployed on Ethereum by **0xbow (2025)**; Vitalik Buterin was among the first depositors.
+- The direction of travel is now ecosystem-official: Buterin's *Why I Support Privacy* (Apr 2025) and the *maximally simple L1 privacy roadmap* propose shielded-by-default balances (Railgun / Privacy Pools), one address per dApp, private chain reads, and network-level anonymization — the equilibrium this section describes, adopted as mainnet direction.
 
 **The honest caveats (do not design without them):**
 - **The ASP is a re-introduced trusted third party** — Szabo's warning (`references/tee.md` framing) applies directly: who controls the set controls who is included. Decentralizing the ASP is an open problem.
@@ -253,6 +254,8 @@ Understanding why privacy coins work (and don't work) informs better Solana priv
 - Bünz, B., et al. (2018). "Bulletproofs: Short proofs for confidential transactions." *IEEE S&P 2018.*
 - Ben-Sasson, E., et al. (2014). "Zerocash: Decentralized anonymous payments from Bitcoin." *IEEE S&P 2014.*
 - Buterin, V., Illum, J., Nadler, M., Schär, F., & Soleimani, A. (2023). "Blockchain Privacy and Regulatory Compliance: Towards a Practical Equilibrium." *SSRN 4563364.* (Privacy Pools / proof of innocence)
+- Buterin, V. (2025). "Why I support privacy." *vitalik.eth.limo/general/2025/04/14/privacy.html.*
+- Buterin, V. (2025). "A maximally simple L1 privacy roadmap." *ethereum-magicians.org, Apr 2025.*
 - van Saberhagen, N. (2013). "CryptoNote v2.0." (Ring signatures + stealth addresses; the Monero design)
 - Perrin, T. & Marlinspike, M. (2016). "The Double Ratchet Algorithm." *signal.org/docs.*
 - EIP-5564. (2022). "Stealth addresses." *eips.ethereum.org/EIPS/eip-5564.*

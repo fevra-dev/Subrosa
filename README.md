@@ -72,6 +72,10 @@ The canon does not close in 2008. The post-Nakamoto continuation — Assange et 
 
 Each `skills/<name>/SKILL.md` is a Claude Code skill (frontmatter `name`/`description`, references loaded on demand). Install by copying into `~/.claude/skills/` or registering the repo as a plugin; start with `privacy-suite`, which routes to the rest.
 
+## License
+
+Dual-licensed by content type: the skills and tooling (`skills/`, `tools/`, `.github/`) are **Apache-2.0** (`LICENSE`); the documentation — the taxonomy records, references prose, `.fable/` methodology, this README — is **CC BY 4.0** (`LICENSE-DOCS`, attribute to *Subrosa*). Use either commercially; keep the attribution and the `Current as of` dates.
+
 ---
 
 **Not legal advice.** The taxonomy is an engineering reference for schema design, disclosure drafting, and architecture decisions. Verify effective dates and pending rulemakings against primary sources before advising in a regulated context — the Currency Protocol tells you how stale any record is.

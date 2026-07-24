@@ -99,3 +99,18 @@ Operator-requested final pass closing gaps identified in a coverage review again
 - **LINDDUN crosswalk + badness-enumeration anti-pattern**: new `threat-model-privacy/references/linddun-crosswalk.md` mapping the seven LINDDUN categories ↔ archetypes ↔ P1–P7 ↔ axes ↔ primitives (interoperability with the NIST-referenced standard). Named the "badness enumeration" anti-pattern in `opsec-review/SKILL.md`, crediting privsec.dev — making the suite's structural-over-reactive stance legible. This is the methodological (not tool-list) takeaway from the reviewed repos; OS-hardening/VPN/tool-directory content deliberately declined as out of scope.
 
 Conflict register now C1–C8; taxonomy 27 modeled records + derived artifacts.
+
+## 2026-07-24 — Canada-layer anchor verification (all 16 flags resolved; two corrections found)
+
+Operator-requested resolution of every `[UNVERIFIED]` anchor in the two new Canada records, against primary sources: the AB King's Printer consolidation (statute PDF, text-extracted and grepped), bclaws.gov.bc.ca current consolidation, Justice Laws (exemption orders, verbatim), the IPC's PHIPA FAQ, IPC news releases, and firm analyses of the Mar 2020 PHIPA amendments (Fasken/BLG/Torkin/OHA backgrounder).
+
+**Corrections (the discipline caught two of this suite's own day-old errors):**
+
+- **BC PIPA response clock: 45 → 30 days.** The record's first draft gave both provinces a 45-day access clock. bclaws primary text: BC s. 29(1) is **30 days** (extension up to 30 more, s. 31); only Alberta is 45 (s. 28). A6, divergence block, and the Borealis example corrected.
+- **PHIPA s. 10.1 electronic audit log: stated as in force → enacted but NOT proclaimed.** The record presented the audit-log duty as current; Bill 188 (Mar 25 2020) enacted s. 10.1 (maintain, **audit and monitor** a log of type/date-time/who/whose) but it awaits proclamation as of 2026-07-24 (Fasken; OHA backgrounder; no proclamation found in status search). Record, floor sectoral sentence, and example reframed: build to it now — Decision 298's AMPs rested on audit-trail evidence, so the log is the enforcement evidence before it is the duty. `ARCH-MANDATES` tag retained with in-force annotation.
+
+**Verified as drafted (flags removed):** SOR/2004-219 / SOR/2004-220 / SOR/2005-399 exemption orders (operative language verbatim) · AB s. 56(1) non-profit commercial-activity definition · AB s. 59 fines (10k/100k) + s. 60(1) damages-after-final-order · BC s. 56 fines (10k/100k) + s. 57 "damages for actual harm" · AB ss. 16(1)–(2)/17/19(1)–(2)/20 use-disclosure two-limb structure · AB s. 35(1)–(2) "render non-identifying" · BC s. 35(1)–(2) one-year decision-retention + destruction limbs (verbatim) · BC employee-PI notification limbs ss. 13(3)/16(3)/19(3) · PHIPA s. 72 fines 200k(+1yr)/1M doubled Mar 2020 · s. 65 damages + 10k mental-anguish (wilful/reckless; Hopkins v. Kay codification) · s. 54 30-day access · s. 37(1)(f) de-identification permitted-use (verbatim) · s. 34 health-number restriction on non-custodians (IPC FAQ substance) · O. Reg. 329/04 s. 6(3) HINP written-PIA duty.
+
+**Enrichment found during verification:** AB PIPA **s. 13.1** — notification duty when using (13.1(1)) or transferring to (13.1(2)) a service provider **outside Canada**; added to A10 (notice, not restriction; BC has no equivalent).
+
+Canada records now carry **zero** unverified anchors. Suite census drops accordingly; remaining flags stay concentrated in TH/NG/AE scaffolds.

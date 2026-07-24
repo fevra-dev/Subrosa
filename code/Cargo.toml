@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/subrosa-tokenize",
+    "crates/subrosa-crypto-erase",
+    "crates/subrosa-commit",
+    "crates/subrosa-aggregate",
+]
+
+# Reference-implementation code layer for the Subrosa privacy suite (ADR-0002).
+# Unaudited teaching / engagement-scaffolding crates. Not published to crates.io.
+# A crate provides a primitive a compliant SYSTEM must wrap; it does not by
+# itself discharge any regulatory obligation. See adr/0002 and each crate's
+# `# Preconditions` docs.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/fevra-dev/Subrosa"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

@@ -27,6 +27,9 @@ skills/                          Nine Claude Code skills (SKILL.md + references/
                                  DP, TEE, mixnets — with the Statutory Dissolution Map
 examples/                        Borealis — a fictional company taken end-to-end
                                  (floor → threat model → minimization → dissolution → PIA)
+code/                            Reference primitives (Rust) — tokenize, crypto-erase,
+                                 commit, aggregate; each tied to a taxonomy cell, each
+                                 with a negative test. Unaudited; teaching/scaffolding
 taxonomy/                        The normalized regulatory layer
   regulatory-taxonomy.md         Frozen axis set (A0–A12) + sectoral profile (S0–S5)
   regulatory-taxonomy--*.md      29 jurisdiction/sectoral records, citation-backed
@@ -69,6 +72,10 @@ Subrosa's design principle — privacy must be structural, not procedural — ha
 | "Bitcoin: A Peer-to-Peer Electronic Cash System" | Satoshi Nakamoto | 2008 | Implementation of the cypherpunk program |
 
 The canon does not close in 2008. The post-Nakamoto continuation — Assange et al. (2012), RFC 7258's "pervasive monitoring is an attack" (2014), Rogaway's *Moral Character of Cryptographic Work* (2015), CryptoNote → Zerocash → Bulletproofs, Privacy Pools (2023), and Buterin's *Why I Support Privacy* (2025) — is mapped in the same text-by-text way, each work tied to the cryptographic primitive it authorizes and its place in the suite: `skills/privacy-architecture/references/lineage.md`. Narrative exposition: `skills/privacy-suite/SKILL.md` §The Intellectual Lineage. Per-primitive epigraphs anchor each architecture reference (Chaum 1982 → blind signatures; GMR 1985 / May 1988 → ZKPs; Nakamoto 2008 §10 → Web3 privacy; Szabo 2001 → the TEE-as-minimized-TTP framing; Diffie–Hellman 1976 → everything).
+
+## The code layer
+
+`code/` is where "Cypherpunks write code" stops being a slogan. Four Rust reference crates — `subrosa-tokenize` (P5/A10 pseudonymization), `subrosa-crypto-erase` (A7 erasure), `subrosa-commit` (A8 hiding commitments), `subrosa-aggregate` (P4/P7 k-suppression) — each cites the taxonomy cell it serves and ships a negative test for the property it must *deny* (cross-context linkage, post-erasure recovery, reversible construction, sub-k release). Governed by [`adr/0002`](adr/0002-reference-implementation-code-layer.md), which was hardened by an adversarial threat-model grill before acceptance: its central rule is that **a library is not a system and does not by itself discharge any obligation** — every crate names its system preconditions, and the three primitives that are irreducibly *system* properties (`lockbox`, `retain`, `auditlog`) are deferred rather than shipped as libraries that would overpromise. Unaudited; teaching and engagement scaffolding, not a product. CI runs `cargo test`, `clippy -D warnings`, Semgrep secret-hygiene rules, and the dependency-allowlist check.
 
 ## Using the skills
 

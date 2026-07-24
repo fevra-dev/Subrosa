@@ -15,3 +15,22 @@ jobs:
           python-version: "3.12"
       - name: Repo integrity checks
         run: python3 tools/validate.py
+
+  code:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Test (locked)
+        run: cargo test --workspace --locked
+      - name: Clippy (deny warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Semgrep (secret-hygiene rules)
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep --config .semgrep.yml --error crates/

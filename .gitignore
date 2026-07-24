@@ -6,3 +6,6 @@
 
 # Local working references (not repo content)
 other docs/
+
+# Rust build artifacts
+/code/target/

@@ -104,6 +104,75 @@ def check_currency() -> int:
     return n
 
 
+def check_code() -> int:
+    """ADR-0002 enforcement for the code/ Rust reference layer.
+
+    (a) each crate's lib.rs cites a resolving taxonomy record + has # Preconditions
+    (b) every Cargo.lock package (transitive included) is in ALLOWED-DEPS.md,
+        and each allowed package's row carries a non-empty justification
+    (c) each crate has >=1 deny_* negative test (presence only; substance is a
+        human review-gate per grill F5)
+    """
+    code = ROOT / "code"
+    if not code.exists():
+        return 0
+    crates = sorted((code / "crates").glob("*/src/lib.rs"))
+    workspace_names = {c.parent.parent.name for c in crates}
+
+    # (b) lockfile ⊆ allowlist
+    lock = code / "Cargo.lock"
+    allow = code / "ALLOWED-DEPS.md"
+    if lock.exists() and allow.exists():
+        lock_pkgs = set(re.findall(r'^name = "([^"]+)"', lock.read_text(), re.M))
+        third_party = sorted(lock_pkgs - workspace_names)
+        allow_text = allow.read_text()
+        allow_lines = allow_text.splitlines()
+        for pkg in third_party:
+            row = next((l for l in allow_lines if f"`{pkg}`" in l), None)
+            if row is None:
+                failures.append(f"code: lockfile package `{pkg}` not in ALLOWED-DEPS.md (ADR-0002 F4)")
+                continue
+            # Drop the empty cells flanking the leading/trailing pipes.
+            cells = [c.strip() for c in row.split("|")]
+            cells = [c for c in cells if c]
+            if len(cells) < 2 or not cells[-1]:
+                failures.append(f"code: ALLOWED-DEPS row for `{pkg}` has empty justification (ADR-0002 F9)")
+    elif lock.exists() != allow.exists():
+        failures.append("code: Cargo.lock and ALLOWED-DEPS.md must both be present")
+
+    # (a) + (c) per crate
+    for lib in crates:
+        crate = lib.parent.parent.name
+        text = lib.read_text()
+        cited = re.findall(r"`(taxonomy/regulatory-taxonomy--[A-Za-z0-9._/-]+\.md)`", text)
+        if not any((ROOT / c).exists() for c in cited):
+            failures.append(f"code/{crate}: lib.rs cites no resolving taxonomy record (ADR-0002 rule 2)")
+        if "# Preconditions" not in text:
+            failures.append(f"code/{crate}: lib.rs missing `# Preconditions` section (ADR-0002 rule 2)")
+        if not re.search(r"fn deny_\w+", text):
+            failures.append(f"code/{crate}: no `deny_*` negative test (ADR-0002 rule 3)")
+
+    # (d) best-effort F9 coupling warning on the last commit
+    import subprocess
+    try:
+        changed = subprocess.run(
+            ["git", "show", "--name-only", "--format=", "HEAD"],
+            cwd=ROOT, capture_output=True, text=True, timeout=10,
+        ).stdout.split()
+        enforce = {"code/ALLOWED-DEPS.md", "code/.semgrep.yml", "code/Cargo.lock", "tools/validate.py"}
+        touched_enforce = enforce & set(changed)
+        touched_src = any(f.startswith("code/crates/") and f.endswith(".rs") for f in changed)
+        if touched_enforce and touched_src:
+            warnings.append(
+                f"F9: last commit changed enforcement files {sorted(touched_enforce)} "
+                f"alongside crate source — review the coupling"
+            )
+    except Exception:
+        pass  # git unavailable / shallow clone — warning is best-effort
+
+    return len(crates)
+
+
 def census() -> None:
     total = 0
     rows = []
@@ -121,6 +190,7 @@ def main() -> int:
     print(f"references checked: {check_references()}")
     print(f"skills checked:     {check_frontmatter()}")
     print(f"records checked:    {check_currency()}")
+    print(f"code crates checked:{check_code()}")
     census()
     for w in warnings:
         print(f"WARN: {w}")

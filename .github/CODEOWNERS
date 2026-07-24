@@ -1,0 +1,7 @@
+# Enforcement files (ADR-0002 F9). Changes here should be reviewed independently
+# of the crate source they govern; the validator also flags same-commit coupling.
+/code/ALLOWED-DEPS.md   @fevra-dev
+/code/.semgrep.yml      @fevra-dev
+/code/Cargo.lock        @fevra-dev
+/tools/validate.py      @fevra-dev
+/adr/                   @fevra-dev

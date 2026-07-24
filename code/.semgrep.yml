@@ -1,0 +1,30 @@
+rules:
+  - id: no-logging-exposed-secret-bytes
+    languages: [rust]
+    severity: ERROR
+    message: >-
+      Exposed secret bytes must not be passed to a logging or formatting macro.
+      `.expose()` yields raw key/blinding material; routing it through
+      println!/eprintln!/dbg!/format!/panic! risks writing a secret to logs or a
+      backtrace (ADR-0002 rule 5 / grill finding F1). This is defense-in-depth;
+      the primary control is that secrets are a typed capability with no Debug.
+    patterns:
+      - pattern-either:
+          - pattern: println!(...)
+          - pattern: eprintln!(...)
+          - pattern: print!(...)
+          - pattern: eprint!(...)
+          - pattern: dbg!(...)
+          - pattern: format!(...)
+          - pattern: panic!(...)
+      - pattern-regex: \.expose\s*\(\s*\)
+
+  - id: no-debug-derive-on-secret-types
+    languages: [rust]
+    severity: ERROR
+    message: >-
+      Secret-bearing types must not derive Debug/Display/Clone (ADR-0002 rule 5 /
+      grill F1). Deriving Debug on a key or opening allows it to be formatted
+      into logs. Keep secrets as opaque typed capabilities.
+    patterns:
+      - pattern-regex: "#\\[derive\\([^)]*\\b(Debug|Display)\\b[^)]*\\)\\]\\s*\\n\\s*(pub\\s+)?struct\\s+(TokenKey|DataKey|Opening)\\b"

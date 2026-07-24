@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Subrosa — the taxonomy, the skills, or the method — cite it as below."
+title: "Subrosa: a privacy engineering suite"
+type: software
+authors:
+  - name: fevra-dev
+repository-code: "https://github.com/fevra-dev/Subrosa"
+url: "https://github.com/fevra-dev/Subrosa"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+date-released: "2026-07-24"
+keywords:
+  - privacy-engineering
+  - regulatory-compliance
+  - cypherpunk
+  - selective-disclosure
+  - data-minimization
+  - threat-modeling
+  - zero-knowledge
+abstract: >-
+  Nine Claude Code skills plus a citation-backed regulatory taxonomy of 29
+  jurisdictional and sectoral records, bridged by a statutory dissolution
+  map. Compliance is a floor; selective disclosure is the ceiling.

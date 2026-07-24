@@ -37,6 +37,7 @@ The long-tail regimes turned out to contain the strongest pro-architecture statu
 | 🇯🇵 APPI 2022 | 仮名加工情報 / 匿名加工情報 categories | A **statutory reward ladder** for the suite's remediation vocabulary: TOKENIZE earns the pseudonymized tier's lighter obligations, full anonymization exits core scope |
 | 🇰🇷 PIPA Art. 3(7), Art. 21, Art. 23 | Process anonymously where possible; irreversible destruction; segregated sensitive storage | Statutory forms of P5 (anonymity preference), crypto-erasure fit (irreversibility is what key destruction provides), and P6 (separation as law) |
 | 🇮🇳 DPDPA § 9 | Ban on behavioral tracking/targeted ads at children | A **no-tracking mandate** — satisfiable only by not building the tracking; policy cannot comply, only architecture can *(not in force as of June 2026)* |
+| 🇨🇦 PHIPA ss. 19–20 (consent directives) | Patient may withhold consent for specific data or specific recipients; custodian must honor it | **Statutory selective disclosure**: per-datum, per-recipient, revocable-in-flight disclosure control as a *system requirement* — the lockbox is Hughes' "reveal oneself only when desired" written into Ontario health law (`--ca-on-phipa.md`) |
 
 This inverts the usual compliance posture: in these four regimes, the selective-disclosure design isn't just the cheapest way to comply — parts of it are the *compliance target itself*. Hughes wrote code because law wouldn't; these provisions are law catching up to the code.
 

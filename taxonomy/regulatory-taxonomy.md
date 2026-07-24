@@ -95,6 +95,7 @@ Each obligation is tagged for whether architecture or only process can satisfy i
 | Record | File | Tier | Status |
 |---|---|---|---|
 | 🇨🇦 PIPEDA + Quebec Law 25 | `regulatory-taxonomy--ca-pipeda-law25.md` | 1 | FULL |
+| 🇨🇦 Alberta PIPA + BC PIPA (provincial layer) | `regulatory-taxonomy--ca-ab-bc-pipa.md` | 1 | SCAFFOLD |
 | 🇪🇺 GDPR + 🇬🇧 UK GDPR | `regulatory-taxonomy--eu-gdpr-uk.md` | 1 | FULL |
 | 🇺🇸 CCPA/CPRA (California) | `regulatory-taxonomy--us-ca-ccpa.md` | 1 | FULL |
 | 🇧🇷 LGPD | `regulatory-taxonomy--br-lgpd.md` | 2 | SCAFFOLD |
@@ -122,6 +123,7 @@ Each obligation is tagged for whether architecture or only process can satisfy i
 | 🇪🇺 DORA | `regulatory-taxonomy--eu-dora.md` | S | SECTORAL-OVERLAY |
 | 🇪🇺 AI Act | `regulatory-taxonomy--eu-ai-act.md` | S | SECTORAL-OVERLAY |
 | 🇬🇧 Online Safety Act (age assurance) | `regulatory-taxonomy--uk-osa.md` | S | SECTORAL-OVERLAY |
+| 🇨🇦 PHIPA (Ontario health) | `regulatory-taxonomy--ca-on-phipa.md` | S | SECTORAL-OVERLAY |
 
 **Derived artifacts** (regenerate on any record change): `regulatory-taxonomy--floor.md` — strictest-regime-wins design floor · `regulatory-taxonomy--conflicts.md` — cross-regime conflict register C1–C8 · `regulatory-taxonomy--arch-rollup.md` — architecture-vs-policy roll-up. Derived 2026-07-04 from Tier-1 + suite prose.
 
@@ -131,7 +133,7 @@ Each obligation is tagged for whether architecture or only process can satisfy i
 
 Compact answers to the motivating queries. Full strictest-wins derivation happens in Phase 2; this index is regenerated whenever a record changes.
 
-**Breach clocks (regulator):** GDPR/UK 72h fixed · Quebec Law 25 **promptly** *(primary-source corrected 2026-07-05 — suite's prior 72h claim was wrong)* · LGPD 3 business days (ANPD Res. 15/2023) · Singapore PDPA 3 calendar days · Thailand PDPA 72h · PIPL "immediately" · PIPEDA "as soon as feasible" (RROSH) · POPIA "as soon as reasonably possible" · CCPA none (civil action only). Source: `skills/consent-language/references/breach-notification.md` + reconciliation log.
+**Breach clocks (regulator):** GDPR/UK 72h fixed · Quebec Law 25 **promptly** *(primary-source corrected 2026-07-05 — suite's prior 72h claim was wrong)* · LGPD 3 business days (ANPD Res. 15/2023) · Singapore PDPA 3 calendar days · Thailand PDPA 72h · PIPL "immediately" · PIPEDA "as soon as feasible" (RROSH) · Alberta PIPA "without unreasonable delay" (s. 34.1; individuals only on Commissioner order) · **BC PIPA none** (voluntary) · POPIA "as soon as reasonably possible" · CCPA none (civil action only). Source: `skills/consent-language/references/breach-notification.md` + reconciliation log.
 
 **Children's ages:** US 13 (COPPA) · EU 16 default, member-state floor 13 · UK 13 (+AADC to 18) · Canada 13 (OPC guidance, non-statutory) · Brazil 18 · China 14 · South Africa 18 · Australia 15 (guidance). Source: `skills/consent-language/references/childrens-consent.md`.
 

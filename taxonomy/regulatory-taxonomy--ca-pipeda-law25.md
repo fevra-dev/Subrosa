@@ -8,6 +8,7 @@
 | **Schema** | v1.0 |
 | **Current as of** | 2026-07-17 (currency sweep, web-verified) |
 | **Sources** | `skills/data-minimization/references/regulatory-reference.md` · `skills/data-minimization/references/pipeda-gdpr.md` · `skills/consent-language/references/breach-notification.md` · `skills/consent-language/references/childrens-consent.md` · `skills/consent-language/references/rights-language.md` · `skills/privacy-impact-assessment/references/dpia-triggers.md` |
+| **Provincial layer** | `--ca-ab-bc-pipa.md` — substantially-similar AB/BC private-sector statutes (intra-provincial + employee-PI scope PIPEDA doesn't reach) · `--ca-on-phipa.md` — Ontario health custodians (displaces PIPEDA in-province). Design to the strictest applicable layer; the floor logic composes |
 | **Reform watch** | **Bill C-27 died on the Order Paper** (prorogation, Jan 6 2025); no PIPEDA replacement tabled as of mid-2026 — new comprehensive legislation expected from the 45th Parliament. Meanwhile **Bill C-15** (Budget 2025 Implementation Act No. 1; third reading Feb 26 2026) adds a **data-mobility framework** to PIPEDA. Web-verified 2026-07-17 |
 
 **Design rule (sourced):** design to Law 25 standard for any Quebec data subjects — stricter than PIPEDA on all counts and materially aligned with GDPR.

@@ -6,7 +6,7 @@
 
 *Sub rosa — "under the rose." The rose hung over a Roman council table meant: what is said here stays here. Confidentiality by mutual understanding; selective disclosure by architecture.*
 
-Subrosa is a privacy engineering suite that takes both halves of the privacy problem seriously: the **cypherpunk half** (privacy must be structural — built from cryptographic primitives that make over-disclosure impossible) and the **regulatory half** (statute-precise compliance mapping across 27 jurisdictional and sectoral records). Its thesis, enforced rather than asserted:
+Subrosa is a privacy engineering suite that takes both halves of the privacy problem seriously: the **cypherpunk half** (privacy must be structural — built from cryptographic primitives that make over-disclosure impossible) and the **regulatory half** (statute-precise compliance mapping across 29 jurisdictional and sectoral records). Its thesis, enforced rather than asserted:
 
 > **Compliance is a floor. Selective disclosure is the ceiling.**
 
@@ -25,9 +25,11 @@ skills/                          Nine Claude Code skills (SKILL.md + references/
   privacy-architecture/          The build layer: ZKP, anonymous credentials, blind
                                  signatures, commitments, stealth addresses, PSI/MPC,
                                  DP, TEE, mixnets — with the Statutory Dissolution Map
+examples/                        Borealis — a fictional company taken end-to-end
+                                 (floor → threat model → minimization → dissolution → PIA)
 taxonomy/                        The normalized regulatory layer
   regulatory-taxonomy.md         Frozen axis set (A0–A12) + sectoral profile (S0–S5)
-  regulatory-taxonomy--*.md      27 jurisdiction/sectoral records, citation-backed
+  regulatory-taxonomy--*.md      29 jurisdiction/sectoral records, citation-backed
   --floor.md                     Strictest-regime-wins: build to this, comply everywhere
   --conflicts.md                 C1–C8: where regimes collide (incl. AML vs anonymity)
   --arch-rollup.md               Which obligations dissolve under selective disclosure
@@ -37,7 +39,7 @@ taxonomy/                        The normalized regulatory layer
 
 ## The two-layer design
 
-**The taxonomy layer** normalizes every regime — GDPR/UK, PIPEDA + Quebec Law 25, CCPA/CPRA, LGPD, POPIA, PIPL, the PDPA family, APPI, DPDPA, the APPs, nFADP, KR PIPA, and sectoral overlays (HIPAA, GLBA, COPPA, BIPA, FERPA, ePrivacy, NIS2, DORA, EU AI Act) — onto one frozen axis set. Every cell carries a statutory citation or an explicit `[UNVERIFIED]` flag, plus an enforcement-mode tag: **ARCH-DISSOLVES** (the duty never attaches to a well-designed system), **ARCH-SATISFIES** (a technical measure discharges it), **PROCEDURAL** (only paper satisfies it), or **ARCH-MANDATES** (the law demands the architecture itself — AU APP 2's anonymity option, BIPA § 15(c)'s profit ban, India's child-tracking prohibition).
+**The taxonomy layer** normalizes every regime — GDPR/UK, the full Canadian stack (PIPEDA + Quebec Law 25, Alberta/BC PIPA, Ontario PHIPA), CCPA/CPRA, LGPD, POPIA, PIPL, the PDPA family, APPI, DPDPA, the APPs, nFADP, KR PIPA, and sectoral overlays (HIPAA, GLBA, COPPA, BIPA, FERPA, ePrivacy, NIS2, DORA, EU AI Act) — onto one frozen axis set. Every cell carries a statutory citation or an explicit `[UNVERIFIED]` flag, plus an enforcement-mode tag: **ARCH-DISSOLVES** (the duty never attaches to a well-designed system), **ARCH-SATISFIES** (a technical measure discharges it), **PROCEDURAL** (only paper satisfies it), or **ARCH-MANDATES** (the law demands the architecture itself — AU APP 2's anonymity option, BIPA § 15(c)'s profit ban, India's child-tracking prohibition).
 
 **The architecture layer** builds what the tags promise. Its Statutory Dissolution Map (`skills/privacy-architecture/references/regulatory-dissolution.md`) runs the bridge in the other direction: pick a primitive, read off exactly which obligations it dissolves, with record citations — so an ADR's compliance claim is auditable, not vibes. Roll-up finding: **~60% of tagged obligations across all records dissolve or discharge architecturally; the procedural remainder is five workflows of paper.**
 

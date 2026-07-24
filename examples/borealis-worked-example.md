@@ -64,7 +64,7 @@ Field-level pass over the intake + events schema. Full vocabulary: P1–P7, reme
 | Field | Finding | Principle | Remediation |
 |---|---|---|---|
 | `intake.full_medical_history` (free text) | Collected for every visit type; a knee-strain booking does not need medication lists | P1 | **DROP** from default intake; condition-specific templates per clinic, custodian-controlled |
-| `intake.health_card_number` | Collected by Borealis "for the clinic's billing" — Borealis never bills OHIP | P1 | **DROP** at Borealis; clinics collect it in their own billing system. (PHIPA s. 34: a non-custodian may collect/use health numbers only for purposes tied to provincially funded health resources — for Borealis, holding it is pure liability) |
+| `intake.health_card_number` | Collected by Borealis "for the clinic's billing" — Borealis never bills OHIP | P1 | **DROP** at Borealis; clinics collect it in their own billing system. (PHIPA s. 34(2): a non-custodian may collect/use health numbers only under enumerated limbs — chiefly provision of provincially funded health resources — and s. 34(3) bars disclosure except as required by law; for Borealis, holding it is pure liability) |
 | `intake.date_of_birth` | Used only for age-appropriate exercise plans | P3 | **TRUNCATE** to birth year |
 | `patient.email` (in events stream) | Raw email in analytics events for funnel joins | P5 | **HMAC** per-context (analytics key ≠ product key) — equality survives, cross-context linkage dies |
 | `appointment.clinic_specialty × patient_id` | The inference asset from Step 2 | P6 | **SEPARATE** — booking service resolves specialty; analytics sees a coarse category |

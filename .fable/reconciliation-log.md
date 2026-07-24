@@ -114,3 +114,11 @@ Operator-requested resolution of every `[UNVERIFIED]` anchor in the two new Cana
 **Enrichment found during verification:** AB PIPA **s. 13.1** — notification duty when using (13.1(1)) or transferring to (13.1(2)) a service provider **outside Canada**; added to A10 (notice, not restriction; BC has no equivalent).
 
 Canada records now carry **zero** unverified anchors. Suite census drops accordingly; remaining flags stay concentrated in TH/NG/AE scaffolds.
+
+### 2026-07-24 addendum — PHIPA anchors upgraded to statute-verbatim (operator-supplied CanLII consolidation)
+
+Operator provided a full CanLII/e-Laws PHIPA consolidation snapshot (current to Jan 1 2026; e-Laws currency 2026-07-20; kept locally in the gitignored `other docs/`, not repo content). Every PHIPA anchor re-checked against the statute text itself:
+
+- **s. 10.1 non-proclamation now primary-source-confirmed**: the section sits under the e-Laws *"on a day to be named by proclamation"* note (2020, c. 5, Sched. 6, s. 3). Same status found for **s. 54.1** (consumer electronic service providers; Sched. 6, s. 10) and the amended **"de-identify" definition** (Sched. 6, s. 1(2)) — both added to the record.
+- **Verbatim confirmations**: s. 34(2) limbs (a)–(f) + s. 34(3) no-disclosure-except-required-by-law + s. 34(4) health-card production · s. 37(1)(f) · s. 54(3) 30-day reply/extension · s. 65(3) ≤$10,000 mental anguish, wilful/reckless, Superior Court · s. 72(2) $200k+1yr / $1M.
+- **New currency finding — 2025, c. 7, Sched. 6 (in force Jan 1 2026)**: the digital-health-identifier wave. PHI definition extended (s. 4(1)(h) DHI); prescribed organization treated as custodian for EHR/DHI records (Part V.1); s. 34(2)(f) DHI health-number path; FIPPA carve-out. Added to the record header (Currency note) and S5; the record's S5 list corrected from (a)–(g) to (a)–(h).

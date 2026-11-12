@@ -1,0 +1,140 @@
+schema = "2.0"
+id = "eu-dora"
+kind = "sectoral"
+title = "EU - DORA"
+summary = """
+The 4-hour initial notification is the tightest clock in the suite. Minimized client-data holdings shrink the "data affected" classification criterion - dissolution logic operating inside a resilience regulation.
+
+**Migration note (2026-11-12):** no amendment to DORA itself was found. The Digital Omnibus proposes folding its incident reporting into a single EU entry point; that is tracked on the NIS2 record.
+"""
+
+[trigger]
+data = ["financial"]
+where = ["eu"]
+text = """
+**Financial entities** - credit, payment and investment institutions, insurers, credit-rating agencies, crowdfunding, crypto-asset service providers under MiCA - and their **critical ICT third-party providers**, which are directly supervised. A CASP using AI tooling or cloud must run DORA third-party due diligence on it.
+"""
+
+[[instrument]]
+id = "dora"
+name = "Regulation (EU) 2022/2554 (Digital Operational Resilience Act)"
+enacted = 2022-12-14
+in_force = 2025-01-17
+checked = 2026-11-12
+source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
+
+[[watch]]
+id = "omnibus-reporting"
+question = "Digital Omnibus single entry point: effect on DORA incident reporting"
+finding = "Proposed only; ENISA would build the entry point within 18 months of the Omnibus entering into force"
+checked = 2026-11-12
+source = "https://data.consilium.europa.eu/doc/document/WK-2399-2026-INIT/en/pdf"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "dora"
+value = "National financial supervisors (ECB for significant institutions, BaFin, etc.)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "dora"
+text = "**Art. 9:** information-security policy; encryption of data at rest and in transit (Art. 9(2)); access control; strong authentication; data classification. **Art. 10:** logging, anomaly detection, documented incident management. **Arts. 28-30:** ICT third-party contracts must cover data location, audit rights, security standards and incident reporting."
+cite = "Arts. 9, 10, 28-30"
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "dora"
+text = "Art. 10 logging mandates make DORA a party to conflict C2; field-level log minimization is the resolution."
+evidence = "suite"
+source = "taxonomy/regulatory-taxonomy--conflicts.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "dora"
+value = "fixed-clock"
+cite = "Art. 17"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "dora"
+value = 4
+text = "Initial notification within 4 hours of classifying a major incident (or 24 hours of awareness); intermediate report at 72 hours; final at one month. Plan the pipeline against this, not GDPR's 72 hours."
+cite = "Art. 17"
+doubt = "the suite anchors the clocks to Art. 17; the reporting article and its technical standards were not read"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "dora"
+value = "Major incident by classification: clients affected (over 10% or 50,000), duration over 24h, data loss over 0.1% of AUM, three or more member states, reputational impact"
+cite = "Art. 17"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "dora"
+text = "Data-location terms must be contractualized with every ICT provider."
+cite = "Arts. 28-30"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "dora"
+value = "prescriptive"
+text = "Encryption at rest and in transit is mandated - P7 as regulation."
+cite = "Art. 9(2)"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "layers"
+other = "eu-gdpr-uk"
+text = "Layered with GDPR: the personal-data-breach clock runs separately."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "layers"
+other = "eu-nis2"
+text = "Understood to be *lex specialis* to NIS2 for financial entities - the standard rule, not stated in suite sources."
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "dora"
+value = ["credit-institutions", "payment-institutions", "investment-firms", "insurers", "credit-rating-agencies", "crowdfunding-providers", "crypto-asset-service-providers", "critical-ict-third-party-providers"]
+text = "Financial-entity classes in scope."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05

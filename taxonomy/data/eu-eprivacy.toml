@@ -1,0 +1,144 @@
+schema = "2.0"
+id = "eu-eprivacy"
+kind = "sectoral"
+title = "EU - ePrivacy Directive"
+summary = """
+***Lex specialis* to GDPR:** where ePrivacy applies, GDPR legal bases do not substitute for ePrivacy consent. The only exit that is not a banner is truly anonymous analytics.
+
+**Migration note (2026-11-12):** the prose record's reform watch named only the stalled 2017 ePrivacy Regulation. The live vehicle is now the Digital Omnibus (COM(2025) 837): the Commission proposed moving cookie rules into the GDPR; the Council's mandate of 2026-10-21 deleted that and instead rewrites Art. 5(3) of this Directive. Still a proposal - carried below as a proposed cell.
+"""
+
+[trigger]
+data = ["terminal-equipment"]
+where = ["eu", "uk"]
+text = """
+**(a) Storing or accessing information on terminal equipment** - cookies, localStorage, IndexedDB, pixels, link decoration, canvas or audio fingerprinting, any device read or write - **or (b) processing in the electronic-communications sector** (traffic and location data). EU-facing services regardless of establishment. In the UK the same rules run through PECR 2003.
+"""
+
+[[instrument]]
+id = "eprivacy"
+name = "Directive 2002/58/EC as amended by 2009/136/EC; implemented in member-state law (UK: PECR 2003; DE: TKG 2021)"
+enacted = 2002-07-12
+in_force = 2003-10-31
+checked = 2026-11-12
+source = "https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate"
+
+[[instrument]]
+id = "digital-omnibus"
+name = "Digital Omnibus Regulation proposal, COM(2025) 837 - ePrivacy elements"
+note = "Council mandate 2026-10-21 rewrites Art. 5(3); Parliament has no position; cookie changes would allow 24 months for national transposition after adoption"
+introduced = 2025-11-19
+checked = 2026-11-12
+source = "https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "eprivacy"
+value = "National authorities under member-state implementations (CNIL the strictest: equal-prominence reject, 13-month consent validity)"
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "eprivacy"
+text = "UK: since 2026-02-05 PECR breaches face the UK GDPR penalty regime (GBP 17.5M or 4% of global turnover), and analytics and functionality cookies gained consent exemptions under the Data (Use and Access) Act 2025."
+evidence = "secondary"
+source = "https://bratby.law/data-use-and-access-act-2025-commencement/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "eprivacy"
+text = "**Art. 5(3):** prior, informed, GDPR-quality consent before any terminal-equipment storage or access. Exempt: strictly necessary only (session auth, load balancing, cart, consent storage). Analytics, ads, A/B testing and social plugins are not exempt, even first-party."
+cite = "Art. 5(3)"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "analytics are truly anonymous (Recital 26 grade) and nothing is stored on or read from the device"}]
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "eprivacy"
+text = "**Art. 6 traffic data:** only for transmission, billing, interconnection, fraud detection and network management; erase or anonymize afterwards. Not usable for analytics or advertising without consent. **Art. 9 location data:** consent per value-added service, withdrawable per session. **Art. 13:** prior consent for email/SMS/automated marketing, with a soft opt-in for existing customers."
+cite = "Arts. 6, 9, 13"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "digital-omnibus"
+text = "Would rewrite Art. 5(3) (Council version) and repeal this Directive's incident-reporting rules in favour of a single EU entry point shared with GDPR, NIS2 and DORA."
+evidence = "secondary"
+source = "https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "eprivacy"
+value = "opt-in"
+text = "Consent before the tag fires replaces every other basis for terminal access. GPC is valid for withdrawal (EDPB Opinion 8/2024), not for initial consent."
+cite = "Art. 5(3)"
+tags = [{mode = "ARCH-SATISFIES", when = "consent state gates script loading technically"}]
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "eprivacy"
+value = "necessity"
+text = "The strictly-necessary exemption is a necessity test applied per cookie."
+cite = "Art. 5(3)"
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "eprivacy"
+value = "Closed statutory purpose list for traffic data"
+cite = "Art. 6"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "eprivacy"
+value = "self-executing"
+text = "Traffic data must be erased or anonymized when no longer needed for transmission."
+cite = "Art. 6"
+p = ["P4"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "layers"
+other = "eu-gdpr-uk"
+text = "Sits over GDPR and imports its consent definition (Art. 4(11)). Refused patterns per Planet49 C-673/17: pre-ticked boxes, cookie walls, 'by continuing'."
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "eprivacy"
+value = ["session-authentication", "load-balancing", "shopping-cart", "consent-storage"]
+text = "Consent-exempt (strictly necessary) classes. The non-compliant-pattern table lives in the cookie-consent reference."
+evidence = "suite"
+source = "skills/consent-language/references/cookie-consent.md"
+checked = 2026-07-05

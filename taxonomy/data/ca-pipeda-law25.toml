@@ -1,0 +1,568 @@
+schema = "2.0"
+id = "ca-pipeda-law25"
+title = "Canada - PIPEDA + Quebec Law 25"
+summary = """
+**Design rule (sourced):** design to Law 25 standard for any Quebec data subjects - stricter than PIPEDA on all counts and materially aligned with GDPR.
+
+**Provincial layer:** `--ca-ab-bc-pipa.md` (AB/BC private-sector statutes: intra-provincial and employee-PI scope PIPEDA doesn't reach) · `--ca-on-phipa.md` (Ontario health custodians). Design to the strictest applicable layer.
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-17) said no PIPEDA replacement had been tabled and that Bill C-15 was at third reading. Both were already out of date: C-15 received royal assent on 2026-03-26 and Bill C-36 was introduced on 2026-06-15. Bill C-36 cells below are *proposed* - they never enter the floor.
+"""
+
+[[variant]]
+id = "qc"
+name = "Quebec Law 25 (PPIPS as amended) - overlay for Quebec data subjects"
+
+# ---------------- instruments ----------------
+
+[[instrument]]
+id = "pipeda"
+name = "Personal Information Protection and Electronic Documents Act, S.C. 2000, c. 5"
+note = "Schedule 1 principles; breach ss. 10.1-10.3"
+enacted = 2000-04-13
+in_force = 2001-01-01
+checked = 2026-11-12
+source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+
+[[instrument]]
+id = "law25"
+name = "Quebec Law 25, S.Q. 2021, c. 25 (amending PPIPS)"
+note = "substantive obligations in force 2023-09-22"
+enacted = 2021-09-22
+in_force = 2023-09-22
+checked = 2026-11-12
+source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+
+[[instrument]]
+id = "c-15"
+name = "Budget 2025 Implementation Act, No. 1 (Bill C-15), S.C. 2026, c. 3"
+note = "Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (new s. 10.4); operative only once regulations prescribe a framework"
+introduced = 2025-11-18
+enacted = 2026-03-26
+checked = 2026-11-12
+source = "https://www.parl.ca/LegisInfo/en/bill/45-1/C-15"
+
+[[instrument]]
+id = "c-27"
+name = "Bill C-27 (Consumer Privacy Protection Act / AIDA)"
+died = 2025-01-06
+
+[[instrument]]
+id = "c-36"
+name = "Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA)"
+note = "would repeal PIPEDA Part 1; at second reading as of Oct 2026; commencement by Order in Council with a transition period"
+introduced = 2026-06-15
+checked = 2026-11-12
+source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+
+# ---------------- watches ----------------
+
+[[watch]]
+id = "c-36-progress"
+question = "Bill C-36 stage in Parliament"
+finding = "Second reading in the House of Commons as of October 2026; PIPEDA remains the law in force"
+checked = 2026-11-12
+source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+
+[[watch]]
+id = "c-15-mobility-regs"
+question = "Regulations prescribing a data-mobility framework under PIPEDA s. 10.4 (C-15)"
+finding = "Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No regulations located in this check - re-check Canada Gazette"
+checked = 2026-11-12
+source = "https://www.jdsupra.com/legalnews/blakes-data-governor-spring-2026-2294656/"
+
+# ---------------- A0 ----------------
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "pipeda"
+value = "Private-sector organizations (federal statute); enforcement under s. 11"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "qc"
+instrument = "law25"
+value = "Stricter obligations for Quebec data subjects, CAI-enforced"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "pipeda"
+value = true
+text = "Applies to a foreign organization where there is a real and substantial connection to Canada, weighed on connecting factors; physical location is not determinative (*A.T. v. Globe24h.com*, 2017 FC 114)."
+evidence = "secondary"
+source = "https://news.bloomberglaw.com/privacy-and-data-security/federal-court-of-canada-finds-pipeda-has-extraterritorial-application"
+checked = 2026-11-12
+
+# ---------------- A1 ----------------
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "pipeda"
+value = "Office of the Privacy Commissioner of Canada (OPC)"
+cite = "s. 11"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "qc"
+instrument = "law25"
+value = "Commission d'accès à l'information (CAI)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "pipeda"
+value = "Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine"
+cite = "s. 28"
+evidence = "secondary"
+source = "https://constangy.com/data-privacy-ca"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "pipeda"
+value = false
+text = "The OPC investigates, reports and recommends; it has no power to impose monetary penalties."
+evidence = "secondary"
+source = "https://www.clym.io/blog/quebec-law-25"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+scope = "qc"
+instrument = "law25"
+value = true
+text = "The CAI imposes administrative monetary penalties directly: up to CAD 10M or 2% of worldwide turnover (CAD 50,000 for natural persons)."
+evidence = "secondary"
+source = "https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "qc"
+instrument = "law25"
+value = "Penal: CAD 25M or 4% of worldwide turnover. Administrative: CAD 10M or 2%"
+text = "Two tiers. Monetary administrative penalties sit in ss. 90.1-90.17 (the maximum at s. 90.12); penal offences in ss. 91-93. The suite had attached the penal figure to 'Art. 90.1', which is the administrative regime."
+cite = "ss. 90.1-90.17 (administrative); ss. 91-93 (penal)"
+evidence = "secondary"
+source = "https://www.blg.com/-/media/insights/documents/blg-quebec-bill-64-guide-en-upd.pdf"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "pipeda"
+value = true
+text = "After the Commissioner's report, the complainant may apply to the Federal Court (s. 14), which may order compliance and award damages, including for humiliation (s. 16). The bar for damages is high in practice."
+cite = "ss. 14, 16"
+evidence = "primary"
+source = "https://priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda-complaints-and-enforcement-process/federal-court-applications-under-pipeda"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+scope = "qc"
+instrument = "law25"
+value = true
+text = "Statutory punitive damages of at least CAD 1,000 where an infringement of a right under the Act (or arts. 35-40 of the Civil Code) is intentional or results from gross fault and causes injury."
+cite = "s. 93.1 PPIPS"
+evidence = "secondary"
+source = "https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "c-36"
+value = "Digital Safety and Data Protection Commission of Canada (Privacy and Consumer Data Commissioner)"
+text = "Would take over private-sector enforcement from the OPC, with audit, compliance-order and penalty powers."
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "c-36"
+value = true
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "c-36"
+value = "Administrative: greater of CAD 10M or 3% of gross global revenue per investigation; offence tier reported as CAD 25M or 5% for knowing violations"
+doubt = "two secondary sources give the two tiers separately; confirm both against the bill text"
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "c-36"
+value = true
+text = "First federal private right of action for damages."
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+# ---------------- A2 ----------------
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "pipeda"
+value = "consent-centric"
+text = "No enumerated basis list; meaningful consent for collection, use and disclosure. Withdrawal hook Cl. 4.3.8."
+cite = "Cl. 4.3"
+p = ["P1", "P2"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "pipeda"
+value = "mixed"
+text = "Express or implied as appropriate to sensitivity."
+evidence = "suite"
+source = "skills/consent-language/SKILL.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+scope = "qc"
+instrument = "law25"
+value = "opt-in-explicit"
+text = "Explicit opt-in for sensitive PI; opt-out insufficient."
+cite = "Art. 12 PPIPS"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "c-36"
+text = "Consent stays central with higher validity standards; purposes stated and recorded before collection; narrow legitimate-interest exceptions; mandatory privacy management program producible to the regulator on request."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+# ---------------- A3 / A4 ----------------
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "pipeda"
+value = "necessity"
+text = "Necessity plus non-indiscriminate: collect only what is necessary for the stated purpose; Cl. 4.4.1 bars indiscriminate collection, so every field without a documented purpose is a 4.4.1 violation. Law 25 overlay: Art. 9 (necessity)."
+cite = "Cl. 4.4, 4.4.1"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "pipeda"
+value = "Identify purposes before or at collection; no use or disclosure for other purposes without consent"
+cite = "Cl. 4.2, 4.5"
+p = ["P2", "P4"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation (P6) and scoped identifiers (P5)"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A5 ----------------
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "pipeda"
+value = "contextual"
+text = "No closed list; safeguards scale to sensitivity. Law 25 requires explicit consent for 'sensitive PI' but the suite sources enumerate no Quebec category list."
+cite = "Cl. 4.7.1"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A6 ----------------
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "pipeda"
+value = ["access", "rectification", "erasure", "objection"]
+text = "Access and rectification Cl. 4.9; destruction when no longer required Cl. 4.5.3; objection/withdrawal Cl. 4.3.8. Complaints to the OPC."
+cite = "Cl. 4.9, 4.5.3, 4.3.8"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+scope = "qc"
+instrument = "law25"
+value = ["access", "rectification", "erasure", "portability", "de-indexing"]
+text = "Access, rectification and machine-readable portability Art. 27; erasure Art. 28; de-indexing Art. 28.1 (unique among modeled regimes). Complaints to the CAI."
+cite = "Arts. 27, 28, 28.1 PPIPS"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "pipeda"
+value = 30
+text = "Reasonable extension with notice before expiry."
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+scope = "qc"
+instrument = "law25"
+value = 30
+text = "Plus a 10-day extension with notice."
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "c-15"
+text = "Data-mobility right: on request, an organization must disclose the individual's personal information to another organization - only where both are subject to a data-mobility framework prescribed by regulation. Narrower than Law 25 or GDPR portability; aimed first at open banking."
+cite = "PIPEDA s. 10.4 (as added)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://www.blakes.com/insights/budget-implementation-act-financial-services-highlights/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "c-36"
+value = ["access", "rectification", "erasure", "objection", "portability", "adm"]
+text = "Adds a disposal right (deletion or anonymization, with retention exceptions), data mobility by regulation, and obligations on automated decision systems. Access/rectification/objection carried over from PIPEDA by assumption."
+doubt = "source confirms deletion, mobility and ADM; carry-over of the existing rights is assumed, not read from the bill"
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+# ---------------- A7 ----------------
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "pipeda"
+value = "self-executing"
+text = "PI no longer required should be destroyed, erased or made anonymous."
+cite = "Cl. 4.5.3"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "ARCH-DISSOLVES", when = "data is held only in anonymized or aggregate form"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A8 ----------------
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "pipeda"
+value = "promptness-standard"
+text = "Report to the OPC and notify individuals as soon as feasible."
+cite = "ss. 10.1-10.3"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "holdings are minimized or commitment-only (the threshold is a function of what was held)"}]
+evidence = "suite"
+source = "skills/consent-language/references/breach-notification.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "pipeda"
+value = "Real risk of significant harm (RROSH); factors: sensitivity, number affected, systemic nature"
+cite = "s. 10.1(3)"
+evidence = "suite"
+source = "skills/consent-language/references/breach-notification.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "qc"
+instrument = "law25"
+value = "promptness-standard"
+text = "Notify the CAI and affected individuals promptly; the suite's earlier 72-hour clock was folklore (corrected 2026-07-05)."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "qc"
+instrument = "law25"
+value = "Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-05
+
+# ---------------- A9 ----------------
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "pipeda"
+value = "guidance"
+text = "No statutory threshold."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "pipeda"
+value = 13
+text = "OPC guidance: under 13 needs meaningful parental consent."
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+scope = "qc"
+instrument = "law25"
+value = "statutory"
+evidence = "secondary"
+source = "https://www.clydeco.com/en/insights/2023/09/law-25-quebec-s-second-wave-of-new-privacy-amendme"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "qc"
+instrument = "law25"
+value = 14
+text = "For a minor under 14, consent is given by the person having parental authority or the tutor. The prose record carried no Quebec age: 'no statutory threshold' was true of PIPEDA only."
+cite = "ss. 4.1, 14"
+evidence = "primary"
+source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2202-A.pdf"
+checked = 2026-11-12
+
+# ---------------- A10 ----------------
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "pipeda"
+value = "accountability"
+text = "The organization remains responsible for PI transferred for processing. The specific OPC transfer-for-processing guideline is not in suite sources."
+cite = "Cl. 4.1"
+p = ["P6"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "processing is local-only or data is non-personal before transfer"}]
+
+[[cell]]
+axis = "A10"
+field = "note"
+scope = "qc"
+instrument = "law25"
+text = "PI may not be communicated outside Quebec without an adequate-protection assessment."
+cite = "Art. 17 PPIPS"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "c-36"
+text = "Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain."
+evidence = "secondary"
+source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
+checked = 2026-11-12
+
+# ---------------- A11 ----------------
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "pipeda"
+value = "principles"
+text = "Safeguards appropriate to sensitivity (4.7.1); methods must include physical, organizational and technical measures (4.7.3)."
+cite = "Cl. 4.7"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A12 ----------------
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "pipeda"
+value = "none"
+text = "No statutory duty; OPC guidance recommends PIAs for significant new projects."
+evidence = "suite"
+source = "skills/privacy-impact-assessment/SKILL.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+scope = "qc"
+instrument = "law25"
+value = "mandatory-triggered"
+text = "PIA mandatory for any technology project involving PI that presents privacy risks, before implementation, updated on material change. CAI consultation only if the PIA finds unmitigable high risk. Triggers: new or redesigned systems, new collection or use, new third-party sharing, cross-border transfer, AI/ML, outsourcing, new retention processes, M&A, marketing projects."
+cite = "Art. 63.5 PPIPS"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/privacy-impact-assessment/references/dpia-triggers.md"
+checked = 2026-07-17

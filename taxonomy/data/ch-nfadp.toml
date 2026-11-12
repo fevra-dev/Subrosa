@@ -1,0 +1,341 @@
+schema = "2.0"
+id = "ch-nfadp"
+title = "Switzerland - nFADP"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "ch-nfadp"
+name = "Federal Act on Data Protection (DSG/nFADP), SR 235.1; in force Sept 1 2023 (replaces 1992 FADP)"
+in_force = 2023-09-01
+checked = 2026-11-12
+source = "https://nhimg.org/global-privacy-regulatory-map"
+
+[[watch]]
+id = "amendments"
+question = "Amendments to the revised FADP or its Ordinance"
+finding = "None reported in two October 2026 surveys; the regulator's site was not read (weak check)"
+checked = 2026-11-12
+source = "https://nhimg.org/global-privacy-regulatory-map"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "ch-nfadp"
+value = true
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "ch-nfadp"
+value = "Private persons and federal bodies; processing in Switzerland or with effects in Switzerland"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "ch-nfadp"
+text = "Private persons and federal bodies; processing in Switzerland and processing with effects in Switzerland (extraterritorial, GDPR-like). **EU adequacy holds** — free EU↔CH flows (sourced)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "ch-nfadp"
+value = true
+text = "Data subjects can bring civil claims for protection of personality before the civil courts."
+cite = "FADP Art. 32"
+evidence = "secondary"
+source = "https://www.mondaq.com/privacy-protection/1645580/what-privacy-rights-to-individuals-have-under-the-federal-act-on-data-protection-fadp"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "ch-nfadp"
+value = "Federal Data Protection and Information Commissioner (FDPIC)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "ch-nfadp"
+value = "Criminal fines up to CHF 250,000 against the responsible individual, not the entity"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "ch-nfadp"
+text = "FDPIC. Penalties: criminal fines up to **CHF 250,000 against responsible individuals** — not entities (unusual; personal-liability regime). Tag note: shifts exposure analysis from corporate to officer level."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "ch-nfadp"
+value = "principles-based"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "ch-nfadp"
+value = "mixed"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "ch-nfadp"
+value = "opt-in-explicit"
+text = "Where consent is the justification, it must be express for sensitive data and for high-risk profiling by private persons."
+cite = "FADP Art. 6(7)"
+evidence = "secondary"
+source = "https://oercs.berkeley.edu/privacy/international-privacy-laws/switzerland-privacy-law"
+checked = 2026-11-12
+doubt = "Consent is not required as such; the explicitness rule bites only when consent is relied on."
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "ch-nfadp"
+text = "`basis_model:` principles-based — processing permitted if proportionate to purpose; no GDPR-style enumerated bases (sourced diff table). High-risk profiling requires explicit consent or other justification. Sensitive PI requires justification. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "ch-nfadp"
+value = "proportionality+necessity"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "ch-nfadp"
+text = "`test_type:` proportionality. **Art. 6** — processing must be proportionate to the purpose; \"effectively a data minimization requirement phrased as proportionality\" (sourced). **Art. 7** privacy by design and by default (GDPR Art. 25 analog). P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "ch-nfadp"
+value = "Purpose-bound processing within the Art. 6 principles"
+cite = "Art. 6"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "ch-nfadp"
+text = "Within the Art. 6 proportionality principle (purpose-bound processing). P2. Tag: `PROCEDURAL` + `ARCH-SATISFIES`."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "ch-nfadp"
+value = "prohibitive-list"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "ch-nfadp"
+value = ["religious-beliefs", "creed", "political-opinions", "trade-union-membership", "health", "racial-ethnic-origin", "criminal-data", "genetic", "biometric"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "ch-nfadp"
+text = "`sensitive_model:` prohibitive-list — **broader than GDPR Art. 9** (sourced): religious/ideological/political/trade-union views; health; intimate sphere; racial origin; **social-welfare measures**; **administrative and criminal proceedings/sanctions**; genetic data; biometric data uniquely identifying; **location data if revealing sensitive context**. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`."
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "ch-nfadp"
+value = ["access", "rectification", "erasure", "portability", "objection"]
+text = "Access (Art. 25), portability (Art. 28), correction and deletion (Art. 32), objection (Art. 30)."
+cite = "FADP Arts. 25, 28, 30, 32"
+evidence = "secondary"
+source = "https://onlinekommentar.ch/en/kommentare/dsg25"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "ch-nfadp"
+value = 30
+text = "Access information within 30 days, free of charge. The FDPIC found against a bank in January 2025 for late answers."
+cite = "FADP Art. 25"
+evidence = "secondary"
+source = "https://www.mondaq.com/privacy-protection/1645580/what-privacy-rights-to-individuals-have-under-the-federal-act-on-data-protection-fadp"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "ch-nfadp"
+text = "**Art. 25 right of access** (web-verified 2026-07-17); further rights range `[UNVERIFIED — rectification/data-release anchors (Arts. 28/32); confirm]`. Response clock: *not located*. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "ch-nfadp"
+value = "self-executing"
+text = "Personal data must be destroyed or anonymised as soon as it is no longer required for the purpose of processing. The FDPIC also reads a deletion request right out of this paragraph."
+cite = "FADP Art. 6(4)"
+evidence = "secondary"
+source = "https://prighter.com/resources/laws/swiss-fadp/fadp/articles/article-6"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "ch-nfadp"
+text = "Implicit in Art. 6 proportionality + Art. 7 by-default; dedicated anchor *not located* `[UNVERIFIED]`. P4. Tag: `ARCH-SATISFIES`."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "ch-nfadp"
+value = "promptness-standard"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "ch-nfadp"
+text = "`clock_model:` promptness-standard — \"as soon as possible\" to FDPIC, **no fixed timeline** (sourced diff table). Tag: duty `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "ch-nfadp"
+value = "none"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "ch-nfadp"
+text = "*Not located* — no Switzerland row in children's table; no age threshold in source."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "ch-nfadp"
+value = "adequacy+mechanisms"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "ch-nfadp"
+text = "Adequacy-based (mirrors GDPR model; CH itself holds EU adequacy). **Art. 16** — transfer only to states the Federal Council recognizes as adequate (list: Annex 1 DPO) · **Art. 17** — exceptions (consent, contract, overriding public interest, legal claims) — web-verified 2026-07-17. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "ch-nfadp"
+value = "principles"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "ch-nfadp"
+text = "Art. 7 technical/organisational measures + privacy-friendly defaults (sourced). **P7**. Tag: `ARCH-SATISFIES`."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "ch-nfadp"
+value = "mandatory-triggered"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "ch-nfadp"
+text = "`dpia_model:` mandatory-triggered — **Art. 22** DPIA where processing likely presents high risk to personality/fundamental rights (+ Ordinance Art. 14); **Art. 23** — consult FDPIC before proceeding where the DPIA shows unmitigable high residual risk; **Art. 23(4)** — appointing a DPO exempts from the FDPIC notification duty. *(Primary-source corrected 2026-07-05: the suite's \"Art. 12 registration\" claim conflated two provisions — Art. 12 is the **register of processing activities** (>250 employees or risky processing; parked for the v1.1 governance field), and the notification-unless-DPO mechanic is Art. 23(4).)* Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17

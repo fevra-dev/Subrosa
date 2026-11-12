@@ -1,0 +1,314 @@
+schema = "2.0"
+id = "ca-ab-bc-pipa"
+title = "Canada - Alberta PIPA + British Columbia PIPA"
+summary = """
+**Role of this record:** for consumer data the Law 25 / GDPR floor already exceeds both PIPAs on every axis. These statutes bind where the federal and Quebec layers do not: intra-provincial processing in AB/BC and, above all, **employee personal information**, which PIPEDA does not reach for provincially regulated employers.
+
+Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2004-220 BC). Base cells below are shared; the `ab` and `bc` variants carry the divergences. The two that matter: **breach notification** (AB mandatory, BC none) and the **access clock** (AB 45 days, BC 30).
+
+**Migration note (2026-11-12):** no change to either statute was found. Alberta's consultation on modernizing PIPA closed 2026-02-17 and no amendment bill has been located; BC's 2026 privacy bill (Bill 9) amends the public-sector FIPPA only.
+"""
+
+[[variant]]
+id = "ab"
+name = "Alberta Personal Information Protection Act, S.A. 2003, c. P-6.5"
+
+[[variant]]
+id = "bc"
+name = "British Columbia Personal Information Protection Act, S.B.C. 2003, c. 63"
+
+[[instrument]]
+id = "ab-pipa"
+name = "Alberta PIPA, S.A. 2003, c. P-6.5"
+in_force = 2004-01-01
+checked = 2026-11-12
+source = "https://www.alberta.ca/modernizing-albertas-personal-information-protection-act-private-sector-organization-representative-survey"
+
+[[instrument]]
+id = "bc-pipa"
+name = "British Columbia PIPA, S.B.C. 2003, c. 63"
+in_force = 2004-01-01
+checked = 2026-11-12
+source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
+
+[[watch]]
+id = "ab-amendment-bill"
+question = "Alberta PIPA amendment bill following the Feb 2025 committee report (administrative penalties, children's provisions, de-identification definitions)"
+finding = "Government consultation survey closed 2026-02-17; no amendment bill located in this check"
+checked = 2026-11-12
+source = "https://www.alberta.ca/modernizing-albertas-personal-information-protection-act-private-sector-organization-representative-survey"
+
+[[watch]]
+id = "bc-breach-duty"
+question = "BC private-sector mandatory breach notification (recommended by the 2021 Special Committee)"
+finding = "Still none: a 2026 survey of Canadian breach law confirms BC PIPA has no mandatory reporting. Bill 9 (2026-02-26) amends public-sector FIPPA only"
+checked = 2026-11-12
+source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "ab-pipa"
+value = "Private-sector organizations, for personal information collected, used or disclosed within the province. Federal works and cross-border commercial flows stay under PIPEDA"
+text = "BC covers all organizations including non-profits; Alberta covers non-profits only for commercial activity (s. 56(1)). The only Canadian regimes with a first-class employee-personal-information category."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "ab-pipa"
+value = false
+text = "None asserted; provincial constitutional scope."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "ab"
+instrument = "ab-pipa"
+value = "Office of the Information and Privacy Commissioner of Alberta (orders)"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "bc"
+instrument = "bc-pipa"
+value = "Office of the Information and Privacy Commissioner for British Columbia (orders)"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "ab-pipa"
+value = "Offence fines: CAD 10,000 individuals / 100,000 organizations"
+cite = "AB s. 59; BC s. 56"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "ab-pipa"
+value = false
+text = "Neither statute has administrative penalties. The Alberta committee recommended adding them."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "ab-pipa"
+value = true
+text = "Damages after a Commissioner order becomes final (AB: loss or injury; BC: actual harm, also after a conviction)."
+cite = "AB s. 60(1); BC s. 57"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "ab-pipa"
+value = "consent-centric"
+text = "Express, implied/deemed, or opt-out as appropriate (AB s. 8; BC ss. 6-9). **Employee-PI carve-out:** collection, use and disclosure of employee personal information without consent where reasonable for establishing, managing or terminating the employment relationship, with prior notice (AB ss. 15/18/21; BC ss. 13/16/19). Withdrawal on reasonable notice (s. 9 in both)."
+p = ["P1", "P2"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "ab-pipa"
+value = "mixed"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "ab-pipa"
+value = "none"
+text = "No sensitive-category concept in either statute."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "ab-pipa"
+value = "reasonableness"
+text = "AB s. 11: only for reasonable purposes and only to the extent reasonable. BC s. 11: only for purposes a reasonable person would consider appropriate. No non-indiscriminate limb (contrast PIPEDA Cl. 4.4.1)."
+cite = "s. 11 (both)"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "ab-pipa"
+value = "Use and disclosure only for reasonable purposes and to a reasonable extent; without-consent grounds enumerated"
+cite = "AB ss. 16-17, 19-20; BC ss. 14-15, 17-18"
+p = ["P2", "P4"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation and scoped identifiers"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "ab-pipa"
+value = "contextual"
+text = "No closed list; safeguards and consent form scale with sensitivity."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "ab-pipa"
+value = ["access", "rectification"]
+text = "Access AB s. 24 / BC s. 23; correction AB s. 25 / BC s. 24. No erasure, portability, objection, de-indexing or ADM rights."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+scope = "ab"
+instrument = "ab-pipa"
+value = 45
+text = "Extension under s. 31. Slack, never the design target."
+cite = "s. 28"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+scope = "bc"
+instrument = "bc-pipa"
+value = 30
+text = "Extension of up to 30 more days."
+cite = "ss. 29(1), 31"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "ab-pipa"
+value = "self-executing"
+text = "AB s. 35: retain only as long as reasonably required for legal or business purposes, then destroy or render non-identifying - anonymization is a statutory alternative to destruction. BC s. 35: destroy when the purpose is no longer served, **but** PI used to make a decision that directly affects the individual must be kept at least one year - TTL automation must encode that floor as well as the ceiling."
+cite = "s. 35 (both)"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ab"
+instrument = "ab-pipa"
+value = "promptness-standard"
+text = "Report to the Commissioner without unreasonable delay; the Commissioner may then require the organization to notify individuals (s. 37.1). The regulator, not the organization, controls individual notification."
+cite = "ss. 34.1, 37.1"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "holdings are minimized (the harm threshold is a function of what was held)"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ab"
+instrument = "ab-pipa"
+value = "A reasonable person would consider there to be a real risk of significant harm"
+cite = "s. 34.1"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "bc"
+instrument = "bc-pipa"
+value = "none"
+text = "No statutory duty; reporting to the OIPC is voluntary. Run one breach playbook to the Alberta standard."
+evidence = "secondary"
+source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "ab-pipa"
+value = "none"
+text = "No children's provisions in either statute. The Alberta committee recommended adding them."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "ab-pipa"
+value = "accountability"
+text = "No transfer restriction, localization or assessment duty; organizations stay responsible for PI handled by service providers. Alberta adds a notice duty when a service provider outside Canada collects or receives PI (s. 13.1); BC has no equivalent."
+cite = "AB s. 13.1"
+p = ["P6"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "ab-pipa"
+value = "principles"
+text = "Reasonable security arrangements against unauthorized access, collection, use, disclosure, copying, modification or disposal."
+cite = "s. 34 (both)"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "ab-pipa"
+value = "none"
+text = "No PIA duty in either statute."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24

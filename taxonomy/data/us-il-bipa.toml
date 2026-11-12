@@ -1,0 +1,193 @@
+schema = "2.0"
+id = "us-il-bipa"
+kind = "sectoral"
+title = "United States (Illinois) - BIPA"
+summary = """
+**The dominant dissolution:** do not collect biometrics if a PIN or password works; on-device matching (templates never leave the device or TEE) collapses the entire exposure.
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-05) described per-collection accrual ("500 employees scanned daily = hundreds of thousands of violations"). That stopped being the damages rule on 2024-08-02, when SB 2979 limited a person to one recovery per collection method. The Seventh Circuit applied the amendment to pending cases in *Clay v. Union Pacific* (2026-04-01); Illinois state courts are split and are not bound by it.
+"""
+
+[trigger]
+data = ["biometric"]
+where = ["us"]
+cite = "740 ILCS 14/10"
+text = """
+**Biometric identifiers or information x private entity x Illinois nexus.** Covered: retina or iris scan, fingerprint, voiceprint, scan of hand or face geometry. Not covered: photographs, signatures, physical descriptions, demographics.
+"""
+
+[[instrument]]
+id = "bipa"
+name = "Biometric Information Privacy Act, 740 ILCS 14/1 et seq."
+enacted = 2008-10-03
+in_force = 2008-10-03
+checked = 2026-11-12
+source = "https://secureprivacy.ai/blog/illinois-bipa-2026-guide"
+
+[[instrument]]
+id = "sb-2979"
+name = "SB 2979 - amendment to BIPA § 20 (damages)"
+enacted = 2024-08-02
+in_force = 2024-08-02
+checked = 2026-11-12
+source = "https://blogs.duanemorris.com/classactiondefense/2026/04/03/seventh-circuit-holds-bipa-amendment-applies-retroactively-reversing-three-illinois-federal-court-decisions/"
+
+[[watch]]
+id = "retroactivity"
+question = "Illinois Supreme Court ruling on whether SB 2979 applies to cases pending at enactment"
+finding = "None found. Seventh Circuit (Clay, 2026-04-01) says yes; most Illinois circuit courts had said no"
+checked = 2026-11-12
+source = "https://secureprivacy.ai/blog/illinois-bipa-2026-guide"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "bipa"
+value = "No regulator: enforced by private action"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "bipa"
+value = true
+text = "The defining feature: no proof of actual harm required; fees and costs; 5-year limitation period. Size controls against class-action exposure, not regulator fines."
+cite = "740 ILCS 14/20"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "bipa"
+until = 2024-08-02
+value = "USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation, accruing per collection with no aggregate cap"
+text = "The per-scan accrual rule of *Cothron v. White Castle* (Ill. 2023)."
+cite = "740 ILCS 14/20"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "sb-2979"
+from = 2024-08-02
+value = "USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation - at most one recovery per person for repeated collection of the same identifier by the same method"
+text = "Whether this reaches cases filed before 2024-08-02 is unsettled in state court (see watch)."
+cite = "740 ILCS 14/20 (as amended)"
+evidence = "secondary"
+source = "https://www.afslaw.com/perspectives/privacy-counsel/damages-limiting-amendment-bipa-applies-retroactively"
+checked = 2026-11-12
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "bipa"
+text = "**§ 15(a)** - a written, public retention-and-destruction policy before any collection: destroy at purpose satisfaction or within 3 years of the last interaction."
+cite = "740 ILCS 14/15(a)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "bipa"
+text = "**§ 15(b)** - informed written release before collection: purpose and duration disclosed, signed."
+cite = "740 ILCS 14/15(b)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "bipa"
+text = "**§ 15(c)** - no selling, leasing, trading or profiting from biometric data. Absolute: only a design that cannot monetize biometrics complies."
+cite = "740 ILCS 14/15(c)"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "bipa"
+text = "**§ 15(d)** - no disclosure absent consent, legal requirement or warrant."
+cite = "740 ILCS 14/15(d)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "bipa"
+value = "opt-in-explicit"
+text = "Written release only; no implied or deemed path, no opt-out alternative."
+cite = "740 ILCS 14/15(b)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "bipa"
+value = ["biometric"]
+text = "Biometrics are CRITICAL with a written-release trigger - a stricter consent form than any omnibus regime."
+tags = [{mode = "ARCH-DISSOLVES", when = "matching is on-device and no template leaves it"}]
+p = ["P1"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "bipa"
+value = "self-executing"
+text = "A statutory TTL: a mandatory public retention schedule, required before collection."
+cite = "740 ILCS 14/15(a)"
+p = ["P4"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "bipa"
+value = "principles"
+text = "Comparative standard: store and transmit at least as carefully as other confidential data, to the industry standard of care."
+cite = "740 ILCS 14/15(e)"
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "hardens"
+other = "us-ca-ccpa"
+text = "CCPA treats biometric data as sensitive PI with a limit-use right; BIPA's written release plus private action is strictly harder where both apply. State variants (TX CUBI, WA My Health My Data, NYC LL 894) are registered in stubs only."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "bipa"
+value = ["retina-or-iris-scan", "fingerprint", "voiceprint", "hand-geometry-scan", "face-geometry-scan"]
+cite = "740 ILCS 14/10"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05

@@ -1,0 +1,367 @@
+schema = "2.0"
+id = "kr-pipa"
+title = "South Korea - PIPA"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "kr-pipa"
+name = "Personal Information Protection Act (개인정보 보호법), Act No. 11990 (2011); substantially amended 2023 (Act No. 19234)"
+in_force = 2011-09-30
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[watch]]
+id = "amendment-2026"
+question = "PIPA amendment mostly effective 2026-09-11"
+finding = "NOT FOLDED: reported to raise the surcharge cap to 10% of total revenue for serious or repeated breaches; the amendment text was not read"
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "kr-pipa"
+value = true
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "kr-pipa"
+value = "Personal information controllers; reaches processing of personal information of Korean nationals regardless of where the processor is"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "kr-pipa"
+text = "Extraterritorial: applies to processing of PI of Korean nationals regardless of processor location (sourced)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "kr-pipa"
+value = true
+text = "Damages claim with the burden on the controller; punitive damages up to five times actual loss; statutory damages up to KRW 3M where loss is hard to prove."
+cite = "Arts. 39, 39-2"
+evidence = "secondary"
+source = "https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/south-korea/topics/regulators-enforcement-priorities-and-penalties"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "kr-pipa"
+value = "Personal Information Protection Commission (PIPC)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "kr-pipa"
+value = "Surcharge up to 3% of total revenue; up to 10% for serious or repeated violations from 2026-09-11; criminal up to 5 years or KRW 50M"
+text = "The 10% tier covers intentional or grossly negligent repeat violations within three years and incidents affecting 10 million or more people."
+cite = "Art. 64-2; Art. 71"
+evidence = "secondary"
+source = "https://www.shinkim.com/eng/media/newsletter/pdf/3281"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "kr-pipa"
+text = "PIPC. Penalties: up to KRW 300M per violation; **up to 3% of annual revenue for data breach**; criminal up to 5 years / KRW 50M (personal liability). Private right of action: *not located*."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "kr-pipa"
+text = "A 2026 amendment, mostly effective 2026-09-11, is reported to allow surcharges of up to 10% of total revenue in serious or repeated cases. The 3% figure in this record predates it."
+evidence = "secondary"
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "kr-pipa"
+value = "consent-centric"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "kr-pipa"
+value = "opt-in"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "kr-pipa"
+value = "opt-in-explicit"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "kr-pipa"
+text = "`basis_model:` consent-centric hybrid — historically consent-dominated; **2023 amendment added a legitimate-interests basis** (sourced). Sensitive escalation: **Art. 23 — explicit separate consent + storage with technical/administrative safeguards distinct from other PI** (separate consent AND separate storage — the only modeled regime making P6 separation statutory for sensitive data). Tag: `PROCEDURAL` (consent) + the storage-segregation limb is `ARCH-SATISFIES`."
+p = ["P6"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "kr-pipa"
+value = "minimum-necessary"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "kr-pipa"
+text = "`test_type:` minimum-necessary. **Art. 3(1)/(3)** principles + **Art. 16** — collect the minimum PI necessary for the stated purpose. **Art. 3(7): process anonymously to the extent possible** — a statutory preference for the architecture. P-mapping: **P1** (+ P5 via 3(7)). Tag: `ARCH-DISSOLVES`; Art. 3(7) is statutory endorsement of the dissolution itself."
+p = ["P1", "P5"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "kr-pipa"
+value = "Clear purpose specification; collection bound to it"
+cite = "Art. 3(1)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "kr-pipa"
+text = "Art. 3(1) clear purpose specification; collection bound to it. P2. Tag: `PROCEDURAL` + `ARCH-SATISFIES`."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "kr-pipa"
+value = "prohibitive-list"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "kr-pipa"
+value = ["creed", "religious-beliefs", "trade-union-membership", "political-opinions", "health", "genetic", "criminal-data", "biometric"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "kr-pipa"
+text = "`sensitive_model:` prohibitive-list (separate-consent + segregation form). **Art. 23:** ideology; religion; labor-union/political-party membership; political views; health/medical; sexual life; genetic information; criminal records; **biometrics for unique identification**; racial/ethnic origin. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; segregation limb `ARCH-SATISFIES`."
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "kr-pipa"
+value = ["access", "rectification", "erasure", "restriction", "portability"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "kr-pipa"
+value = 10
+text = "Access, suspension of processing and automated-decision requests: within 10 days."
+evidence = "secondary"
+source = "https://ecosire.com/blog/south-korea-pipa-compliance"
+checked = 2026-11-12
+doubt = "Single low-authority source; the Enforcement Decree provision was not read."
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "kr-pipa"
+text = "**Arts. 35–40:** access, correction, deletion, suspension of processing; **portability added 2023 (Art. 35-2, machine-readable, transfer to other controllers)**. Response clock: *not located*. Pseudonymization safe harbor expanded (Art. 28-2, 2023). Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "kr-pipa"
+value = "self-executing"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "kr-pipa"
+text = "**Art. 21:** destroy PI without delay when retention period expires or purpose achieved; **destruction method must be irreversible** (sourced) — the strongest statutory fit for crypto-erasure among modeled regimes, and a new party to conflict C1. P4. Tag: `ARCH-SATISFIES`."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "kr-pipa"
+value = "fixed-clock"
+text = "Since the 2023 amendment: notify data subjects within 72 hours, and report to the PIPC or KISA within 72 hours where 1,000 or more data subjects or sensitive information are involved."
+cite = "Art. 34; Enforcement Decree Arts. 39-40"
+evidence = "secondary"
+source = "https://law.asia/doing-business-in-korea-data-privacy-compliance"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "kr-pipa"
+value = 72
+text = "Report to the PIPC or KISA within 72 hours of becoming aware."
+cite = "Art. 34; Enforcement Decree Art. 40"
+evidence = "secondary"
+source = "https://law.asia/doing-business-in-korea-data-privacy-compliance"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "kr-pipa"
+text = "`clock_model:` promptness-standard with guidance clock — **Art. 34:** notify individuals \"without delay\" (PIPC guidance: within **5 days**); notify PIPC for breaches over **1,000 individuals**. Tag: duty `PROCEDURAL`; the 1,000-threshold is holdings-dependent."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "kr-pipa"
+value = "statutory"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "kr-pipa"
+value = 14
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "kr-pipa"
+text = "**Art. 22-2 (web-verified 2026-07-17):** under-14 processing requires **legal-representative consent plus confirmation the representative actually consented** (verification element, e.g. SMS); notices to under-14s must use clear, plain language."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "kr-pipa"
+value = "adequacy+mechanisms"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "kr-pipa"
+text = "`transfer_model:` adequacy+mechanisms (2023 update, sourced): adequacy decisions and **Standard Protection Clauses (SPCs — Korea's SCC equivalent)**. Tag: `PROCEDURAL` + `ARCH-DISSOLVES` for non-personal-before-export (Art. 28-2 pseudonymization ladder)."
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "kr-pipa"
+value = "principles"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "kr-pipa"
+text = "Art. 3(6) technical/managerial/physical safeguards; Art. 23 adds the distinct-storage requirement for sensitive PI. **P7 + P6**. Tag: `ARCH-SATISFIES`."
+p = ["P6", "P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "kr-pipa"
+value = "none"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "kr-pipa"
+text = "**Art. 33 (web-verified 2026-07-17): PIAs mandatory for public institutions** (personal-information-file triggers; submitted to the PIPC); **voluntary for the private sector**."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17

@@ -1,0 +1,301 @@
+schema = "2.0"
+id = "ca-on-phipa"
+kind = "sectoral"
+title = "Canada (Ontario) - PHIPA"
+summary = """
+**Do not port HIPAA assumptions.** Same overlay shape, but consent-based rather than authorization-based: HIPAA permits without consent inside treatment/payment/operations; PHIPA *implies* consent and lets the patient revoke it (the lockbox).
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-24) knew one administrative penalty decision. There are now three: Decision 298 (Aug 2025), Decision 334 (2026-04-23, CAD 2,000 against an individual clerk for 436 unauthorized accesses) and Decision 341 (2026-08-26). All three concern insider snooping caught by access logs. A regulation to widen digital-health-identifier services was proposed on 2026-08-22.
+"""
+
+[trigger]
+data = ["health"]
+where = ["ca"]
+cite = "PHIPA s. 3; O. Reg. 329/04 s. 6"
+text = """
+**PHI x (health information custodian, agent, or health-sector service provider), Ontario.** Custodians: practitioners, hospitals, pharmacies, labs, long-term-care homes, the ministry, others prescribed. Agents (s. 17) act for a custodian, which stays liable. Electronic service providers and health information network providers carry their own duties - this is what pulls a health-tech SaaS into PHIPA without it ever being a custodian. Non-custodian recipients are bound by s. 49.
+"""
+
+[[instrument]]
+id = "phipa"
+name = "Personal Health Information Protection Act, 2004, S.O. 2004, c. 3, Sched. A; O. Reg. 329/04"
+in_force = 2004-11-01
+checked = 2026-11-12
+source = "https://www.ipc.on.ca/en/about-us/trust-in-digital-health"
+
+[[instrument]]
+id = "2020-c5-unproclaimed"
+name = "S.O. 2020, c. 5, Sched. 6 - provisions awaiting proclamation (s. 10.1 electronic audit log; s. 54.1 consumer electronic service providers; amended de-identify definition)"
+note = "still unproclaimed per sources dated Sept-Oct 2026"
+enacted = 2020-03-25
+checked = 2026-11-12
+source = "https://fusioncomputing.ca/ipc-ai-healthcare-checklist-clinic-walkthrough/"
+
+[[instrument]]
+id = "2025-c7-dhi"
+name = "More Convenient Care Act, 2025 (Bill 11), S.O. 2025, c. 7, Sched. 6 - digital health identifier amendments"
+note = "assented June 2025 (exact day not confirmed: e-Laws needs JavaScript); ss. 1-9, 10(1)-(3), 11-13 in force 2026-01-01 by O.C. 1649/2025"
+in_force = 2026-01-01
+checked = 2026-11-12
+source = "https://www.ontario.ca/orders-in-council/oc-16492025"
+
+[[instrument]]
+id = "dhi-reg-2026"
+name = "Proposed amendment to O. Reg. 329/04 - wider digital-health-identifier services (Ontario Gazette notice)"
+introduced = 2026-08-22
+checked = 2026-11-12
+source = "https://www.ontario.ca/document/ontario-gazette-volume-159-issue-34-august-22-2026"
+
+[[watch]]
+id = "amp-decisions"
+question = "IPC administrative monetary penalty decisions under PHIPA"
+finding = "Three to date: Decisions 298, 334 (2026-04-23) and 341 (2026-08-26)"
+checked = 2026-11-12
+source = "https://www.ipc.on.ca/en/about-us/trust-in-digital-health"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "phipa"
+value = "Information and Privacy Commissioner of Ontario (IPC)"
+cite = "Part VI"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "phipa"
+from = 2024-01-01
+value = true
+text = "Against a custodian or any other person, including an individual employee."
+cite = "ss. 61(1), 61.1"
+evidence = "secondary"
+source = "https://www.legal500.com/intelligence/canada/privacy/ipc-imposes-second-monetary-penalty-under-ontario%E2%80%99s-health-privacy-law"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "phipa"
+value = "Administrative: CAD 50,000 individuals / 500,000 organizations. Offences (s. 72): CAD 200,000 and/or 1 year (individuals) / 1,000,000 (organizations)"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "phipa"
+value = true
+text = "Action for damages after a final order or conviction; up to CAD 10,000 for mental anguish from wilful or reckless conduct. Common-law claims are not precluded (*Hopkins v. Kay*, 2015 ONCA 112)."
+cite = "s. 65"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+text = "**Circle-of-care implied consent** - custodians may assume implied consent to collect, use and disclose for providing health care within the circle; anything outside (marketing, research without REB waiver, most fundraising) needs express consent."
+cite = "ss. 18-20"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+text = "**Consent directives (the lockbox)** - the patient may withhold or withdraw consent for specific information or recipients; the custodian must honour it, with a narrow override and a mandatory incomplete-record flag to the recipient. The system must be able to segment and withhold per datum and per recipient, revocably."
+cite = "ss. 19-20"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+text = "**De-identification exit** - de-identified information leaves PHI scope; using PHI in order to dispose of it or conceal identity is a permitted use without consent."
+cite = "ss. 2, 37(1)(f)"
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "2020-c5-unproclaimed"
+text = "**Electronic audit log** - on proclamation, custodians handling PHI electronically must maintain, audit and monitor a log of the type of PHI, date and time of access, who accessed it and whose PHI it was. Build it now: all three penalty decisions to date were only possible because an access trail existed."
+cite = "s. 10.1"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "phipa"
+value = "mixed"
+text = "Implied within the circle of care, express outside it, and qualified by directives - consent is granular and revocable in flight."
+cite = "ss. 18-20"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "phipa"
+value = "proportionality+necessity"
+text = "Dual test: do not collect, use or disclose PHI if other information will serve the purpose; and never more than reasonably necessary. Statutory data-substitution plus proportionality."
+cite = "s. 30"
+p = ["P1", "P3"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "phipa"
+value = ["health"]
+text = "All PHI is sensitive - no internal tiering; the safeguard ceiling applies to the whole record."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "phipa"
+value = ["access", "rectification"]
+text = "Part V access and correction; the correction duty has a professional-opinion carve-out."
+cite = "Part V"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "phipa"
+value = 30
+text = "Extensible."
+cite = "s. 54"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "phipa"
+value = "promptness-standard"
+text = "Three duties, no fixed regulator clock: notify the individual at the first reasonable opportunity; report to the IPC in prescribed circumstances; file annual breach statistics."
+cite = "s. 12(2)-(3); O. Reg. 329/04"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://www.legal500.com/intelligence/canada/privacy/ipc-imposes-second-monetary-penalty-under-ontario%E2%80%99s-health-privacy-law"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "phipa"
+value = "Individual: any theft, loss or unauthorized use or disclosure. IPC: prescribed circumstances (use or disclosure without authority, stolen information, further use after a breach, patterns, disciplinary events)"
+cite = "s. 12(2)-(3); O. Reg. 329/04"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "phipa"
+value = "principles"
+text = "Safeguards s. 12(1); secure handling, retention and disposal s. 13. Hardens toward prescriptive when s. 10.1 is proclaimed."
+cite = "ss. 12(1), 13"
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "phipa"
+value = "mandatory-triggered"
+text = "Mandatory only for health information network providers: a written PIA made available to custodians. For ordinary custodians a PIA is best practice, not statute."
+cite = "O. Reg. 329/04 s. 6(3)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "dhi-reg-2026"
+text = "Would expand the digital health services patients can reach through the digital health identifier, with duties on Ontario Health and on 'Digital Health Resource Providers' using its authentication services, including records of each use of an identifier."
+evidence = "primary"
+source = "https://www.ontario.ca/document/ontario-gazette-volume-159-issue-34-august-22-2026"
+checked = 2026-11-12
+
+[[interaction]]
+kind = "displaces"
+other = "ca-pipeda-law25"
+text = "Displaces PIPEDA for custodians' in-Ontario collection, use and disclosure; PIPEDA re-attaches to cross-border commercial flows."
+cite = "SOR/2005-399"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[interaction]]
+kind = "layers"
+other = "ca-ab-bc-pipa"
+text = "An Ontario clinic chain with AB/BC back-office staff runs PHIPA (patient data), the provincial PIPAs (employee data) and PIPEDA (interprovincial flows) at once."
+evidence = "suite"
+source = "examples/borealis-worked-example.md"
+checked = 2026-07-24
+
+[[interaction]]
+kind = "parallels"
+other = "us-hipaa"
+text = "Same overlay shape; consent-based rather than authorization-based."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "phipa"
+until = 2026-01-01
+value = ["health-or-health-care-history", "provider-identity", "health-number", "substitute-decision-maker-identity", "payments-or-eligibility", "donation-of-body-part-or-substance"]
+text = "Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3))."
+cite = "s. 4(1)(a)-(g)"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "2025-c7-dhi"
+from = 2026-01-01
+value = ["health-or-health-care-history", "provider-identity", "health-number", "substitute-decision-maker-identity", "payments-or-eligibility", "donation-of-body-part-or-substance", "digital-health-identifier"]
+text = "The individual's digital health identifier is PHI: a design that touches one is inside PHIPA by definition. The framework is the new **Part V.2** (Digital Health Identifier Activities, ss. 55.15-55.23) - not Part V.1, which is the electronic health record. The prescribed organization (Ontario Health) carries custodian-like duties for identifier records."
+cite = "s. 4(1)(h); Part V.2, ss. 55.15-55.23"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-12

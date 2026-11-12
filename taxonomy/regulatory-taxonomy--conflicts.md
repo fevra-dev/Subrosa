@@ -1,5 +1,7 @@
 # Cross-Regime Conflict Register
 
+> **Reviewed 2026-11-13 against the 30 structured records.** The eight conflicts stand; none is dissolved by the new data. Parties to add when an entry is next revised, all from record cells: **C5** — COPPA 2025 rule, UK OSA age assurance, Japan under-16 rules, and the consent ages now recorded for Singapore (13, guidance), Malaysia (18) and Thailand (10/20 tiers). **C2** — NIS2 and DORA incident-logging duties. **C3** — no new localization regime found in the Tier 2–3 pass. This page is hand-written analysis; it holds no computed values.
+
 **Derived 2026-07-04 from schema v1.0 records + suite prose.** Obligations that are mutually incompatible — or in structural tension — across regimes. Each entry: the colliding obligations, why they collide, the suite's recommended resolution, residual risk, and the enforcement-mode reading (which side architecture dissolves). Not legal advice.
 
 ---

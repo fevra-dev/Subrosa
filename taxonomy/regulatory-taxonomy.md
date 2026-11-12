@@ -94,38 +94,38 @@ Each obligation is tagged for whether architecture or only process can satisfy i
 
 | Record | File | Tier | Status |
 |---|---|---|---|
-| 🇨🇦 PIPEDA + Quebec Law 25 | `regulatory-taxonomy--ca-pipeda-law25.md` | 1 | FULL |
-| 🇨🇦 Alberta PIPA + BC PIPA (provincial layer) | `regulatory-taxonomy--ca-ab-bc-pipa.md` | 1 | SCAFFOLD |
-| 🇪🇺 GDPR + 🇬🇧 UK GDPR | `regulatory-taxonomy--eu-gdpr-uk.md` | 1 | FULL |
-| 🇺🇸 CCPA/CPRA (California) | `regulatory-taxonomy--us-ca-ccpa.md` | 1 | FULL |
-| 🇧🇷 LGPD | `regulatory-taxonomy--br-lgpd.md` | 2 | SCAFFOLD |
-| 🇿🇦 POPIA | `regulatory-taxonomy--za-popia.md` | 2 | SCAFFOLD |
-| 🇨🇳 PIPL | `regulatory-taxonomy--cn-pipl.md` | 2 | SCAFFOLD |
-| 🇸🇬 PDPA (Singapore) | `regulatory-taxonomy--sg-pdpa.md` | 2 | SCAFFOLD |
-| 🇲🇾 PDPA (Malaysia) | `regulatory-taxonomy--my-pdpa.md` | 2 | SCAFFOLD |
-| 🇹🇭 PDPA (Thailand) | `regulatory-taxonomy--th-pdpa.md` | 2 | SCAFFOLD |
-| 🇦🇺 Privacy Act 1988 + APPs | `regulatory-taxonomy--au-apps.md` | 3a | FULL |
-| 🇯🇵 APPI | `regulatory-taxonomy--jp-appi.md` | 3a | FULL |
-| 🇮🇳 DPDPA (not in force) | `regulatory-taxonomy--in-dpdpa.md` | 3a | FULL |
-| 🇨🇭 nFADP | `regulatory-taxonomy--ch-nfadp.md` | 3b | SCAFFOLD |
-| 🇰🇷 PIPA | `regulatory-taxonomy--kr-pipa.md` | 3b | SCAFFOLD |
-| 🇦🇪 PDPL (federal; DIFC/ADGM separate) | `regulatory-taxonomy--ae-pdpl.md` | 3b | SCAFFOLD |
-| 🇳🇬 NDPA | `regulatory-taxonomy--ng-ndpa.md` | 3b | SCAFFOLD |
-| 🇻🇳 PDPL 91/2025/QH15 (re-authored 2026-07-05; predecessor `--vn-pdpd.md` retained as HISTORICAL) | `regulatory-taxonomy--vn-pdpl.md` | 3b | SCAFFOLD |
+| 🇨🇦 PIPEDA + Quebec Law 25 | `regulatory-taxonomy--ca-pipeda-law25.md` | 1 | structured (v2.0) — depth derived, see `tools/subrosa.py status` |
+| 🇨🇦 Alberta PIPA + BC PIPA (provincial layer) | `regulatory-taxonomy--ca-ab-bc-pipa.md` | 1 | structured (v2.0) — depth derived, see `tools/subrosa.py status` |
+| 🇪🇺 GDPR + 🇬🇧 UK GDPR | `regulatory-taxonomy--eu-gdpr-uk.md` | 1 | structured (v2.0) — depth derived, see `tools/subrosa.py status` |
+| 🇺🇸 CCPA/CPRA (California) | `regulatory-taxonomy--us-ca-ccpa.md` | 1 | structured (v2.0) — depth derived, see `tools/subrosa.py status` |
+| 🇧🇷 LGPD | `regulatory-taxonomy--br-lgpd.md` | 2 | structured (v2.0) — depth derived |
+| 🇿🇦 POPIA | `regulatory-taxonomy--za-popia.md` | 2 | structured (v2.0) — depth derived |
+| 🇨🇳 PIPL | `regulatory-taxonomy--cn-pipl.md` | 2 | structured (v2.0) — depth derived |
+| 🇸🇬 PDPA (Singapore) | `regulatory-taxonomy--sg-pdpa.md` | 2 | structured (v2.0) — depth derived |
+| 🇲🇾 PDPA (Malaysia) | `regulatory-taxonomy--my-pdpa.md` | 2 | structured (v2.0) — depth derived |
+| 🇹🇭 PDPA (Thailand) | `regulatory-taxonomy--th-pdpa.md` | 2 | structured (v2.0) — depth derived |
+| 🇦🇺 Privacy Act 1988 + APPs | `regulatory-taxonomy--au-apps.md` | 3a | structured (v2.0) — depth derived |
+| 🇯🇵 APPI | `regulatory-taxonomy--jp-appi.md` | 3a | structured (v2.0) — depth derived, see `tools/subrosa.py status` |
+| 🇮🇳 DPDPA (not in force) | `regulatory-taxonomy--in-dpdpa.md` | 3a | structured (v2.0) — depth derived |
+| 🇨🇭 nFADP | `regulatory-taxonomy--ch-nfadp.md` | 3b | structured (v2.0) — depth derived |
+| 🇰🇷 PIPA | `regulatory-taxonomy--kr-pipa.md` | 3b | structured (v2.0) — depth derived |
+| 🇦🇪 PDPL (federal; DIFC/ADGM separate) | `regulatory-taxonomy--ae-pdpl.md` | 3b | structured (v2.0) — depth derived |
+| 🇳🇬 NDPA | `regulatory-taxonomy--ng-ndpa.md` | 3b | structured (v2.0) — depth derived |
+| 🇻🇳 PDPL 91/2025/QH15 (re-authored 2026-07-05; predecessor `--vn-pdpd.md` retained as HISTORICAL) | `regulatory-taxonomy--vn-pdpl.md` | 3b | structured (v2.0) — depth derived |
 | Long tail (AR 25.326, NZ Privacy Act, US states, SA/KE/ID — no suite source) | `regulatory-taxonomy--stubs.md` | 3c | STUB |
-| 🇺🇸 HIPAA (health) | `regulatory-taxonomy--us-hipaa.md` | S | SECTORAL-OVERLAY |
-| 🇺🇸 GLBA / FTC Safeguards (financial) | `regulatory-taxonomy--us-glba.md` | S | SECTORAL-OVERLAY |
-| 🇺🇸 COPPA (children) | `regulatory-taxonomy--us-coppa.md` | S | SECTORAL-OVERLAY |
-| 🇺🇸 BIPA (Illinois biometrics) | `regulatory-taxonomy--us-il-bipa.md` | S | SECTORAL-OVERLAY |
-| 🇺🇸 FERPA (education) | `regulatory-taxonomy--us-ferpa.md` | S | SECTORAL-OVERLAY |
-| 🇪🇺 ePrivacy Directive | `regulatory-taxonomy--eu-eprivacy.md` | S | SECTORAL-OVERLAY |
-| 🇪🇺 NIS2 | `regulatory-taxonomy--eu-nis2.md` | S | SECTORAL-OVERLAY |
-| 🇪🇺 DORA | `regulatory-taxonomy--eu-dora.md` | S | SECTORAL-OVERLAY |
-| 🇪🇺 AI Act | `regulatory-taxonomy--eu-ai-act.md` | S | SECTORAL-OVERLAY |
-| 🇬🇧 Online Safety Act (age assurance) | `regulatory-taxonomy--uk-osa.md` | S | SECTORAL-OVERLAY |
-| 🇨🇦 PHIPA (Ontario health) | `regulatory-taxonomy--ca-on-phipa.md` | S | SECTORAL-OVERLAY |
+| 🇺🇸 HIPAA (health) | `regulatory-taxonomy--us-hipaa.md` | S | structured (v2.0, sectoral overlay) |
+| 🇺🇸 GLBA / FTC Safeguards (financial) | `regulatory-taxonomy--us-glba.md` | S | structured (v2.0, sectoral overlay) |
+| 🇺🇸 COPPA (children) | `regulatory-taxonomy--us-coppa.md` | S | structured (v2.0, sectoral overlay) |
+| 🇺🇸 BIPA (Illinois biometrics) | `regulatory-taxonomy--us-il-bipa.md` | S | structured (v2.0, sectoral overlay) |
+| 🇺🇸 FERPA (education) | `regulatory-taxonomy--us-ferpa.md` | S | structured (v2.0, sectoral overlay) |
+| 🇪🇺 ePrivacy Directive | `regulatory-taxonomy--eu-eprivacy.md` | S | structured (v2.0, sectoral overlay) |
+| 🇪🇺 NIS2 | `regulatory-taxonomy--eu-nis2.md` | S | structured (v2.0, sectoral overlay) |
+| 🇪🇺 DORA | `regulatory-taxonomy--eu-dora.md` | S | structured (v2.0, sectoral overlay) |
+| 🇪🇺 AI Act | `regulatory-taxonomy--eu-ai-act.md` | S | structured (v2.0, sectoral overlay) |
+| 🇬🇧 Online Safety Act (age assurance) | `regulatory-taxonomy--uk-osa.md` | S | structured (v2.0, sectoral overlay) |
+| 🇨🇦 PHIPA (Ontario health) | `regulatory-taxonomy--ca-on-phipa.md` | S | structured (v2.0, sectoral overlay) |
 
-**Derived artifacts** (regenerate on any record change): `regulatory-taxonomy--floor.md` — strictest-regime-wins design floor · `regulatory-taxonomy--conflicts.md` — cross-regime conflict register C1–C8 · `regulatory-taxonomy--arch-rollup.md` — architecture-vs-policy roll-up. Derived 2026-07-04 from Tier-1 + suite prose.
+**Derived artifacts** (regenerate on any record change): `regulatory-taxonomy--floor-computed.md` — generated values (`tools/subrosa.py render`) · `regulatory-taxonomy--floor.md` — strictest-regime-wins design floor · `regulatory-taxonomy--conflicts.md` — cross-regime conflict register C1–C8 · `regulatory-taxonomy--arch-rollup.md` — architecture-vs-policy roll-up. Derived 2026-07-04 from Tier-1 + suite prose.
 
 ---
 
@@ -172,3 +172,11 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 5. **Known standing watches** *(swept 2026-07-17)*: CA federal reform (C-27 died on prorogation Jan 6 2025; successor expected from the 45th Parliament; C-15 data-mobility amendment to PIPEDA, Feb 2026) · DPDPA phase-in (Rules notified Nov 14 2025; core duties May 13 2027) · ePrivacy Regulation (stalled) · CPPA regs enforcement posture (in force Jan 1 2026; ADMT compliance Jan 1 2027; first filings Apr 1 2028) · **EU AI Act Digital Omnibus fold-in** (OJ publication; substantive amendments pending in `eu-ai-act` S-record) · VN Decree 53 localization interplay · DIFC/ADGM records. *Resolved:* MY CBPDT Guidelines contents (reviewed 2026-07-17).
 
 - **2026-07-04 — v1.0 review (no schema change).** Axes re-validated against all nine populated records: no nulls, no bespoke axes, enums absorbed all three structural outliers. Gaps logged for **v1.1**: (1) governance-roles field under A1 — DPO/representative/records-of-processing/registration (Law 25 privacy officer, MY 2024 DPO; GDPR Arts. 30/37 and PIPL Art. 52 `[UNVERIFIED — not in suite sources]`); (2) direct-marketing sub-field under A2 (POPIA § 69, SG PDPA Part IX DNC; ePrivacy Art. 13 is sectoral). Neither blocks the derived artifacts — both are pure-PROCEDURAL classes; bundle with the sectoral variant profile.
+- **2026-11-12 — schema v2.0 structured-cell encoding (ADR-0004, Proposed). Axes A0–A12 unchanged.** `taxonomy/schema.toml` types the frozen axes; a migrated record lives in `taxonomy/data/<id>.toml` and its page here is generated. Reason: three records were wrong on the day they were stamped current (JP Act No. 56 of 2026; CA Bills C-15 and C-36) because a cell held one value and `Current as of` was an unsupported date. Records migrated and re-validated: `jp-appi`, `ca-pipeda-law25`, `eu-gdpr-uk`, `us-ca-ccpa` (all of Tier 1). **Enum changes needing operator approval:** A10 `transfer_model` gains `none`; A5 `categories` gains a controlled vocabulary. The Tier-1 fold reproduces `--floor.md` on every comparable row. `jp-appi` and `ca-pipeda-law25` now derive as SCAFFOLD, not FULL — required cells are *not located* (JP: A1 private right of action, A6 response clock; CA: A1 PIPEDA penalty ceiling and private right of action). Derived artifacts (floor, conflicts, arch-rollup) stay hand-authored until Tier 1 is structured.
+- **2026-11-12 — sectoral overlay profile encoded (ADR-0004 rule 8).** S0 → `[trigger]`; S1 → A1 cells; S2/S5 → sectoral axes; **S3 → ordinary cells on A0–A12**, folded only when the overlay fires; S4 → `[[interaction]]`, recorded but not folded. Overlays migrated: `us-hipaa`, `us-coppa`, `us-il-bipa`, `ca-on-phipa`. **Needs operator approval:** the A3 strictness order (`minimum-necessary` ranked between `necessity` and `proportionality+necessity`). Sweep tooling added: `tools/subrosa.py sweep`, `.github/workflows/currency.yml`, `.fable/04-currency-sweep.md`.
+- **2026-11-12 — second migration pass: 16 of 30 records structured.** Added `ca-ab-bc-pipa` and the seven remaining overlays (`uk-osa`, `eu-eprivacy`, `eu-nis2`, `eu-dora`, `eu-ai-act`, `us-glba`, `us-ferpa`). Canada, the EU/UK, the US records and Japan are now all structured. **Operator approved the A3 strictness order.** New cell state `absent = true` ("the regime has no such rule"). Still prose: Tier 2 (`br-lgpd`, `za-popia`, `cn-pipl`, `sg-pdpa`, `th-pdpa`, `my-pdpa`) and Tier 3 (`au-apps`, `in-dpdpa`, `ch-nfadp`, `kr-pipa`, `ae-pdpl`, `ng-ndpa`, `vn-pdpl`). US state omnibus laws remain a stub.
+- **2026-11-12 — third migration pass: every live record is structured (30).** Tier 2 and Tier 3 converted with their axis prose kept verbatim as notes and typed cells added; eight of them (`ae-pdpl`, `au-apps`, `ch-nfadp`, `my-pdpa`, `ng-ndpa`, `sg-pdpa`, `th-pdpa`, `za-popia`) were **not** re-checked and derive as stale. New record `us-states` (Virginia-model base, ten state variants; built from a secondary comparison table). **Operator approved** `transfer_model: none` and the A5 category vocabulary. **Needs approval:** `basis_model` gains `principles-based` (for `ch-nfadp`). Japan's article numbers confirmed against the current translation. `vn-pdpd` stays as a historical prose page.
+- **2026-11-12 — finishing pass on the eight stale records.** All 30 records now derive as current. `ae-pdpl` corrected (Executive Regulations never issued; penalty and breach-clock cells withdrawn). Four of the eight checks are weak and say so in their watch findings.
+- **2026-11-13 — Tier 2–3 fill and computed floor.** Sourced cells added to `au-apps`, `sg-pdpa`, `th-pdpa`, `za-popia`, `ch-nfadp`, `ng-ndpa`, `my-pdpa` (private right of action, response clocks, scope, children's ages, transfer and DPIA models). `basis_model: principles-based` approved by the operator. New generated page `regulatory-taxonomy--floor-computed.md` (floor with and without overlays, tag roll-up), checked by `render --check`; the hand-written floor, conflicts and roll-up pages carry dated review banners and defer to it for values.
+- **2026-11-13 — seven Tier 2–3 records reach FULL.** `au-apps`, `sg-pdpa`, `th-pdpa`, `za-popia`, `ch-nfadp`, `ng-ndpa`, `my-pdpa` now answer all 18 required fields (13 FULL, 6 SCAFFOLD, 11 overlays). Scope, authority, penalty ceiling and purpose binding were lifted into typed cells from each record's own notes at the notes' evidence grade. Malaysia's 21-day access clock now sets the A6 response floor.
+- **2026-11-13 — remaining Tier 2–3 records.** `br-lgpd`, `kr-pipa`, `cn-pipl`, `vn-pdpl` reach FULL (17 FULL, 2 SCAFFOLD, 11 overlays). `ae-pdpl` stops at 15/18: private right of action, response clock and children's age cannot be answered while the Executive Regulations are unissued. **`in-dpdpa` corrected:** its substantive cells (A2–A12) moved to a `phase3` instrument commencing 2027-05-13, so they are pending and no longer fold. A6 response floor is now 10 days (Vietnam, Korea). Korea's breach cells updated to the 72-hour rule; Korea's penalty ceiling to the 10% tier in force 2026-09-11.

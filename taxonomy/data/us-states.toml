@@ -1,0 +1,426 @@
+schema = "2.0"
+id = "us-states"
+title = "United States - state comprehensive privacy laws (Virginia model)"
+summary = """
+One record for the state omnibus laws other than California (which has its own record, `us-ca-ccpa`). The **base cells are the Virginia model** that most states copied; each **variant** carries only where that state departs from it. A state with no variant below follows the base closely on the typed fields.
+
+**Roster (in effect, with effective date and whether a universal opt-out signal must be honoured):** Virginia 2023-01-01 (no) · Colorado 2023-07-01 (yes) · Connecticut 2023-07-01 (yes; major amendments 2026-07-01) · Utah 2023-12-31 (no) · Texas 2024-07-01 (yes) · Oregon 2024-07-01 (yes) · Florida 2024-07-01 (no) · Montana 2024-10-01 (yes) · Delaware 2025-01-01 (yes) · Iowa 2025-01-01 (no) · Nebraska 2025-01-01 (yes) · New Hampshire 2025-01-01 (yes) · New Jersey 2025-01-15 (yes) · Tennessee 2025-07-01 (no) · Minnesota 2025-07-31 (yes) · Maryland 2025-10-01 (yes) · Indiana, Kentucky, Rhode Island 2026-01-01. **Enacted in 2026, not yet in effect:** Oklahoma and Louisiana 2027-01-01, Alabama 2027-05-01, Vermont 2028-01-01.
+
+**Limits of this record (2026-11-12):** built from one secondary comparison table plus general knowledge of the Virginia model, not from the statutes. Kentucky, Rhode Island and the four 2026 laws are listed but not characterized. Thresholds, exemptions and cure periods are in notes, not typed cells. Treat every base cell marked unverified as a prompt to read the statute.
+"""
+
+[[variant]]
+id = "md"
+name = "Maryland Online Data Privacy Act (2025-10-01)"
+[[variant]]
+id = "ut"
+name = "Utah Consumer Privacy Act (2023-12-31)"
+[[variant]]
+id = "ia"
+name = "Iowa Consumer Data Protection Act (2025-01-01)"
+[[variant]]
+id = "ct"
+name = "Connecticut Data Privacy Act (2023-07-01; amended 2026-07-01)"
+[[variant]]
+id = "co"
+name = "Colorado Privacy Act (2023-07-01)"
+[[variant]]
+id = "fl"
+name = "Florida Digital Bill of Rights (2024-07-01)"
+[[variant]]
+id = "mn"
+name = "Minnesota Consumer Data Privacy Act (2025-07-31)"
+[[variant]]
+id = "nj"
+name = "New Jersey Data Privacy Act (2025-01-15)"
+[[variant]]
+id = "tx"
+name = "Texas Data Privacy and Security Act (2024-07-01)"
+[[variant]]
+id = "or"
+name = "Oregon Consumer Privacy Act (2024-07-01)"
+
+[[instrument]]
+id = "va-model"
+name = "Virginia Consumer Data Protection Act and the state laws modelled on it (19 in effect besides California)"
+in_force = 2023-01-01
+checked = 2026-11-12
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+
+[[instrument]]
+id = "ok-la-2026"
+name = "Oklahoma and Louisiana comprehensive privacy laws (enacted 2026)"
+enacted = 2026-06-30
+in_force = 2027-01-01
+checked = 2026-11-12
+source = "https://captaincompliance.com/solutions/new-privacy-laws"
+
+[[instrument]]
+id = "al-2026"
+name = "Alabama comprehensive privacy law (enacted 2026)"
+enacted = 2026-06-30
+in_force = 2027-05-01
+checked = 2026-11-12
+source = "https://captaincompliance.com/solutions/new-privacy-laws"
+
+[[instrument]]
+id = "vt-2026"
+name = "Vermont comprehensive privacy law (enacted 2026)"
+enacted = 2026-06-30
+in_force = 2028-01-01
+checked = 2026-11-12
+source = "https://captaincompliance.com/solutions/new-privacy-laws"
+
+[[watch]]
+id = "new-states"
+question = "Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island"
+finding = "NOT DONE: effective dates only. The enacted-date fields on the 2026 instruments are a placeholder (all four were enacted by mid-2026); exact signing dates were not read"
+checked = 2026-11-12
+source = "https://captaincompliance.com/solutions/new-privacy-laws"
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "va-model"
+value = "Controllers doing business in the state or targeting its residents, above a volume threshold (Virginia: 100,000 consumers, or 25,000 with over 50% of revenue from data sales)"
+text = "Thresholds vary widely: Texas and Nebraska have none (small-business carve-out instead); Connecticut, Delaware, Maryland and New Hampshire use 35,000; Montana 25,000; Tennessee needs USD 25M revenue and 175,000 consumers; Florida's full obligations reach only USD 1B+ platforms. Most exclude employee and B2B data; Colorado also covers non-profits."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "va-model"
+value = true
+text = "Reach follows residents of the state, not the controller's location."
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "va-model"
+value = "State attorney general (exclusively, in most states)"
+text = "Colorado adds district attorneys. Cure periods are disappearing: permanent 30 days in Virginia, Utah, Texas, Nebraska, Indiana; 60 in Tennessee; 90 in Iowa; sunset in Colorado, Connecticut, Oregon, Montana, Delaware, New Hampshire, New Jersey, Minnesota."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "va-model"
+value = "Civil penalties per violation set by each state (Virginia: up to USD 7,500)"
+text = "New Hampshire up to USD 10,000; New Jersey USD 10,000 then 20,000; Tennessee trebles for willful violations."
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "va-model"
+value = false
+text = "None in the Virginia-model states; Maryland says so expressly."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "va-model"
+value = "notice-and-optout"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "va-model"
+value = "opt-out"
+text = "Opt-out of targeted advertising, sale, and profiling with significant effects. A universal opt-out signal (GPC) is binding in most states that have enacted since 2023 - see the roster."
+tags = [{mode = "ARCH-SATISFIES", when = "the opt-out signal is honoured by a technical control"}]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "va-model"
+value = "opt-in-explicit"
+text = "The structural difference from California: sensitive data needs consent, not a limit-use right."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+scope = "ut"
+instrument = "va-model"
+value = "opt-out"
+text = "Notice and opt-out only; also no assessments, no profiling opt-out, no appeal right."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+scope = "ia"
+instrument = "va-model"
+value = "opt-out"
+text = "Notice and opt-out only; no assessments; no correction right."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "md"
+instrument = "va-model"
+text = "Selling sensitive data is banned even with consent. Geofencing near health facilities is banned."
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "tx"
+instrument = "va-model"
+text = "Consent to sell sensitive data is required even of otherwise-exempt small businesses."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "va-model"
+value = "necessity"
+text = "Collection limited to what is adequate, relevant and reasonably necessary for the disclosed purposes."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+scope = "md"
+instrument = "va-model"
+value = "minimum-necessary"
+text = "The strictest state test: collection limited to what is strictly necessary for the specific product or service requested."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "va-model"
+value = "No processing for purposes incompatible with those disclosed without consent"
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "va-model"
+value = "prohibitive-list"
+text = "Consent-escalation form."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "va-model"
+value = ["racial-ethnic-origin", "religious-beliefs", "health", "sexual-orientation", "genetic", "biometric", "precise-geolocation"]
+text = "Plus personal data of a known child and, in most states, citizenship or immigration status (no slug in the vocabulary)."
+
+[[cell]]
+axis = "A5"
+field = "categories"
+scope = "nj"
+instrument = "va-model"
+value = ["racial-ethnic-origin", "religious-beliefs", "health", "sexual-orientation", "genetic", "biometric", "precise-geolocation", "financial-account-credentials"]
+text = "Financial information is sensitive data."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "va-model"
+value = ["access", "rectification", "erasure", "portability", "opt-out-of-sale", "adm"]
+text = "The ADM right is an opt-out of profiling with legal or similarly significant effects, plus an appeal of refused requests. Oregon and Delaware add a right to the list of specific third-party recipients."
+tags = [{mode = "PROCEDURAL"}]
+
+[[cell]]
+axis = "A6"
+field = "rights"
+scope = "ia"
+instrument = "va-model"
+value = ["access", "erasure", "portability", "opt-out-of-sale"]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "rights"
+scope = "ut"
+instrument = "va-model"
+value = ["access", "erasure", "portability", "opt-out-of-sale"]
+doubt = "the source lists what Utah lacks (profiling opt-out, appeal); absence of a correction right is from general knowledge"
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "Adds a right to question the result of profiling and receive an explanation; requires a documented privacy program the attorney general can inspect."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "or"
+instrument = "va-model"
+text = "Consumers may obtain the specific third parties their data went to. From 2026: no selling of under-16s' data."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "va-model"
+value = 45
+text = "Extendable once by 45 days."
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "va-model"
+value = "on-request"
+text = "Deletion is a consumer right; retention is bounded only through the necessity test."
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "va-model"
+value = "none"
+text = "No breach clock in the privacy statutes; each state's separate breach-notification law applies."
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "va-model"
+value = "statutory"
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "va-model"
+value = 13
+text = "Data of a known child under 13 is sensitive and handled per COPPA. Most newer laws add teen protections above that."
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "md"
+instrument = "va-model"
+value = 18
+text = "No targeted advertising to, or sale of data of, under-18s."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "ct"
+instrument = "va-model"
+value = 18
+text = "Bans targeted advertising and sales for known 13-17-year-olds; consent to sell sensitive data. Thresholds lowered and scope widened by the 2026-07-01 amendments."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "fl"
+instrument = "va-model"
+value = 18
+text = "Children are defined as under 18."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "co"
+instrument = "va-model"
+text = "Biometric and minors' rules apply to controllers of any size; a 60-day cure for the minors' rules runs through 2026-12-31."
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "va-model"
+value = "none"
+text = "No transfer regime; processor contracts carry the obligations."
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "va-model"
+value = "principles"
+text = "Reasonable administrative, technical and physical security practices. Tennessee makes a NIST-aligned privacy program an affirmative defense."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "va-model"
+value = "mandatory-triggered"
+text = "Data protection assessments for targeted advertising, sale, sensitive data and significant profiling, producible to the attorney general."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+scope = "ut"
+instrument = "va-model"
+value = "none"
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+scope = "ia"
+instrument = "va-model"
+value = "none"
+evidence = "secondary"
+source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-12

@@ -1,5 +1,7 @@
 # Architecture-vs-Policy Roll-Up (the cypherpunk payoff)
 
+> **Reviewed 2026-11-13 against the 30 structured records.** The per-axis counts and the "~60% / ~40%" figure below were hand-counted over 9 and 17 records. The generated `regulatory-taxonomy--floor-computed.md` now counts tags from the data: 46% of tags dissolve or are satisfied architecturally, 2% mandate architecture, 52% are procedural. The basis differs (30 records including the 11 overlays; note cells counted), so the two figures are not comparable, and the computed one is current. The thesis and the five procedural workflows are unchanged.
+
 **Derived 2026-07-04 from the enforcement-mode tags across all nine schema-v1.0 records; extended same day to seventeen records after the Tier-3 merge.** This is the operational form of the suite thesis: *compliance is a floor, selective disclosure is the ceiling* (`skills/privacy-suite/SKILL.md`). It answers: which obligations **dissolve** under a selective-disclosure architecture, which are **discharged** by technical measures, and which are **irreducibly procedural** — the paper that remains when the architecture has done everything architecture can do.
 
 Baseline rule (master, tagging rule 1): data never collected creates no duty under any regime — Hughes' transaction-necessity principle and every A3 minimization hook are the *same statement*. The roll-up below is about the data a system does hold.

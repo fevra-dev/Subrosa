@@ -1,0 +1,168 @@
+schema = "2.0"
+id = "eu-nis2"
+kind = "sectoral"
+title = "EU - NIS2 Directive"
+summary = """
+**Not a privacy law** - a cybersecurity law that meets privacy at logging, security measures and board accountability. Registered because its mandates are the counterparty in conflict C2 (logging vs storage limitation); the resolution is field-level minimization of PI in security telemetry, with tiered TTLs.
+
+**Migration note (2026-11-12):** as of May 2026, 23 of 27 member states had transposed; four had not. Two sets of amendments are *proposed* (the Digital Omnibus single entry point for incident reports, and the January 2026 cybersecurity package). The NIS Cooperation Group adopted common incident-report templates on 2026-05-26.
+"""
+
+[trigger]
+data = ["critical-infrastructure"]
+where = ["eu"]
+text = """
+**Essential entities** (energy, transport, banking, financial-market infrastructure, health, water, digital infrastructure, ICT service management, public administration, space), **important entities** (postal, waste, chemicals, food, manufacturing, digital providers, research), and DNS, TLD, cloud, CDN, data-centre and trust-service providers. Obligations bite through each member state's transposition law.
+"""
+
+[[instrument]]
+id = "nis2"
+name = "Directive (EU) 2022/2555 (NIS2; repeals NIS1)"
+note = "transposition deadline 2024-10-17; 23 of 27 member states transposed as of May 2026"
+enacted = 2022-12-14
+in_force = 2024-10-18
+checked = 2026-11-12
+source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
+
+[[instrument]]
+id = "nis2-amendments"
+name = "Proposed NIS2 amendments - Digital Omnibus (COM(2025) 837) and the 2026-01-20 cybersecurity package"
+note = "single entry point for incident reporting, operated by ENISA, to apply 18 months after the Omnibus enters into force"
+introduced = 2025-11-19
+checked = 2026-11-12
+source = "https://www.reedsmith.com/our-insights/blogs/viewpoints/102mmrn/proposed-amendments-to-nis2-recently-implemented-and-already-subject-to-change/"
+
+[[watch]]
+id = "transposition"
+question = "Remaining member-state transpositions and first national enforcement"
+finding = "Four member states outstanding in May 2026; Luxembourg's law in force 2026-05-10; first fines reported in five member states"
+checked = 2026-11-12
+source = "https://passwork.pro/blog/nis2-latest-news-may-2026/"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "nis2"
+value = "National competent authorities and CSIRTs"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "nis2"
+value = "Essential entities: EUR 10M or 2% of global turnover; important entities: EUR 7M or 1.4%"
+text = "Art. 20: management bodies are personally liable; cybersecurity accountability cannot be delegated."
+cite = "Arts. 20, 34"
+doubt = "Art. 34 as the penalty anchor is not in suite sources"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "nis2"
+value = true
+evidence = "secondary"
+source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
+checked = 2026-11-12
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "nis2"
+text = "**Art. 21 minimum measures:** risk analysis, incident handling, business continuity, supply-chain security, secure development, effectiveness assessment, hygiene and training, cryptography and encryption policies, HR security / access control / asset management, and MFA (Art. 21(2)(j))."
+cite = "Art. 21"
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "nis2"
+text = "Security-log retention mandates make NIS2 a party to conflict C2. Minimizing PI in security telemetry keeps the mandated logs out of GDPR trouble."
+tags = [{mode = "ARCH-SATISFIES", when = "log fields are minimized and TTLs are tiered by sensitivity"}]
+evidence = "suite"
+source = "taxonomy/regulatory-taxonomy--conflicts.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "nis2"
+value = "fixed-clock"
+text = "Incident clocks run in parallel with GDPR's personal-data-breach clock: one event can trip both on different triggers."
+cite = "Art. 23"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "nis2"
+value = 24
+text = "Early warning within 24 hours; incident notification within 72 hours; final report within one month."
+cite = "Art. 23"
+evidence = "secondary"
+source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "nis2"
+value = "Significant incident"
+cite = "Art. 23"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "nis2-amendments"
+text = "Would route notifications through a single EU reporting channel operated by ENISA, which forwards them to the competent authority."
+evidence = "secondary"
+source = "https://www.reedsmith.com/our-insights/blogs/viewpoints/102mmrn/proposed-amendments-to-nis2-recently-implemented-and-already-subject-to-change/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "nis2"
+value = "prescriptive"
+text = "MFA, cryptography policies and supply-chain security are mandated."
+cite = "Art. 21"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "conflicts"
+text = "Conflict C2 in `regulatory-taxonomy--conflicts.md`: logging mandates vs storage limitation."
+evidence = "suite"
+source = "taxonomy/regulatory-taxonomy--conflicts.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "exempts"
+other = "eu-dora"
+text = "DORA is understood to be *lex specialis* for financial entities - the standard rule, not stated in suite sources."
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "nis2"
+value = ["energy", "transport", "banking", "financial-market-infrastructure", "health", "water", "digital-infrastructure", "ict-service-management", "public-administration", "space", "postal", "waste", "chemicals", "food", "manufacturing", "digital-providers", "research"]
+text = "Essential then important sectors."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05

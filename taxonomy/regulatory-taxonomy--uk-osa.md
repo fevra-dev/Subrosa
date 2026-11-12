@@ -1,37 +1,71 @@
-# Sectoral Record: UK — Online Safety Act (age assurance)
+# Sectoral Record: United Kingdom - Online Safety Act (age assurance)
+
+> **GENERATED** from `taxonomy/data/uk-osa.toml` by `tools/subrosa.py render`. Edit the data file, not this page.
 
 | | |
 |---|---|
-| **Record** | `uk-osa` · **Status:** SECTORAL-OVERLAY (S-profile v1.1) · **Current as of:** 2026-07-17 (web-verified) |
-| **Instruments** | Online Safety Act 2023 (c. 50); Ofcom codes + guidance. **Highly-effective age assurance (HEAA) enforceable from 25 July 2025** (Part 3 user-to-user/search "primary priority content"; Part 5 services publishing their own pornography) |
-| **Sources** | **Web research 2026-07-17** (Ofcom age-assurance guidance; Ofcom Part 3/Part 5 enforcement programme; GOV.UK OSA explainer). No prior suite grounding source — a new coverage area |
-| **Companion** | Conflict **C5** (`regulatory-taxonomy--conflicts.md`) — the age-verification/minimization paradox; US parallel below |
+| **Record** | `uk-osa` · **Schema:** v2.0 (sectoral overlay S0-S5, ADR-0004) |
+| **Current as of** | 2026-11-12 (derived: oldest instrument/watch check) |
 
-**Why this record exists:** the suite modeled children's *consent* (COPPA VPC, GDPR Art. 8) but not the 2025 **age-assurance wave** — the first regime to *mandate* the exact problem the dissolution map already answers with ZK age predicates. It is the strongest real-world case that privacy-preserving age proof is not academic: regulators now require age gates on pain of revenue-percentage fines, and the naive implementation (collect government ID from every visitor) is a mass-surveillance honeypot. This record is where the C5 architecture meets a live enforcement deadline.
+## Instruments
 
-## S0 — Scope Trigger
-Services with UK users that provide (a) **pornographic content they publish themselves** (Part 5), or (b) user-to-user / search services where children can encounter **"primary priority content"** — pornography, and content encouraging suicide, self-harm, or eating disorders (Part 3). Extraterritorial: applies by UK-user linkage, not establishment.
+| id | instrument | dates | checked |
+|---|---|---|---|
+| `osa` | Online Safety Act 2023 (c. 50); Ofcom codes and guidance - illegal-content duties from March 2025; children's safety duties and highly effective age assurance from 2025-07-25 | enacted 2023-10-26 · in force 2025-07-25 | 2026-11-12 ([source](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026)) |
 
-## S1 — Enforcement
-**Ofcom.** Penalties: up to **£18M or 10% of qualifying worldwide revenue, whichever is greater**; business-disruption measures and, for senior managers, potential criminal liability for non-compliance with information notices. Active enforcement programme opened against Part 3 and Part 5 services from July 2025.
+## Standing watches
 
-## S2 — Obligation Spine
-- **Highly-effective age assurance (HEAA):** age checks must be *technically accurate, robust, reliable, and fair.* **Passive self-declaration (tick-box "I am 18", self-certification) is explicitly no longer permissible.** Accepted methods include facial age estimation, ID-document + liveness checks, open-banking/credit-card checks, mobile-network-operator age flags, and digital identity wallets.
-- **Data-protection duty runs alongside:** the age-assurance process is itself personal-data processing under UK GDPR — the check must be data-minimizing (verify age, do not build an identity record), which is exactly the tension C5 names.
-- **Children's Access Assessment + risk assessment** duties feed the HEAA obligation.
+| watch | finding | checked |
+|---|---|---|
+| Ofcom enforcement, new codes measures, and the planned under-16 social-media restrictions | New age-assurance enforcement and a 'vet your vendor' resource this quarter; categorisation register published 2026-07-10; under-16 ban planned, not yet law | 2026-11-12 ([source](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026)) |
 
-## S3 — Overlay Map (when S0 fires)
-| Axis | Override |
-|---|---|
-| A9 | age *assurance* (prove the age band) becomes a hard gate, distinct from age *consent*; the floor moves from "reasonable efforts" (GDPR Art. 8(2)) to "highly effective" |
-| A3 | minimization applies *to the age check itself* — the statutory-quality demand ("fair", data-protection-compliant) forbids retaining verification documents; verify-and-discard is the compliant pattern |
-| A5 | verification data (face scan, ID image) is biometric/special-category the instant it is collected — escalates to CRITICAL, which is the argument *against* retention-based methods |
-| A12 | Children's Access Assessment is a mandatory risk-assessment class (procedural) |
+**Why this record exists:** the first regime to *mandate* the problem the dissolution map already answers with ZK age predicates. Two implementations of the same duty: retention-based ID checks are a surveillance honeypot; a ZK age proof meets the "highly effective" bar while holding nothing. Companion: conflict C5 in `regulatory-taxonomy--conflicts.md`.
 
-## S4 — Interactions
-Sits alongside UK GDPR (age assurance is processing; UK ICO + Ofcom joint statement on age assurance and data protection). Parallels the **US age-verification wave**: in ***Free Speech Coalition v. Paxton*, 606 U.S. 461 (June 27 2025)**, the Supreme Court (6–3) upheld Texas HB 1181's age-verification mandate for sites one-third-or-more "sexual material harmful to minors" under intermediate scrutiny — with ~two dozen states holding similar laws. The dissent and EFF's critique both turn on the *privacy* cost of ID-based verification, which is precisely the cost a ZK age predicate removes. Also parallels the **EU AADC-style** age-appropriate-design expectations and **COPPA** (record `us-coppa`).
+**Migration note (2026-11-12):** enforcement has moved from programme to penalties since the prose record: fines on adult services in February 2026 (largest GBP 1.35M) and on 4chan in March 2026 (GBP 450,000); a duty to report CSEA content from April 2026; the categorisation register published 2026-07-10, which switches on extra duties for Category 1 and 2A services. Ofcom's October 2026 bulletin also notes a planned under-16 social-media ban; existing duties stay in force meanwhile.
 
-## S5 — Defined Lists
-"Primary priority content" and "priority content" categories (OSA + Ofcom); the HEAA accepted-methods and rejected-methods (self-declaration) lists.
+## S0 - Scope trigger
 
-**Tags:** the age gate itself `PROCEDURAL` (a duty to check) — but the *method* is where architecture decides the privacy outcome: **retention-based ID checks are a surveillance honeypot; ZK age/attribute proofs `ARCH-SATISFIES` the "highly effective" bar while dissolving the data-retention exposure** (`skills/privacy-architecture/references/zkp.md` predicate proofs; `skills/privacy-architecture/references/credentials.md` anonymous credentials — the C5 end-state). Verify-and-discard is the interim `ARCH-SATISFIES` control. This is the record where "compliance is a floor, selective disclosure is the ceiling" is most concretely demonstrable: two implementations of the *same* legal duty, one a honeypot and one a proof.
+**Data:** online-service, children · **Where:** uk
+
+**Services with UK users** that (a) publish their own pornographic content (Part 5), or (b) are user-to-user or search services where children can encounter primary priority content - pornography, and content encouraging suicide, self-harm or eating disorders (Part 3). Applies by UK-user linkage, not establishment.
+
+## S1 - Enforcement
+
+- `authority:` **Ofcom**  
+  <sub>from 2025-07-25 · [primary](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026), 2026-11-12</sub>
+- `penalty_ceiling:` **GBP 18M or 10% of qualifying worldwide revenue, whichever is greater; business-disruption measures; senior-manager criminal liability for ignoring information notices** - Largest penalty to date: GBP 1.35M (8579 LLC, February 2026), plus GBP 50,000 for failing to answer an information request.  
+  <sub>from 2025-07-25 · [secondary](https://www.lewissilkin.com/en/insights/2026/02/24/ofcom-keeps-busy-with-online-safety-investigations-102mk78), 2026-11-12</sub>
+- `admin_penalties:` **yes**  
+  <sub>from 2025-07-25 · [secondary](https://www.rpclegal.com/snapshots/consumer/summer-2026/ofcom-fines-4chan-for-breaches-of-online-safety-act/), 2026-11-12</sub>
+
+## S2 - Obligation spine
+
+- **Highly effective age assurance:** checks must be technically accurate, robust, reliable and fair. Self-declaration is not permissible. Accepted methods include facial age estimation, ID document plus liveness, open-banking or credit-card checks, mobile-operator age flags, and digital identity wallets.  
+  <sub>from 2025-07-25 · `PROCEDURAL` · `ARCH-SATISFIES` when a ZK age proof or verify-and-discard check meets the bar without retaining identity data · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **Data protection runs alongside:** the age check is itself processing under UK GDPR and must be data-minimizing - verify age, do not build an identity record. Ofcom and the ICO published an updated joint statement on age assurance in March 2026.  
+  <sub>from 2025-07-25 · `ARCH-SATISFIES` · [secondary](https://www.scl.org/regulators-warn-tech-platforms-that-age-assurance-must-actually-work/), 2026-11-12</sub>
+- **CSEA reporting:** regulated providers must report detected, unreported child sexual exploitation and abuse content to the National Crime Agency. `[VERIFY - commencement given only as 'April 2026' in the source; the day is assumed]`  
+  <sub>from 2026-04-01 · `PROCEDURAL` · [secondary](https://wiggin.co.uk/?p=27726), 2026-11-12</sub>
+
+## S3 - Overlay map (values imposed when S0 fires)
+
+- **A3** Minimization applies to the age check itself: retaining verification documents is the non-compliant pattern; verify-and-discard is the compliant one.  
+  <sub>from 2025-07-25 · P1/P4 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **A5** `categories:` **biometric** - Verification data (face scan, ID image) is biometric or special-category the moment it is collected - the argument against retention-based methods.  
+  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **A9** `age_source:` **statutory**  
+  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **A9** `child_age:` **18** - Age *assurance* (prove the age band) is a hard gate, distinct from age of *consent*: the standard moves from GDPR's reasonable efforts to highly effective.  
+  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **A12** `dpia_model:` **mandatory-triggered** - Children's access assessment and risk assessments are mandatory; categorised (Category 1 and 2A) services carry additional risk-assessment duties since the register of 2026-07-10.  
+  <sub>from 2025-07-25 · `PROCEDURAL` · [primary](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026), 2026-11-12</sub>
+
+## S4 - Interactions
+
+- **layers** `eu-gdpr-uk` - Sits alongside UK GDPR: age assurance is processing, regulated jointly by Ofcom and the ICO.
+- **parallels** `us-coppa` - Parallels COPPA and the US state age-verification wave: *Free Speech Coalition v. Paxton*, 606 U.S. 461 (2025), upheld Texas's mandate under intermediate scrutiny. The privacy cost of ID-based checks is exactly what a ZK age predicate removes.
+
+## S5 - Defined lists
+
+- `identifiers:` **pornography, suicide-content, self-harm-content, eating-disorder-content** - Primary priority content.  
+  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>

@@ -1,0 +1,376 @@
+schema = "2.0"
+id = "au-apps"
+title = "Australia - Privacy Act 1988 + APPs"
+summary = "**Distinctive:** the only modeled regime that statutorily mandates *offering* anonymity (APP 2) — see A2 and the arch roll-up.\n\n**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "au-apps"
+name = "Privacy Act 1988 (Cth) + Australian Privacy Principles (Schedule 1, as amended 2012); penalty amendments: Privacy and Other Legislation Amendment Act 2024 (s. 13G)"
+in_force = 2014-03-12
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[watch]]
+id = "childrens-code"
+question = "Children's Online Privacy Code"
+finding = "Exposure draft published 2026-03-31; not yet registered"
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[watch]]
+id = "second-tranche"
+question = "Second tranche of Privacy Act reforms (small-business exemption, fair-and-reasonable test)"
+finding = "Not checked in this pass"
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "au-apps"
+value = true
+text = "The Act has an extraterritorial-operation section; it reaches overseas organisations with an 'Australian link'."
+cite = "Privacy Act 1988 s. 5B"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2024-12-11"
+checked = 2026-11-12
+doubt = "Only the section heading was read in the compilation; the 'Australian link' wording is from secondary commentary."
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "au-apps"
+value = "APP entities: agencies and organisations; small businesses (annual turnover AUD 3M or less) generally exempt"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "au-apps"
+text = "APP entities. **Small-business exemption:** annual turnover ≤ AUD 3M generally exempt (s. 6C) — narrowing under reform. Extraterritorial reach: *not located* in suite sources `[UNVERIFIED — s. 5B \"Australian link\" test; confirm]`."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "au-apps"
+value = true
+text = "A statutory tort for serious invasions of privacy has been in force since 2025-06-10 (2024 amendment). The prose record had this as not located."
+evidence = "secondary"
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "au-apps"
+value = "Office of the Australian Information Commissioner (OAIC)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "au-apps"
+value = "AUD 50M, or 3x the benefit obtained, or 30% of adjusted turnover, for serious or repeated interferences"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "au-apps"
+text = "OAIC. Penalties (2024 amendment, s. 13G): up to **AUD 50M, or 3× benefit obtained, or 30% of adjusted turnover** — for serious or repeated interferences. Private right of action: *not located* `[UNVERIFIED — a direct right of action was part of the reform agenda; confirm status]`."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "au-apps"
+value = "consent-centric"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "au-apps"
+value = "mixed"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "au-apps"
+value = "opt-in-explicit"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "au-apps"
+text = "`basis_model:` consent-centric hybrid — collection of ordinary PI is necessity-based with notice (APP 3 + APP 5), no consent required; **sensitive information requires consent in addition to the necessity test** (APP 3.3 / s. 6). **APP 2 — anonymity and pseudonymity:** entities must offer individuals the option to interact anonymously or pseudonymously where lawful and practicable — a statutory selective-disclosure mandate. P-mapping: P5 (APP 2, per source), P1/P2 (APP 3/5). Tag: APP 2 is the rare **ARCH-MANDATES** case — the statute requires what the architecture provides; consent/notice mechanics `PROCEDURAL`."
+p = ["P1", "P2", "P5"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "au-apps"
+value = "necessity"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "au-apps"
+text = "`test_type:` necessity (reasonableness-qualified). **APP 3:** collect only if reasonably necessary for (or directly related to) the entity's functions or activities; APP 3.3 for sensitive adds consent. Third-party collection only where direct collection not reasonable/practicable. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "au-apps"
+value = "Use or disclose only for the primary purpose of collection, or a secondary purpose with consent or an exception"
+cite = "APP 6"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "au-apps"
+text = "APP 6: use/disclose only for the primary purpose of collection, or a secondary purpose with consent or an exception. APP 5 notification fixes the purpose set. P2. Tag: `PROCEDURAL` + `ARCH-SATISFIES` via separation."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "au-apps"
+value = "prohibitive-list"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "au-apps"
+value = ["racial-ethnic-origin", "political-opinions", "religious-beliefs", "creed", "trade-union-membership", "sexual-orientation", "criminal-data", "health", "genetic", "biometric"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "au-apps"
+text = "`sensitive_model:` prohibitive-list (consent-escalation form). s. 6: racial/ethnic origin; political opinions; membership of political association; religious beliefs/affiliations; **philosophical beliefs**; membership of professional/trade association; trade union membership; sexual orientation or practices; **criminal record**; health; genetic; biometric information. Consent required for collection on top of the APP 3 necessity test. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`."
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "au-apps"
+value = ["access", "rectification"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "au-apps"
+value = 30
+text = "APP 12 says 'within a reasonable period'. OAIC guidance: for organisations that will not usually exceed 30 calendar days; agencies have a fixed 30 days."
+cite = "APP 12; OAIC APP Guidelines ch. 12"
+evidence = "primary"
+source = "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/handling-personal-information/dealing-with-requests-for-access-to-personal-information"
+checked = 2026-11-12
+doubt = "For organisations the 30 days is the regulator's benchmark, not a statutory deadline."
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "au-apps"
+text = "Access — APP 12 · correction — APP 13. No erasure *right* (see A7's entity-side duty), no restriction/portability/objection/ADM in suite sources — *not located*. Response clock: *not located* `[UNVERIFIED — \"reasonable period\"/30-day conventions; confirm]`. Complaint: OAIC. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "au-apps"
+value = "self-executing"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "au-apps"
+text = "**APP 11.2:** take reasonable steps to **destroy or de-identify** PI no longer needed for any permitted purpose — the APP analog of GDPR Art. 5(1)(e)/PIPEDA 4.5.3 (sourced), framed as an entity duty rather than a data-subject right. P4. Tag: `ARCH-SATISFIES` (TTL/de-identification pipelines are direct performance); de-identify option makes this friendlier to aggregate-retention designs than erasure-only regimes."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "au-apps"
+value = "promptness-standard"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "au-apps"
+text = "`clock_model:` promptness-standard. NDB scheme: notify OAIC and individuals **ASAP** where breach is **likely to result in serious harm** (per `skills/consent-language/references/breach-notification.md`). Statutory anchors (web-verified 2026-07-17, OAIC): **Part IIIC — s. 26WE (eligible data breach) · s. 26WK (statement to the Commissioner as soon as practicable) · s. 26WL (notify individuals, or publish where not practicable)**. Tag: duty `PROCEDURAL`; serious-harm threshold is holdings-dependent."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "au-apps"
+value = "guidance"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "au-apps"
+value = 15
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "au-apps"
+text = "**Under 15** — OAIC guidance, not statutory (per `skills/consent-language/references/childrens-consent.md`); parental consent. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "au-apps"
+value = "accountability"
+text = "Before disclosing overseas, take reasonable steps to ensure the recipient does not breach the APPs; the discloser stays accountable for the recipient's breaches. Exceptions include a substantially similar law the individual can enforce, and informed consent."
+cite = "APP 8.1; Privacy Act 1988 s. 16C"
+evidence = "primary"
+source = "https://www.oaic.gov.au/__data/assets/pdf_file/0036/256959/APP-Guidelines-Chapter-8-Cross-border-disclosure-of-personal-information-October-2025-v1.3.PDF"
+checked = 2026-11-12
+doubt = "The October 2025 guidelines add an exception for countries or schemes prescribed by regulation; whether any has been prescribed was not checked."
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "au-apps"
+text = "*Not located in suite sources* `[UNVERIFIED — APP 8 + s. 16C accountability model (transferor remains liable) is the canonical anchor; confirm]`. `transfer_model:` accountability pending confirmation. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "au-apps"
+value = "principles"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "au-apps"
+text = "**APP 11:** reasonable steps to protect PI from misuse, interference, loss, unauthorised access/modification/disclosure. Principles-based. **P7**. Tag: `ARCH-SATISFIES`."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "au-apps"
+value = "none"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "au-apps"
+text = "`dpia_model:` **split** — private sector: none statutory; **agencies: PIA mandatory for all high-privacy-risk projects + published PIA register — Privacy (Australian Government Agencies — Governance) APP Code 2017, s. 12** (web-verified 2026-07-17)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "au-apps"
+from = 2026-12-10
+text = "From 2026-12-10, entities must be transparent about automated decision-making that significantly affects individuals (2024 amendment)."
+evidence = "secondary"
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "au-apps"
+text = "An entity that suspects an eligible data breach must complete its assessment within 30 days (s. 26WH), then notify the OAIC and individuals as soon as practicable."
+evidence = "secondary"
+source = "https://nhimg.org/global-privacy-regulatory-map"
+checked = 2026-11-12

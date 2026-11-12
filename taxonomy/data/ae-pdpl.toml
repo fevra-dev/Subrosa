@@ -1,0 +1,346 @@
+schema = "2.0"
+id = "ae-pdpl"
+title = "UAE - PDPL (federal)"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-04. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "ae-pdpl"
+name = "Federal Decree-Law No. 45 of 2021; effective Jan 2 2022 (implementing regulations in force 2023 per source)"
+in_force = 2022-01-02
+checked = 2026-11-12
+source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+
+[[watch]]
+id = "executive-regulations"
+question = "PDPL Executive Regulations and an operational federal regulator"
+finding = "STILL NOT ISSUED as of mid/late 2026 per Chambers 2026, Morgan Lewis (June 2026) and a September 2026 search of the official portal. A Federal Authority for Artificial Intelligence and Data was announced 2026-06-14, absorbing the Data Office; it is expected to finalise the regulations"
+checked = 2026-11-12
+source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "ae-pdpl"
+value = true
+text = "Applies to a controller or processor residing outside the State that processes personal data of data subjects inside the State."
+cite = "Art. 2(1)(c)"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "ae-pdpl"
+value = "Processing of personal data of data subjects in the UAE, and by controllers or processors in the UAE; DIFC and ADGM free zones have their own laws"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "ae-pdpl"
+text = "Processing of personal data of individuals in the UAE by entities operating in the UAE (sourced). Free-zone carve-outs: DIFC/ADGM (above)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "ae-pdpl"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "ae-pdpl"
+value = "UAE Data Office (in transition to a federal AI and data authority announced 2026-06-14)"
+evidence = "secondary"
+source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "ae-pdpl"
+value = "Not set: amounts await the Executive Regulations"
+evidence = "secondary"
+source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "ae-pdpl"
+text = "UAE Data Office. Penalties: **administrative fines AED 50,000 – 5M** (web check 2026-07-05); Data Office may also suspend/restrict processing; factors: severity, sensitive data, volume, intent, history. *(Correction note: the suite's \"up to AED 20M for intentional/systematic\" figure was not corroborated by the primary-source check — treat as withdrawn.)* Implementing rules: **Cabinet Decision No. 33 of 2024** (in force 2024)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "ae-pdpl"
+value = "enumerated-bases"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "ae-pdpl"
+value = "opt-in"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "ae-pdpl"
+value = "opt-in-explicit"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "ae-pdpl"
+text = "`basis_model:` enumerated-bases — six bases including consent and legitimate interests (sourced). Sensitive escalation: explicit consent (sourced). Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "ae-pdpl"
+value = "necessity"
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "ae-pdpl"
+text = "`test_type:` necessity. Minimization hook: **Art. 4** per the quick-select row `[UNVERIFIED — the brief entry gives no article detail; confirm Art. 4's text against primary]`. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "ae-pdpl"
+value = "Implicit in the lawful-basis and consent structure; no dedicated anchor located"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "ae-pdpl"
+text = "Implicit in the six-bases + consent structure; dedicated anchor *not located* `[UNVERIFIED]`. P2. Tag: `PROCEDURAL`."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "ae-pdpl"
+value = "prohibitive-list"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "ae-pdpl"
+value = ["health", "financial-account-credentials", "genetic", "biometric", "criminal-data"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "ae-pdpl"
+text = "`sensitive_model:` prohibitive-list (consent-escalation form). Sourced list: health; financial; genetic; biometric; criminal records; **children's data** (a category, not just a threshold). Explicit consent required. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`."
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "ae-pdpl"
+value = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm"]
+text = "Information, portability, correction and erasure, restriction, objection including to automated processing."
+cite = "Arts. 13-18"
+evidence = "secondary"
+source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "ae-pdpl"
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "ae-pdpl"
+text = "\"Data subject rights similar to GDPR\" (sourced characterization only). Individual anchors and clocks *not located* `[UNVERIFIED — Arts. 13–18 range; confirm]`. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "ae-pdpl"
+value = "on-request"
+text = "Erasure is a data-subject right."
+cite = "Art. 15"
+evidence = "secondary"
+source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
+checked = 2026-11-12
+doubt = "Article number inferred from the Arts. 13-18 range; a self-executing duty was not checked."
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "ae-pdpl"
+text = "*Not located* `[UNVERIFIED]`. P4. Tag: `ARCH-SATISFIES` pending anchor."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "ae-pdpl"
+value = "promptness-standard"
+text = "A breach-notification duty exists but the Decree-Law gives no number of days; the period is left to Executive Regulations that have not been issued."
+cite = "Art. 9"
+evidence = "secondary"
+source = "https://docs.modulos.ai/frameworks/uae-pdpl/faq"
+checked = 2026-11-12
+doubt = "Strictly the period is undefined, not 'prompt'; this is the nearest enum value."
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "ae-pdpl"
+text = "`clock_model:` fixed-clock (de facto) — Data Office operates a **72-hour de facto breach-notification standard**; detailed timelines in Cabinet Decision No. 33 of 2024 (web check 2026-07-05) `[UNVERIFIED at article level — confirm the Decision's breach articles before reliance]`. Tag: duty `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "ae-pdpl"
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "ae-pdpl"
+text = "Children's data is a sensitive category (see A5); age threshold *not located*."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "ae-pdpl"
+value = "approval-based"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "ae-pdpl"
+text = "`transfer_model:` approval-based/adequacy — transfer requires UAE Data Office approval or adequacy assessment (sourced). Tag: `PROCEDURAL` + `ARCH-DISSOLVES` for non-personal-before-export."
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "ae-pdpl"
+value = "principles"
+text = "General personal-data security article."
+cite = "Art. 20"
+evidence = "secondary"
+source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
+checked = 2026-11-12
+doubt = "The article text was not read."
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "ae-pdpl"
+text = "*Not located* `[UNVERIFIED]`. **P7**. Tag: `ARCH-SATISFIES` pending anchor."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "ae-pdpl"
+value = "mandatory-triggered"
+text = "Impact assessment required before processing that poses a high risk to privacy and confidentiality."
+cite = "Art. 21"
+evidence = "secondary"
+source = "https://cm.twobirds.com/en/insights/2021/uae/how-does-the-new-uae-federal-decree-law-on-personal-data-protection-compare-against-the-gdpr"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "ae-pdpl"
+text = "*Not located in suite sources* `[UNVERIFIED — the PDPL contains a DPIA duty for high-risk processing per implementing regs; confirm]`."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-04
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "ae-pdpl"
+text = "**Correction (2026-11-12).** The prose record said administrative fines of AED 50,000-5M applied under 'Cabinet Decision No. 33 of 2024'. That is not supported: the PDPL's Executive Regulations - which would set penalties, procedures and thresholds - have not been issued, and several contradictory Cabinet Decision numbers circulate. Penalty amounts are **not yet set**. The regulator is in transition to the Federal Authority for Artificial Intelligence and Data (announced 2026-06-14)."
+evidence = "secondary"
+source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "ae-pdpl"
+text = "**Correction (2026-11-12).** The '72-hour de facto standard' in the prose record rested on the same unsupported Cabinet Decision. The Decree-Law contains a breach-notification duty; its deadline awaits the Executive Regulations. The typed clock cells were withdrawn."
+evidence = "secondary"
+source = "https://www.businessdubai.ae/blogs/uae-pdpl-data-protection"
+checked = 2026-11-12

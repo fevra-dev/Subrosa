@@ -1,0 +1,354 @@
+schema = "2.0"
+id = "za-popia"
+title = "South Africa - POPIA"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "za-popia"
+name = "Protection of Personal Information Act, Act 4 of 2013; enforcement operative July 1 2021"
+in_force = 2021-07-01
+checked = 2026-11-12
+source = "https://nhimg.org/global-privacy-regulatory-map"
+
+[[watch]]
+id = "amendments"
+question = "POPIA amendments and Information Regulator rules"
+finding = "None reported in two October 2026 surveys (weak check)"
+checked = 2026-11-12
+source = "https://nhimg.org/global-privacy-regulatory-map"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "za-popia"
+value = false
+text = "Applies to a responsible party domiciled in South Africa, or one not domiciled there that uses means in South Africa to process. No targeting test."
+cite = "POPIA s. 3"
+evidence = "secondary"
+source = "https://www.lexmundi.com/guides/data-privacy-guide/jurisdictions/africa/south-africa/"
+checked = 2026-11-12
+doubt = "A foreign party that processes through means located in South Africa is still caught."
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "za-popia"
+value = "Responsible parties processing personal information"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "za-popia"
+text = "Responsible parties processing PI. Extraterritorial reach: *not located*. Thresholds/exemptions: *not located*."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "za-popia"
+value = true
+text = "A data subject (or the Regulator at their request) may sue a responsible party for damages, whether or not there was intent or negligence."
+cite = "POPIA s. 99"
+evidence = "secondary"
+source = "https://www.recordinglaw.com/world-laws/world-data-privacy-laws/south-africa-data-privacy-laws/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "za-popia"
+value = true
+text = "Infringement notice with an administrative fine of up to R10 million."
+cite = "POPIA s. 109(2)(c)"
+evidence = "secondary"
+source = "https://www.acts.co.za/protection-of-personal-information-/109__administrative_fines"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "za-popia"
+value = "Information Regulator"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "za-popia"
+value = "ZAR 10M administrative fine; imprisonment up to 10 years for listed offences"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "za-popia"
+text = "**Information Regulator (IR)** (naming corrected — one suite table had \"IOPA\"). Penalties: up to ZAR 10M or imprisonment up to 10 years. Private right of action: *not located*."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "za-popia"
+value = "enumerated-bases"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "za-popia"
+value = "opt-in"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "za-popia"
+value = "opt-in-explicit"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "za-popia"
+text = "`basis_model:` justification-grounds — **s. 11**: consent, contract, legal obligation, protection of legitimate interest, public-law duty, legitimate interests of responsible/third party (web-confirmed placement; enumeration `[UNVERIFIED — confirm the full s. 11(1) list against the Act text]`). Sensitive escalation: § 26 prohibition except § 27 grounds. Direct marketing by electronic communication: prior consent (§ 69). Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "za-popia"
+value = "necessity"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "za-popia"
+text = "`test_type:` necessity (non-excessiveness). **s. 10 — minimality:** PI must be adequate, relevant, and **not excessive** (mirrors GDPR Art. 5(1)(c)); within the processing-limitation condition ss. 9–12. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "za-popia"
+value = "Collect for a specific, explicitly defined, lawful purpose; further processing must be compatible"
+cite = "ss. 13, 15"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "za-popia"
+text = "**s. 13** purpose specification (specific, explicitly defined, lawful purpose) + **s. 15** further-processing compatibility. P2. Tag: `PROCEDURAL` + `ARCH-SATISFIES` via separation."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "za-popia"
+value = "prohibitive-list"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "za-popia"
+value = ["religious-beliefs", "creed", "racial-ethnic-origin", "trade-union-membership", "political-opinions", "health", "biometric", "criminal-data"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "za-popia"
+text = "`sensitive_model:` prohibitive-list. § 26 special information: religious/philosophical beliefs; race/ethnic origin; trade union membership; political persuasion; health/sex life; biometric information; criminal behaviour. Processing prohibited except on § 27 grounds. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`."
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "za-popia"
+value = ["access", "rectification", "erasure"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "za-popia"
+value = 30
+text = "Access requests run on the PAIA procedure: decision within 30 days, extendable once by 30."
+cite = "PAIA (applied to POPIA s. 23 requests)"
+evidence = "secondary"
+source = "https://www.clearcomply.co.za/blog/paia-popia-compliance-south-africa-2025"
+checked = 2026-11-12
+doubt = "The source states the PAIA clock; that POPIA s. 25 routes s. 23 access requests through PAIA is my reading and was not confirmed in a source this pass."
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "za-popia"
+text = "Data-subject participation **ss. 23–25**: access (s. 23), correction/deletion request (s. 24), manner of request (s. 25). Objection: s. 11(3) `[UNVERIFIED — confirm]`. Portability: none in the Act. Response clock: *not located*. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "za-popia"
+value = "self-executing"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "za-popia"
+text = "**s. 14:** retention only as long as necessary for the purpose; destruction/deletion/de-identification thereafter (within the purpose-specification condition). P4. Tag: `ARCH-SATISFIES` (TTL)."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "za-popia"
+value = "promptness-standard"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "za-popia"
+text = "`clock_model:` promptness-standard. **s. 22:** notify the Information Regulator and affected data subjects **as soon as reasonably possible** after reasonable grounds to believe PI was accessed/acquired unlawfully (anchor web-confirmed; previously [UNVERIFIED]). Tag: duty `PROCEDURAL`; trigger shrinks with minimized holdings."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "za-popia"
+value = "statutory"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "za-popia"
+value = 18
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "za-popia"
+text = "**Under 18**; parental/guardian consent — § 35 (per children's-consent age table). Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "za-popia"
+value = "adequacy+mechanisms"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "za-popia"
+text = "**s. 72(1)** (web-verified 2026-07-17) — grounds: recipient bound by law / BCRs / binding agreement providing substantially-similar protection (incl. onward-transfer rules) · consent · contract performance with or in the interest of the data subject · transfer for the data subject's benefit where consent is impracticable but likely. `transfer_model:` adequacy+mechanisms."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "za-popia"
+value = "principles"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "za-popia"
+text = "**ss. 19–22:** appropriate, reasonable technical and organisational measures against loss, damage, unauthorised destruction, and unlawful access/processing (s. 19); operator duties (ss. 20–21); breach notification (s. 22). **P7**. Tag: `ARCH-SATISFIES`."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "za-popia"
+value = "none"
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "za-popia"
+text = "`dpia_model:` none documented — *not located* (a PIA appears in the Regulator's s. 55 prior-authorisation/compliance-framework context `[UNVERIFIED]`)."
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17

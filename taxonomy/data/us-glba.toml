@@ -1,0 +1,164 @@
+schema = "2.0"
+id = "us-glba"
+kind = "sectoral"
+title = "United States - GLBA"
+summary = """
+The most prescriptive US security regulation outside HIPAA. Minimized holdings shrink both the inventory duty and the disposal surface.
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-05) had no breach-notification duty. There has been one since 2024-05-13: the Safeguards Rule requires notice to the FTC within 30 days of discovering a notification event involving 500 or more consumers. Added on A8.
+"""
+
+[trigger]
+data = ["financial"]
+where = ["us"]
+text = """
+**Nonpublic personal information x financial institution under FTC jurisdiction.** Non-bank entities significantly engaged in financial activities: mortgage brokers, payday lenders, tax preparers, auto dealers, credit counselors, debt collectors, non-SEC investment advisers. The FTC has signaled crypto exchanges, DeFi platforms and NFT marketplaces handling financial data may be in scope - verify current guidance.
+"""
+
+[[instrument]]
+id = "glba"
+name = "GLBA, 15 U.S.C. §§ 6801-6809; FTC Safeguards Rule, 16 CFR Part 314; FTC Privacy Rule, 16 CFR Part 313"
+note = "Safeguards Rule revised Dec 2021, enforced from 2023-06-09"
+in_force = 2023-06-09
+checked = 2026-11-12
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+
+[[instrument]]
+id = "safeguards-2023"
+name = "Safeguards Rule amendment - notification events (published 2023-11-13)"
+enacted = 2023-11-13
+in_force = 2024-05-13
+checked = 2026-11-12
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "glba"
+value = "FTC (15 U.S.C. § 6805); state attorneys general may also enforce"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "glba"
+value = "Civil penalties to USD 100,000 per violation; individuals to USD 10,000 and imprisonment"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "glba"
+value = false
+text = "None - standard characterization, not stated in suite sources."
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "glba"
+text = "**§ 314.4 program:** qualified individual (a); written risk assessment (b); access controls (c)(1); **data inventory (c)(2)** - the closest US analog to GDPR Art. 30; encryption at rest and in transit (c)(5); MFA for anyone accessing customer information (c)(6); secure disposal within 2 years of last use (c)(8); change management (c)(9); annual penetration test and semiannual vulnerability assessments (d)(2); service-provider oversight (f); written incident-response plan (h); annual board reporting (i). Under 5,000 customer records exempts the pen-test and audit-trail items only (§ 314.6)."
+cite = "16 CFR § 314.4"
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "glba"
+value = "opt-out"
+text = "Privacy Rule: initial and annual notices, and an opt-out before NPI is shared with nonaffiliated third parties."
+cite = "16 CFR Part 313"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "glba"
+value = "self-executing"
+text = "Secure disposal no later than 2 years after last use - the most specific retention mandate in US law. Schemas need a last-used date and an enforcement job."
+cite = "§ 314.4(c)(8)"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "safeguards-2023"
+value = "fixed-clock"
+text = "Notice goes to the FTC, not to individuals; consumer notice still comes from state breach laws. Data is treated as unencrypted if the key was also taken."
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "customer information is encrypted and the key is not exposed"}]
+evidence = "secondary"
+source = "https://www.radarfirst.com/blog/what-you-need-to-know-about-the-ftc-safeguards-rule-amendment/"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "safeguards-2023"
+value = 720
+text = "As soon as possible and no later than 30 days after discovery."
+evidence = "primary"
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "safeguards-2023"
+value = "Notification event: unencrypted customer information of 500 or more consumers acquired without authorization"
+evidence = "primary"
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "glba"
+value = "prescriptive"
+text = "Encryption and MFA are mandatory, with no low-sensitivity carve-out."
+cite = "§ 314.4(c)(5)-(6)"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "glba"
+value = "risk-analysis-equivalent"
+text = "Written risk assessment plus annual board reporting."
+cite = "§ 314.4(b), (i)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[interaction]]
+kind = "exempts"
+other = "us-ca-ccpa"
+text = "GLBA-covered data is generally understood to be CCPA-exempt (Cal. Civ. Code § 1798.145(e)) - not in suite sources."
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "glba"
+value = ["account-balances", "transaction-history", "credit-scores", "payment-history", "application-data"]
+text = "Nonpublic personal information: personally identifiable financial information that is not publicly available."
+cite = "16 CFR § 313.3(n)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05

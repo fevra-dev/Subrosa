@@ -1,0 +1,213 @@
+schema = "2.0"
+id = "us-coppa"
+kind = "sectoral"
+title = "United States - COPPA"
+summary = """
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-17, "verification pass") described the Rule as "amended 2013; 2023 amendments proposed - verify status". The amendments were finalized in the Federal Register on 2025-04-22 (90 FR 16970), took effect 2025-06-23, and their compliance date passed on 2026-04-22. The cells dated 2026-04-22 below carry what changed.
+"""
+
+[trigger]
+data = ["children"]
+where = ["us"]
+cite = "16 CFR § 312.2"
+text = """
+**PI of a child under 13 x (child-directed service or actual knowledge).** "Directed to children" turns on subject matter, visuals, characters, ads and models. Mixed-audience services: COPPA attaches per user on actual knowledge. Applies regardless of operator location if directed at US children.
+"""
+
+[[instrument]]
+id = "coppa"
+name = "COPPA, 15 U.S.C. §§ 6501-6506; FTC COPPA Rule, 16 CFR Part 312"
+enacted = 1998-10-21
+in_force = 2000-04-21
+checked = 2026-11-12
+source = "https://privacylawmap.com/blog/coppa-rule-amendments-april-2026-compliance-checklist"
+
+[[instrument]]
+id = "rule-2025"
+name = "COPPA Rule amendments, 90 FR 16970"
+note = "published 2025-04-22; compliance date 2026-04-22 (safe-harbor provisions § 312.11(d)(1), (d)(4), (g) earlier); the statute itself was not amended"
+enacted = 2025-04-22
+in_force = 2025-06-23
+checked = 2026-11-12
+source = "https://www.privacylawnetwork.com/news/coppa-rule-2025-amendments.html"
+
+[[watch]]
+id = "ftc-enforcement"
+question = "FTC enforcement under the amended Rule, and the next civil-penalty inflation adjustment"
+finding = "FTC named children's privacy a 2026 priority; no extension of the 2026-04-22 date in the Federal Register"
+checked = 2026-11-12
+source = "https://www.privacylawnetwork.com/news/coppa-rule-2025-amendments.html"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "coppa"
+value = "FTC; state attorneys general under § 6504(b)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "coppa"
+value = "Civil penalties up to USD 53,088 per violation"
+text = "Raised from USD 51,744 with effect from 2025-01-17. No 2026 adjustment was made: OMB cancelled the 2026 inflation multiplier (M-26-11, 2026-04-17), so the 2025 amount stands."
+cite = "FTC Act § 5(m)(1)(A); 16 CFR § 1.98"
+evidence = "primary"
+source = "https://www.ftc.gov/node/87476"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "coppa"
+value = false
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "coppa"
+text = "**Verifiable parental consent before collection** - approved methods per § 312.5(b): email-plus, print-and-send, video conference, government-ID check (delete afterward), credit card, knowledge-based authentication. Email alone is not verifiable. The 2025 amendments allow additional methods."
+cite = "15 U.S.C. § 6502(b)(1)(A); 16 CFR § 312.5"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "verification is ephemeral: check, then delete"}]
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "rule-2025"
+from = 2026-04-22
+text = "**Separate verifiable parental consent for disclosure to third parties** (including for advertising or AI training), unless the disclosure is integral to the service."
+cite = "16 CFR § 312.5(a)(2)"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "children's data is never disclosed to third parties"}]
+evidence = "secondary"
+source = "https://www.privacylawnetwork.com/news/coppa-rule-2025-amendments.html"
+checked = 2026-11-12
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "coppa"
+text = "**Notice** - direct notice to the parent before collection with context-specific content, plus a prominent online notice at the home page and every collection point (§ 312.4). From 2026-04-22 the online notice must name the identities and categories of third-party recipients."
+cite = "16 CFR § 312.4"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://bbbprograms.org/media/insights/blog/coppa-amended"
+checked = 2026-11-12
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "coppa"
+text = "**Neutral age screening and parental rights** - no PI collection after an under-13 signal, no re-ask, no bypassable gates (actual knowledge accrues on circumventable screens). Parents may review, delete, refuse further collection, and revoke."
+tags = [{mode = "ARCH-MANDATES", when = "the age gate collects no PI and cannot be bypassed"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "coppa"
+value = "opt-in"
+text = "Parent-mediated opt-in; no deemed or implied consent path."
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "coppa"
+value = "necessity"
+text = "Conditioning ban: participation may not be conditioned on more PI than reasonably necessary - a statutory minimization test keyed to service necessity."
+cite = "15 U.S.C. § 6502(b)(1)(D); 16 CFR § 312.7"
+p = ["P1"]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "coppa"
+value = "self-executing"
+text = "Keep only as long as reasonably necessary; protected deletion. From 2026-04-22: a written, published retention policy is required and indefinite retention is barred."
+cite = "16 CFR § 312.10"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "secondary"
+source = "https://privacylawmap.com/blog/coppa-rule-amendments-april-2026-compliance-checklist"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "coppa"
+value = "statutory"
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "coppa"
+value = 13
+text = "For US children the under-13 regime is COPPA: its consent methods, notice mechanics and parental rights replace the omnibus children's provisions."
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[interaction]]
+kind = "layers"
+other = "us-ca-ccpa"
+text = "Sits under CCPA's minor provisions (13-16 opt-in, § 1798.120(c))."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[interaction]]
+kind = "parallels"
+other = "eu-gdpr-uk"
+text = "The UK Age Appropriate Design Code imposes broader under-18 design duties."
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[interaction]]
+kind = "conflicts"
+text = "Conflict C5 in `regulatory-taxonomy--conflicts.md`: verifiable parental consent creates verification data. Resolution: ephemeral verification, delete after check; architectural end-state: ZKP age and guardianship proofs."
+evidence = "suite"
+source = "taxonomy/regulatory-taxonomy--conflicts.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "coppa"
+until = 2026-04-22
+value = ["name", "address", "email", "phone", "social-security-number", "persistent-identifiers", "photo-video-audio-of-child", "geolocation", "anything-permitting-contact"]
+text = "Persistent identifiers (cookie, IP, device ID, advertising ID) are PI when associated with a child - quasi-identifiers promoted to PI by rule."
+cite = "16 CFR § 312.2"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "rule-2025"
+from = 2026-04-22
+value = ["name", "address", "email", "phone", "social-security-number", "persistent-identifiers", "photo-video-audio-of-child", "geolocation", "anything-permitting-contact", "biometric-identifiers", "government-issued-identifiers"]
+text = "Adds biometric identifiers (face templates, fingerprints, retina scans, voiceprints) and government-issued identifiers."
+cite = "16 CFR § 312.2 (as amended)"
+evidence = "secondary"
+source = "https://bbbprograms.org/media/insights/blog/coppa-amended"
+checked = 2026-11-12

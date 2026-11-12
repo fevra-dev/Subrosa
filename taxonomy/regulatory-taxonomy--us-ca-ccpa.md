@@ -1,125 +1,125 @@
-# Record: United States (California) — CCPA/CPRA
+# Record: United States (California) - CCPA/CPRA
+
+> **GENERATED** from `taxonomy/data/us-ca-ccpa.toml` by `tools/subrosa.py render`. Edit the data file, not this page.
 
 | | |
 |---|---|
-| **Record** | `us-ca-ccpa` |
-| **Instruments** | CCPA, Cal. Civ. Code §§ 1798.100–1798.199.100 (eff. Jan 1 2020) · CPRA, Prop. 24 (Nov 2020; substantive provisions eff. Jan 1 2023) · CPPA regs, Cal. Code Regs. tit. 11 — **ADMT / risk-assessment / cybersecurity-audit regs adopted Jul 24 2025, OAL-approved Sep 23 2025, eff. Jan 1 2026** |
-| **Status / Tier** | FULL / Tier 1 |
-| **Schema** | v1.0 |
-| **Current as of** | 2026-07-17 (currency sweep, web-verified) |
-| **Sources** | `skills/data-minimization/references/regulatory-reference.md` · `skills/data-minimization/references/pipeda-gdpr.md` · `skills/consent-language/SKILL.md` · `skills/consent-language/references/rights-language.md` · `skills/consent-language/references/breach-notification.md` · `skills/consent-language/references/cookie-consent.md` |
-| **Related** | Other US state omnibus laws (CO, CT, VA, UT, TX, MT, OR, DE per `skills/consent-language/references/cookie-consent.md`) — long-tail candidates, not modeled here. Federal sectoral overlays (COPPA, HIPAA, GLBA, BIPA-IL) registered SECTORAL in master |
-| **Companion statute** | **Delete Act (SB 362)** — see A6 note; data-broker registration + one-stop deletion (DROP), enforced by the same agency (CPPA/CalPrivacy) |
+| **Record** | `us-ca-ccpa` · **Schema:** v2.0 (structured cells, ADR-0004) |
+| **Current as of** | 2026-11-12 (derived: oldest instrument/watch check) |
 
-**Design rule (sourced):** CPRA aligned California materially with GDPR on minimization and purpose limitation — design to CPRA standard = materially GDPR-compatible for most data types.
+## Instruments
 
----
+| id | instrument | dates | checked |
+|---|---|---|---|
+| `ccpa` | CCPA as amended by CPRA, Cal. Civ. Code §§ 1798.100-1798.199.100 - CCPA eff. 2020-01-01; CPRA substantive provisions eff. 2023-01-01 | enacted 2018-06-28 · in force 2020-01-01 | 2026-11-12 ([source](https://www.controlcase.com/california-2026-privacy-bills-ccpa/)) |
+| `cppa-regs-2026` | CPPA regulations, Cal. Code Regs. tit. 11 - ADMT / risk-assessment / cybersecurity-audit package - adopted 2025-07-24; OAL-approved 2025-09-23 | enacted 2025-09-23 · in force 2026-01-01 | 2026-11-12 ([source](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf)) |
+| `delete-act` | Delete Act (SB 362) - data-broker registration and the DROP deletion platform | enacted 2023-10-10 · in force 2026-01-01 | 2026-11-12 ([source](https://www.mcdermottlaw.com/insights/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more/)) |
+| `sb-923` | SB 923, Expanding Privacy Rights Act (2026) - signed 2026-09-27; sponsored by CalPrivacy | enacted 2026-09-27 · in force 2027-01-01 | 2026-11-12 ([source](https://privacy.ca.gov/2026/09/california-expands-privacy-protections-by-strengthening-deletion-rights/)) |
+| `ab-883` | AB 883 (2026) - Delete Act amendment - signed by the 2026-09-30 deadline; operative date not stated in the sources read | enacted 2026-09-30 | 2026-11-12 ([source](https://www.mcdermottlaw.com/insights/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more/)) |
 
-## A0 — Scope & Applicability
+## Standing watches
 
-- **Territorial:** businesses collecting PI of California residents ("consumers").
-- **Thresholds (§ 1798.140(d), web-verified 2026-07-17):** for-profit businesses doing business in California meeting any of: >$25M annual gross revenue (CPI-adjusted to **$26.625M for 2026**, per CPPA adjustment); buys/sells/shares PI of 100,000+ consumers or households; ≥50% revenue from selling/sharing PI.
-- Extraterritorial reach: follows the **consumer's California residency**, subject to the doing-business-in-California nexus (§ 1798.140(d) chapeau — web-verified 2026-07-17).
+| watch | finding | checked |
+|---|---|---|
+| CalPrivacy rulemaking after the 2026-01-01 regulations package | WEAK CHECK: a search surfaced no later final regulations, and CalPrivacy still hosts the 1/1/2026 text - the rulemaking page itself was not read | 2026-11-12 ([source](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf)) |
+| January 2027 CPI adjustment of the revenue threshold, fines and damages | Due January 2027 (adjusted every odd-numbered year); the 2026 figures below will then be stale | 2026-11-12 ([source](https://www.controlcase.com/california-2026-privacy-bills-ccpa/)) |
+| Other 2026-session California privacy statutes touching this record | AB 1542 (ban on selling/sharing sensitive PI) vetoed; a replacement for the Age-Appropriate Design Code Act was signed (not modeled here); SB 690 narrows CIPA pen-register claims (outside CCPA) | 2026-11-12 ([source](https://staussfirm.com/2026/10/01/californias-2026-privacy-and-ai-bills-what-newsom-signed-and-vetoed/)) |
 
-## A1 — Enforcement
+**Design rule (sourced):** CPRA aligned California materially with GDPR on minimization and purpose limitation - design to CPRA standard = materially GDPR-compatible for most data types.
 
-- Authority: **CPPA** (rulemaking + enforcement transferred from AG, § 1798.199.40).
-- Penalty ceiling (**§ 1798.155**, web-verified 2026-07-17): administrative fines up to **$2,500 per violation; $7,500 per intentional violation or violations involving PI of consumers known to be under 16** (amounts CPI-adjusted by the CPPA).
-- **Private right of action: YES, breach-only** — § 1798.150 (reasonable security; statutory damages for breaches). No general private right of action.
+**Divergence from the other Tier-1 records:** the only one with no lawful-basis concept, no regulator breach clock, and a breach-only private right of action; sensitive-data protection is a consumer right (limit-use), not a prohibition or consent escalation; a browser signal (GPC) is a legally binding opt-out (tit. 11 § 7026).
 
-## A2 — Lawful Basis & Consent Model
+**Related:** other US state omnibus laws are not modeled here. Federal sectoral overlays (COPPA, HIPAA, GLBA, BIPA-IL) have their own records.
 
-- `basis_model:` **notice-and-optout** — no lawful-basis concept. Processing is permitted subject to at-collection notice (§ 1798.100(b)) and consumer rights; the control point is *disclosure + opt-out*, not authorization.
-- Default posture: **opt-out** for sale/sharing (§§ 1798.120, 1798.135); **GPC signal is a valid opt-out** and must be honored (Cal. Code Regs. tit. 11, § 7026).
-- Sensitive escalation: not consent but a **right to limit use** of sensitive PI to what is necessary to perform the service (§ 1798.121), with special notice.
-- Two request-submission methods minimum; 15 business days to process opt-outs (per `skills/consent-language/references/rights-language.md`).
+**Migration note (2026-11-12):** two 2026 statutes signed after the prose record was stamped are carried as pending cells: SB 923 (deletion reaches third-party-sourced data, from 2027-01-01) and AB 883 (DROP cycle 45 -> 30 days). The prose record's `transfer_model: none-specific` and `dpia_model: regulatory risk-assessment` were off-enum; normalized to `none` and `risk-analysis-equivalent`.
 
-Tag: `PROCEDURAL` (notice + signal plumbing); GPC honoring is `ARCH-SATISFIES` (a technical control implements the legal duty).
+## A0 - Scope & applicability
 
-## A3 — Collection Limitation (minimization hook)
+- `scope:` **For-profit businesses doing business in California meeting any of: gross revenue over USD 26.625M (2026 CPI-adjusted figure); buys/sells/shares PI of 100,000+ consumers or households; 50%+ of revenue from selling/sharing PI** (§ 1798.140(d))  
+  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `extraterritorial:` **yes** - Follows the consumer's California residency, subject to the doing-business-in-California nexus. (§ 1798.140(d))  
+  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
-- `test_type:` **proportionality + necessity.**
-- **§ 1798.100(c)** *(anchor corrected 2026-07-17 — previously miscited as (a)(3), which is the retention-disclosure/limitation provision)*: collection, use, retention, and sharing must be "reasonably necessary and proportionate" to the disclosed purpose. Proportionality is a second limb beyond necessity — a field may be necessary yet still fail as disproportionate.
+## A1 - Enforcement
 
-P-mapping: **P1**. Tag: `ARCH-DISSOLVES` — same construction-satisfies logic as GDPR Art. 25 / PIPEDA 4.4.
+- `authority:` **California Privacy Protection Agency (CPPA / CalPrivacy)** (§ 1798.199.40)  
+  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `penalty_ceiling:` **USD 2,500 per violation; USD 7,500 per intentional violation or violation involving PI of consumers known to be under 16 (CPI-adjusted)** (§ 1798.155)  
+  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `admin_penalties:` **yes** (§ 1798.155)  
+  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `private_right_of_action:` **yes** - Breach-only: statutory damages where a breach results from failure to maintain reasonable security. No general private right of action. (§ 1798.150)  
+  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
-## A4 — Purpose Limitation
+## A2 - Lawful basis & consent model
 
-- **§ 1798.100(a)(4):** no use incompatible with purposes disclosed at collection.
+- `basis_model:` **notice-and-optout** - No lawful-basis concept: processing is permitted subject to at-collection notice (§ 1798.100(b)) and consumer rights. At least two request-submission methods; opt-outs processed within 15 business days. (§ 1798.100(b))  
+  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `default_posture:` **opt-out** - Opt-out of sale/sharing; a GPC signal is a valid opt-out and must be honoured. (§§ 1798.120, 1798.135; tit. 11 § 7026)  
+  <sub>from 2020-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-17</sub>
+- `sensitive_consent:` **opt-out** - Not consent: a right to limit use of sensitive PI to what is necessary to perform the service, with special notice. (§ 1798.121)  
+  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- Online-only businesses with a direct consumer relationship must offer a web form or portal for requests in addition to an email address.  
+  <sub>from 2027-01-01 · `PROCEDURAL` · [secondary](https://www.mondaq.com/unitedstates/privacy-protection/1858026/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more), 2026-11-12</sub>
 
-P-mapping: P2. Tag: `PROCEDURAL` (disclosure) + `ARCH-SATISFIES` via separation/scoped identifiers.
+## A3 - Collection limitation
 
-## A5 — Sensitive Categories
+- `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. (§ 1798.100(c))  
+  <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
-- `sensitive_model:` **rights-based-list.** § 1798.140(ae): SSN/passport/DL numbers; financial account + credentials; **precise geolocation (within 1,850 ft / ~565 m)**; racial/ethnic origin; religious beliefs; union membership; contents of mail/email/texts; genetic data; biometric data; health/medical; sexual orientation or gender identity. Always CRITICAL tier (sourced).
-- Trigger: right to limit use (§ 1798.121) + special notice — not a processing prohibition.
+## A4 - Purpose limitation
 
-Tag: `ARCH-DISSOLVES` where the sensitive attribute is never held in usable form (geolocation truncation defeats the 1,850-ft precision definition — a TRUNCATE remediation moves the field *out of the sensitive class by statutory definition*); otherwise `PROCEDURAL`.
+- `purpose_binding:` **No use incompatible with the purposes disclosed at collection** (§ 1798.100(a)(4))  
+  <sub>from 2020-01-01 · P2 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation and scoped identifiers · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
 
-## A6 — Data-Subject Rights
+## A5 - Sensitive categories
 
-| Right | Basis |
-|---|---|
-| Know / access (categories + specific pieces, sources, purposes, third parties) | § 1798.100 |
-| Delete (no soft-delete) | § 1798.105 |
-| Correct | § 1798.106 (CPRA) |
-| Portability (portable, readily usable format) | § 1798.100 |
-| **Opt out of sale/sharing** | §§ 1798.120, 1798.135 |
-| **Limit use of sensitive PI** | § 1798.121 |
-| Non-discrimination for exercising rights | § 1798.125 |
-| **ADMT** (significant decisions): pre-use notice, **opt-out**, access to logic/key parameters/effects | CPPA ADMT regs, eff. Jan 1 2026; compliance by **Jan 1 2027** (web-verified 2026-07-17). No GDPR-style restriction/objection rights |
+- `sensitive_model:` **rights-based-list** - Trigger is the right to limit use plus special notice, not a processing prohibition. Always CRITICAL tier. (§§ 1798.140(ae), 1798.121)  
+  <sub>from 2020-01-01 · `ARCH-DISSOLVES` when the attribute is never held in usable form (truncating geolocation takes it outside the 1,850 ft definition) · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation, gender-identity** - Precise geolocation means within 1,850 ft (~565 m). (§ 1798.140(ae))  
+  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
-- **Response clock:** 45 days + 45-day extension (notify within first 45) — per `skills/consent-language/references/rights-language.md`. Opt-outs: 15 business days.
-- Complaint route: cppa.ca.gov.
-- **Delete Act (SB 362) — universal broker deletion (web-verified 2026-07-17):** a *statutory* one-stop erasure mechanism distinct from the per-business § 1798.105 right. **DROP** (Delete Request & Opt-out Platform) went **live for consumers Jan 1 2026**; registered **data brokers must process DROP requests from Aug 1 2026** (retrieve ≥ every 45 days, delete within 90 days absent an exception). CalPrivacy issued broker-registration enforcement decisions within a week of launch (Jan 8 2026). This is the current state of "data-broker removal" — supersedes the manual/DeleteMe-era mitigation in `skills/threat-model-privacy/references/mitigations.md`.
+## A6 - Data-subject rights
 
-Tag: `PROCEDURAL` (broker-side processing duty) + `ARCH-DISSOLVES` for holdings the broker never collected — DROP only reaches registered data brokers.
+- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Know/access and portability § 1798.100; delete § 1798.105 (no soft-delete); correct § 1798.106; opt out of sale/sharing §§ 1798.120, 1798.135; limit sensitive PI § 1798.121; non-discrimination § 1798.125. ADMT (pre-use notice, opt-out, access to logic) under the 2026 regulations, compliance by 2027-01-01. No GDPR-style restriction or objection rights. (§§ 1798.100-1798.125; tit. 11)  
+  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `response_days:` **45** - Plus a 45-day extension notified within the first 45. Opt-outs: 15 business days.  
+  <sub>from 2020-01-01 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- DROP (Delete Request and Opt-out Platform): a statutory one-stop erasure mechanism distinct from § 1798.105. Live for consumers 2026-01-01; registered data brokers process requests from 2026-08-01 (retrieve at least every 45 days, delete within 90 days absent an exception). Reaches registered data brokers only.  
+  <sub>from 2026-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when the holding was never collected · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- DROP response cycle shortened from 45 to 30 days.  
+  <sub>**enacted, commencement not fixed** · [secondary](https://www.mcdermottlaw.com/insights/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more/), 2026-11-12</sub>
+- The deletion right extends to all information the business has collected about the consumer, including third-party-sourced data, not only what it collected from them. A business may keep a suppression list so the data stays deleted as new third-party data arrives. (§ 1798.105 (as amended))  
+  <sub>from 2027-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when no third-party enrichment data is acquired · [primary](https://privacy.ca.gov/2026/09/california-expands-privacy-protections-by-strengthening-deletion-rights/), 2026-11-12</sub>
 
-## A7 — Retention & Erasure
+## A7 - Retention & erasure
 
-- Deletion on verifiable request (§ 1798.105) — **no soft-delete** (sourced).
-- Retention disclosure (**§ 1798.100(a)(3)**, web-verified 2026-07-17): the at-collection notice must state the intended **retention period per category, or the criteria** used to determine it — and PI may not be retained longer than reasonably necessary for the disclosed purpose.
+- `deletion_duty:` **self-executing** - PI may not be retained longer than reasonably necessary for the disclosed purpose; the notice must state the retention period per category or the criteria for it. Deletion on verifiable request under § 1798.105 - no soft-delete. (§§ 1798.100(a)(3), 1798.105)  
+  <sub>from 2020-01-01 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are never-collected or aggregate-only · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
-P-mapping: P4, P6. Tag: `ARCH-SATISFIES` (hard-delete paths, TTL); `ARCH-DISSOLVES` for never-collected/aggregate-only holdings.
+## A8 - Breach notification
 
-## A8 — Breach Notification
+- `clock_model:` **none** - No regulator-notification duty in the CCPA; § 1798.150 creates breach liability instead. California's general breach statute (Civ. Code § 1798.82) is outside suite sources. The exposure is economic: reasonable security defeats the liability and minimized holdings shrink the class. (§ 1798.150)  
+  <sub>from 2020-01-01 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are minimized · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-17</sub>
 
-- `clock_model:` **none** — CCPA has no regulator-notification duty; § 1798.150 creates breach *liability* (private right of action for unauthorized access resulting from failure to maintain reasonable security). Per `skills/consent-language/references/breach-notification.md`: "N/A (civil action only)."
-- California's separate general breach-notification statute (Civ. Code § 1798.82) is out of scope of the suite sources — *not located* `[UNVERIFIED]`.
+## A9 - Children
 
-Tag: the exposure is economic, not procedural — `ARCH-SATISFIES`/`ARCH-DISSOLVES` dominate: reasonable security defeats § 1798.150 liability, and minimized holdings shrink the class.
+- `age_source:` **statutory**  
+  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `child_age:` **16** - No sale/sharing with actual knowledge the consumer is under 16 unless 13-16 authorize it themselves; under 13 needs parent or guardian authorization; willful disregard of age is actual knowledge. COPPA overlays for under 13. (§ 1798.120(c))  
+  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
-## A9 — Children
+## A10 - Cross-border transfer
 
-- CCPA/CPRA layer (**§ 1798.120(c)**, web-verified 2026-07-17): no sale/sharing with actual knowledge the consumer is under 16 unless **13–16 affirmatively authorize it themselves; under-13 requires parent/guardian authorization**; willful disregard of age = actual knowledge.
-- Federal overlay: **COPPA** (under 13, verifiable parental consent) — registered SECTORAL; full mechanics in `skills/consent-language/references/childrens-consent.md`.
+- `transfer_model:` **none** - No transfer regime in suite sources; obligations follow the data by contract (service-provider terms), not geography. `[UNVERIFIED - confirm against primary source]`  
+  <sub>from 2020-01-01</sub>
 
-Tag: `PROCEDURAL`.
+## A11 - Security safeguards
 
-## A10 — Cross-Border Transfer
+- `standard:` **principles** - Duty to implement and maintain reasonable security procedures, enforced through the breach private right of action. (§ 1798.150)  
+  <sub>from 2020-01-01 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
-- `transfer_model:` **none-specific** — no transfer regime in suite sources; obligations follow the data via contract (service-provider terms) rather than geography — *not located* / `[UNVERIFIED]`.
+## A12 - DPIA / PIA
 
-Tag: —.
-
-## A11 — Security Safeguards
-
-- § 1798.150: duty to implement and maintain **reasonable security procedures** — enforced through the breach private right of action. Specificity: principles-based.
-
-P-mapping: P7. Tag: `ARCH-SATISFIES`.
-
-## A12 — DPIA / PIA
-
-- `dpia_model:` **regulatory risk-assessment** — none in the statute; the CPPA regs (eff. Jan 1 2026, web-verified 2026-07-17) require documented **risk assessments before significant-risk processing**: selling/sharing PI, processing sensitive PI, ADMT for significant decisions, training ADMT on PI. Ongoing pre-2026 activities: assess by **Dec 31 2027**; first filing to the CPPA (attestation + summary) **Apr 1 2028**.
-- **Annual cybersecurity audits** for businesses deriving ≥50% revenue from selling/sharing PI, or meeting the revenue threshold plus 250k+ consumers / 50k+ sensitive-PI consumers; submissions phased **Apr 1 2028 / 2029 / 2030** by revenue tier.
-
-Tag: `PROCEDURAL` (assessment + filing duties).
-
----
-
-## Divergence Notes — vs the other Tier-1 records
-
-- Only Tier-1 regime with **no lawful-basis concept**, **no regulator breach clock**, and a **breach-only private right of action**.
-- Only regime whose sensitive-data protection is a *consumer right* (limit-use) rather than a processing prohibition (GDPR Art. 9) or consent escalation (Law 25 Art. 12).
-- Proportionality limb (§ 1798.100(c)) is the strictest *wording* of the minimization test among Tier-1 — a necessity-passing field can still fail.
-- GPC: the only Tier-1 regime where a browser signal is a legally binding opt-out (tit. 11 § 7026); EU treats GPC as withdrawal-only (EDPB Op. 8/2024); UK as legitimate signal (ICO draft).
+- `dpia_model:` **risk-analysis-equivalent** - Not in the statute: the regulations require documented risk assessments before significant-risk processing (selling/sharing PI, sensitive PI, ADMT for significant decisions, training ADMT on PI). Pre-2026 activities assessed by 2027-12-31; first filing to the CPPA 2028-04-01. Annual cybersecurity audits for larger sellers/sharers, submissions phased 2028-04-01 / 2029 / 2030. (Cal. Code Regs. tit. 11)  
+  <sub>from 2026-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>

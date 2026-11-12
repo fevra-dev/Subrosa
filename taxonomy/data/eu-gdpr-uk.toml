@@ -1,0 +1,446 @@
+schema = "2.0"
+id = "eu-gdpr-uk"
+title = "EU/EEA - GDPR + UK GDPR"
+summary = """
+**Related sectoral overlays:** ePrivacy Directive 2002/58/EC (*lex specialis* for terminal-equipment access - cookie consent is ePrivacy, not GDPR) · EU AI Act · NIS2 · DORA.
+
+**Migration note (2026-11-12):** the prose record's design rule was "UK GDPR mirrors EU GDPR - treat identically". That stopped being safe on 2026-02-05, when the Data (Use and Access) Act 2025 amended the UK GDPR: a new lawful basis with no balancing test, a recast automated-decision regime (Arts. 22A-22D replace Art. 22), a stop-the-clock rule for access requests and a new transfer test. The `uk` variant below carries those. The EU text itself is unchanged; the Digital Omnibus GDPR amendments are *proposed* cells and never enter the floor.
+"""
+
+[[variant]]
+id = "uk"
+name = "UK GDPR + Data Protection Act 2018, as amended by the Data (Use and Access) Act 2025"
+
+# ---------------- instruments ----------------
+
+[[instrument]]
+id = "gdpr"
+name = "Regulation (EU) 2016/679 (GDPR)"
+enacted = 2016-04-27
+in_force = 2018-05-25
+checked = 2026-11-12
+source = "https://www.themio.ai/en/blog/gdpr-digital-omnibus-council-position-sme-2026"
+
+[[instrument]]
+id = "uk-gdpr"
+name = "UK GDPR + Data Protection Act 2018, c. 12"
+enacted = 2018-05-23
+in_force = 2018-05-25
+checked = 2026-11-12
+source = "https://bratby.law/data-use-and-access-act-2025-commencement/"
+
+[[instrument]]
+id = "duaa"
+name = "Data (Use and Access) Act 2025 (UK)"
+note = "staged commencement; principal data-protection provisions via SI 2026/82"
+enacted = 2025-06-19
+in_force = 2026-02-05
+checked = 2026-11-12
+source = "https://bratby.law/data-use-and-access-act-2025-commencement/"
+
+[[instrument]]
+id = "digital-omnibus"
+name = "Digital Omnibus Regulation proposal, COM(2025) 837 (data track)"
+note = "would amend the GDPR, ePrivacy Art. 5(3), the Data Act and incident reporting; Council mandate 2026-10-21 (ST 14756/26); Parliament has no position; trilogues not begun"
+introduced = 2025-11-19
+checked = 2026-11-12
+source = "https://eudigitalpolicy.eu/instruments/data-omnibus/"
+
+# ---------------- watches ----------------
+
+[[watch]]
+id = "omnibus-parliament"
+question = "European Parliament position on the Digital Omnibus (data track) and start of trilogues"
+finding = "No position adopted; joint ITRE-LIBE committee vote expected early 2027; nothing in the data omnibus is in force"
+checked = 2026-11-12
+source = "https://www.themio.ai/en/blog/gdpr-digital-omnibus-council-position-sme-2026"
+
+[[watch]]
+id = "omnibus-iv"
+question = "Omnibus IV (record-keeping relief for SMEs and small mid-caps) formal adoption"
+finding = "Provisional agreement 2026-06-09; reported as awaiting formal adoption, application date not set"
+checked = 2026-11-12
+source = "https://complydog.com/blog/gdpr-changes"
+
+[[watch]]
+id = "duaa-remaining"
+question = "Remaining DUAA commencement stages and ICO / Information Commission guidance"
+finding = "Complaints-procedure duty in force 2026-06-19; regulator reported renamed Information Commission on 2026-09-30 (single secondary source)"
+checked = 2026-11-12
+source = "https://shifter.io/blog/uk-data-use-and-access-act-web-data"
+
+# ---------------- A0 ----------------
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "gdpr"
+value = "Controllers and processors"
+cite = "Art. 3"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "gdpr"
+value = true
+text = "Applies regardless of establishment where goods or services are offered to, or behaviour is monitored of, data subjects in the Union."
+cite = "Art. 3"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+# ---------------- A1 ----------------
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "gdpr"
+value = "National supervisory authorities (CNIL, BfDI, Irish DPC, ...); EDPB coordination"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "uk"
+instrument = "uk-gdpr"
+value = "Information Commissioner's Office (ICO)"
+text = "Reported to have become the Information Commission on 2026-09-30 under the DUAA."
+doubt = "the renaming rests on one secondary source read this session"
+evidence = "secondary"
+source = "https://shifter.io/blog/uk-data-use-and-access-act-web-data"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "gdpr"
+value = "EUR 20M or 4% of global turnover (Art. 83(5), incl. Art. 5 violations); EUR 10M or 2% (Art. 83(4), incl. Art. 25)"
+text = "Minimization failures sit in the upper tier."
+cite = "Art. 83(4)-(5)"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "uk"
+instrument = "duaa"
+text = "PECR breaches now face the UK GDPR penalty regime (GBP 17.5M or 4% of global annual turnover) and investigation powers."
+cite = "DUAA s. 115"
+evidence = "secondary"
+source = "https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/02/key-aspects-of-the-data--use-and-access--act-take-effect.html"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "gdpr"
+value = true
+cite = "Art. 83"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "gdpr"
+value = true
+text = "Right to an effective judicial remedy and to compensation from controller or processor."
+cite = "Arts. 79, 82"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+# ---------------- A2 ----------------
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "gdpr"
+value = "enumerated-bases"
+text = "Art. 6(1): consent (a), contract (b), legal obligation (c), vital interests (d), public task (e), legitimate interests (f). Consent per Art. 4(11): freely given, specific, informed, unambiguous affirmative action; no pre-ticked boxes (Planet49 C-673/17); withdrawal as easy as giving (Art. 7(3)). Legitimate interests need a documented LIA; objection to direct marketing is absolute (Art. 21(2)). Under ePrivacy Art. 5(3), GDPR bases do not substitute for consent to terminal-equipment access."
+cite = "Arts. 6(1), 4(11), 7(3)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/SKILL.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "gdpr"
+value = "opt-in"
+text = "No processing without a basis; consent, where relied on, is affirmative."
+cite = "Arts. 6(1), 4(11)"
+evidence = "suite"
+source = "skills/consent-language/SKILL.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "gdpr"
+value = "opt-in-explicit"
+text = "Art. 9(1) prohibition absent explicit consent or an Art. 9(2) ground - opt-in by construction."
+cite = "Art. 9"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "uk"
+instrument = "duaa"
+text = "New lawful basis 'recognised legitimate interests' - five listed interests, no balancing test."
+cite = "UK GDPR Art. 6(1)(ea), Annex 1 (DUAA s. 70)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://bratby.law/data-use-and-access-act-2025-commencement/"
+checked = 2026-11-12
+
+# ---------------- A3 / A4 ----------------
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "gdpr"
+value = "necessity"
+text = "Three-limb necessity: adequate, relevant and limited to what is necessary (Recitals 39, 78). Art. 25(1) privacy by design is a legal obligation; Art. 25(2) by default - default settings must minimize. Art. 25 is the statute demanding privacy-by-architecture."
+cite = "Arts. 5(1)(c), 25"
+p = ["P1", "P3"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "gdpr"
+value = "Specified, explicit, legitimate purposes; no incompatible further processing"
+cite = "Art. 5(1)(b)"
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation and scoped identifiers (P5, P6)"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A5 ----------------
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "gdpr"
+value = "prohibitive-list"
+text = "Processing prohibited absent explicit consent or an Art. 9(2) ground; criminal data under Art. 10. Any Art. 9 field is CRITICAL tier. Derived data counts: a model inferring an Art. 9 attribute produces special-category data even if none was collected."
+cite = "Arts. 9(1), 10"
+tags = [{mode = "ARCH-DISSOLVES", when = "the attribute is proven, not disclosed (ZKP predicates, anonymous credentials)"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "gdpr"
+value = ["health", "biometric", "genetic", "racial-ethnic-origin", "political-opinions", "religious-beliefs", "trade-union-membership", "sexual-orientation", "criminal-data"]
+cite = "Arts. 9(1), 10"
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-17
+
+# ---------------- A6 ----------------
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "gdpr"
+value = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm"]
+text = "Access Art. 15; rectification 16; erasure 17 (exceptions 17(3)); restriction 18; portability 20; objection 21(1), absolute for direct marketing 21(2); ADM 22 (human review, express a view, contest). Notice duties Arts. 13/14."
+cite = "Arts. 15-22"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "gdpr"
+value = 30
+text = "One month, plus a two-month extension notified within the first month with reasons."
+cite = "Art. 12(3)"
+doubt = "the suite gives the clock without the article anchor; Art. 12(3) not confirmed this session"
+evidence = "suite"
+source = "skills/consent-language/references/rights-language.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "uk"
+instrument = "duaa"
+text = "Art. 22 replaced by Arts. 22A-22D: solely automated significant decisions are allowed with safeguards (information, representations, human intervention, contest), except on special-category data without extra grounds. Access requests: the month runs from the latest of receipt, identity information or fee, and pauses while clarification is awaited (Art. 12A); searches need only be reasonable and proportionate (Art. 15(1A)). Art. 77 omitted; a controller-level complaints procedure applies from 2026-06-19."
+cite = "UK GDPR Arts. 22A-22D, 12A, 15(1A) (DUAA ss. 80, 76, 78)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "secondary"
+source = "https://bratby.law/data-use-and-access-act-2025-commencement/"
+checked = 2026-11-12
+
+# ---------------- A7 ----------------
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "gdpr"
+value = "self-executing"
+text = "Storage limitation: not kept identifiable longer than necessary. Art. 17 erasure grounds with 17(3) exceptions. Immutability conflict: Art. 17 vs blockchain - EDPB Guidelines 05/2019 acknowledge without resolving; mitigations are encrypt-before-write with key deletion, content-addressed hashes on-chain, or personal data fully off-chain. Consult the DPA before relying on encryption-as-erasure."
+cite = "Arts. 5(1)(e), 17"
+p = ["P4", "P6"]
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "ARCH-DISSOLVES", when = "the design is commitment-only or off-chain"}, {mode = "PROCEDURAL", when = "handling an erasure request"}]
+evidence = "suite"
+source = "skills/data-minimization/references/pipeda-gdpr.md"
+checked = 2026-07-17
+
+# ---------------- A8 ----------------
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "gdpr"
+value = "fixed-clock"
+text = "Art. 34: individuals without undue delay where high risk; exempt where data is rendered unintelligible to unauthorised persons, such as by encryption (Art. 34(3)(a))."
+cite = "Arts. 33, 34"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "strong encryption defeats the individual-notice trigger"}]
+evidence = "suite"
+source = "skills/consent-language/references/breach-notification.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "gdpr"
+value = 72
+text = "From awareness (awareness is not certainty - notify, then update); late notification must carry reasons; phased disclosure allowed (Art. 33(4))."
+cite = "Art. 33(1)"
+evidence = "secondary"
+source = "https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "gdpr"
+value = "All breaches to the regulator unless unlikely to result in a risk to the rights and freedoms of natural persons"
+cite = "Art. 33(1)"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "digital-omnibus"
+value = 96
+text = "The proposal would lengthen the regulator clock and route incident reports through a single portal shared with NIS2 and DORA. Would move the suite's A8 floor if adopted."
+doubt = "figure from one secondary source; the text has moved between the Commission proposal and the Council mandate"
+evidence = "secondary"
+source = "https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate"
+checked = 2026-11-12
+
+# ---------------- A9 ----------------
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "gdpr"
+value = "statutory"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "gdpr"
+value = 16
+text = "Consent-based processing lawful from 16; member states may lower to 13 (13: Nordics/Baltics et al.; 14: AT/HU/IT/ES; 15: FR; 16: DE/IE/NL et al.). Reasonable efforts to verify parental consent (Art. 8(2))."
+cite = "Art. 8"
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "uk"
+instrument = "uk-gdpr"
+value = 13
+text = "Plus the Age Appropriate Design Code for all under-18-likely services: 15 standards incl. high-privacy defaults, geolocation off, profiling off, no nudges; DPIA expected."
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "AADC defaults are implemented in the product"}]
+evidence = "suite"
+source = "skills/consent-language/references/childrens-consent.md"
+checked = 2026-07-17
+
+# ---------------- A10 ----------------
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "gdpr"
+value = "adequacy+mechanisms"
+text = "Chapter V: adequacy decisions (Art. 45), SCCs (Art. 46(2)(c)), BCRs (Arts. 46(2)(b)/47), derogations (Art. 49); disclosure duty Art. 13(1)(f). Switzerland and Argentina hold adequacy. Enforcement signal: GA4 without safeguards ruled non-compliant by CNIL/DSK/Austrian DSB."
+cite = "Arts. 44-50"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "data is non-personal before export or never leaves (local processing, PSI/MPC)"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "note"
+scope = "uk"
+instrument = "duaa"
+text = "Approval by regulations and a 'data protection test' replace adequacy; safeguards need a reasonable and proportionate assessment. A lower bar than essential equivalence."
+cite = "UK GDPR Art. 45B (DUAA s. 85)"
+evidence = "secondary"
+source = "https://sted.digital/docs/standards/gdpr/data-use-and-access-act-changes"
+checked = 2026-11-12
+
+# ---------------- A11 ----------------
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "gdpr"
+value = "principles"
+text = "Integrity and confidentiality; risk-appropriate technical and organisational measures."
+cite = "Arts. 5(1)(f), 32"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+# ---------------- A12 ----------------
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "gdpr"
+value = "mandatory-triggered"
+text = "Art. 35(3) automatic triggers: systematic extensive automated evaluation with significant effects; large-scale Art. 9/10 processing; large-scale systematic monitoring of public areas. EDPB Guidelines 09/2022: nine criteria, two or more make a DPIA mandatory; national lists under Art. 35(4). Prior consultation (Art. 36) where high residual risk remains."
+cite = "Arts. 35, 36"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/privacy-impact-assessment/references/dpia-triggers.md"
+checked = 2026-07-17

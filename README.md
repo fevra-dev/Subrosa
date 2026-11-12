@@ -36,6 +36,11 @@ taxonomy/                        The normalized regulatory layer
   --floor.md                     Strictest-regime-wins: build to this, comply everywhere
   --conflicts.md                 C1–C8: where regimes collide (incl. AML vs anonymity)
   --arch-rollup.md               Which obligations dissolve under selective disclosure
+  schema.toml                    The axes as a typed schema: enums + a strictness join per field
+  data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
+                                 matching record page is generated from these
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep (--json)
+                                 e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
 ```

@@ -9,3 +9,4 @@ other docs/
 
 # Rust build artifacts
 /code/target/
+__pycache__/

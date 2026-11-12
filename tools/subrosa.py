@@ -1,0 +1,852 @@
+#!/usr/bin/env python3
+"""Subrosa structured-cell engine (ADR-0004). Stdlib only (tomllib, 3.11+).
+
+A record is `taxonomy/data/<id>.toml`: instruments (dated), watches (dated,
+sourced), and cells. A cell is one claim: (scope, axis, field) -> value, valid
+over an interval, under an instrument, with graded evidence. `absent = true`
+records that the regime has no such rule (located; nothing to fold).
+
+Nothing about a record's state is asserted; all of it is derived:
+  instrument state  = f(its dates, today)      bill/enacted/in-force/dead/superseded
+  cell state        = f(instrument, from/until, today)   proposed/pending/in-force/expired
+  verification      = f(evidence, doubt)       primary/secondary/suite/VERIFY/UNVERIFIED/not-located
+  currency          = min(checked) over live instruments and watches
+  depth             = f(required-field coverage)   STUB/SCAFFOLD/FULL
+  floor             = fold of in-force cells through each field's `join`
+
+Commands: check | render [--check] | status | floor | query AXIS.FIELD | horizon
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA_PATH = ROOT / "taxonomy" / "schema.toml"
+DATA_DIR = ROOT / "taxonomy" / "data"
+NOTE = "note"
+
+
+# ---------- loading ----------
+
+def load_schema(path: Path = SCHEMA_PATH) -> dict:
+    raw = tomllib.loads(path.read_text())
+    fields = {}
+    for axis, a in raw["axis"].items():
+        for name, spec in a.get("field", {}).items():
+            fields[f"{axis}.{name}"] = spec
+    raw["fields"] = fields
+    return raw
+
+
+def load_records(data_dir: Path = DATA_DIR) -> list[dict]:
+    recs = []
+    for p in sorted(data_dir.glob("*.toml")):
+        r = tomllib.loads(p.read_text())
+        r["_path"] = p
+        recs.append(r)
+    return recs
+
+
+# ---------- derived state ----------
+
+def instrument_state(inst: dict, today: dt.date) -> str:
+    if inst.get("died"):
+        return "dead"
+    if inst.get("repealed") and inst["repealed"] <= today:
+        return "superseded"
+    if inst.get("in_force") and inst["in_force"] <= today:
+        return "in-force"
+    if inst.get("enacted") and inst["enacted"] <= today:
+        return "enacted"
+    return "bill"
+
+
+def cell_state(cell: dict, insts: dict, today: dt.date) -> str:
+    inst = insts[cell["instrument"]]
+    ist = instrument_state(inst, today)
+    if ist == "bill":
+        return "proposed"
+    if ist == "dead":
+        return "dead"
+    if cell.get("until") and cell["until"] <= today:
+        return "expired"
+    start = cell.get("from")
+    if start is None and not cell.get("from_by"):
+        start = inst.get("in_force")
+    if start is None or start > today:
+        return "pending"
+    return "in-force"
+
+
+def verification(cell: dict) -> str:
+    if "value" not in cell and cell.get("field") != NOTE and not cell.get("absent"):
+        return "not-located"
+    if cell.get("evidence", "none") == "none":
+        return "UNVERIFIED"
+    return "VERIFY" if cell.get("doubt") else cell["evidence"]
+
+
+def is_flagged(cell: dict) -> bool:
+    return verification(cell) in ("VERIFY", "UNVERIFIED", "not-located")
+
+
+def currency(rec: dict, today: dt.date) -> dt.date | None:
+    dates = [i["checked"] for i in rec.get("instrument", [])
+             if instrument_state(i, today) not in ("dead", "superseded") and i.get("checked")]
+    dates += [w["checked"] for w in rec.get("watch", []) if w.get("checked")]
+    return min(dates) if dates else None
+
+
+def is_sectoral(rec: dict) -> bool:
+    return rec.get("kind", "omnibus") == "sectoral"
+
+
+def omnibus_axes(schema: dict) -> list[str]:
+    return [a for a, spec in schema["axis"].items() if not spec.get("sectoral")]
+
+
+def where_codes(regime: str) -> set[str]:
+    """Jurisdiction codes a regime answers to: `us-ca-ccpa` -> {us}; `eu-gdpr-uk/uk` -> {eu, uk}."""
+    rid, _, scope = regime.partition("/")
+    return {rid.split("-")[0]} | ({scope} if scope else set())
+
+
+def scopes(rec: dict) -> list[str]:
+    return [""] + [v["id"] for v in rec.get("variant", [])]
+
+
+def regime_id(rec: dict, scope: str) -> str:
+    return rec["id"] + (f"/{scope}" if scope else "")
+
+
+def view(rec: dict, scope: str, today: dt.date, state: str = "in-force") -> dict:
+    """field key -> cell, for one regime (base overlaid by `scope`) in `state`."""
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    out = {}
+    for layer in ([""] if not scope else ["", scope]):
+        for c in rec.get("cell", []):
+            if c.get("scope", "") != layer or c["field"] == NOTE or "value" not in c:
+                continue
+            if cell_state(c, insts, today) == state:
+                out[f'{c["axis"]}.{c["field"]}'] = c
+    return out
+
+
+def depth(rec: dict, schema: dict, today: dt.date) -> tuple[str, int, int]:
+    if is_sectoral(rec):
+        axes = omnibus_axes(schema)
+        hardened = {k.split(".")[0] for k in view(rec, "", today)} & set(axes)
+        return "OVERLAY", len(hardened), len(axes)
+    have = view(rec, "", today)
+    for s in scopes(rec)[1:]:
+        have = {**view(rec, s, today), **have}
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    absent = {f'{c["axis"]}.{c["field"]}' for c in rec.get("cell", [])
+              if c.get("absent") and cell_state(c, insts, today) == "in-force"}
+    required = [k for k, s in schema["fields"].items() if s.get("required")]
+    got = sum(1 for k in required if k in have or k in absent)
+    axes_with_cells = {c["axis"] for c in rec.get("cell", [])}
+    if got == len(required):
+        label = "FULL"
+    elif set(omnibus_axes(schema)) <= axes_with_cells:
+        label = "SCAFFOLD"
+    else:
+        label = "STUB"
+    return label, got, len(required)
+
+
+# ---------- validation ----------
+
+def _type_ok(spec: dict, value) -> str | None:
+    t = spec["type"]
+    if t == "enum":
+        return None if value in spec["values"] else f"{value!r} not in enum {spec['values']}"
+    if t == "int":
+        return None if isinstance(value, int) and not isinstance(value, bool) else "expected int"
+    if t == "bool":
+        return None if isinstance(value, bool) else "expected bool"
+    if t == "text":
+        return None if isinstance(value, str) and value.strip() else "expected non-empty text"
+    if t == "set":
+        if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+            return "expected list of strings"
+        if "values" in spec:
+            bad = [v for v in value if v not in spec["values"]]
+            return f"{bad} not in vocabulary" if bad else None
+        return None
+    return f"unknown schema type {t}"
+
+
+def _evidence_errors(where: str, obj: dict, schema: dict, root: Path, today: dt.date,
+                     need_url: bool = False) -> list[str]:
+    errs = []
+    ev = obj.get("evidence", "primary" if need_url else "none")
+    if ev not in schema["evidence"]:
+        return [f"{where}: evidence {ev!r} not in {schema['evidence']}"]
+    src, chk = obj.get("source"), obj.get("checked")
+    if ev == "none":
+        if src or chk:
+            errs.append(f"{where}: evidence=none must not carry source/checked (it would read as verified)")
+        return errs
+    if not src or not chk:
+        errs.append(f"{where}: evidence={ev} requires both `source` and `checked`")
+        return errs
+    if not isinstance(chk, dt.date):
+        errs.append(f"{where}: `checked` must be a date")
+    elif chk > today + dt.timedelta(days=1):  # one day of slack: author in JST, CI runner in UTC
+        errs.append(f"{where}: `checked` {chk} is in the future")
+    is_url = src.startswith(("https://", "http://"))
+    if ev == "suite":
+        if is_url or not (root / src).exists():
+            errs.append(f"{where}: evidence=suite needs a repo path that resolves, got {src!r}")
+    elif not is_url:
+        errs.append(f"{where}: evidence={ev} needs an http(s) source, got {src!r}")
+    return errs
+
+
+def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tuple[list[str], list[str]]:
+    errs: list[str] = []
+    warns: list[str] = []
+    rid = rec.get("id", "?")
+    if rec.get("schema") != schema["version"]:
+        errs.append(f"{rid}: schema {rec.get('schema')!r} != {schema['version']!r}")
+    if "_path" in rec and rec["_path"].stem != rid:
+        errs.append(f"{rid}: id does not match filename {rec['_path'].name}")
+
+    insts = {}
+    for i in rec.get("instrument", []):
+        iid = i.get("id", "?")
+        if iid in insts:
+            errs.append(f"{rid}: duplicate instrument {iid}")
+        insts[iid] = i
+        st = instrument_state(i, today)
+        if st not in ("dead", "superseded"):
+            errs += _evidence_errors(f"{rid}: instrument {iid}", i, schema, root, today, need_url=True)
+        if i.get("in_force_by") and not i.get("in_force") and today > i["in_force_by"]:
+            warns.append(f"DUE: {rid} instrument {iid} passed in_force_by {i['in_force_by']} with no in_force date")
+    if not insts:
+        errs.append(f"{rid}: no instruments")
+    for w in rec.get("watch", []):
+        errs += _evidence_errors(f"{rid}: watch {w.get('id', '?')}", w, schema, root, today, need_url=True)
+
+    if rec.get("kind", "omnibus") not in ("omnibus", "sectoral"):
+        errs.append(f"{rid}: kind must be omnibus or sectoral")
+    trig = rec.get("trigger")
+    if is_sectoral(rec):
+        if not trig or not trig.get("data") or not trig.get("where") or not str(trig.get("text", "")).strip():
+            errs.append(f"{rid}: sectoral record needs [trigger] with data, where and text (S0)")
+        else:
+            bad = [d for d in trig["data"] if d not in schema["trigger_data"]]
+            if bad:
+                errs.append(f"{rid}: trigger.data {bad} not in vocabulary {schema['trigger_data']}")
+    elif trig or rec.get("interaction"):
+        errs.append(f"{rid}: [trigger] / [[interaction]] are only legal on kind = \"sectoral\"")
+    for n, it in enumerate(rec.get("interaction", [])):
+        w = f"{rid}: interaction #{n}"
+        if it.get("kind") not in schema["interaction_kinds"]:
+            errs.append(f"{w}: kind {it.get('kind')!r} not in {schema['interaction_kinds']}")
+        other = it.get("other")
+        if other and not ((root / "taxonomy" / "data" / f"{other}.toml").exists()
+                          or (root / "taxonomy" / f"regulatory-taxonomy--{other}.md").exists()):
+            errs.append(f"{w}: other record {other!r} does not exist")
+        if not str(it.get("text", "")).strip():
+            errs.append(f"{w}: needs text")
+        errs += _evidence_errors(w, it, schema, root, today)
+
+    variants = {v["id"] for v in rec.get("variant", [])}
+    intervals: dict[tuple, list] = {}
+    for n, c in enumerate(rec.get("cell", [])):
+        key = f'{c.get("axis")}.{c.get("field")}'
+        where = f"{rid}: cell #{n} {key}" + (f"@{c['scope']}" if c.get("scope") else "")
+        if c.get("axis") not in schema["axis"]:
+            errs.append(f"{where}: unknown axis")
+            continue
+        if schema["axis"][c["axis"]].get("sectoral") and not is_sectoral(rec):
+            errs.append(f"{where}: axis {c['axis']} is only legal on a sectoral record")
+        if c.get("scope", "") and c["scope"] not in variants:
+            errs.append(f"{where}: scope {c['scope']!r} is not a declared variant")
+        if c.get("instrument") not in insts:
+            errs.append(f"{where}: instrument {c.get('instrument')!r} not declared")
+            continue
+        if c["field"] == NOTE:
+            if not str(c.get("text", "")).strip():
+                errs.append(f"{where}: note needs `text`")
+        elif key not in schema["fields"]:
+            errs.append(f"{where}: field not in schema")
+            continue
+        elif c.get("absent"):
+            if "value" in c or not str(c.get("text", "")).strip():
+                errs.append(f"{where}: `absent = true` means the regime has no such rule - give `text`, not a value")
+        elif "value" in c:
+            bad = _type_ok(schema["fields"][key], c["value"])
+            if bad:
+                errs.append(f"{where}: {bad}")
+        elif c.get("evidence", "none") != "none":
+            errs.append(f"{where}: no value (not located) cannot carry evidence")
+        errs += _evidence_errors(where, c, schema, root, today)
+        for t in c.get("tags", []):
+            if t.get("mode") not in schema["tag_modes"]:
+                errs.append(f"{where}: tag mode {t.get('mode')!r} unknown")
+        for p in c.get("p", []):
+            if p not in schema["principles"]:
+                errs.append(f"{where}: principle {p!r} unknown")
+
+        ist = instrument_state(insts[c["instrument"]], today)
+        if ist in ("bill", "dead") and (c.get("from") or c.get("from_by")):
+            errs.append(f"{where}: instrument is a {ist} - a cell under it cannot have a commencement date")
+        if c.get("from") and c.get("from_by"):
+            errs.append(f"{where}: `from` and `from_by` are mutually exclusive")
+        if c.get("from_by") and today > c["from_by"]:
+            warns.append(f"DUE: {where} passed from_by {c['from_by']} - record the actual `from` date")
+        if c.get("from") and c.get("until") and c["until"] <= c["from"]:
+            errs.append(f"{where}: until <= from")
+        if c["field"] != NOTE and ist not in ("bill", "dead") and not c.get("from_by"):
+            start = c.get("from") or insts[c["instrument"]].get("in_force")
+            if start is not None or ist == "in-force":
+                lo = start or dt.date.min
+                hi = c.get("until") or dt.date.max
+                slot = intervals.setdefault((c.get("scope", ""), key), [])
+                for (a, b, m) in slot:
+                    if lo < b and a < hi:
+                        errs.append(f"{where}: in-force interval overlaps cell #{m} - close the earlier one with `until`")
+                slot.append((lo, hi, n))
+
+    cur = currency(rec, today)
+    if cur is None:
+        errs.append(f"{rid}: no dated instrument/watch check - currency cannot be derived")
+    elif (today - cur).days > schema["stale_days"]:
+        warns.append(f"STALE ({(today - cur).days}d): {rid} - oldest watch/instrument check is {cur}")
+    return errs, warns
+
+
+# ---------- floor ----------
+
+def join(spec: dict, items: list[tuple[str, object]]):
+    """Fold (regime, value) pairs. Returns (floor value, [setter regimes])."""
+    j = spec.get("join", "none")
+    if j == "none" or not items:
+        return None, []
+    if j == "union":
+        merged: dict[str, list[str]] = {}
+        for regime, vals in items:
+            for v in vals:
+                merged.setdefault(v, []).append(regime)
+        return sorted(merged), sorted({r for rs in merged.values() for r in rs})
+    if j == "rank":
+        score = lambda v: spec["values"].index(v)
+    elif j == "min":
+        score = lambda v: -v
+    elif j == "max":
+        score = lambda v: v
+    elif j == "any":
+        score = lambda v: int(bool(v))
+    else:
+        raise ValueError(f"unknown join {j}")
+    best = max(score(v) for _, v in items)
+    winners = [(r, v) for r, v in items if score(v) == best]
+    return winners[0][1], sorted(r for r, _ in winners)
+
+
+def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays: set[str]) -> list[dict]:
+    """Sectoral records that join the fold: named explicitly, or whose S0 data class was
+    asked for AND whose `where` matches a selected regime. The entity-class half of S0
+    cannot be decided by a tool - the caller must confirm it from the trigger text."""
+    codes = set().union(*(where_codes(r) for r in regimes)) if regimes else set()
+    out = []
+    for rec in recs:
+        if not is_sectoral(rec):
+            continue
+        t = rec["trigger"]
+        hit = sorted(data & set(t["data"]))
+        if rec["id"] in overlays:
+            why = "named with --overlays"
+        elif hit and codes & set(t["where"]):
+            why = f"data class {', '.join(hit)} in {', '.join(sorted(codes & set(t['where'])))}"
+        else:
+            continue
+        out.append({"id": rec["id"], "why": why, "confirm": t["text"]})
+    return out
+
+
+def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | None = None,
+          data: set[str] | None = None, overlays: set[str] | None = None) -> dict:
+    views = {}
+    for rec in recs:
+        if is_sectoral(rec):
+            continue
+        for s in scopes(rec):
+            rg = regime_id(rec, s)
+            if regimes is None or rg in regimes:
+                views[rg] = view(rec, s, today)
+    fired = fired_overlays(recs, set(views), data or set(), overlays or set())
+    by_id = {r["id"]: r for r in recs}
+    for f in fired:
+        views[f["id"]] = view(by_id[f["id"]], "", today)
+    out = {}
+    for key, spec in schema["fields"].items():
+        items = [(rg, v[key]["value"]) for rg, v in views.items() if key in v]
+        value, setters = join(spec, items)
+        if setters:
+            flagged = sorted(rg for rg in setters if is_flagged(views[rg][key]))
+            # A floor is only in doubt when no clean cell supports it.
+            unverified = flagged if len(flagged) == len(setters) else []
+            out[key] = {"floor": value, "set_by": setters, "join": spec["join"],
+                        "regimes_with_value": len(items), "setter_not_verified": unverified}
+    return {"as_of": today.isoformat(), "regimes": sorted(views), "overlays": fired, "fields": out}
+
+
+# ---------- rendering (deterministic: no dependence on today's date) ----------
+
+def _fmt_value(v) -> str:
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, list):
+        return ", ".join(v) if v else "(none)"
+    return str(v)
+
+
+def _when(c: dict, insts: dict) -> str:
+    inst = insts[c["instrument"]]
+    if inst.get("died"):
+        return f"dead bill ({inst['id']})"
+    if not inst.get("enacted") and not inst.get("in_force"):
+        return f"**proposed** ({inst['id']}, not law)"
+    if c.get("from_by"):
+        return f"**enacted, in force by {c['from_by']}** (date not yet fixed)"
+    start = c.get("from") or inst.get("in_force")
+    if start is None:
+        return "**enacted, commencement not fixed**"
+    s = f"from {start}"
+    return s + (f" until {c['until']}" if c.get("until") else "")
+
+
+def _flag(c: dict) -> str:
+    v = verification(c)
+    if not is_flagged(c):
+        return ""
+    if v == "VERIFY":
+        return f" `[VERIFY - {c['doubt']}]`"
+    if v == "UNVERIFIED":
+        return " `[UNVERIFIED - confirm against primary source]`"
+    return " *not located*"
+
+
+def _cell_line(c: dict, insts: dict, show_axis: bool = False) -> str:
+    scope = f"[{c['scope']}] " if c.get("scope") else ""
+    head = f"- {scope}" + (f"**{c['axis']}** " if show_axis else "")
+    if c["field"] != NOTE:
+        head += f"`{c['field']}:` " + (f"**{_fmt_value(c['value'])}**" if "value" in c
+                                         else "**none**" if c.get("absent") else "")
+    bits = [head.rstrip()]
+    if c.get("text"):
+        bits.append(("- " if "value" in c or c.get("absent") else "") + c["text"].strip())
+    if c.get("cite"):
+        bits.append(f"({c['cite']})")
+    line = " ".join(bits) + _flag(c)
+    meta = [_when(c, insts)]
+    if c.get("p"):
+        meta.append("/".join(c["p"]))
+    for t in c.get("tags", []):
+        meta.append(f"`{t['mode']}`" + (f" when {t['when']}" if t.get("when") else ""))
+    if c.get("evidence", "none") != "none":
+        src = c["source"]
+        link = f"[{c['evidence']}]({src})" if src.startswith("http") else f"{c['evidence']}: `{src}`"
+        meta.append(f"{link}, {c['checked']}")
+    return line + "  \n  <sub>" + " · ".join(meta) + "</sub>"
+
+
+def render(rec: dict, schema: dict) -> str:
+    insts = {i["id"]: i for i in rec["instrument"]}
+    cur = currency(rec, dt.date.max)
+    sectoral = is_sectoral(rec)
+    kind = "Sectoral Record" if sectoral else "Record"
+    profile = "sectoral overlay S0-S5" if sectoral else "structured cells"
+    L = [f"# {kind}: {rec['title']}", "",
+         f"> **GENERATED** from `taxonomy/data/{rec['id']}.toml` by `tools/subrosa.py render`. "
+         "Edit the data file, not this page.", "",
+         "| | |", "|---|---|",
+         f"| **Record** | `{rec['id']}` · **Schema:** v{rec['schema']} ({profile}, ADR-0004) |",
+         f"| **Current as of** | {cur} (derived: oldest instrument/watch check) |"]
+    if rec.get("variant"):
+        L.append("| **Variants** | " + " · ".join(f"`{v['id']}` {v['name']}" for v in rec["variant"]) + " |")
+    L += ["", "## Instruments", "", "| id | instrument | dates | checked |", "|---|---|---|---|"]
+    for i in rec["instrument"]:
+        dates = " · ".join(f"{k.replace('_', ' ')} {i[k]}" for k in
+                           ("introduced", "enacted", "in_force", "in_force_by", "died", "repealed") if i.get(k))
+        chk = f"{i['checked']} ([source]({i['source']}))" if i.get("checked") else "-"
+        L.append(f"| `{i['id']}` | {i['name']}" + (f" - {i['note']}" if i.get("note") else "") + f" | {dates} | {chk} |")
+    if rec.get("watch"):
+        L += ["", "## Standing watches", "", "| watch | finding | checked |", "|---|---|---|"]
+        for w in rec["watch"]:
+            L.append(f"| {w['question']} | {w['finding']} | {w['checked']} ([source]({w['source']})) |")
+    if rec.get("summary"):
+        L += ["", rec["summary"].strip()]
+    cells = rec.get("cell", [])
+    if not sectoral:
+        for axis in omnibus_axes(schema):
+            L += ["", f"## {axis} - {schema['axis'][axis]['name']}", ""]
+            mine = [c for c in cells if c["axis"] == axis]
+            L += [_cell_line(c, insts) for c in mine] or ["*not populated*"]
+        return "\n".join(L) + "\n"
+
+    t = rec["trigger"]
+    L += ["", "## S0 - Scope trigger", "",
+          f"**Data:** {', '.join(t['data'])} · **Where:** {', '.join(t['where'])}"
+          + (f" · ({t['cite']})" if t.get("cite") else ""), "", t["text"].strip()]
+    L += ["", "## S1 - Enforcement", ""]
+    L += [_cell_line(c, insts) for c in cells if c["axis"] == "A1"] or ["*not populated*"]
+    L += ["", "## S2 - Obligation spine", ""]
+    L += [_cell_line(c, insts) for c in cells if c["axis"] == "S2"] or ["*not populated*"]
+    L += ["", "## S3 - Overlay map (values imposed when S0 fires)", ""]
+    s3 = [c for c in cells if c["axis"] not in ("A1", "S2", "S5")]
+    order = {a: n for n, a in enumerate(schema["axis"])}
+    L += [_cell_line(c, insts, show_axis=True) for c in sorted(s3, key=lambda c: order[c["axis"]])] or ["*not populated*"]
+    L += ["", "## S4 - Interactions", ""]
+    for it in rec.get("interaction", []):
+        other = f" `{it['other']}`" if it.get("other") else ""
+        L.append(f"- **{it['kind']}**{other} - {it['text'].strip()}" + (f" ({it['cite']})" if it.get("cite") else ""))
+    if not rec.get("interaction"):
+        L.append("*not populated*")
+    L += ["", "## S5 - Defined lists", ""]
+    L += [_cell_line(c, insts) for c in cells if c["axis"] == "S5"] or ["*not populated*"]
+    return "\n".join(L) + "\n"
+
+
+def md_path(rec: dict) -> Path:
+    return ROOT / "taxonomy" / f"regulatory-taxonomy--{rec['id']}.md"
+
+
+# ---------- sweep agenda ----------
+
+DERIVED_PAGES = {"floor", "floor-computed", "conflicts", "arch-rollup", "stubs"}
+
+
+def agenda(recs: list[dict], schema: dict, today: dt.date, within: int = 120) -> dict:
+    """Everything a currency sweep has to look at, oldest first. Pure function of data + date."""
+    import re
+    limit = schema["stale_days"]
+    checks, upcoming, flagged, overdue = [], [], [], []
+    horizon_end = today + dt.timedelta(days=within)
+    for rec in recs:
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        for i in rec.get("instrument", []):
+            st = instrument_state(i, today)
+            if st in ("dead", "superseded"):
+                continue
+            q = {"bill": "Has this passed, changed, or died?",
+                 "enacted": "Has a commencement date been fixed? Any delegated rules issued?",
+                 "in-force": "Amended, superseded, or new implementing rules since the last check?"}[st]
+            checks.append({"record": rec["id"], "kind": "instrument", "id": i["id"], "state": st,
+                           "question": f"{i['name']}: {q}", "checked": i["checked"],
+                           "age": (today - i["checked"]).days, "source": i["source"]})
+            for k in ("in_force", "in_force_by"):
+                if i.get(k) and today < i[k] <= horizon_end:
+                    upcoming.append({"date": i[k], "record": rec["id"],
+                                     "what": f"{i['name']} - {k.replace('_', ' ')}"})
+        for w in rec.get("watch", []):
+            checks.append({"record": rec["id"], "kind": "watch", "id": w["id"], "state": "",
+                           "question": w["question"], "checked": w["checked"],
+                           "age": (today - w["checked"]).days, "source": w["source"],
+                           "last_finding": w["finding"]})
+        for c in rec.get("cell", []):
+            key = f'{c["axis"]}.{c["field"]}'
+            label = c.get("text", "")[:90] if c["field"] == NOTE else f"{key} = {_fmt_value(c.get('value'))}"
+            for k in ("from", "from_by"):
+                if c.get(k) and today < c[k] <= horizon_end:
+                    verb = "goes live" if k == "from" else "must have commenced by this date"
+                    upcoming.append({"date": c[k], "record": rec["id"], "what": f"{label} - {verb}"})
+            if c.get("from_by") and today > c["from_by"]:
+                overdue.append({"record": rec["id"], "why": f"{key} passed from_by {c['from_by']} with no `from` recorded"})
+            if is_flagged(c):
+                flagged.append({"record": rec["id"], "cell": key, "state": verification(c),
+                                "doubt": c.get("doubt", "")})
+    checks.sort(key=lambda x: -x["age"])
+    upcoming.sort(key=lambda x: x["date"])
+    for ch in checks:
+        if ch["age"] > limit:
+            overdue.append({"record": ch["record"], "why": f"{ch['kind']} `{ch['id']}` last checked {ch['age']}d ago"})
+    structured = {r["id"] for r in recs}
+    prose = []
+    for p in sorted((ROOT / "taxonomy").glob("regulatory-taxonomy--*.md")):
+        rid = p.stem.split("--", 1)[1]
+        if rid in structured or rid in DERIVED_PAGES:
+            continue
+        line = next((l for l in p.read_text().splitlines() if "urrent as of" in l), "")
+        m = re.search(r"20\d\d-\d\d-\d\d", line)
+        if m:
+            age = (today - dt.date.fromisoformat(m.group(0))).days
+            prose.append({"record": rid, "stamped": m.group(0), "age": age})
+            if age > limit:
+                overdue.append({"record": rid, "why": f"prose record stamped {age}d ago (not structured: the stamp is unsupported)"})
+    return {"as_of": today, "stale_days": limit, "overdue": overdue, "checks": checks,
+            "upcoming": upcoming, "flagged": flagged, "prose": prose}
+
+
+def agenda_text(ag: dict, md: bool = False) -> str:
+    h = (lambda t: f"\n## {t}\n") if md else (lambda t: f"\n== {t} ==")
+    L = [f"Currency sweep agenda as of {ag['as_of']} (stale after {ag['stale_days']} days)"]
+    if md:
+        L += ["", "Generated by `tools/subrosa.py sweep --md`. Protocol: `.fable/04-currency-sweep.md`. "
+                  "Close this issue by landing a PR that updates the `checked`, `source` and `finding` "
+                  "fields - not by editing a date."]
+    L.append(h(f"Overdue ({len(ag['overdue'])})"))
+    L += [f"- `{o['record']}` - {o['why']}" for o in ag["overdue"]] or ["- nothing overdue"]
+    L.append(h(f"Going live in the look-ahead window ({len(ag['upcoming'])})"))
+    L += [f"- {u['date']} `{u['record']}` - {u['what']}" for u in ag["upcoming"]] or ["- nothing"]
+    L.append(h("Checks, oldest first"))
+    for c in ag["checks"]:
+        last = f" Last finding: {c['last_finding']}" if c.get("last_finding") else ""
+        L.append(f"- [{c['age']}d] `{c['record']}` {c['kind']} `{c['id']}` - {c['question']}{last} ([last source]({c['source']}))"
+                 if md else f"- [{c['age']:>3}d] {c['record']:<18} {c['kind']:<10} {c['id']:<22} {c['question'][:110]}")
+    L.append(h(f"Flagged cells ({len(ag['flagged'])})"))
+    for f in ag["flagged"]:
+        L.append(f"- `{f['record']}` {f['cell']} - {f['state']}" + (f": {f['doubt']}" if f["doubt"] else ""))
+    L.append(h(f"Prose records not yet structured ({len(ag['prose'])})"))
+    L += [f"- `{p['record']}` - stamped {p['stamped']} ({p['age']}d)" for p in ag["prose"]]
+    return "\n".join(L)
+
+
+# ---------- CLI ----------
+
+def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
+    schema = load_schema()
+    recs = load_records()
+    errs, warns = [], []
+    seen = set()
+    for r in recs:
+        if r.get("id") in seen:
+            errs.append(f"duplicate record id {r.get('id')}")
+        seen.add(r.get("id"))
+        e, w = validate(r, schema, today)
+        errs += e
+        warns += w
+    return errs, warns, recs, schema
+
+
+FLOOR_PAGE = ROOT / "taxonomy" / "regulatory-taxonomy--floor-computed.md"
+_ASOF = "**Computed as of "
+
+
+def floor_page(recs: list[dict], schema: dict, as_of: dt.date) -> str:
+    """The floor and the enforcement-mode roll-up as a page. A pure function of the data
+    files and `as_of`, so `render --check` can regenerate it at the date the page states."""
+    base = floor(recs, schema, as_of)
+    every = floor(recs, schema, as_of, overlays={r["id"] for r in recs if is_sectoral(r)})
+    cell = lambda v: _fmt_value(v).replace("|", "\\|")
+    who = lambda f: ", ".join(f["set_by"][:6]) + (f" +{len(f['set_by']) - 6} more" if len(f["set_by"]) > 6 else "")
+    n_omni = len(base["regimes"])
+    L = ["# Computed floor and enforcement-mode roll-up", "",
+         "<!-- GENERATED by tools/subrosa.py floor-page - do not edit. -->", "",
+         f"{_ASOF}{as_of.isoformat()}** from `taxonomy/data/*.toml` ({len(recs)} records, {n_omni} omnibus regimes "
+         f"including variants, {len(every['overlays'])} sectoral overlays). Cells that are proposed or pending on that "
+         "date are not folded. Not legal advice.", "",
+         "The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` carry the reasoning and the "
+         "design levers. This page carries the values. Where they disagree, this page is the current one.", "",
+         "## Floor", "",
+         "`?` marks a floor whose every setter is unverified or flagged. \"Overlays on\" folds every sectoral record "
+         "in; it applies only where that overlay's trigger is met.", "",
+         "| Field | Join | Floor (omnibus) | Set by | Coverage | With overlays on | Overlay setters |",
+         "|---|---|---|---|---|---|---|"]
+    for key, f in base["fields"].items():
+        g = every["fields"][key]
+        changed = g["floor"] != f["floor"]
+        extra = [x for x in g["set_by"] if x not in f["set_by"]]
+        L.append(f"| {key} | {f['join']} | {cell(f['floor'])}{' ?' if f['setter_not_verified'] else ''} | {who(f)} | "
+                 f"{f['regimes_with_value']}/{n_omni} | {cell(g['floor']) if changed else 'same'} | "
+                 f"{', '.join(extra) if extra else '-'} |")
+    for key, g in every["fields"].items():
+        if key not in base["fields"]:
+            L.append(f"| {key} | {g['join']} | - | - | 0/{n_omni} | {cell(g['floor'])} | {', '.join(g['set_by'])} |")
+    L += ["", "## Enforcement-mode roll-up", "",
+          "Counts of in-force cells carrying each tag, per axis, across all records. A cell can carry more than one "
+          "tag. This replaces hand-counted shares.", "",
+          "| Axis | " + " | ".join(schema["tag_modes"]) + " | Tagged cells |", "|---|" + "---|" * (len(schema["tag_modes"]) + 1)]
+    counts, tagged = {}, {}
+    for rec in recs:
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        for c in rec.get("cell", []):
+            if not c.get("tags") or cell_state(c, insts, as_of) != "in-force":
+                continue
+            tagged[c["axis"]] = tagged.get(c["axis"], 0) + 1
+            for m in {t["mode"] for t in c["tags"]}:
+                counts[(c["axis"], m)] = counts.get((c["axis"], m), 0) + 1
+    tot = {m: 0 for m in schema["tag_modes"]}
+    for ax in sorted(tagged, key=lambda a: (a[0], int(a[1:]))):
+        row = [counts.get((ax, m), 0) for m in schema["tag_modes"]]
+        for m, n in zip(schema["tag_modes"], row):
+            tot[m] += n
+        L.append(f"| {ax} {schema['axis'][ax]['name']} | " + " | ".join(str(n) for n in row) + f" | {tagged[ax]} |")
+    all_tags = sum(tot.values()) or 1
+    L.append("| **All** | " + " | ".join(f"{tot[m]} ({round(100 * tot[m] / all_tags)}%)" for m in schema["tag_modes"])
+             + f" | {sum(tagged.values())} |")
+    return "\n".join(L) + "\n"
+
+
+def floor_page_stale(recs: list[dict], schema: dict) -> bool:
+    if not FLOOR_PAGE.exists():
+        return True
+    text = FLOOR_PAGE.read_text()
+    i = text.find(_ASOF)
+    if i < 0:
+        return True
+    try:
+        as_of = dt.date.fromisoformat(text[i + len(_ASOF):i + len(_ASOF) + 10])
+    except ValueError:
+        return True
+    return text != floor_page(recs, schema, as_of)
+
+
+def stale_renders(recs: list[dict], schema: dict) -> list[str]:
+    bad = [r["id"] for r in recs
+           if not md_path(r).exists() or md_path(r).read_text() != render(r, schema)]
+    return bad + (["floor-computed"] if floor_page_stale(recs, schema) else [])
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="subrosa", description=__doc__.splitlines()[0])
+    ap.add_argument("--as-of", type=dt.date.fromisoformat, default=dt.date.today())
+    ap.add_argument("--json", action="store_true")
+    common = argparse.ArgumentParser(add_help=False)  # so the flags also work after the subcommand
+    common.add_argument("--as-of", type=dt.date.fromisoformat, default=argparse.SUPPRESS)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("check", parents=[common])
+    r = sub.add_parser("render", parents=[common])
+    r.add_argument("--check", action="store_true")
+    sub.add_parser("status", parents=[common])
+    f = sub.add_parser("floor", parents=[common])
+    f.add_argument("--regimes", help="comma-separated regime ids, e.g. jp-appi,ca-pipeda-law25/qc")
+    f.add_argument("--data", help="data classes in play, e.g. health,children - fires matching sectoral overlays")
+    f.add_argument("--overlays", help="sectoral records to apply regardless of --data, e.g. us-hipaa")
+    q = sub.add_parser("query", parents=[common])
+    q.add_argument("field", help="AXIS.FIELD, e.g. A9.child_age")
+    sub.add_parser("horizon", parents=[common])
+    sw = sub.add_parser("sweep", parents=[common], help="the currency-sweep agenda: what is overdue, what to re-check")
+    sw.add_argument("--md", action="store_true", help="markdown, for an issue body")
+    sw.add_argument("--within", type=int, default=120, help="look-ahead window in days for commencements")
+    sw.add_argument("--fail-if-due", action="store_true", help="exit 3 when anything is overdue")
+    sw.add_argument("--quiet", action="store_true")
+    args = ap.parse_args(argv)
+    today = args.as_of
+
+    errs, warns, recs, schema = check_all(today)
+    if args.cmd == "check":
+        for w in warns:
+            print(f"WARN: {w}")
+        for e in errs:
+            print(f"FAIL: {e}")
+        print(f"{len(recs)} structured records, {len(errs)} failures, {len(warns)} warnings")
+        return 1 if errs else 0
+    if errs:
+        print("data fails `check`; fix that first", file=sys.stderr)
+        return 1
+
+    if args.cmd == "render":
+        if args.check:
+            bad = stale_renders(recs, schema)
+            for b in bad:
+                print(f"FAIL: regulatory-taxonomy--{b}.md is out of date - run `tools/subrosa.py render`")
+            return 1 if bad else 0
+        for rec in recs:
+            md_path(rec).write_text(render(rec, schema))
+            print(f"wrote {md_path(rec).relative_to(ROOT)}")
+        FLOOR_PAGE.write_text(floor_page(recs, schema, today))
+        print(f"wrote {FLOOR_PAGE.relative_to(ROOT)}")
+        return 0
+
+    if args.cmd == "status":
+        rows = []
+        for rec in recs:
+            label, got, need = depth(rec, schema, today)
+            census = {}
+            for c in rec.get("cell", []):
+                v = verification(c)
+                census[v] = census.get(v, 0) + 1
+            rows.append({"record": rec["id"], "depth": label, "required": f"{got}/{need}",
+                         "current_as_of": str(currency(rec, today)), "cells": census})
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for x in rows:
+                print(f"{x['record']:<20} {x['depth']:<9} required {x['required']:<6} "
+                      f"current {x['current_as_of']}  {x['cells']}")
+        return 0
+
+    if args.cmd == "floor":
+        csv = lambda v: set(v.split(",")) if v else None
+        regimes = csv(args.regimes)
+        res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays))
+        derived = DERIVED_PAGES
+        total = sum(1 for p in (ROOT / "taxonomy").glob("regulatory-taxonomy--*.md")
+                    if p.stem.split("--", 1)[1] not in derived)
+        res["coverage_note"] = (f"{len(recs)} of {total} records are structured; the rest are still prose "
+                                f"and are NOT in this fold - the floor is PARTIAL until they migrate")
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(f"floor as of {res['as_of']} over {', '.join(res['regimes'])}")
+            print(f"NOTE: {res['coverage_note']}")
+            for o in res["overlays"]:
+                print(f"OVERLAY {o['id']} fired ({o['why']}). Confirm the entity class: {o['confirm'].splitlines()[0][:200]}")
+            for k, v in res["fields"].items():
+                flag = f"  [flagged: {', '.join(v['setter_not_verified'])}]" if v["setter_not_verified"] else ""
+                print(f"  {k:<28} {_fmt_value(v['floor'])}   <- {', '.join(v['set_by'])} "
+                      f"({v['regimes_with_value']}/{len(res['regimes'])} regimes have a value){flag}")
+        return 0
+
+    if args.cmd == "query":
+        if args.field not in schema["fields"]:
+            print(f"unknown field {args.field}", file=sys.stderr)
+            return 1
+        rows = []
+        for rec in recs:
+            insts = {i["id"]: i for i in rec["instrument"]}
+            for c in rec.get("cell", []):
+                if f'{c["axis"]}.{c["field"]}' == args.field:
+                    rows.append({"regime": regime_id(rec, c.get("scope", "")),
+                                 "value": c.get("value"), "state": cell_state(c, insts, today),
+                                 "when": _when(c, insts).replace("**", ""), "cite": c.get("cite"),
+                                 "verification": verification(c)})
+        if args.json:
+            print(json.dumps(rows, indent=2, default=str))
+        else:
+            for x in rows:
+                print(f"{x['regime']:<22} {_fmt_value(x['value']) if x['value'] is not None else '-':<22} "
+                      f"{x['state']:<9} {x['verification']:<11} {x['cite'] or ''}  [{x['when']}]")
+        return 0
+
+    if args.cmd == "sweep":
+        ag = agenda(recs, schema, today, args.within)
+        if not args.quiet:
+            print(json.dumps(ag, indent=2, default=str) if args.json else agenda_text(ag, args.md))
+        return 3 if args.fail_if_due and ag["overdue"] else 0
+
+    if args.cmd == "horizon":
+        rows = []
+        for rec in recs:
+            insts = {i["id"]: i for i in rec["instrument"]}
+            for c in rec.get("cell", []):
+                st = cell_state(c, insts, today)
+                if st in ("pending", "proposed"):
+                    rows.append({"regime": regime_id(rec, c.get("scope", "")), "state": st,
+                                 "cell": f'{c["axis"]}.{c["field"]}', "value": c.get("value"),
+                                 "when": _when(c, insts).replace("**", ""),
+                                 "text": c.get("text", "")})
+        rows.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
+        if args.json:
+            print(json.dumps(rows, indent=2, default=str))
+        else:
+            for x in rows:
+                val = _fmt_value(x["value"]) if x["value"] is not None else x["text"][:70]
+                print(f"{x['state']:<9} {x['regime']:<20} {x['cell']:<24} {val}  [{x['when']}]")
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

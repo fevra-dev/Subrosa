@@ -31,6 +31,10 @@ condemn.
 | `subrosa-commit` | A8 breach-trigger-surface | reversible construction over enumerable domains (short blinding) |
 | `subrosa-aggregate` | P4 / P7 statistical release | sub-k cell in output (floor enforced in constructor) |
 
+## Declared links to the taxonomy
+
+Each crate's `Cargo.toml` carries `[package.metadata.subrosa]`: the axis and principle it `serves`, the `claim`, what the `system_must` still guarantee, the property it `denies`, and the conflict-register entries it bears on. `tools/subrosa.py check` fails if a crate declares nothing, omits `system_must`, or disagrees with `taxonomy/conflicts.toml`. The declarations surface in `scope`, in the export, and on the computed floor page. They do not flip a taxonomy tag.
+
 ## Verify
 
 ```

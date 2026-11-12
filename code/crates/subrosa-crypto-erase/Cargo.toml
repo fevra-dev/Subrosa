@@ -6,6 +6,16 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[package.metadata.subrosa]
+denies = "recovery after key destruction"
+conflicts = ["C1"]
+
+[[package.metadata.subrosa.serves]]
+axis = "A7"
+principle = "P4"
+claim = "Per-record envelope encryption where destroying the key makes the ciphertext permanently unreadable."
+system_must = "Guarantee the key never reached swap, a core dump, a snapshot, escrow or backup, and that no plaintext copy survives."
+
 [lints]
 workspace = true
 

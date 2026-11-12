@@ -6,6 +6,16 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[package.metadata.subrosa]
+denies = "cross-context token linkage"
+conflicts = ["C3", "C4", "C6"]
+
+[[package.metadata.subrosa.serves]]
+axis = "A10"
+principle = "P5"
+claim = "Per-context keyed tokens, so an exported or replicated identifier is pseudonymous and unlinkable across contexts."
+system_must = "Keep the key in a KMS/HSM apart from the token store; never reuse a domain label across contexts."
+
 [lints]
 workspace = true
 

@@ -6,6 +6,16 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[package.metadata.subrosa]
+denies = "a reversible construction over an enumerable domain (short blinding)"
+conflicts = ["C5"]
+
+[[package.metadata.subrosa.serves]]
+axis = "A8"
+principle = "P3"
+claim = "Hiding commitments, so a stolen store of committed values reveals nothing without the openings."
+system_must = "Store openings apart from commitments under access control; do not share or predict blindings."
+
 [lints]
 workspace = true
 

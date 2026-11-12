@@ -22,6 +22,9 @@
 18. Primary-source pass, floor-setters only. Read this session: GDPR consolidated text (EFTA-hosted EUR-Lex consolidation; EUR-Lex itself was not fetchable) for Arts. 5(1)(e), 6(1), 8(1), 9, 12(3), 15-22, 33(1), 35(1), 79, 82, 83; CCPA s. 1798.100(c) from the CPPA's statute PDF (via search extract; the PDF fetch failed); Vietnam Decree 356 Art. 5 (official-gazette translation extract); FDPIC DPIA page; Thai PDPA s. 20 (unofficial translation). Fifteen cells moved to `primary`.
 19. Not reached: CCPA s. 1798.140(ae), 1798.120, 1798.121 (the union members only California supplies), so A5.categories and A6.rights grade as `suite`. Thailand's 20 is not in s. 20 itself; the cell keeps a `doubt`.
 20. `eu-gdpr-uk` A5.categories was not upgraded: Art. 9(1) was read, Art. 10 (criminal data) was not.
+21. Conflict register typed (`taxonomy/conflicts.toml`); page generated; zero prose lines removed (checked by diff). Matchers are my reading of each entry's "Collides" line: C1/C7 erasure right; C2 self-executing deletion duty against four named logging overlays; C3 approval-based or localization transfer models against portability; C5 any overlay triggered by children's data against any collection-limitation test; C6 any collection-limitation test. C4 and C8 have no matcher. These are judgments and belong to the operator to adjust.
+22. Derived parties differ from the hand lists: C3 gains `ae-pdpl` (approval-based transfers); C1 gains every regime with an erasure right, not only the five cited.
+23. A retention crate was proposed in the audit and withdrawn: ADR-0002 deferred `retain` as a system property.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

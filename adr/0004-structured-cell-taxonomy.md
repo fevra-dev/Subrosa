@@ -75,7 +75,7 @@ Easier: "who has a child-age rule" is a query; an enacted-but-pending amendment 
 
 ## Dogfood
 
-Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 45 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 54 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
 
 ## Addendum 2026-11-13 — provenance, scope, export
 
@@ -86,6 +86,16 @@ Three read-only surfaces over the same derived state; none adds a stored fact.
 - **Export.** `export` emits the taxonomy as JSON, shape fixed by `taxonomy/export.schema.json` and checked in tests by a small in-repo validator (no dependency). `format_version` changes on any breaking change to that shape.
 
 Security notes: scope output is advice-shaped, so it carries the not-legal-advice line and the entity-test warning in every format; the export carries `verification` and `checked` on every cell so a consumer cannot take a flagged value for a verified one without ignoring a field. The release workflow has `contents: write` only and has not yet run.
+
+## Addendum 2026-11-13 (second) — typed conflicts, crate links, diff
+
+- **Conflicts are data.** `taxonomy/conflicts.toml` replaces the hand-written register as the source; the page is generated and its prose is carried verbatim (a test asserts every part survives). Each conflict has exactly two sides. A side is a design condition, named regimes, or matchers over cells (`has`, `eq`, `in`, `min`, `exists`, or an overlay's trigger data class). Parties are derived from cells in force on the as-of date, so pending law is not a party and a new record needs no register edit to join.
+- **Applicability.** A conflict applies to a selection when both sides are present (a design condition counts as present) and at least one side has a selected party. A conflict with a data gate needs that data class; one with no regime party applies only through its gate (C8).
+- **Crate links.** Each crate declares `serves` (axis, principle, claim, `system_must`), `denies`, and the conflicts it bears on, in `[package.metadata.subrosa]`. `system_must` is mandatory: ADR-0002's rule that a library is not a system is now a validated field, not a README sentence. The crate-conflict link is stated on both ends and must agree.
+- **Diff.** `diff --from --to` compares the fold and every cell's and instrument's derived state at two dates. It adds no data; it can only show dated facts already recorded.
+- **Not done, on purpose.** The audit suggested a retention crate. ADR-0002 already deferred `retain` as a system property a library cannot hold; that reasoning stands and no crate was added.
+
+Export `format_version` is 1.1 (adds `conflicts` and `code`; additive).
 
 ## Output Schema Impact
 **Schema Change Type:** additive — schema v2.0 encodes A0–A12 without altering them; unmigrated records stay on v1.0/v1.1. Approved by the operator on 2026-11-12: the A3 strictness order (F10), `transfer_model: none`, and the A5 `categories` controlled vocabulary. Approved 2026-11-13: `basis_model` gains `principles-based` (Switzerland; not folded). Nothing is awaiting approval.

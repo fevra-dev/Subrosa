@@ -625,6 +625,10 @@ def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
         e, w = validate(r, schema, today)
         errs += e
         warns += w
+    if not errs:
+        crates = load_crates()
+        errs += validate_crates(crates, schema)
+        errs += validate_conflicts(load_conflicts(), recs, schema, crates)
     return errs, warns, recs, schema
 
 
@@ -725,7 +729,11 @@ def scope_report(recs: list[dict], schema: dict, today: dt.date, markets: set[st
                             "text": c.get("text", "")})
     horizon.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
     required = [k for k, sp in schema["fields"].items() if sp.get("required")]
+    conflicts = applicable_conflicts(conflict_view(load_conflicts(), recs, schema, today), regimes | fired, data)
+    code = [{"crate": n, "axis": sv["axis"], "claim": sv["claim"], "system_must": sv["system_must"]}
+            for n, meta in load_crates().items() for sv in meta.get("serves", [])]
     return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data),
+            "conflicts": conflicts, "code": code,
             "regimes": sorted(regimes), "variants_not_selected": left, "overlays_fired": res["overlays"],
             "overlays_dormant": dormant, "floor": res["fields"], "provenance": prov,
             "unanswered": [k for k in required if k not in res["fields"] and schema["fields"][k]["join"] != "none"],
@@ -762,6 +770,15 @@ def scope_text(rep: dict, md: bool = False) -> str:
                  else f"  {key:<28} {val}\n      set by {who}; evidence {ev}; anchor {anchor}")
     if rep["unanswered"]:
         L += [h("No answer in any selected regime"), ", ".join(rep["unanswered"])]
+    if rep["conflicts"]:
+        L.append(h("Conflicts to design around"))
+        for c in rep["conflicts"]:
+            who = f"; your parties: {', '.join(c['your_parties'][:5])}" if c["your_parties"] else ""
+            code = f"; reference code: {', '.join(c['crates'])}" if c["crates"] else ""
+            L.append(f"- {c['id']} {c['title']} [{c['kind']}; {', '.join(c['modes']) or 'no single mode - see the entry'}]{who}{code}")
+    if rep["code"]:
+        L.append(h("Reference code (primitives, not discharges)"))
+        L += [f"- {x['crate']} serves {x['axis']}: {x['claim']} The system must still: {x['system_must']}" for x in rep["code"]]
     if rep["horizon"]:
         L.append(h("Changes ahead"))
         for x in rep["horizon"]:
@@ -771,7 +788,7 @@ def scope_text(rep: dict, md: bool = False) -> str:
     return "\n".join(L) + "\n"
 
 
-EXPORT_FORMAT = "1.0"
+EXPORT_FORMAT = "1.1"  # 1.1 adds `conflicts` and `code`
 
 
 def _plain(v):
@@ -818,8 +835,233 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
     return {"format": "subrosa-taxonomy", "format_version": EXPORT_FORMAT, "schema_version": schema["version"],
             "as_of": today.isoformat(), "notice": "Not legal advice. Check `verification` and `checked` on every cell you rely on.",
             "fields": fields, "records": records,
+            "conflicts": conflict_view(load_conflicts(), recs, schema, today),
+            "code": [{"crate": n, **_plain(m)} for n, m in load_crates().items()],
             "floor": {"omnibus": _plain(base), "all_overlays": _plain(every),
                       "provenance": provenance(recs, schema, today, base)}}
+
+
+# ---------- conflicts (typed register), code links, diff ----------
+
+CONFLICTS_PATH = ROOT / "taxonomy" / "conflicts.toml"
+CONFLICTS_PAGE = ROOT / "taxonomy" / "regulatory-taxonomy--conflicts.md"
+CRATES_DIR = ROOT / "code" / "crates"
+MATCH_OPS = {"has", "eq", "in", "min", "exists"}
+
+
+def load_conflicts(path: Path = CONFLICTS_PATH) -> dict:
+    return tomllib.loads(path.read_text()) if path.exists() else {"conflict": []}
+
+
+def all_regimes(recs: list[dict]) -> dict[str, tuple[dict, str]]:
+    """regime id -> (record, scope), overlays included under their record id."""
+    return {regime_id(r, s): (r, s) for r in recs for s in scopes(r)}
+
+
+def _matches(m: dict, rec: dict, cells: dict, schema: dict) -> bool:
+    if "trigger_data" in m:
+        return is_sectoral(rec) and m["trigger_data"] in rec["trigger"]["data"]
+    c = cells.get(m["field"])
+    if c is None:
+        return False
+    v = c["value"]
+    if "has" in m:
+        return m["has"] in v
+    if "eq" in m:
+        return v == m["eq"]
+    if "in" in m:
+        return v in m["in"]
+    if "min" in m:
+        order = schema["fields"][m["field"]]["values"]
+        return order.index(v) >= order.index(m["min"])
+    return True  # exists
+
+
+def side_parties(side: dict, recs: list[dict], schema: dict, today: dt.date) -> list[str]:
+    """Regimes on this side: named ones, plus every regime whose in-force cells satisfy a matcher.
+    This is what makes a new record join a conflict without anyone editing the register."""
+    got = {n["regime"] for n in side.get("named", [])}
+    for rg, (rec, scope) in all_regimes(recs).items():
+        cells = view(rec, scope, today)
+        if any(_matches(m, rec, cells, schema) for m in side.get("match", [])):
+            got.add(rg)
+    return sorted(got)
+
+
+def validate_conflicts(doc: dict, recs: list[dict], schema: dict, crates: dict) -> list[str]:
+    errs, seen, known = [], set(), all_regimes(recs)
+    for c in doc.get("conflict", []):
+        w = f"conflicts.toml {c.get('id', '?')}"
+        if c.get("id") in seen:
+            errs.append(f"{w}: duplicate id")
+        seen.add(c.get("id"))
+        for k in ("id", "title", "kind", "modes", "principles", "side", "part"):
+            if k not in c:
+                errs.append(f"{w}: missing `{k}`")
+        if c.get("kind") not in ("incompatible", "tension"):
+            errs.append(f"{w}: kind must be incompatible or tension")
+        errs += [f"{w}: mode {m!r} not in {schema['tag_modes']}" for m in c.get("modes", []) if m not in schema["tag_modes"]]
+        errs += [f"{w}: principle {x!r} unknown" for x in c.get("principles", []) if x not in schema["principles"]]
+        errs += [f"{w}: data class {x!r} unknown" for x in c.get("data", []) if x not in schema["trigger_data"]]
+        errs += [f"{w}: crate {x!r} not found in code/crates" for x in c.get("crates", []) if x not in crates]
+        if len(c.get("side", [])) != 2:
+            errs.append(f"{w}: exactly two sides required")
+        for sd in c.get("side", []):
+            if not (sd.get("design") or sd.get("match") or sd.get("named")):
+                errs.append(f"{w}: side {sd.get('label')!r} has no design, match or named party")
+            for n in sd.get("named", []):
+                if n.get("regime") not in known:
+                    errs.append(f"{w}: named regime {n.get('regime')!r} does not exist")
+            for m in sd.get("match", []):
+                if "trigger_data" in m:
+                    if m["trigger_data"] not in schema["trigger_data"]:
+                        errs.append(f"{w}: trigger_data {m['trigger_data']!r} unknown")
+                    continue
+                ops = set(m) - {"field"}
+                if m.get("field") not in schema["fields"]:
+                    errs.append(f"{w}: matcher field {m.get('field')!r} not in schema")
+                elif len(ops) != 1 or not ops <= MATCH_OPS:
+                    errs.append(f"{w}: matcher on {m['field']} needs exactly one of {sorted(MATCH_OPS)}")
+                elif "min" in m and m["min"] not in schema["fields"][m["field"]].get("values", []):
+                    errs.append(f"{w}: `min` value {m['min']!r} is not in the field's ranked values")
+    # The crate-conflict link is declared on both ends; they must agree.
+    for name, meta in crates.items():
+        listed = sorted(c["id"] for c in doc.get("conflict", []) if name in c.get("crates", []))
+        if sorted(meta.get("conflicts", [])) != listed:
+            errs.append(f"code/crates/{name}/Cargo.toml: conflicts {sorted(meta.get('conflicts', []))} "
+                        f"disagree with conflicts.toml {listed}")
+    return errs
+
+
+def conflict_view(doc: dict, recs: list[dict], schema: dict, today: dt.date) -> list[dict]:
+    out = []
+    for c in doc.get("conflict", []):
+        sides = [{"label": sd["label"], "design": sd.get("design", ""),
+                  "parties": side_parties(sd, recs, schema, today)} for sd in c["side"]]
+        out.append({"id": c["id"], "title": c["title"], "kind": c["kind"], "modes": c["modes"],
+                    "principles": c["principles"], "crates": c.get("crates", []), "data": c.get("data", []),
+                    "sides": sides})
+    return out
+
+
+def applicable_conflicts(cv: list[dict], selected: set[str], data: set[str]) -> list[dict]:
+    """Conflicts a product in these regimes should design around. A side is present when it is a
+    design condition (always possible) or one of its parties is selected. A conflict with a data
+    gate needs that data class; one with no regime party at all applies only through its gate."""
+    out = []
+    for c in cv:
+        hits = [sorted(set(sd["parties"]) & selected) for sd in c["sides"]]
+        present = [bool(h) or bool(sd["design"]) for h, sd in zip(hits, c["sides"])]
+        gated = bool(c["data"])
+        if gated and not (set(c["data"]) & data):
+            continue
+        if all(present) and (any(hits) or gated):
+            out.append({**{k: c[k] for k in ("id", "title", "kind", "modes", "crates")},
+                        "your_parties": sorted(set().union(*hits))})
+    return out
+
+
+def conflicts_page(doc: dict, recs: list[dict], schema: dict, as_of: dt.date) -> str:
+    cv = {c["id"]: c for c in conflict_view(doc, recs, schema, as_of)}
+    L = [f"# {doc['title']}", "", "<!-- GENERATED by tools/subrosa.py render from taxonomy/conflicts.toml - do not edit. -->", "",
+         f"> {doc['review']}", "", doc["intro"], "",
+         f"{_ASOF}{as_of.isoformat()}**: the \"Parties in the data\" lines are derived from record cells in force on that "
+         "date, so a new record joins a conflict by its cells.", "", "---", ""]
+    for c in doc["conflict"]:
+        L.append(f"## {c['id']} — {c['title']}")
+        L += [f"{pt['label']}{' ' if pt['text'] and not pt['text'].startswith(chr(10)) else ''}{pt['text']}" for pt in c["part"]]
+        for sd in cv[c["id"]]["sides"]:
+            who = ", ".join(sd["parties"]) if sd["parties"] else "none modelled"
+            L.append(f"**Parties in the data — {sd['label']}:** {who}" + (f" · design condition: {sd['design']}" if sd["design"] else ""))
+        if c.get("crates"):
+            L.append("**Reference code:** " + ", ".join(f"`{x}`" for x in c["crates"])
+                     + " (a primitive a compliant system must wrap; not a discharge)")
+        L.append("")
+    L += ["---", "", doc["rule"], ""]
+    for h in doc.get("history", []):
+        L += [h, ""]
+    return "\n".join(L).rstrip("\n") + "\n"
+
+
+def load_crates(crates_dir: Path = CRATES_DIR) -> dict:
+    """crate name -> its `[package.metadata.subrosa]` table (empty dict if undeclared)."""
+    out = {}
+    if crates_dir.exists():
+        for d in sorted(crates_dir.iterdir()):
+            f = d / "Cargo.toml"
+            if f.exists():
+                t = tomllib.loads(f.read_text())
+                out[t["package"]["name"]] = t["package"].get("metadata", {}).get("subrosa", {})
+    return out
+
+
+def validate_crates(crates: dict, schema: dict) -> list[str]:
+    errs = []
+    for name, meta in crates.items():
+        w = f"code/crates/{name}/Cargo.toml"
+        if not meta.get("serves"):
+            errs.append(f"{w}: no [package.metadata.subrosa] `serves` entries - every crate must say what it serves")
+            continue
+        if not meta.get("denies"):
+            errs.append(f"{w}: `denies` (the property its negative test rejects) is required")
+        for sv in meta["serves"]:
+            if sv.get("axis") not in schema["axis"]:
+                errs.append(f"{w}: serves axis {sv.get('axis')!r} not in schema")
+            if sv.get("principle") not in schema["principles"]:
+                errs.append(f"{w}: serves principle {sv.get('principle')!r} unknown")
+            if not sv.get("claim") or not sv.get("system_must"):
+                errs.append(f"{w}: each `serves` entry needs `claim` and `system_must` (a library is not a system)")
+    return errs
+
+
+def diff_report(recs: list[dict], schema: dict, d1: dt.date, d2: dt.date,
+                regimes: set[str] | None = None, data: set[str] | None = None) -> dict:
+    """What changes between two dates: floor values, cells changing state, instruments changing state."""
+    f1, f2 = floor(recs, schema, d1, regimes, data)["fields"], floor(recs, schema, d2, regimes, data)["fields"]
+    fl = []
+    for k in schema["fields"]:
+        a, b = f1.get(k), f2.get(k)
+        if (a or {}).get("floor") != (b or {}).get("floor"):
+            fl.append({"field": k, "from": a["floor"] if a else None, "to": b["floor"] if b else None,
+                       "set_by": (b or a)["set_by"]})
+    keep = None if regimes is None else {rg.partition("/")[0] for rg in regimes}
+    cells, insts_out = [], []
+    for rec in recs:
+        if keep is not None and rec["id"] not in keep and not (data and is_sectoral(rec)):
+            continue
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        for i in rec.get("instrument", []):
+            a, b = instrument_state(i, d1), instrument_state(i, d2)
+            if a != b:
+                insts_out.append({"record": rec["id"], "instrument": i["id"], "from": a, "to": b})
+        for c in rec.get("cell", []):
+            rg = regime_id(rec, c.get("scope", ""))
+            if regimes is not None and c.get("scope") and rg not in regimes:
+                continue
+            a, b = cell_state(c, insts, d1), cell_state(c, insts, d2)
+            if a != b:
+                cells.append({"regime": rg, "cell": f'{c["axis"]}.{c["field"]}', "from": a, "to": b,
+                              "value": c.get("value"), "text": c.get("text", ""), "cite": c.get("cite", "")})
+    cells.sort(key=lambda x: (x["regime"], x["cell"]))
+    return {"from": d1.isoformat(), "to": d2.isoformat(), "floor": fl, "instruments": insts_out, "cells": cells,
+            "note": "Only dated facts already in the records move. A commencement with no fixed date, and anything "
+                    "not yet recorded, cannot appear here."}
+
+
+def diff_text(rep: dict, md: bool = False) -> str:
+    L = [f"{'# ' if md else ''}Changes from {rep['from']} to {rep['to']}", ""]
+    L.append(f"{'## ' if md else ''}Floor")
+    L += [f"- {x['field']}: {_fmt_value(x['from']) if x['from'] is not None else 'no value'} -> "
+          f"{_fmt_value(x['to']) if x['to'] is not None else 'no value'} (set by {', '.join(x['set_by'][:4])})"
+          for x in rep["floor"]] or ["- no floor value changes"]
+    L += ["", f"{'## ' if md else ''}Instruments"]
+    L += [f"- {x['record']} / {x['instrument']}: {x['from']} -> {x['to']}" for x in rep["instruments"]] or ["- none"]
+    L += ["", f"{'## ' if md else ''}Cells ({len(rep['cells'])})"]
+    for x in rep["cells"]:
+        val = _fmt_value(x["value"]) if x["value"] is not None else x["text"][:90]
+        L.append(f"- {x['regime']} {x['cell']}: {x['from']} -> {x['to']}: {val}" + (f" ({x['cite']})" if x["cite"] else ""))
+    L += ["", rep["note"]]
+    return "\n".join(L) + "\n"
 
 
 FLOOR_PAGE = ROOT / "taxonomy" / "regulatory-taxonomy--floor-computed.md"
@@ -878,16 +1120,26 @@ def floor_page(recs: list[dict], schema: dict, as_of: dt.date) -> str:
         for m, n in zip(schema["tag_modes"], row):
             tot[m] += n
         L.append(f"| {ax} {schema['axis'][ax]['name']} | " + " | ".join(str(n) for n in row) + f" | {tagged[ax]} |")
+    crates = load_crates()
     all_tags = sum(tot.values()) or 1
     L.append("| **All** | " + " | ".join(f"{tot[m]} ({round(100 * tot[m] / all_tags)}%)" for m in schema["tag_modes"])
              + f" | {sum(tagged.values())} |")
+    if crates:
+        L += ["", "## Reference code", "",
+              "Each crate is a primitive a compliant system must wrap. It serves an axis; it does not discharge it. "
+              "Declared in each crate's `Cargo.toml` under `[package.metadata.subrosa]`.", "",
+              "| Crate | Axis | Principle | What it provides | What the system must still guarantee | Denies |", "|---|---|---|---|---|---|"]
+        for name, meta in crates.items():
+            for sv in meta.get("serves", []):
+                L.append(f"| `{name}` | {sv['axis']} | {sv['principle']} | {sv['claim']} | {sv['system_must']} | {meta.get('denies', '')} |")
     return "\n".join(L) + "\n"
 
 
-def floor_page_stale(recs: list[dict], schema: dict) -> bool:
-    if not FLOOR_PAGE.exists():
+def _stamped_stale(path: Path, build) -> bool:
+    """A generated page that states its own as-of date: regenerate at that date and compare."""
+    if not path.exists():
         return True
-    text = FLOOR_PAGE.read_text()
+    text = path.read_text()
     i = text.find(_ASOF)
     if i < 0:
         return True
@@ -895,13 +1147,23 @@ def floor_page_stale(recs: list[dict], schema: dict) -> bool:
         as_of = dt.date.fromisoformat(text[i + len(_ASOF):i + len(_ASOF) + 10])
     except ValueError:
         return True
-    return text != floor_page(recs, schema, as_of)
+    return text != build(as_of)
+
+
+def floor_page_stale(recs: list[dict], schema: dict) -> bool:
+    return _stamped_stale(FLOOR_PAGE, lambda d: floor_page(recs, schema, d))
+
+
+def conflicts_page_stale(recs: list[dict], schema: dict) -> bool:
+    doc = load_conflicts()
+    return bool(doc["conflict"]) and _stamped_stale(CONFLICTS_PAGE, lambda d: conflicts_page(doc, recs, schema, d))
 
 
 def stale_renders(recs: list[dict], schema: dict) -> list[str]:
     bad = [r["id"] for r in recs
            if not md_path(r).exists() or md_path(r).read_text() != render(r, schema)]
-    return bad + (["floor-computed"] if floor_page_stale(recs, schema) else [])
+    return (bad + (["floor-computed"] if floor_page_stale(recs, schema) else [])
+            + (["conflicts"] if conflicts_page_stale(recs, schema) else []))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -926,6 +1188,15 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("--data", default="", help="data classes in play, e.g. health,children")
     sc.add_argument("--within", type=int, default=365, help="look-ahead window in days for changes")
     sc.add_argument("--md", action="store_true")
+    cf = sub.add_parser("conflicts", parents=[common], help="the conflict register with parties derived from the data")
+    cf.add_argument("--markets", help="limit to conflicts that apply to these markets")
+    cf.add_argument("--data", default="")
+    df = sub.add_parser("diff", parents=[common], help="what changes between two dates")
+    df.add_argument("--from", dest="d1", type=dt.date.fromisoformat, required=True)
+    df.add_argument("--to", dest="d2", type=dt.date.fromisoformat, required=True)
+    df.add_argument("--markets", help="limit to these markets")
+    df.add_argument("--data", default="")
+    df.add_argument("--md", action="store_true")
     ex = sub.add_parser("export", parents=[common], help="the whole taxonomy as one JSON document")
     ex.add_argument("--out", help="write here instead of stdout")
     q = sub.add_parser("query", parents=[common])
@@ -962,6 +1233,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {md_path(rec).relative_to(ROOT)}")
         FLOOR_PAGE.write_text(floor_page(recs, schema, today))
         print(f"wrote {FLOOR_PAGE.relative_to(ROOT)}")
+        cdoc = load_conflicts()
+        if cdoc["conflict"]:
+            CONFLICTS_PAGE.write_text(conflicts_page(cdoc, recs, schema, today))
+            print(f"wrote {CONFLICTS_PAGE.relative_to(ROOT)}")
         return 0
 
     if args.cmd == "status":
@@ -1046,6 +1321,36 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e}", file=sys.stderr)
             return 2
         sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else scope_text(rep, args.md))
+        return 0
+
+    if args.cmd in ("conflicts", "diff"):
+        csv = lambda v: {x.strip() for x in (v or "").split(",") if x.strip()}
+        regimes = None
+        if args.markets:
+            regimes, unknown, _ = resolve_markets(recs, csv(args.markets))
+            if unknown:
+                print(f"error: unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs))}", file=sys.stderr)
+                return 2
+        data = csv(args.data)
+        if args.cmd == "diff":
+            if args.d2 < args.d1:
+                print("error: --to is before --from", file=sys.stderr)
+                return 2
+            rep = diff_report(recs, schema, args.d1, args.d2, regimes, data)
+            sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else diff_text(rep, args.md))
+            return 0
+        cv = conflict_view(load_conflicts(), recs, schema, today)
+        if regimes is not None:
+            fired = {o["id"] for o in fired_overlays(recs, regimes, data, set())}
+            ids = {c["id"] for c in applicable_conflicts(cv, regimes | fired, data)}
+            cv = [c for c in cv if c["id"] in ids]
+        if args.json:
+            print(json.dumps(cv, indent=2))
+        else:
+            for c in cv:
+                print(f"{c['id']} {c['title']} [{c['kind']}; {', '.join(c['modes']) or '-'}]")
+                for sd in c["sides"]:
+                    print(f"    {sd['label']}: {', '.join(sd['parties']) or '-'}" + (f"  (design: {sd['design']})" if sd["design"] else ""))
         return 0
 
     if args.cmd == "export":

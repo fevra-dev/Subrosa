@@ -48,3 +48,14 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 | A12 DPIA / PIA | 0 | 0 | 0 | 13 | 13 |
 | S2 Obligation spine | 7 | 8 | 4 | 18 | 26 |
 | **All** | 57 (19%) | 78 (27%) | 6 (2%) | 153 (52%) | 237 |
+
+## Reference code
+
+Each crate is a primitive a compliant system must wrap. It serves an axis; it does not discharge it. Declared in each crate's `Cargo.toml` under `[package.metadata.subrosa]`.
+
+| Crate | Axis | Principle | What it provides | What the system must still guarantee | Denies |
+|---|---|---|---|---|---|
+| `subrosa-aggregate` | A7 | P4 | k-threshold suppression, so a statistical release holds no cell covering fewer than k people. | Aggregate over the whole population, prevent differencing across releases, and keep suppressed cells out of totals. | a cell below k in the output |
+| `subrosa-commit` | A8 | P3 | Hiding commitments, so a stolen store of committed values reveals nothing without the openings. | Store openings apart from commitments under access control; do not share or predict blindings. | a reversible construction over an enumerable domain (short blinding) |
+| `subrosa-crypto-erase` | A7 | P4 | Per-record envelope encryption where destroying the key makes the ciphertext permanently unreadable. | Guarantee the key never reached swap, a core dump, a snapshot, escrow or backup, and that no plaintext copy survives. | recovery after key destruction |
+| `subrosa-tokenize` | A10 | P5 | Per-context keyed tokens, so an exported or replicated identifier is pseudonymous and unlinkable across contexts. | Keep the key in a KMS/HSM apart from the token store; never reuse a domain label across contexts. | cross-context token linkage |

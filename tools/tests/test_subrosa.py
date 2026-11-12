@@ -442,5 +442,71 @@ class Product(unittest.TestCase):
         self.assertTrue(any("not in enum" in e for e in errs) and any("missing provenance" in e for e in errs))
 
 
+class Register(unittest.TestCase):
+    """Typed conflicts, crate links, diff."""
+    recs = subrosa.load_records()
+    doc = subrosa.load_conflicts()
+    crates = subrosa.load_crates()
+
+    def test_new_record_joins_a_conflict_by_its_cells(self):
+        new = record(id="zz-new", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["erasure"],
+                                         "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}])
+        c1 = next(c for c in subrosa.conflict_view(self.doc, self.recs + [new], SCHEMA, TODAY) if c["id"] == "C1")
+        self.assertIn("zz-new", c1["sides"][0]["parties"])
+        before = next(c for c in subrosa.conflict_view(self.doc, self.recs, SCHEMA, TODAY) if c["id"] == "C1")
+        self.assertNotIn("zz-new", before["sides"][0]["parties"])
+
+    def test_pending_cells_do_not_make_a_party(self):
+        # India's erasure right is enacted but not in force until 2027-05-13.
+        c1 = lambda d: next(c for c in subrosa.conflict_view(self.doc, self.recs, SCHEMA, d) if c["id"] == "C1")
+        self.assertNotIn("in-dpdpa", c1(D(2026, 11, 13))["sides"][0]["parties"])
+        self.assertIn("in-dpdpa", c1(D(2027, 5, 13))["sides"][0]["parties"])
+
+    def test_gated_conflict_needs_its_data_class(self):
+        cv = subrosa.conflict_view(self.doc, self.recs, SCHEMA, TODAY)
+        ids = lambda data: {c["id"] for c in subrosa.applicable_conflicts(cv, {"eu-gdpr-uk"}, data)}
+        self.assertNotIn("C8", ids(set()))
+        self.assertIn("C8", ids({"financial"}))
+        self.assertNotIn("C5", ids({"children"}))  # no age-assurance overlay selected
+        self.assertIn("C5", {c["id"] for c in subrosa.applicable_conflicts(cv, {"eu-gdpr-uk", "uk-osa"}, {"children"})})
+
+    def test_deny_conflict_naming_a_regime_that_does_not_exist(self):
+        bad = copy.deepcopy(self.doc)
+        bad["conflict"][0]["side"][0]["named"] = [{"regime": "xx-nowhere"}]
+        bad["conflict"][1]["side"][1]["match"] = [{"field": "A7.deletion_duty", "eq": "x", "has": "y"}]
+        errs = subrosa.validate_conflicts(bad, self.recs, SCHEMA, self.crates)
+        self.assertTrue(any("xx-nowhere" in e for e in errs) and any("exactly one of" in e for e in errs))
+
+    def test_deny_crate_without_a_declared_claim_or_system_duty(self):
+        errs = subrosa.validate_crates({"subrosa-x": {}, "subrosa-y": {"denies": "d", "serves": [
+            {"axis": "A7", "principle": "P4", "claim": "c"}]}}, SCHEMA)
+        self.assertTrue(any("subrosa-x" in e and "serves" in e for e in errs))
+        self.assertTrue(any("subrosa-y" in e and "system_must" in e for e in errs))
+
+    def test_deny_crate_and_register_disagreeing(self):
+        crates = copy.deepcopy(self.crates)
+        crates["subrosa-aggregate"]["conflicts"] = ["C1"]
+        errs = subrosa.validate_conflicts(self.doc, self.recs, SCHEMA, crates)
+        self.assertTrue(any("subrosa-aggregate" in e and "disagree" in e for e in errs))
+
+    def test_conflicts_page_keeps_every_prose_part(self):
+        page = subrosa.conflicts_page(self.doc, self.recs, SCHEMA, TODAY)
+        for c in self.doc["conflict"]:
+            for pt in c["part"]:
+                self.assertIn(pt["label"], page)
+                self.assertIn(pt["text"].split("\n")[0][:80], page)
+
+    def test_diff_shows_india_commencing(self):
+        rep = subrosa.diff_report(self.recs, SCHEMA, D(2026, 11, 13), D(2027, 5, 13), {"in-dpdpa"})
+        self.assertIn({"record": "in-dpdpa", "instrument": "phase3", "from": "enacted", "to": "in-force"}, rep["instruments"])
+        moved = {x["field"]: (x["from"], x["to"]) for x in rep["floor"]}
+        self.assertEqual(moved["A8.authority_deadline_hours"], (None, 72))
+        self.assertTrue(all(x["from"] == "pending" and x["to"] == "in-force" for x in rep["cells"]))
+
+    def test_diff_of_a_date_with_itself_is_empty(self):
+        rep = subrosa.diff_report(self.recs, SCHEMA, TODAY, TODAY)
+        self.assertEqual((rep["floor"], rep["instruments"], rep["cells"]), ([], [], []))
+
+
 if __name__ == "__main__":
     unittest.main()

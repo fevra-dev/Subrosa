@@ -39,7 +39,7 @@ taxonomy/                        The normalized regulatory layer
   schema.toml                    The axes as a typed schema: enums + a strictness join per field
   data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
                                  matching record page is generated from these
-tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · export (--json)
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export (--json)
                                  e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
@@ -111,3 +111,15 @@ python3 tools/subrosa.py export --out subrosa-taxonomy.json
 ```
 
 One JSON document with every record, every cell's derived state and verification grade, the floor with and without overlays, and its provenance. Shape: `taxonomy/export.schema.json`. Tagged releases attach the file. Standard library only.
+
+## What changes, and when?
+
+```
+python3 tools/subrosa.py diff --from 2026-11-13 --to 2027-05-13 --markets in,jp
+```
+
+Lists floor values that move, instruments that commence or lapse, and cells that change state between two dates. Only dated facts already in the records can appear.
+
+## Conflicts
+
+`taxonomy/conflicts.toml` holds the cross-regime conflict register. Each conflict has two typed sides; a side is a design condition, a list of named regimes, or a matcher over record cells, so a new record joins a conflict by its data. `python3 tools/subrosa.py conflicts --markets eu,cn` shows the ones that apply. Each Rust crate declares the axis it serves and what the surrounding system must still guarantee in `[package.metadata.subrosa]`; the tool checks those declarations against the register.

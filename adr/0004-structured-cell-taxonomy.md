@@ -75,7 +75,17 @@ Easier: "who has a child-age rule" is a query; an enacted-but-pending amendment 
 
 ## Dogfood
 
-Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 37 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 45 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+
+## Addendum 2026-11-13 — provenance, scope, export
+
+Three read-only surfaces over the same derived state; none adds a stored fact.
+
+- **Provenance.** `floor --provenance` and the computed page's Evidence column report the strongest grade behind each floor value. A union is graded by its least-sourced member, so one well-cited regime cannot launder a set. A test pins the fields that still lack a primary setter; that list may shrink, not grow.
+- **Scope.** `scope --markets --data` resolves market codes to regimes. A country code selects base regimes; a variant is selected only by its own code, because a variant is not always sub-national (`eu-gdpr-uk/uk`). Unknown codes and data classes are errors, never silently empty results (a typo must not read as "nothing applies").
+- **Export.** `export` emits the taxonomy as JSON, shape fixed by `taxonomy/export.schema.json` and checked in tests by a small in-repo validator (no dependency). `format_version` changes on any breaking change to that shape.
+
+Security notes: scope output is advice-shaped, so it carries the not-legal-advice line and the entity-test warning in every format; the export carries `verification` and `checked` on every cell so a consumer cannot take a flagged value for a verified one without ignoring a field. The release workflow has `contents: write` only and has not yet run.
 
 ## Output Schema Impact
 **Schema Change Type:** additive — schema v2.0 encodes A0–A12 without altering them; unmigrated records stay on v1.0/v1.1. Approved by the operator on 2026-11-12: the A3 strictness order (F10), `transfer_model: none`, and the A5 `categories` controlled vocabulary. Approved 2026-11-13: `basis_model` gains `principles-based` (Switzerland; not folded). Nothing is awaiting approval.

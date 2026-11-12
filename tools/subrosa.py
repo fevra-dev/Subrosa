@@ -628,6 +628,200 @@ def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
     return errs, warns, recs, schema
 
 
+# ---------- provenance, scoping, export ----------
+
+GRADE = ["primary", "secondary", "suite", "VERIFY", "UNVERIFIED", "not-located"]
+
+
+def _regime_cell(by_id: dict, regime: str, key: str, today: dt.date) -> dict:
+    rid, _, scope = regime.partition("/")
+    return view(by_id[rid], scope, today)[key]
+
+
+def provenance(recs: list[dict], schema: dict, today: dt.date, res: dict) -> dict:
+    """For each floor value in `res` (a floor() result): the evidence behind it.
+    `best` is the strongest grade among the setters. For a union it is the weakest
+    element's best grade - a union is only as well sourced as its least-sourced member."""
+    by_id = {r["id"]: r for r in recs}
+    out = {}
+    for key, f in res["fields"].items():
+        cells = {rg: _regime_cell(by_id, rg, key, today) for rg in f["set_by"]}
+        rank = lambda rg: GRADE.index(verification(cells[rg]))
+        entry = lambda rg: {"regime": rg, "grade": verification(cells[rg]), "cite": cells[rg].get("cite", ""),
+                            "source": cells[rg].get("source", ""), "checked": str(cells[rg].get("checked", ""))}
+        order = sorted(cells, key=lambda rg: (rank(rg), rg))
+        row = {"best": verification(cells[order[0]]), "setters": [entry(rg) for rg in order]}
+        if f["join"] == "union":
+            elems = {}
+            for e in f["floor"]:
+                holders = [rg for rg in order if e in cells[rg]["value"]]
+                elems[e] = {"best": verification(cells[holders[0]]), "regime": holders[0],
+                            "cite": cells[holders[0]].get("cite", "")}
+            weakest = max(elems, key=lambda e: (GRADE.index(elems[e]["best"]), e))
+            row.update(elements=elems, best=elems[weakest]["best"], weakest_element=weakest)
+        out[key] = row
+    return out
+
+
+def resolve_markets(recs: list[dict], markets: set[str]) -> tuple[set[str], list[str], list[str]]:
+    """Market codes or regime ids -> regimes. A code selects a base regime by its country
+    prefix and a variant by its scope code; it never pulls in a variant by country alone,
+    because a variant is not always sub-national (eu-gdpr-uk/uk). Returns (regimes,
+    unknown codes, variants left out that share a selected record)."""
+    all_rg = {regime_id(r, s): r for r in recs if not is_sectoral(r) for s in scopes(r)}
+    picked, unknown = set(), []
+    for m in sorted(markets):
+        hit = {rg for rg in all_rg if rg == m
+               or ("/" not in rg and rg.split("-")[0] == m)
+               or ("/" in rg and rg.split("/")[1] == m)}
+        if not hit:
+            unknown.append(m)
+        picked |= hit
+    left = sorted(rg for rg in all_rg if "/" in rg and rg not in picked and rg.split("/")[0] in picked)
+    return picked, unknown, left
+
+
+def market_codes(recs: list[dict]) -> list[str]:
+    codes = set()
+    for r in recs:
+        if not is_sectoral(r):
+            codes.add(r["id"].split("-")[0])
+            codes |= {v["id"] for v in r.get("variant", [])}
+    return sorted(codes)
+
+
+def scope_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str],
+                 data: set[str], within: int = 365) -> dict:
+    regimes, unknown, left = resolve_markets(recs, markets)
+    if unknown:
+        raise ValueError(f"unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs))}")
+    bad = sorted(data - set(schema["trigger_data"]))
+    if bad:
+        raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
+    res = floor(recs, schema, today, regimes, data)
+    prov = provenance(recs, schema, today, res)
+    fired = {o["id"] for o in res["overlays"]}
+    codes = set().union(*(where_codes(r) for r in regimes)) if regimes else set()
+    dormant = [{"id": r["id"], "data": r["trigger"]["data"]} for r in recs
+               if is_sectoral(r) and r["id"] not in fired and codes & set(r["trigger"]["where"])]
+    in_scope = {rg.partition("/")[0] for rg in regimes} | fired
+    horizon, limit = [], today + dt.timedelta(days=within)
+    for rec in recs:
+        if rec["id"] not in in_scope:
+            continue
+        insts = {i["id"]: i for i in rec["instrument"]}
+        for c in rec.get("cell", []):
+            rg = regime_id(rec, c.get("scope", ""))
+            if c.get("scope") and rg not in regimes:
+                continue
+            st = cell_state(c, insts, today)
+            if st not in ("pending", "proposed"):
+                continue
+            start = c.get("from") or c.get("from_by") or insts[c["instrument"]].get("in_force")
+            if st == "pending" and start and start > limit:
+                continue
+            horizon.append({"regime": rg, "state": st, "cell": f'{c["axis"]}.{c["field"]}',
+                            "value": c.get("value"), "when": _when(c, insts).replace("**", ""),
+                            "text": c.get("text", "")})
+    horizon.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
+    required = [k for k, sp in schema["fields"].items() if sp.get("required")]
+    return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data),
+            "regimes": sorted(regimes), "variants_not_selected": left, "overlays_fired": res["overlays"],
+            "overlays_dormant": dormant, "floor": res["fields"], "provenance": prov,
+            "unanswered": [k for k in required if k not in res["fields"] and schema["fields"][k]["join"] != "none"],
+            "horizon": horizon,
+            "disclaimer": "Not legal advice. A floor is a design target, not a compliance finding; "
+                          "overlays fire on data class and place only - confirm the entity test yourself."}
+
+
+def scope_text(rep: dict, md: bool = False) -> str:
+    h = (lambda t: f"\n## {t}\n") if md else (lambda t: f"\n== {t} ==")
+    L = [f"{'# ' if md else ''}Scope as of {rep['as_of']}: markets {', '.join(rep['markets'])}"
+         + (f"; data {', '.join(rep['data'])}" if rep["data"] else "")]
+    L += [h("Regimes in scope"), ", ".join(rep["regimes"]) or "none"]
+    if rep["variants_not_selected"]:
+        L.append(f"Not selected (add the code after the slash to include): {', '.join(rep['variants_not_selected'])}")
+    L.append(h("Sectoral overlays"))
+    for o in rep["overlays_fired"]:
+        L.append(f"- FIRED {o['id']} ({o['why']}). Confirm: {o['confirm'].splitlines()[0][:220]}")
+    for o in rep["overlays_dormant"]:
+        L.append(f"- dormant {o['id']} - fires with --data {'|'.join(o['data'])}")
+    if not rep["overlays_fired"] and not rep["overlays_dormant"]:
+        L.append("none for these markets")
+    L.append(h("Design floor"))
+    if md:
+        L += ["| Field | Build to | Set by | Evidence | Anchor |", "|---|---|---|---|---|"]
+    for key, f in rep["floor"].items():
+        p = rep["provenance"][key]
+        top = p["setters"][0]
+        who = ", ".join(f["set_by"][:4]) + (f" +{len(f['set_by']) - 4}" if len(f["set_by"]) > 4 else "")
+        ev = p["best"] + (f" (weakest: {p['weakest_element']})" if "weakest_element" in p else "")
+        anchor = f"{top['regime']} {top['cite']}".strip()
+        val = _fmt_value(f["floor"])
+        L.append(f"| {key} | {val} | {who} | {ev} | {anchor} |" if md
+                 else f"  {key:<28} {val}\n      set by {who}; evidence {ev}; anchor {anchor}")
+    if rep["unanswered"]:
+        L += [h("No answer in any selected regime"), ", ".join(rep["unanswered"])]
+    if rep["horizon"]:
+        L.append(h("Changes ahead"))
+        for x in rep["horizon"]:
+            val = _fmt_value(x["value"]) if x["value"] is not None else x["text"][:90]
+            L.append(f"- {x['regime']} {x['cell']}: {val} [{x['state']}; {x['when']}]")
+    L += ["", rep["disclaimer"]]
+    return "\n".join(L) + "\n"
+
+
+EXPORT_FORMAT = "1.0"
+
+
+def _plain(v):
+    if isinstance(v, (dt.date, dt.datetime)):
+        return v.isoformat()
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple, set)):
+        return [_plain(x) for x in (sorted(v) if isinstance(v, set) else v)]
+    return v
+
+
+def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
+    """The whole taxonomy with every derived value resolved, as one JSON-ready document.
+    A pure function of the data files and `today`. Shape: taxonomy/export.schema.json."""
+    records = []
+    for rec in recs:
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        label, got, need = depth(rec, schema, today)
+        cells = []
+        for c in rec.get("cell", []):
+            row = {"regime": regime_id(rec, c.get("scope", "")), "axis": c["axis"], "field": c["field"],
+                   "state": cell_state(c, insts, today), "verification": verification(c),
+                   "instrument": c["instrument"]}
+            for k in ("value", "absent", "text", "cite", "evidence", "source", "checked", "doubt",
+                      "tags", "p", "from", "from_by", "until"):
+                if k in c:
+                    row[k] = _plain(c[k])
+            cells.append(row)
+        r = {"id": rec["id"], "title": rec["title"], "kind": "sectoral" if is_sectoral(rec) else "omnibus",
+             "depth": label, "required_answered": got, "required_total": need,
+             "current_as_of": _plain(currency(rec, today)),
+             "regimes": [regime_id(rec, s) for s in scopes(rec)],
+             "instruments": [{**_plain(i), "state": instrument_state(i, today)} for i in rec.get("instrument", [])],
+             "watches": _plain(rec.get("watch", [])), "cells": cells}
+        if is_sectoral(rec):
+            r["trigger"] = _plain(rec["trigger"])
+            r["interactions"] = _plain(rec.get("interaction", []))
+        records.append(r)
+    base = floor(recs, schema, today)
+    every = floor(recs, schema, today, overlays={r["id"] for r in recs if is_sectoral(r)})
+    fields = {k: {x: _plain(sp[x]) for x in ("type", "join", "values", "required") if x in sp}
+              for k, sp in schema["fields"].items()}
+    return {"format": "subrosa-taxonomy", "format_version": EXPORT_FORMAT, "schema_version": schema["version"],
+            "as_of": today.isoformat(), "notice": "Not legal advice. Check `verification` and `checked` on every cell you rely on.",
+            "fields": fields, "records": records,
+            "floor": {"omnibus": _plain(base), "all_overlays": _plain(every),
+                      "provenance": provenance(recs, schema, today, base)}}
+
+
 FLOOR_PAGE = ROOT / "taxonomy" / "regulatory-taxonomy--floor-computed.md"
 _ASOF = "**Computed as of "
 
@@ -637,6 +831,7 @@ def floor_page(recs: list[dict], schema: dict, as_of: dt.date) -> str:
     files and `as_of`, so `render --check` can regenerate it at the date the page states."""
     base = floor(recs, schema, as_of)
     every = floor(recs, schema, as_of, overlays={r["id"] for r in recs if is_sectoral(r)})
+    prov = provenance(recs, schema, as_of, base)
     cell = lambda v: _fmt_value(v).replace("|", "\\|")
     who = lambda f: ", ".join(f["set_by"][:6]) + (f" +{len(f['set_by']) - 6} more" if len(f["set_by"]) > 6 else "")
     n_omni = len(base["regimes"])
@@ -648,20 +843,22 @@ def floor_page(recs: list[dict], schema: dict, as_of: dt.date) -> str:
          "The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` carry the reasoning and the "
          "design levers. This page carries the values. Where they disagree, this page is the current one.", "",
          "## Floor", "",
-         "`?` marks a floor whose every setter is unverified or flagged. \"Overlays on\" folds every sectoral record "
+         "`?` marks a floor whose every setter is unverified or flagged. \"Evidence\" is the strongest grade behind "
+         "the value; for a union it is the grade of the least-sourced member. \"Overlays on\" folds every sectoral record "
          "in; it applies only where that overlay's trigger is met.", "",
-         "| Field | Join | Floor (omnibus) | Set by | Coverage | With overlays on | Overlay setters |",
-         "|---|---|---|---|---|---|---|"]
+         "| Field | Join | Floor (omnibus) | Set by | Evidence | Coverage | With overlays on | Overlay setters |",
+         "|---|---|---|---|---|---|---|---|"]
     for key, f in base["fields"].items():
         g = every["fields"][key]
         changed = g["floor"] != f["floor"]
         extra = [x for x in g["set_by"] if x not in f["set_by"]]
         L.append(f"| {key} | {f['join']} | {cell(f['floor'])}{' ?' if f['setter_not_verified'] else ''} | {who(f)} | "
+                 f"{prov[key]['best']}{' (weakest: ' + prov[key]['weakest_element'] + ')' if 'weakest_element' in prov[key] else ''} | "
                  f"{f['regimes_with_value']}/{n_omni} | {cell(g['floor']) if changed else 'same'} | "
                  f"{', '.join(extra) if extra else '-'} |")
     for key, g in every["fields"].items():
         if key not in base["fields"]:
-            L.append(f"| {key} | {g['join']} | - | - | 0/{n_omni} | {cell(g['floor'])} | {', '.join(g['set_by'])} |")
+            L.append(f"| {key} | {g['join']} | - | - | - | 0/{n_omni} | {cell(g['floor'])} | {', '.join(g['set_by'])} |")
     L += ["", "## Enforcement-mode roll-up", "",
           "Counts of in-force cells carrying each tag, per axis, across all records. A cell can carry more than one "
           "tag. This replaces hand-counted shares.", "",
@@ -723,6 +920,14 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--regimes", help="comma-separated regime ids, e.g. jp-appi,ca-pipeda-law25/qc")
     f.add_argument("--data", help="data classes in play, e.g. health,children - fires matching sectoral overlays")
     f.add_argument("--overlays", help="sectoral records to apply regardless of --data, e.g. us-hipaa")
+    f.add_argument("--provenance", action="store_true", help="show the evidence behind each floor value")
+    sc = sub.add_parser("scope", parents=[common], help="what applies to a product: regimes, overlays, floor, changes ahead")
+    sc.add_argument("--markets", required=True, help="market codes or regime ids, e.g. jp,eu,uk,qc,us-ca-ccpa")
+    sc.add_argument("--data", default="", help="data classes in play, e.g. health,children")
+    sc.add_argument("--within", type=int, default=365, help="look-ahead window in days for changes")
+    sc.add_argument("--md", action="store_true")
+    ex = sub.add_parser("export", parents=[common], help="the whole taxonomy as one JSON document")
+    ex.add_argument("--out", help="write here instead of stdout")
     q = sub.add_parser("query", parents=[common])
     q.add_argument("field", help="AXIS.FIELD, e.g. A9.child_age")
     sub.add_parser("horizon", parents=[common])
@@ -786,6 +991,9 @@ def main(argv: list[str] | None = None) -> int:
                     if p.stem.split("--", 1)[1] not in derived)
         res["coverage_note"] = (f"{len(recs)} of {total} records are structured; the rest are still prose "
                                 f"and are NOT in this fold - the floor is PARTIAL until they migrate")
+        prov = provenance(recs, schema, today, res) if args.provenance else None
+        if prov:
+            res["provenance"] = prov
         if args.json:
             print(json.dumps(res, indent=2))
         else:
@@ -797,6 +1005,10 @@ def main(argv: list[str] | None = None) -> int:
                 flag = f"  [flagged: {', '.join(v['setter_not_verified'])}]" if v["setter_not_verified"] else ""
                 print(f"  {k:<28} {_fmt_value(v['floor'])}   <- {', '.join(v['set_by'])} "
                       f"({v['regimes_with_value']}/{len(res['regimes'])} regimes have a value){flag}")
+                if prov:
+                    top = prov[k]["setters"][0]
+                    weak = f"; weakest member {prov[k]['weakest_element']}" if "weakest_element" in prov[k] else ""
+                    print(f"      evidence: {prov[k]['best']}{weak}; best anchor {top['regime']} {top['cite']} {top['source']}")
         return 0
 
     if args.cmd == "query":
@@ -825,6 +1037,25 @@ def main(argv: list[str] | None = None) -> int:
         if not args.quiet:
             print(json.dumps(ag, indent=2, default=str) if args.json else agenda_text(ag, args.md))
         return 3 if args.fail_if_due and ag["overdue"] else 0
+
+    if args.cmd == "scope":
+        csv = lambda v: {x.strip() for x in v.split(",") if x.strip()}
+        try:
+            rep = scope_report(recs, schema, today, csv(args.markets), csv(args.data), args.within)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else scope_text(rep, args.md))
+        return 0
+
+    if args.cmd == "export":
+        text = json.dumps(export_doc(recs, schema, today), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+        if args.out:
+            Path(args.out).write_text(text)
+            print(f"wrote {args.out} ({len(text)} bytes)")
+        else:
+            sys.stdout.write(text)
+        return 0
 
     if args.cmd == "horizon":
         rows = []

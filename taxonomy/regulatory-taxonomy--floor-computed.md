@@ -8,26 +8,26 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 
 ## Floor
 
-`?` marks a floor whose every setter is unverified or flagged. "Overlays on" folds every sectoral record in; it applies only where that overlay's trigger is met.
+`?` marks a floor whose every setter is unverified or flagged. "Evidence" is the strongest grade behind the value; for a union it is the grade of the least-sourced member. "Overlays on" folds every sectoral record in; it applies only where that overlay's trigger is met.
 
-| Field | Join | Floor (omnibus) | Set by | Coverage | With overlays on | Overlay setters |
-|---|---|---|---|---|---|---|
-| A0.extraterritorial | any | yes | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp +22 more | 33/33 | same | - |
-| A1.admin_penalties | any | yes | ca-pipeda-law25/qc, eu-gdpr-uk, eu-gdpr-uk/uk, th-pdpa, us-ca-ccpa, za-popia | 11/33 | same | ca-on-phipa, eu-ai-act, eu-nis2, uk-osa |
-| A1.private_right_of_action | any | yes | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +13 more | 32/33 | same | ca-on-phipa, us-il-bipa |
-| A2.default_posture | rank | opt-in | ae-pdpl, br-lgpd, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +5 more | 32/33 | same | eu-eprivacy, us-coppa, us-ferpa |
-| A2.sensitive_consent | rank | opt-in-explicit | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl +17 more | 30/33 | same | us-il-bipa |
-| A3.test_type | rank | proportionality+necessity | ch-nfadp, us-ca-ccpa | 32/33 | same | ca-on-phipa |
-| A5.categories | union | biometric, communications-contents, creed, crime-victim-status, criminal-data, disability, financial-account-credentials, gender-identity, genetic, government-id-numbers, health, health-examination-results, medical-history, political-opinions, precise-geolocation, racial-ethnic-origin, religious-beliefs, sexual-orientation, social-status, trade-union-membership | ae-pdpl, au-apps, br-lgpd, ch-nfadp, cn-pipl, eu-gdpr-uk +20 more | 26/33 | same | ca-on-phipa, eu-ai-act, uk-osa, us-hipaa, us-il-bipa |
-| A6.rights | union | access, adm, de-indexing, erasure, limit-sensitive, objection, opt-out-of-sale, portability, rectification, restriction | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +26 more | 32/33 | same | ca-on-phipa, us-ferpa |
-| A6.response_days | min | 10 | kr-pipa, vn-pdpl | 28/33 | same | - |
-| A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +12 more | 32/33 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
-| A8.clock_model | rank | fixed-clock | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa +4 more | 31/33 | same | eu-dora, eu-nis2, us-glba, us-hipaa |
-| A8.authority_deadline_hours | min | 72 | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa +3 more | 10/33 | 4 | eu-dora |
-| A9.age_source | rank | statutory | br-lgpd, ca-pipeda-law25/qc, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +17 more | 31/33 | same | uk-osa, us-coppa |
-| A9.child_age | max | 20 ? | th-pdpa | 25/33 | same | - |
-| A11.standard | rank | principles | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +26 more | 32/33 | prescriptive | eu-dora, eu-nis2, us-glba, us-hipaa |
-| A12.dpia_model | rank | mandatory-triggered | ae-pdpl, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk +11 more | 32/33 | same | ca-on-phipa, eu-ai-act, uk-osa |
+| Field | Join | Floor (omnibus) | Set by | Evidence | Coverage | With overlays on | Overlay setters |
+|---|---|---|---|---|---|---|---|
+| A0.extraterritorial | any | yes | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp +22 more | primary | 33/33 | same | - |
+| A1.admin_penalties | any | yes | ca-pipeda-law25/qc, eu-gdpr-uk, eu-gdpr-uk/uk, th-pdpa, us-ca-ccpa, za-popia | secondary | 11/33 | same | ca-on-phipa, eu-ai-act, eu-nis2, uk-osa |
+| A1.private_right_of_action | any | yes | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +13 more | primary | 32/33 | same | ca-on-phipa, us-il-bipa |
+| A2.default_posture | rank | opt-in | ae-pdpl, br-lgpd, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +5 more | suite | 32/33 | same | eu-eprivacy, us-coppa, us-ferpa |
+| A2.sensitive_consent | rank | opt-in-explicit | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl +17 more | primary | 30/33 | same | us-il-bipa |
+| A3.test_type | rank | proportionality+necessity | ch-nfadp, us-ca-ccpa | suite | 32/33 | same | ca-on-phipa |
+| A5.categories | union | biometric, communications-contents, creed, crime-victim-status, criminal-data, disability, financial-account-credentials, gender-identity, genetic, government-id-numbers, health, health-examination-results, medical-history, political-opinions, precise-geolocation, racial-ethnic-origin, religious-beliefs, sexual-orientation, social-status, trade-union-membership | ae-pdpl, au-apps, br-lgpd, ch-nfadp, cn-pipl, eu-gdpr-uk +20 more | suite (weakest: government-id-numbers) | 26/33 | same | ca-on-phipa, eu-ai-act, uk-osa, us-hipaa, us-il-bipa |
+| A6.rights | union | access, adm, de-indexing, erasure, limit-sensitive, objection, opt-out-of-sale, portability, rectification, restriction | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +26 more | suite (weakest: limit-sensitive) | 32/33 | same | ca-on-phipa, us-ferpa |
+| A6.response_days | min | 10 | kr-pipa, vn-pdpl | secondary | 28/33 | same | - |
+| A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +12 more | primary | 32/33 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
+| A8.clock_model | rank | fixed-clock | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa +4 more | secondary | 31/33 | same | eu-dora, eu-nis2, us-glba, us-hipaa |
+| A8.authority_deadline_hours | min | 72 | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa +3 more | secondary | 10/33 | 4 | eu-dora |
+| A9.age_source | rank | statutory | br-lgpd, ca-pipeda-law25/qc, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +17 more | secondary | 31/33 | same | uk-osa, us-coppa |
+| A9.child_age | max | 20 ? | th-pdpa | VERIFY | 25/33 | same | - |
+| A11.standard | rank | principles | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +26 more | primary | 32/33 | prescriptive | eu-dora, eu-nis2, us-glba, us-hipaa |
+| A12.dpia_model | rank | mandatory-triggered | ae-pdpl, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk +11 more | secondary | 32/33 | same | ca-on-phipa, eu-ai-act, uk-osa |
 
 ## Enforcement-mode roll-up
 

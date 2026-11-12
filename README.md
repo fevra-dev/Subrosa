@@ -39,7 +39,7 @@ taxonomy/                        The normalized regulatory layer
   schema.toml                    The axes as a typed schema: enums + a strictness join per field
   data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
                                  matching record page is generated from these
-tools/subrosa.py                 check · render · status · floor · query · horizon · sweep (--json)
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · export (--json)
                                  e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
@@ -95,3 +95,19 @@ Dual-licensed by content type: the skills and tooling (`skills/`, `tools/`, `.gi
 **Not legal advice.** The taxonomy is an engineering reference for schema design, disclosure drafting, and architecture decisions. Verify effective dates and pending rulemakings against primary sources before advising in a regulated context — the Currency Protocol tells you how stale any record is.
 
 *Hughes, 1993: "Cypherpunks write code." This repo is that code, with citations.*
+
+## What applies to my product?
+
+```
+python3 tools/subrosa.py scope --markets jp,eu,uk,qc,us-ca-ccpa --data health,children
+```
+
+Prints the regimes in scope, the sectoral overlays that fire (and the ones that would with other data classes), the design floor with the evidence grade and statutory anchor behind each value, and the changes already enacted or proposed for those regimes. `--md` for a table, `--json` for tooling. Market codes are country prefixes (`jp`, `eu`, `us`), variant codes (`uk`, `qc`, `tx`) or full regime ids. Not legal advice: an overlay fires on data class and place only, and the entity test is yours to confirm.
+
+## Machine-readable taxonomy
+
+```
+python3 tools/subrosa.py export --out subrosa-taxonomy.json
+```
+
+One JSON document with every record, every cell's derived state and verification grade, the floor with and without overlays, and its provenance. Shape: `taxonomy/export.schema.json`. Tagged releases attach the file. Standard library only.

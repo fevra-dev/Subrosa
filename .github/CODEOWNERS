@@ -7,5 +7,7 @@
 /adr/                   @fevra-dev
 # Structured-cell enforcement (ADR-0004 F7)
 /taxonomy/schema.toml   @fevra-dev
+/taxonomy/export.schema.json   @fevra-dev
+/.github/workflows/release.yml   @fevra-dev
 /tools/subrosa.py       @fevra-dev
 /tools/tests/           @fevra-dev

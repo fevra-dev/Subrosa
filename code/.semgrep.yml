@@ -28,3 +28,14 @@ rules:
       into logs. Keep secrets as opaque typed capabilities.
     patterns:
       - pattern-regex: "#\\[derive\\([^)]*\\b(Debug|Display)\\b[^)]*\\)\\]\\s*\\n\\s*(pub\\s+)?struct\\s+(TokenKey|DataKey|Opening)\\b"
+
+  - id: no-by-value-key-constructor
+    languages: [rust]
+    severity: ERROR
+    message: >-
+      Key material must not enter a secret type by value. `[u8; N]` is Copy, so a
+      `fn(bytes: [u8; N]) -> Self` constructor leaves an un-zeroized duplicate of
+      the key in the caller's frame (ADR-0002 rule 5). Take `&mut [u8; N]` and
+      zeroize the source, as `take_from` does.
+    patterns:
+      - pattern-regex: "fn\\s+\\w+\\s*\\(\\s*(mut\\s+)?\\w+\\s*:\\s*\\[u8;\\s*\\w+\\]\\s*\\)\\s*->\\s*Self"

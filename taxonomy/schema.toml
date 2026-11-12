@@ -36,6 +36,20 @@ trigger_data = ["health", "children", "biometric", "financial", "education", "te
                 "critical-infrastructure", "ai-system", "online-service"]
 interaction_kinds = ["displaces", "exempts", "layers", "hardens", "parallels", "conflicts"]
 
+# ---- Places ----
+# Sub-national places a sectoral overlay can be confined to with `trigger.within`.
+# `country` must appear in that overlay's `trigger.where`. `regimes` are the omnibus
+# regimes that govern the place, selected when the place code is given as a market.
+# A bare country code as a market means everywhere in it, so it satisfies every place.
+[place.on]
+name = "Ontario"
+country = "ca"
+regimes = ["ca-pipeda-law25"]
+[place.il]
+name = "Illinois"
+country = "us"
+regimes = []
+
 [axis.A0]
 name = "Scope & applicability"
 [axis.A0.field.scope]

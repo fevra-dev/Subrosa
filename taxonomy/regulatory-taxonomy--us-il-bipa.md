@@ -26,7 +26,7 @@
 
 ## S0 - Scope trigger
 
-**Data:** biometric · **Where:** us · (740 ILCS 14/10)
+**Data:** biometric · **Where:** us · **Within:** Illinois (il) · (740 ILCS 14/10)
 
 **Biometric identifiers or information x private entity x Illinois nexus.** Covered: retina or iris scan, fingerprint, voiceprint, scan of hand or face geometry. Not covered: photographs, signatures, physical descriptions, demographics.
 

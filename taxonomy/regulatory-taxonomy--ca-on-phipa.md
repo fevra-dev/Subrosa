@@ -28,7 +28,7 @@
 
 ## S0 - Scope trigger
 
-**Data:** health · **Where:** ca · (PHIPA s. 3; O. Reg. 329/04 s. 6)
+**Data:** health · **Where:** ca · **Within:** Ontario (on) · (PHIPA s. 3; O. Reg. 329/04 s. 6)
 
 **PHI x (health information custodian, agent, or health-sector service provider), Ontario.** Custodians: practitioners, hospitals, pharmacies, labs, long-term-care homes, the ministry, others prescribed. Agents (s. 17) act for a custodian, which stays liable. Electronic service providers and health information network providers carry their own duties - this is what pulls a health-tech SaaS into PHIPA without it ever being a custodian. Non-custodian recipients are bound by s. 49.
 

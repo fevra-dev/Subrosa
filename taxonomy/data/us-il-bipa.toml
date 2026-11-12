@@ -11,6 +11,7 @@ summary = """
 [trigger]
 data = ["biometric"]
 where = ["us"]
+within = ["il"]
 cite = "740 ILCS 14/10"
 text = """
 **Biometric identifiers or information x private entity x Illinois nexus.** Covered: retina or iris scan, fingerprint, voiceprint, scan of hand or face geometry. Not covered: photographs, signatures, physical descriptions, demographics.

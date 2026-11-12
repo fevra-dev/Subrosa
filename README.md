@@ -39,7 +39,7 @@ taxonomy/                        The normalized regulatory layer
   schema.toml                    The axes as a typed schema: enums + a strictness join per field
   data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
                                  matching record page is generated from these
-tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export (--json)
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export · new (--json)
                                  e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
@@ -85,6 +85,10 @@ The canon does not close in 2008. The post-Nakamoto continuation — Assange et 
 ## Using the skills
 
 Each `skills/<name>/SKILL.md` is a Claude Code skill (frontmatter `name`/`description`, references loaded on demand). Install by copying into `~/.claude/skills/` or registering the repo as a plugin; start with `privacy-suite`, which routes to the rest.
+
+## Contributing
+
+Corrections and new records are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). The one rule: every value carries a source you read and the date you read it.
 
 ## License
 

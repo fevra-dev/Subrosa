@@ -400,10 +400,42 @@ class Product(unittest.TestCase):
         self.assertEqual(weak, ["A5.categories", "A6.rights", "A9.child_age"])
 
     def test_market_code_never_pulls_in_a_variant_by_country(self):
-        got, unknown, left = subrosa.resolve_markets(self.recs, {"eu"})
+        got, unknown, left, _ = subrosa.resolve_markets(self.recs, {"eu"}, SCHEMA)
         self.assertEqual((got, unknown, left), ({"eu-gdpr-uk"}, [], ["eu-gdpr-uk/uk"]))
-        got, _, _ = subrosa.resolve_markets(self.recs, {"qc", "us-states/tx"})
+        got, _, _, _ = subrosa.resolve_markets(self.recs, {"qc", "us-states/tx"}, SCHEMA)
         self.assertEqual(got, {"ca-pipeda-law25/qc", "us-states/tx"})
+
+    def test_deny_place_confined_overlay_firing_outside_its_place(self):
+        # Ontario's health law must not fire for a Quebec-only product, nor Illinois BIPA for California.
+        fired = lambda m, d: [o["id"] for o in subrosa.scope_report(self.recs, SCHEMA, TODAY, m, d)["overlays_fired"]]
+        self.assertEqual(fired({"qc"}, {"health"}), [])
+        self.assertEqual(fired({"ab", "bc"}, {"health"}), [])
+        self.assertEqual(fired({"on"}, {"health"}), ["ca-on-phipa"])
+        self.assertEqual(fired({"qc", "on"}, {"health"}), ["ca-on-phipa"])
+        self.assertEqual(fired({"ca"}, {"health"}), ["ca-on-phipa"])  # the whole country includes Ontario
+        self.assertEqual(fired({"us-ca-ccpa"}, {"biometric"}), [])
+        self.assertEqual(fired({"il"}, {"biometric"}), ["us-il-bipa"])
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"qc"}, {"health"})
+        self.assertEqual([(o["id"], o["needs_place"]) for o in rep["overlays_dormant"] if o["id"] == "ca-on-phipa"],
+                         [("ca-on-phipa", ["on"])])
+
+    def test_place_code_selects_the_regimes_that_govern_it(self):
+        got, unknown, _, places = subrosa.resolve_markets(self.recs, {"on"}, SCHEMA)
+        self.assertEqual((got, unknown, places), ({"ca-pipeda-law25"}, [], {"on"}))
+
+    def test_floor_api_place_selection(self):
+        f = lambda places: [o["id"] for o in subrosa.floor(self.recs, SCHEMA, TODAY, {"ca-pipeda-law25"},
+                                                           data={"health"}, places=places)["overlays"]]
+        self.assertEqual(f(set()), [])
+        self.assertEqual(f({"on"}), ["ca-on-phipa"])
+        self.assertEqual(f(None), ["ca-on-phipa"])  # no place selection made: nothing filtered
+
+    def test_deny_overlay_confined_to_an_unknown_or_foreign_place(self):
+        base = next(r for r in self.recs if r["id"] == "ca-on-phipa")
+        a = copy.deepcopy(base); a["trigger"]["within"] = ["zz"]
+        b = copy.deepcopy(base); b["trigger"]["within"] = ["il"]
+        self.assertTrue(any("not a place" in e for e in subrosa.validate(a, SCHEMA, TODAY)[0]))
+        self.assertTrue(any("not in trigger.where" in e for e in subrosa.validate(b, SCHEMA, TODAY)[0]))
 
     def test_deny_unknown_market_or_data_class(self):
         with self.assertRaisesRegex(ValueError, "unknown market"):
@@ -506,6 +538,40 @@ class Register(unittest.TestCase):
     def test_diff_of_a_date_with_itself_is_empty(self):
         rep = subrosa.diff_report(self.recs, SCHEMA, TODAY, TODAY)
         self.assertEqual((rep["floor"], rep["instruments"], rep["cells"]), ([], [], []))
+
+
+class Contributor(unittest.TestCase):
+    def _scaffold(self, **kw):
+        import tomllib
+        text = subrosa.scaffold(SCHEMA, kw.pop("rid", "nz-privacy-act"), "New Zealand - Privacy Act", "Privacy Act 2020",
+                                URL, TODAY, **kw)
+        return tomllib.loads(text)
+
+    def test_scaffold_lists_every_required_field_and_is_not_yet_a_record(self):
+        rec = self._scaffold(in_force=D(2020, 12, 1))
+        have = {f'{c["axis"]}.{c["field"]}' for c in rec["cell"]}
+        self.assertEqual(have, {k for k, sp in SCHEMA["fields"].items() if sp.get("required")})
+        errs, _ = subrosa.validate(rec, SCHEMA, TODAY)
+        self.assertEqual([e for e in errs if "TODO" not in e], [])
+        self.assertTrue(any("TODO placeholder" in e for e in errs))
+        self.assertEqual(subrosa.depth(rec, SCHEMA, TODAY)[1], 0)
+
+    def test_filled_scaffold_validates(self):
+        rec = self._scaffold(in_force=D(2020, 12, 1))
+        rec["summary"] = "A principles-based act."
+        self.assertEqual(subrosa.validate(rec, SCHEMA, TODAY)[0], [])
+
+    def test_sectoral_scaffold_carries_a_trigger(self):
+        rec = self._scaffold(rid="us-vppa", sectoral=True, data=["online-service"], in_force=D(1988, 11, 5))
+        self.assertEqual((rec["kind"], rec["trigger"]["where"], rec["trigger"]["data"]), ("sectoral", ["us"], ["online-service"]))
+
+    def test_deny_bad_scaffold_inputs(self):
+        for kw, msg in ((dict(rid="NZ_act"), "must look like"), (dict(sectoral=True), "needs --data"),
+                        (dict(sectoral=True, data=["helth"]), "unknown data class")):
+            with self.assertRaisesRegex(ValueError, msg):
+                self._scaffold(**kw)
+        with self.assertRaisesRegex(ValueError, "must be the URL"):
+            subrosa.scaffold(SCHEMA, "nz-x", "t", "i", "a book", TODAY)
 
 
 if __name__ == "__main__":

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -236,6 +237,11 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
 
     if rec.get("kind", "omnibus") not in ("omnibus", "sectoral"):
         errs.append(f"{rid}: kind must be omnibus or sectoral")
+    def _todo(v):
+        return ("TODO" in v) if isinstance(v, str) else any(_todo(x) for x in (v.values() if isinstance(v, dict) else v)) \
+            if isinstance(v, (dict, list)) else False
+    if _todo(rec):
+        errs.append(f"{rid}: contains a TODO placeholder - a scaffold is not a record until every TODO is replaced")
     trig = rec.get("trigger")
     if is_sectoral(rec):
         if not trig or not trig.get("data") or not trig.get("where") or not str(trig.get("text", "")).strip():
@@ -244,6 +250,12 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
             bad = [d for d in trig["data"] if d not in schema["trigger_data"]]
             if bad:
                 errs.append(f"{rid}: trigger.data {bad} not in vocabulary {schema['trigger_data']}")
+            for pl in trig.get("within", []):
+                spec = schema.get("place", {}).get(pl)
+                if spec is None:
+                    errs.append(f"{rid}: trigger.within {pl!r} is not a place in schema.toml")
+                elif spec["country"] not in trig["where"]:
+                    errs.append(f"{rid}: trigger.within {pl!r} is in {spec['country']!r}, which is not in trigger.where")
     elif trig or rec.get("interaction"):
         errs.append(f"{rid}: [trigger] / [[interaction]] are only legal on kind = \"sectoral\"")
     for n, it in enumerate(rec.get("interaction", [])):
@@ -352,11 +364,15 @@ def join(spec: dict, items: list[tuple[str, object]]):
     return winners[0][1], sorted(r for r, _ in winners)
 
 
-def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays: set[str]) -> list[dict]:
+def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays: set[str],
+                   places: set[str] | None = None, place_countries: frozenset = frozenset()) -> list[dict]:
     """Sectoral records that join the fold: named explicitly, or whose S0 data class was
-    asked for AND whose `where` matches a selected regime. The entity-class half of S0
-    cannot be decided by a tool - the caller must confirm it from the trigger text."""
-    codes = set().union(*(where_codes(r) for r in regimes)) if regimes else set()
+    asked for AND whose `where` matches a selected regime AND, for an overlay confined to
+    sub-national places (`trigger.within`), one of those places is selected. `places=None`
+    means the caller made no place selection (a whole-suite fold), so nothing is filtered.
+    The entity-class half of S0 cannot be decided by a tool - the caller must confirm it
+    from the trigger text."""
+    codes = (set().union(*(where_codes(r) for r in regimes)) if regimes else set()) | set(place_countries)
     out = []
     for rec in recs:
         if not is_sectoral(rec):
@@ -365,8 +381,9 @@ def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays
         hit = sorted(data & set(t["data"]))
         if rec["id"] in overlays:
             why = "named with --overlays"
-        elif hit and codes & set(t["where"]):
-            why = f"data class {', '.join(hit)} in {', '.join(sorted(codes & set(t['where'])))}"
+        elif hit and codes & set(t["where"]) and (places is None or not t.get("within") or places & set(t["within"])):
+            at = sorted(places & set(t["within"])) if places is not None and t.get("within") else sorted(codes & set(t["where"]))
+            why = f"data class {', '.join(hit)} in {', '.join(at)}"
         else:
             continue
         out.append({"id": rec["id"], "why": why, "confirm": t["text"]})
@@ -374,7 +391,8 @@ def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays
 
 
 def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | None = None,
-          data: set[str] | None = None, overlays: set[str] | None = None) -> dict:
+          data: set[str] | None = None, overlays: set[str] | None = None,
+          places: set[str] | None = None) -> dict:
     views = {}
     for rec in recs:
         if is_sectoral(rec):
@@ -383,7 +401,8 @@ def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | No
             rg = regime_id(rec, s)
             if regimes is None or rg in regimes:
                 views[rg] = view(rec, s, today)
-    fired = fired_overlays(recs, set(views), data or set(), overlays or set())
+    countries = frozenset(schema["place"][p]["country"] for p in (places or ()) if p in schema.get("place", {}))
+    fired = fired_overlays(recs, set(views), data or set(), overlays or set(), places, countries)
     by_id = {r["id"]: r for r in recs}
     for f in fired:
         views[f["id"]] = view(by_id[f["id"]], "", today)
@@ -497,6 +516,7 @@ def render(rec: dict, schema: dict) -> str:
     t = rec["trigger"]
     L += ["", "## S0 - Scope trigger", "",
           f"**Data:** {', '.join(t['data'])} · **Where:** {', '.join(t['where'])}"
+          + (f" · **Within:** {', '.join(f'{schema['place'][x]['name']} ({x})' for x in t['within'])}" if t.get("within") else "")
           + (f" · ({t['cite']})" if t.get("cite") else ""), "", t["text"].strip()]
     L += ["", "## S1 - Enforcement", ""]
     L += [_cell_line(c, insts) for c in cells if c["axis"] == "A1"] or ["*not populated*"]
@@ -667,26 +687,34 @@ def provenance(recs: list[dict], schema: dict, today: dt.date, res: dict) -> dic
     return out
 
 
-def resolve_markets(recs: list[dict], markets: set[str]) -> tuple[set[str], list[str], list[str]]:
-    """Market codes or regime ids -> regimes. A code selects a base regime by its country
-    prefix and a variant by its scope code; it never pulls in a variant by country alone,
-    because a variant is not always sub-national (eu-gdpr-uk/uk). Returns (regimes,
-    unknown codes, variants left out that share a selected record)."""
+def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = None
+                    ) -> tuple[set[str], list[str], list[str], set[str]]:
+    """Market codes or regime ids -> regimes and places. A code selects a base regime by its
+    country prefix and a variant by its scope code; it never pulls in a variant by country
+    alone, because a variant is not always sub-national (eu-gdpr-uk/uk). A place code (schema
+    `place`) selects that place and the omnibus regimes that govern it; a bare country code
+    selects every place in the country. Returns (regimes, unknown codes, variants left out
+    that share a selected record, places)."""
     all_rg = {regime_id(r, s): r for r in recs if not is_sectoral(r) for s in scopes(r)}
-    picked, unknown = set(), []
+    place = (schema or {}).get("place", {})
+    picked, unknown, places = set(), [], set()
     for m in sorted(markets):
         hit = {rg for rg in all_rg if rg == m
                or ("/" not in rg and rg.split("-")[0] == m)
                or ("/" in rg and rg.split("/")[1] == m)}
-        if not hit:
+        if m in place:
+            places.add(m)
+            hit |= set(place[m]["regimes"])
+        places |= {p for p, spec in place.items() if spec["country"] == m}
+        if not hit and m not in place:
             unknown.append(m)
         picked |= hit
     left = sorted(rg for rg in all_rg if "/" in rg and rg not in picked and rg.split("/")[0] in picked)
-    return picked, unknown, left
+    return picked, unknown, left, places
 
 
-def market_codes(recs: list[dict]) -> list[str]:
-    codes = set()
+def market_codes(recs: list[dict], schema: dict | None = None) -> list[str]:
+    codes = set((schema or {}).get("place", {}))
     for r in recs:
         if not is_sectoral(r):
             codes.add(r["id"].split("-")[0])
@@ -696,17 +724,21 @@ def market_codes(recs: list[dict]) -> list[str]:
 
 def scope_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str],
                  data: set[str], within: int = 365) -> dict:
-    regimes, unknown, left = resolve_markets(recs, markets)
+    regimes, unknown, left, places = resolve_markets(recs, markets, schema)
     if unknown:
-        raise ValueError(f"unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs))}")
+        raise ValueError(f"unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs, schema))}")
     bad = sorted(data - set(schema["trigger_data"]))
     if bad:
         raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
-    res = floor(recs, schema, today, regimes, data)
+    res = floor(recs, schema, today, regimes, data, places=places)
     prov = provenance(recs, schema, today, res)
     fired = {o["id"] for o in res["overlays"]}
-    codes = set().union(*(where_codes(r) for r in regimes)) if regimes else set()
-    dormant = [{"id": r["id"], "data": r["trigger"]["data"]} for r in recs
+    codes = (set().union(*(where_codes(r) for r in regimes)) if regimes else set()) | {
+        schema["place"][p]["country"] for p in places}
+    dormant = [{"id": r["id"], "data": [] if data & set(r["trigger"]["data"]) else r["trigger"]["data"],
+                "needs_place": sorted(set(r["trigger"].get("within", [])) - places)
+                if r["trigger"].get("within") and not places & set(r["trigger"]["within"]) else []}
+               for r in recs
                if is_sectoral(r) and r["id"] not in fired and codes & set(r["trigger"]["where"])]
     in_scope = {rg.partition("/")[0] for rg in regimes} | fired
     horizon, limit = [], today + dt.timedelta(days=within)
@@ -734,7 +766,7 @@ def scope_report(recs: list[dict], schema: dict, today: dt.date, markets: set[st
             for n, meta in load_crates().items() for sv in meta.get("serves", [])]
     return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data),
             "conflicts": conflicts, "code": code,
-            "regimes": sorted(regimes), "variants_not_selected": left, "overlays_fired": res["overlays"],
+            "regimes": sorted(regimes), "places": sorted(places), "variants_not_selected": left, "overlays_fired": res["overlays"],
             "overlays_dormant": dormant, "floor": res["fields"], "provenance": prov,
             "unanswered": [k for k in required if k not in res["fields"] and schema["fields"][k]["join"] != "none"],
             "horizon": horizon,
@@ -747,13 +779,17 @@ def scope_text(rep: dict, md: bool = False) -> str:
     L = [f"{'# ' if md else ''}Scope as of {rep['as_of']}: markets {', '.join(rep['markets'])}"
          + (f"; data {', '.join(rep['data'])}" if rep["data"] else "")]
     L += [h("Regimes in scope"), ", ".join(rep["regimes"]) or "none"]
+    if rep["places"]:
+        L.append(f"Sub-national places in scope: {', '.join(rep['places'])}")
     if rep["variants_not_selected"]:
         L.append(f"Not selected (add the code after the slash to include): {', '.join(rep['variants_not_selected'])}")
     L.append(h("Sectoral overlays"))
     for o in rep["overlays_fired"]:
         L.append(f"- FIRED {o['id']} ({o['why']}). Confirm: {o['confirm'].splitlines()[0][:220]}")
     for o in rep["overlays_dormant"]:
-        L.append(f"- dormant {o['id']} - fires with --data {'|'.join(o['data'])}")
+        need = ([f"--data {'|'.join(o['data'])}"] if o["data"] else []) + (
+            [f"market {'|'.join(o['needs_place'])}"] if o["needs_place"] else [])
+        L.append(f"- dormant {o['id']} - fires with {' and '.join(need)}")
     if not rep["overlays_fired"] and not rep["overlays_dormant"]:
         L.append("none for these markets")
     L.append(h("Design floor"))
@@ -788,7 +824,7 @@ def scope_text(rep: dict, md: bool = False) -> str:
     return "\n".join(L) + "\n"
 
 
-EXPORT_FORMAT = "1.1"  # 1.1 adds `conflicts` and `code`
+EXPORT_FORMAT = "1.1"  # 1.1 adds `conflicts`, `code` and `places`
 
 
 def _plain(v):
@@ -834,11 +870,51 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
               for k, sp in schema["fields"].items()}
     return {"format": "subrosa-taxonomy", "format_version": EXPORT_FORMAT, "schema_version": schema["version"],
             "as_of": today.isoformat(), "notice": "Not legal advice. Check `verification` and `checked` on every cell you rely on.",
-            "fields": fields, "records": records,
+            "fields": fields, "records": records, "places": _plain(schema.get("place", {})),
             "conflicts": conflict_view(load_conflicts(), recs, schema, today),
             "code": [{"crate": n, **_plain(m)} for n, m in load_crates().items()],
             "floor": {"omnibus": _plain(base), "all_overlays": _plain(every),
                       "provenance": provenance(recs, schema, today, base)}}
+
+
+ID_RE = re.compile(r"^[a-z]{2}(-[a-z0-9]+)+$")
+
+
+def scaffold(schema: dict, rid: str, title: str, instrument: str, source: str, today: dt.date,
+             in_force: dt.date | None = None, sectoral: bool = False, data: list[str] | None = None) -> str:
+    """A new record file: one instrument and an empty cell for every required field, so `status`
+    shows exactly what is left to find. Every TODO must go before `check` passes."""
+    if not ID_RE.match(rid):
+        raise ValueError(f"id {rid!r} must look like cc-name (lower case, country prefix first), e.g. nz-privacy-act")
+    if not source.startswith(("http://", "https://")):
+        raise ValueError("--source must be the URL you read the instrument's status from")
+    bad = sorted(set(data or []) - set(schema["trigger_data"]))
+    if bad:
+        raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
+    if sectoral and not data:
+        raise ValueError("a sectoral record needs --data (the data classes that trigger it)")
+    q = lambda v: json.dumps(v, ensure_ascii=False)
+    L = [f'schema = "{schema["version"]}"', f"id = {q(rid)}", f"title = {q(title)}"]
+    if sectoral:
+        L.append('kind = "sectoral"')
+    L += ['summary = "TODO: one paragraph - what is distinctive about this regime."', ""]
+    if sectoral:
+        L += ["[trigger]", f"data = {q(sorted(data))}", f"where = {q([rid.split('-')[0]])}",
+              'cite = "TODO: the scope section"',
+              'text = "TODO: data class x entity class x place. State the entity test the reader must confirm."', ""]
+    L += ["[[instrument]]", f"id = {q(rid)}", f"name = {q(instrument)}"]
+    L.append(f"in_force = {in_force.isoformat()}" if in_force else f"# in_force = YYYY-MM-DD   # or enacted = ..., introduced = ...")
+    L += [f"checked = {today.isoformat()}", f"source = {q(source)}", ""]
+    L += ["# Fill each cell: value, cite, evidence (primary | secondary), source, checked.",
+          "# Leave a cell empty if you could not find the answer - it shows as *not located*.",
+          "# Use `absent = true` with `text` when the regime has no such rule.", ""]
+    axes = ["A1"] if sectoral else omnibus_axes(schema)
+    for key, spec in schema["fields"].items():
+        ax, name = key.split(".")
+        if ax in axes and spec.get("required"):
+            hint = f"   # {spec['type']}" + (f": {' | '.join(spec['values'])}" if spec.get("values") else "")
+            L += ["[[cell]]", f'axis = "{ax}"', f'field = "{name}"{hint}', f"instrument = {q(rid)}", ""]
+    return "\n".join(L)
 
 
 # ---------- conflicts (typed register), code links, diff ----------
@@ -1015,9 +1091,11 @@ def validate_crates(crates: dict, schema: dict) -> list[str]:
 
 
 def diff_report(recs: list[dict], schema: dict, d1: dt.date, d2: dt.date,
-                regimes: set[str] | None = None, data: set[str] | None = None) -> dict:
+                regimes: set[str] | None = None, data: set[str] | None = None,
+                places: set[str] | None = None) -> dict:
     """What changes between two dates: floor values, cells changing state, instruments changing state."""
-    f1, f2 = floor(recs, schema, d1, regimes, data)["fields"], floor(recs, schema, d2, regimes, data)["fields"]
+    f1 = floor(recs, schema, d1, regimes, data, places=places)["fields"]
+    f2 = floor(recs, schema, d2, regimes, data, places=places)["fields"]
     fl = []
     for k in schema["fields"]:
         a, b = f1.get(k), f2.get(k)
@@ -1182,12 +1260,22 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--regimes", help="comma-separated regime ids, e.g. jp-appi,ca-pipeda-law25/qc")
     f.add_argument("--data", help="data classes in play, e.g. health,children - fires matching sectoral overlays")
     f.add_argument("--overlays", help="sectoral records to apply regardless of --data, e.g. us-hipaa")
+    f.add_argument("--places", help="sub-national places in scope, e.g. on,il - needed by overlays confined to a place "
+                                    "when --regimes is given")
     f.add_argument("--provenance", action="store_true", help="show the evidence behind each floor value")
     sc = sub.add_parser("scope", parents=[common], help="what applies to a product: regimes, overlays, floor, changes ahead")
     sc.add_argument("--markets", required=True, help="market codes or regime ids, e.g. jp,eu,uk,qc,us-ca-ccpa")
     sc.add_argument("--data", default="", help="data classes in play, e.g. health,children")
     sc.add_argument("--within", type=int, default=365, help="look-ahead window in days for changes")
     sc.add_argument("--md", action="store_true")
+    nw = sub.add_parser("new", parents=[common], help="scaffold a new record file")
+    nw.add_argument("id", help="cc-name, e.g. nz-privacy-act")
+    nw.add_argument("--title", required=True)
+    nw.add_argument("--instrument", required=True, help="the statute's name and number")
+    nw.add_argument("--source", required=True, help="URL the instrument's status was read from")
+    nw.add_argument("--in-force", type=dt.date.fromisoformat)
+    nw.add_argument("--sectoral", action="store_true")
+    nw.add_argument("--data", default="", help="trigger data classes for a sectoral record")
     cf = sub.add_parser("conflicts", parents=[common], help="the conflict register with parties derived from the data")
     cf.add_argument("--markets", help="limit to conflicts that apply to these markets")
     cf.add_argument("--data", default="")
@@ -1260,7 +1348,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "floor":
         csv = lambda v: set(v.split(",")) if v else None
         regimes = csv(args.regimes)
-        res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays))
+        places = (csv(args.places) or set()) if regimes is not None else csv(args.places)
+        res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays), places)
         derived = DERIVED_PAGES
         total = sum(1 for p in (ROOT / "taxonomy").glob("regulatory-taxonomy--*.md")
                     if p.stem.split("--", 1)[1] not in derived)
@@ -1323,25 +1412,43 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else scope_text(rep, args.md))
         return 0
 
+    if args.cmd == "new":
+        path = DATA_DIR / f"{args.id}.toml"
+        if path.exists():
+            print(f"error: {path.relative_to(ROOT)} already exists", file=sys.stderr)
+            return 2
+        try:
+            text = scaffold(schema, args.id, args.title, args.instrument, args.source, today, args.in_force,
+                            args.sectoral, [x for x in args.data.split(",") if x])
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        path.write_text(text)
+        print(f"wrote {path.relative_to(ROOT)}\n"
+              f"next: fill the cells, replace every TODO, then `tools/subrosa.py check && tools/subrosa.py render`\n"
+              f"registry row for taxonomy/regulatory-taxonomy.md:\n"
+              f"| {args.title} | `regulatory-taxonomy--{args.id}.md` | TIER | structured (v2.0) — depth derived |")
+        return 0
+
     if args.cmd in ("conflicts", "diff"):
         csv = lambda v: {x.strip() for x in (v or "").split(",") if x.strip()}
-        regimes = None
+        regimes = places = None
         if args.markets:
-            regimes, unknown, _ = resolve_markets(recs, csv(args.markets))
+            regimes, unknown, _, places = resolve_markets(recs, csv(args.markets), schema)
             if unknown:
-                print(f"error: unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs))}", file=sys.stderr)
+                print(f"error: unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs, schema))}", file=sys.stderr)
                 return 2
         data = csv(args.data)
         if args.cmd == "diff":
             if args.d2 < args.d1:
                 print("error: --to is before --from", file=sys.stderr)
                 return 2
-            rep = diff_report(recs, schema, args.d1, args.d2, regimes, data)
+            rep = diff_report(recs, schema, args.d1, args.d2, regimes, data, places)
             sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else diff_text(rep, args.md))
             return 0
         cv = conflict_view(load_conflicts(), recs, schema, today)
         if regimes is not None:
-            fired = {o["id"] for o in fired_overlays(recs, regimes, data, set())}
+            fired = {o["id"] for o in floor(recs, schema, today, regimes, data, places=places)["overlays"]}
             ids = {c["id"] for c in applicable_conflicts(cv, regimes | fired, data)}
             cv = [c for c in cv if c["id"] in ids]
         if args.json:

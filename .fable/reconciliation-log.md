@@ -25,6 +25,8 @@
 21. Conflict register typed (`taxonomy/conflicts.toml`); page generated; zero prose lines removed (checked by diff). Matchers are my reading of each entry's "Collides" line: C1/C7 erasure right; C2 self-executing deletion duty against four named logging overlays; C3 approval-based or localization transfer models against portability; C5 any overlay triggered by children's data against any collection-limitation test; C6 any collection-limitation test. C4 and C8 have no matcher. These are judgments and belong to the operator to adjust.
 22. Derived parties differ from the hand lists: C3 gains `ae-pdpl` (approval-based transfers); C1 gains every regime with an erasure right, not only the five cited.
 23. A retention crate was proposed in the audit and withdrawn: ADR-0002 deferred `retain` as a system property.
+24. Overlay place bug fixed: `ca-on-phipa` fired for any Canadian regime and `us-il-bipa` for any US one. Both now carry `trigger.within`. Illinois has no omnibus record, so market `il` selects no regime and the floor there comes from the overlay alone. Other state-level overlays, when added, need a `[place]` entry.
+25. Known limit: a place lists the omnibus regimes that govern it by hand (`on` -> `ca-pipeda-law25`). Alberta, British Columbia and Quebec are variants, not places; they did not need this because no overlay is confined to them.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

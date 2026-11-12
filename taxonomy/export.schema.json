@@ -4,7 +4,7 @@
   "title": "Subrosa taxonomy export",
   "description": "Output of `tools/subrosa.py export`. Every derived value (state, verification, depth, currency, floor) is resolved for the `as_of` date. Not legal advice.",
   "type": "object",
-  "required": ["format", "format_version", "schema_version", "as_of", "notice", "fields", "records", "floor", "conflicts", "code"],
+  "required": ["format", "format_version", "schema_version", "as_of", "notice", "fields", "records", "floor", "conflicts", "code", "places"],
   "additionalProperties": false,
   "properties": {
     "format": {"const": "subrosa-taxonomy"},
@@ -14,6 +14,7 @@
     "notice": {"type": "string"},
     "fields": {"type": "object", "additionalProperties": {"$ref": "#/$defs/fieldSpec"}},
     "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "places": {"type": "object", "additionalProperties": {"type": "object", "required": ["name", "country", "regimes"]}},
     "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}},
     "code": {"type": "array", "items": {"type": "object", "required": ["crate", "serves", "denies"]}},
     "floor": {

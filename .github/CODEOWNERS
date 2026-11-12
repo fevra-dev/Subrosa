@@ -12,3 +12,4 @@
 /.github/workflows/release.yml   @fevra-dev
 /tools/subrosa.py       @fevra-dev
 /tools/tests/           @fevra-dev
+/CONTRIBUTING.md   @fevra-dev

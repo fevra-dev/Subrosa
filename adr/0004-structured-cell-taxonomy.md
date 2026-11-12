@@ -75,7 +75,7 @@ Easier: "who has a child-age rule" is a query; an enacted-but-pending amendment 
 
 ## Dogfood
 
-Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 54 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 62 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
 
 ## Addendum 2026-11-13 — provenance, scope, export
 
@@ -96,6 +96,13 @@ Security notes: scope output is advice-shaped, so it carries the not-legal-advic
 - **Not done, on purpose.** The audit suggested a retention crate. ADR-0002 already deferred `retain` as a system property a library cannot hold; that reasoning stands and no crate was added.
 
 Export `format_version` is 1.1 (adds `conflicts` and `code`; additive).
+
+## Addendum 2026-11-13 (third) — places, scaffold
+
+- **Places.** An overlay could only say which country it applies in, so Ontario's health law fired for a Quebec product and Illinois's biometric law for a California one. `schema.toml` now has a `[place]` table and a trigger may set `within`. Such an overlay fires only when one of its places is selected. A place code is a market code and selects the omnibus regimes that govern the place; a bare country code means everywhere in it. `floor()` takes `places`; `None` means no place selection was made and nothing is filtered (the whole-suite fold). On the command line, `floor --regimes` without `--places` selects no place, so a confined overlay stays dormant there. That is a behaviour change.
+- **Scaffold.** `new` writes a record with an empty cell per required field. A record containing `TODO` fails `check`, so a scaffold cannot merge half-filled while looking finished.
+
+Export `format_version` stays 1.1; `places` is an added top-level key.
 
 ## Output Schema Impact
 **Schema Change Type:** additive — schema v2.0 encodes A0–A12 without altering them; unmigrated records stay on v1.0/v1.1. Approved by the operator on 2026-11-12: the A3 strictness order (F10), `transfer_model: none`, and the A5 `categories` controlled vocabulary. Approved 2026-11-13: `basis_model` gains `principles-based` (Switzerland; not folded). Nothing is awaiting approval.

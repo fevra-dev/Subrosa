@@ -13,7 +13,8 @@ COPPA (US under-13), GDPR Art. 8 (EU under-16), and analogous requirements acros
 | United States | Under 13 | COPPA (15 U.S.C. §§ 6501-6506) | Verifiable parental consent |
 | EU/EEA | Under 16 (default); member states may lower to 13 | GDPR Art. 8 | Parental/guardian consent |
 | UK | Under 13 | UK GDPR + Age Appropriate Design Code (AADC) | Parental consent for under 13; AADC applies to all under 18 |
-| Canada | Under 13 (guidance); no statutory threshold | OPC guidance | Meaningful parental consent |
+| Canada (federal) | Under 13 (guidance); no federal statutory threshold | OPC guidance | Meaningful parental consent |
+| Canada — Quebec | Under 14 (statutory) | Private Sector Act ss. 4.1, 14 | Consent by the person having parental authority or the tutor |
 | Brazil | Under 18 | LGPD Art. 14 | Specific consent from parent/guardian |
 | China | Under 14 | PIPL Art. 31 | Consent from parent/guardian |
 | South Africa | Under 18 | POPIA § 35 | Parental/guardian consent |
@@ -29,7 +30,7 @@ COPPA (US under-13), GDPR Art. 8 (EU under-16), and analogous requirements acros
 
 ## COPPA (United States — Under 13)
 
-**Statute:** 15 U.S.C. §§ 6501-6506. **Rule:** 16 CFR Part 312. **Enforcement:** FTC. **Penalties:** Up to $51,744 per violation per day (2023 inflation-adjusted).
+**Statute:** 15 U.S.C. §§ 6501-6506. **Rule:** 16 CFR Part 312. **Enforcement:** FTC. **Penalties:** Up to $53,088 per violation (2025 adjustment; unchanged for 2026).
 
 ### Key Obligations
 

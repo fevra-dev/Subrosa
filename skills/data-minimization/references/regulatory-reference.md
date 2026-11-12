@@ -22,7 +22,7 @@ Field-level applicability guide for privacy and data protection law across major
 | 🇧🇷 Brazil | LGPD, Law No. 13,709/2018 | ANPD | Art. 6(III) (necessity principle) |
 | 🇨🇳 China | PIPL, effective Nov 1 2021 | CAC / SAMR | Art. 6 (minimum necessary) |
 | 🇦🇺 Australia | Privacy Act 1988 + APPs | OAIC | APP 3.3 (collection limitation) |
-| 🇯🇵 Japan | APPI (amended 2022) | PPC | Art. 17(1) (collection limitation) |
+| 🇯🇵 Japan | APPI (amended 2022) | PPC | Arts. 17–18 (purpose-bound collection) |
 | 🇮🇳 India | DPDPA 2023 | DPBI | § 6(1) (purpose limitation) |
 | 🇿🇦 South Africa | POPIA, Act 4 of 2013 | Information Regulator (IR) | § 10 (processing limitation) |
 
@@ -215,7 +215,7 @@ A breach of unsecured PHI triggers notification obligations unless the covered e
 
 **Scope:** Operators of websites and online services directed to children under 13, or operators with actual knowledge they are collecting PI from children under 13. Applies regardless of where operator is based if directed at US children.
 
-**Penalties:** Civil monetary penalties up to $51,744 per violation per day (2023 adjusted figure). No private right of action under COPPA itself (state AGs can act under § 6504(b)).
+**Penalties:** Civil monetary penalties up to $53,088 per violation (2025 adjustment, effective 2025-01-17; no 2026 adjustment was made — OMB M-26-11). No private right of action under COPPA itself (state AGs can act under § 6504(b)).
 
 ### Core Obligations
 
@@ -358,15 +358,15 @@ Requires "specific purposes and sufficient necessity" AND separate consent:
 
 **Statute:** Act on the Protection of Personal Information (個人情報の保護に関する法律), Act No. 57 of 2003. Major amendments: 2015 (effective 2017), 2020 (effective April 2022). **Enforcement:** Personal Information Protection Commission (PPC). **Penalties (2022 amendments):** Corporations up to JPY 100M; individuals up to JPY 1M; and JPY 500,000 for reporting violations.
 
-**Extraterritorial scope (Art. 24-bis, 2022 amendments):** Domestic operators must impose equivalent obligations on overseas recipients of personal information via contracts or equivalent measures.
+**Extraterritorial scope (Art. 171):** The Act applies directly to operators outside Japan that handle personal information in connection with supplying goods or services to persons in Japan. Provision to a third party abroad is governed separately by Art. 28. *(Corrected 2026-11-12 — this line previously cited a non-existent "Art. 24-bis" and described contractual flow-down only.)*
 
 ### Core Minimization Provisions
 
-**Art. 17(1) — Collection limitation:** Personal information shall be acquired with specification of the purpose of use and shall not be acquired beyond the scope necessary to achieve the purpose.
+**Arts. 17(1), 18(1) — Collection limitation:** Personal information shall be acquired with specification of the purpose of use and shall not be acquired beyond the scope necessary to achieve the purpose.
 
-**Art. 19 — Accuracy:** A business operator shall endeavor to keep personal data accurate and up-to-date within the scope necessary to achieve the purpose of use, and to delete personal data without delay when they are no longer required.
+**Art. 22 — Accuracy and deletion** *(Art. 19 before the 2022 renumbering)*: A business operator shall endeavor to keep personal data accurate and up-to-date within the scope necessary to achieve the purpose of use, and to delete personal data without delay when they are no longer required.
 
-**Art. 20 — Security measures:** A business operator shall take necessary and appropriate action for the prevention of leakage, loss, or damage, and for other secure management of personal data.
+**Art. 23 — Security measures** *(Art. 20 before the 2022 renumbering)*: A business operator shall take necessary and appropriate action for the prevention of leakage, loss, or damage, and for other secure management of personal data.
 
 **Sensitive information (要配慮個人情報, Art. 2(3)):** Racial origin; creed; social status; medical history; criminal record; criminal damage record; and other information requiring special care as specified by cabinet order (disability, health examination results, etc.). Requires explicit consent for collection (Art. 17(2)).
 
@@ -490,6 +490,8 @@ Review date:          [quarterly or on material change]
 ## GLBA / FTC Safeguards Rule (United States — Financial)
 
 **Statutes:** Gramm-Leach-Bliley Act, 15 U.S.C. §§ 6801-6809 (1999). **FTC Safeguards Rule:** 16 CFR Part 314, substantially revised Dec 9 2021, effective June 9 2023 (enforcement). **FTC Privacy Rule:** 16 CFR Part 313 (notice obligations). **Enforcement:** Federal Trade Commission (FTC) under 15 U.S.C. § 6805. State attorneys general may also enforce. Civil penalties up to $100,000 per violation; individuals up to $10,000 and imprisonment.
+
+**Breach notification (since 2024-05-13):** notify the FTC as soon as possible and no later than 30 days after discovering a notification event — unencrypted customer information of 500 or more consumers acquired without authorization. *(Added 2026-11-12; this duty was missing.)*
 
 **Scope:** "Financial institutions" under FTC jurisdiction — non-bank entities significantly engaged in financial activities. Explicitly includes: mortgage brokers, payday lenders, tax preparers, auto dealers, finders, credit counselors, debt collectors, investment advisers not under SEC jurisdiction. **Critical for Web3/crypto context:** The FTC has signaled that crypto exchanges, DeFi platforms, and NFT marketplaces handling "financial data" may fall under GLBA scope depending on activities. Verify current FTC guidance.
 
@@ -633,7 +635,7 @@ W3C Community Group specification. A browser-level signal (`Sec-GPC: 1` HTTP hea
 
 ## EU AI Act
 
-**Regulation (EU) 2024/1689** of the European Parliament and of the Council of 13 June 2024 on artificial intelligence. Published OJ L 2024/1689 Jul 12 2024. **Phased application:** Prohibited practices — Feb 2 2025. GPAI models — Aug 2 2025. High-risk AI systems: **Annex III — Dec 2 2027; Annex I (embedded products) — Aug 2 2028** (deferred by the Digital Omnibus on AI, adopted Jun 2026; AI-generated-content marking Dec 2 2026; other Art. 50 transparency Aug 2 2026). **Enforcement:** National market surveillance authorities; European AI Office for GPAI models. **Penalties:** Up to €35M or 7% global annual turnover (prohibited practices); €15M or 3% (other provisions); €7.5M or 1% (incorrect information).
+**Regulation (EU) 2024/1689** of the European Parliament and of the Council of 13 June 2024 on artificial intelligence. Published OJ L 2024/1689 Jul 12 2024. **Phased application:** Prohibited practices — Feb 2 2025. GPAI models — Aug 2 2025. High-risk AI systems: **Annex III — Dec 2 2027; Annex I (embedded products) — Aug 2 2028** (deferred by the Digital Omnibus on AI, adopted Jun 2026; AI-generated-content marking Dec 2 2026; other Art. 50 transparency Aug 2 2026). **Enforcement:** National market surveillance authorities; European AI Office for GPAI models. **Penalties:** Up to €35M or 7% global annual turnover (prohibited practices); €15M or 3% (other provisions); €7.5M or 1% (incorrect information). **Amended by Regulation (EU) 2026/1744 (in force 2026-07-27):** Annex III high-risk obligations deferred to Dec 2 2027 and Annex I to Aug 2 2028; two new Art. 5 prohibitions apply from Dec 2 2026 — AI systems that generate or manipulate non-consensual intimate material (Art. 5(1)(ba)) and child sexual abuse material (Art. 5(1)(bb)).
 
 **Scope:** Providers placing AI systems on EU market or putting into service in EU; providers/deployers in third countries where output is used in EU. Extraterritorial — mirrors GDPR scope logic.
 
@@ -756,7 +758,7 @@ Signature: _________________ Date: _________
 
 **Statute of limitations:** 5 years from violation. Class period can extend 5 years back from filing.
 
-**Accrual:** Each collection without consent = one violation. For a workplace with 500 employees scanned daily for a year → potentially hundreds of thousands of violations.
+**Accrual:** Since SB 2979 (2024-08-02) an aggrieved person is entitled to at most one recovery for repeated collection of the same identifier by the same method. Before that, each scan was a separate violation (*Cothron v. White Castle*, Ill. 2023). The Seventh Circuit applied the amendment to pending cases (*Clay v. Union Pacific*, 2026-04-01); Illinois state courts are split. *(Corrected 2026-11-12.)*
 
 **Minimization mapping:** P1 (collect only what necessary — don't collect biometrics if PIN/password works); P7 (security standard explicitly required); P4 (retention schedule mandatory — the statute requires TTL).
 
@@ -987,7 +989,7 @@ Final report within **1 month** (detailed description, type of threat, mitigatio
 
 ### FERPA (United States — Educational Records)
 
-**Statute:** Family Educational Rights and Privacy Act, 20 U.S.C. § 1232g; implementing regulations at 34 CFR Part 99. **Enforcement:** US Department of Education (Family Policy Compliance Office). No private right of action — enforcement via withdrawal of federal funding.
+**Statute:** Family Educational Rights and Privacy Act, 20 U.S.C. § 1232g; implementing regulations at 34 CFR Part 99. **Enforcement:** US Department of Education (Student Privacy Policy Office, SPPO; jointly with the Department of Justice since June 2026). No private right of action — enforcement via withdrawal of federal funding.
 
 **Scope:** Educational agencies and institutions that receive federal funding. Covers "education records" — records directly related to a student maintained by the institution.
 

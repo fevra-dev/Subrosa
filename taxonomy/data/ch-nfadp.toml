@@ -326,9 +326,10 @@ axis = "A12"
 field = "dpia_model"
 instrument = "ch-nfadp"
 value = "mandatory-triggered"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+cite = "FADP Art. 22(1)"
+evidence = "primary"
+source = "https://www.edoeb.admin.ch/en/data-protection-impact-assessment"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A12"

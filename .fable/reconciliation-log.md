@@ -19,6 +19,9 @@
 15. China: `response_days` recorded as `absent` - the Law says "timely"; the 15-working-day figure is a recommended-standard practice number.
 16. UAE stays SCAFFOLD (15/18) by design: three required fields have no answer until Executive Regulations issue. Extraterritorial reach confirmed from the official text (Art. 2(1)(c)).
 17. Floor moved again: A6.response_days 21 → 10 (vn-pdpl clean, kr-pipa flagged).
+18. Primary-source pass, floor-setters only. Read this session: GDPR consolidated text (EFTA-hosted EUR-Lex consolidation; EUR-Lex itself was not fetchable) for Arts. 5(1)(e), 6(1), 8(1), 9, 12(3), 15-22, 33(1), 35(1), 79, 82, 83; CCPA s. 1798.100(c) from the CPPA's statute PDF (via search extract; the PDF fetch failed); Vietnam Decree 356 Art. 5 (official-gazette translation extract); FDPIC DPIA page; Thai PDPA s. 20 (unofficial translation). Fifteen cells moved to `primary`.
+19. Not reached: CCPA s. 1798.140(ae), 1798.120, 1798.121 (the union members only California supplies), so A5.categories and A6.rights grade as `suite`. Thailand's 20 is not in s. 20 itself; the cell keeps a `doubt`.
+20. `eu-gdpr-uk` A5.categories was not upgraded: Art. 9(1) was read, Art. 10 (criminal data) was not.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

@@ -205,9 +205,9 @@ instrument = "vn-pdpl"
 value = 10
 text = "Respond within 2 working days. Complete access, correction or provision within 10 days; withdrawal, restriction or objection within 15; deletion within 20. Longer where a processor or third party is involved."
 cite = "Decree 356/2025/ND-CP Art. 5"
-evidence = "secondary"
-source = "https://vietanlaw.com/decree-356-2025-vs-decree-13-2023-updates-on-personal-data-protection-in-vietnam/"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"

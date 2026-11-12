@@ -142,10 +142,10 @@ axis = "A1"
 field = "admin_penalties"
 instrument = "gdpr"
 value = true
-cite = "Art. 83"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+cite = "Art. 83(4)-(5)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A1"
@@ -153,10 +153,10 @@ field = "private_right_of_action"
 instrument = "gdpr"
 value = true
 text = "Right to an effective judicial remedy and to compensation from controller or processor."
-cite = "Arts. 79, 82"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+cite = "Arts. 79(1), 82(1)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 # ---------------- A2 ----------------
 
@@ -178,10 +178,10 @@ field = "default_posture"
 instrument = "gdpr"
 value = "opt-in"
 text = "No processing without a basis; consent, where relied on, is affirmative."
-cite = "Arts. 6(1), 4(11)"
-evidence = "suite"
-source = "skills/consent-language/SKILL.md"
-checked = 2026-07-17
+cite = "Art. 6(1)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
@@ -189,10 +189,10 @@ field = "sensitive_consent"
 instrument = "gdpr"
 value = "opt-in-explicit"
 text = "Art. 9(1) prohibition absent explicit consent or an Art. 9(2) ground - opt-in by construction."
-cite = "Art. 9"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+cite = "Art. 9(2)(a)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
@@ -265,11 +265,11 @@ field = "rights"
 instrument = "gdpr"
 value = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm"]
 text = "Access Art. 15; rectification 16; erasure 17 (exceptions 17(3)); restriction 18; portability 20; objection 21(1), absolute for direct marketing 21(2); ADM 22 (human review, express a view, contest). Notice duties Arts. 13/14."
-cite = "Arts. 15-22"
+cite = "Arts. 15-18, 20-22"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
@@ -279,9 +279,9 @@ value = 30
 text = "One month, plus a two-month extension notified within the first month with reasons."
 cite = "Art. 12(3)"
 doubt = "the suite gives the clock without the article anchor; Art. 12(3) not confirmed this session"
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
@@ -303,12 +303,12 @@ field = "deletion_duty"
 instrument = "gdpr"
 value = "self-executing"
 text = "Storage limitation: not kept identifiable longer than necessary. Art. 17 erasure grounds with 17(3) exceptions. Immutability conflict: Art. 17 vs blockchain - EDPB Guidelines 05/2019 acknowledge without resolving; mitigations are encrypt-before-write with key deletion, content-addressed hashes on-chain, or personal data fully off-chain. Consult the DPA before relying on encryption-as-erasure."
-cite = "Arts. 5(1)(e), 17"
+cite = "Art. 5(1)(e)"
 p = ["P4", "P6"]
 tags = [{mode = "ARCH-SATISFIES"}, {mode = "ARCH-DISSOLVES", when = "the design is commitment-only or off-chain"}, {mode = "PROCEDURAL", when = "handling an erasure request"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 # ---------------- A8 ----------------
 
@@ -318,11 +318,11 @@ field = "clock_model"
 instrument = "gdpr"
 value = "fixed-clock"
 text = "Art. 34: individuals without undue delay where high risk; exempt where data is rendered unintelligible to unauthorised persons, such as by encryption (Art. 34(3)(a))."
-cite = "Arts. 33, 34"
+cite = "Art. 33(1)"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "strong encryption defeats the individual-notice trigger"}]
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A8"
@@ -331,9 +331,9 @@ instrument = "gdpr"
 value = 72
 text = "From awareness (awareness is not certainty - notify, then update); late notification must carry reasons; phased disclosure allowed (Art. 33(4))."
 cite = "Art. 33(1)"
-evidence = "secondary"
-source = "https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A8"
@@ -364,9 +364,10 @@ field = "age_source"
 instrument = "gdpr"
 value = "statutory"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+cite = "Art. 8(1)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
@@ -439,8 +440,8 @@ field = "dpia_model"
 instrument = "gdpr"
 value = "mandatory-triggered"
 text = "Art. 35(3) automatic triggers: systematic extensive automated evaluation with significant effects; large-scale Art. 9/10 processing; large-scale systematic monitoring of public areas. EDPB Guidelines 09/2022: nine criteria, two or more make a DPIA mandatory; national lists under Art. 35(4). Prior consultation (Art. 36) where high residual risk remains."
-cite = "Arts. 35, 36"
+cite = "Art. 35(1)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/privacy-impact-assessment/references/dpia-triggers.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13

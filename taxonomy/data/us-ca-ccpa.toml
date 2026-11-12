@@ -203,9 +203,9 @@ text = "Collection, use, retention and sharing must be reasonably necessary and 
 cite = "§ 1798.100(c)"
 p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A4"

@@ -276,21 +276,21 @@ instrument = "th-pdpa"
 value = "statutory"
 text = "A minor is under 20 (unless married). Under 10: parental consent always. From 10 to under 20: parental consent unless the minor is competent to do the act alone."
 cite = "PDPA s. 20"
-evidence = "secondary"
-source = "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/thailand"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://pdpathailand.com/pdpa/content_eng/article20_eng.php"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "th-pdpa"
 value = 20
-text = "Upper bound of the minor rules; the unconditional parental-consent tier is under 10."
+text = "A minor who is not sui juris needs parental consent as well, unless the act is one a minor may do alone under the Civil and Commercial Code; below 10, consent comes from the parent only. 20 is the age of majority that bounds the first rule."
 cite = "PDPA s. 20"
-evidence = "secondary"
-source = "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/thailand"
-checked = 2026-11-12
-doubt = "20 is the conservative reading for the floor; the hard tier is under 10."
+evidence = "primary"
+source = "https://pdpathailand.com/pdpa/content_eng/article20_eng.php"
+checked = 2026-11-13
+doubt = "Section 20 does not state the number; 20 is the Civil and Commercial Code age of majority, taken from secondary sources. Text read in an unofficial translation."
 
 [[cell]]
 axis = "A9"

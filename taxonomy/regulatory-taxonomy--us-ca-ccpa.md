@@ -65,7 +65,7 @@
 ## A3 - Collection limitation
 
 - `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. (§ 1798.100(c))  
-  <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+  <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-13</sub>
 
 ## A4 - Purpose limitation
 

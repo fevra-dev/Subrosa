@@ -347,5 +347,100 @@ class Repo(unittest.TestCase):
         self.assertEqual(subrosa.stale_renders(recs, SCHEMA), [])
 
 
+def _check(schema, node, value, path="$"):
+    """A small JSON Schema checker: just the keywords export.schema.json uses."""
+    if "$ref" in node:
+        node = schema["$defs"][node["$ref"].rsplit("/", 1)[1]]
+    errs = []
+    if "const" in node and value != node["const"]:
+        errs.append(f"{path}: not {node['const']!r}")
+    if "enum" in node and value not in node["enum"]:
+        errs.append(f"{path}: {value!r} not in enum")
+    if "type" in node:
+        names = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool, "null": type(None)}
+        want = node["type"] if isinstance(node["type"], list) else [node["type"]]
+        ok = any(isinstance(value, names[w]) and not (w == "integer" and isinstance(value, bool)) for w in want)
+        if not ok:
+            return errs + [f"{path}: expected {want}, got {type(value).__name__}"]
+    if isinstance(value, dict):
+        errs += [f"{path}: missing {k}" for k in node.get("required", []) if k not in value]
+        props, extra = node.get("properties", {}), node.get("additionalProperties", True)
+        for k, v in value.items():
+            if k in props:
+                errs += _check(schema, props[k], v, f"{path}.{k}")
+            elif extra is False:
+                errs.append(f"{path}: unexpected key {k}")
+            elif isinstance(extra, dict):
+                errs += _check(schema, extra, v, f"{path}.{k}")
+    if isinstance(value, list) and "items" in node:
+        for i, v in enumerate(value):
+            errs += _check(schema, node["items"], v, f"{path}[{i}]")
+    return errs
+
+
+class Product(unittest.TestCase):
+    """provenance, scope and export - the surfaces other tools consume."""
+    recs = subrosa.load_records()
+
+    def test_union_provenance_is_its_weakest_member(self):
+        a = record(id="aa-one", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["access"],
+                                       "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}])
+        b = record(id="bb-two", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["access", "erasure"],
+                                       "evidence": "secondary", "source": URL, "checked": D(2026, 11, 1)}])
+        res = subrosa.floor([a, b], SCHEMA, TODAY)
+        p = subrosa.provenance([a, b], SCHEMA, TODAY, res)["A6.rights"]
+        self.assertEqual(p["elements"]["access"]["best"], "primary")
+        self.assertEqual((p["best"], p["weakest_element"]), ("secondary", "erasure"))
+
+    def test_most_floor_values_rest_on_a_primary_source(self):
+        res = subrosa.floor(self.recs, SCHEMA, TODAY)
+        prov = subrosa.provenance(self.recs, SCHEMA, TODAY, res)
+        weak = sorted(k for k, v in prov.items() if v["best"] != "primary")
+        # Known gaps; shrink this list, never grow it.
+        self.assertEqual(weak, ["A5.categories", "A6.rights", "A9.child_age"])
+
+    def test_market_code_never_pulls_in_a_variant_by_country(self):
+        got, unknown, left = subrosa.resolve_markets(self.recs, {"eu"})
+        self.assertEqual((got, unknown, left), ({"eu-gdpr-uk"}, [], ["eu-gdpr-uk/uk"]))
+        got, _, _ = subrosa.resolve_markets(self.recs, {"qc", "us-states/tx"})
+        self.assertEqual(got, {"ca-pipeda-law25/qc", "us-states/tx"})
+
+    def test_deny_unknown_market_or_data_class(self):
+        with self.assertRaisesRegex(ValueError, "unknown market"):
+            subrosa.scope_report(self.recs, SCHEMA, TODAY, {"zz"}, set())
+        with self.assertRaisesRegex(ValueError, "unknown data class"):
+            subrosa.scope_report(self.recs, SCHEMA, TODAY, {"jp"}, {"helth"})
+
+    def test_scope_fires_overlays_and_lists_dormant_ones(self):
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"us-ca-ccpa"}, {"health"})
+        self.assertEqual([o["id"] for o in rep["overlays_fired"]], ["us-hipaa"])
+        self.assertIn("us-coppa", [o["id"] for o in rep["overlays_dormant"]])
+        self.assertEqual(rep["floor"]["A11.standard"]["floor"], "prescriptive")
+        self.assertIn("Not legal advice", subrosa.scope_text(rep))
+
+    def test_scope_horizon_is_limited_to_selected_regimes(self):
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"jp"}, set())
+        self.assertTrue(rep["horizon"])
+        self.assertEqual({x["regime"] for x in rep["horizon"]}, {"jp-appi"})
+
+    def test_export_matches_its_schema_and_is_deterministic(self):
+        import json
+        doc = subrosa.export_doc(self.recs, SCHEMA, TODAY)
+        text = json.dumps(doc, sort_keys=True)
+        self.assertEqual(text, json.dumps(subrosa.export_doc(subrosa.load_records(), SCHEMA, TODAY), sort_keys=True))
+        schema = json.loads((subrosa.ROOT / "taxonomy" / "export.schema.json").read_text())
+        self.assertEqual(_check(schema, schema, json.loads(text)), [])
+        self.assertEqual(len(doc["records"]), len(self.recs))
+
+    def test_deny_export_that_breaks_the_schema(self):
+        import json
+        doc = json.loads(json.dumps(subrosa.export_doc(self.recs, SCHEMA, TODAY)))
+        doc["records"][0]["cells"][0]["state"] = "live"
+        del doc["floor"]["provenance"]
+        schema = json.loads((subrosa.ROOT / "taxonomy" / "export.schema.json").read_text())
+        errs = _check(schema, schema, doc)
+        self.assertTrue(any("not in enum" in e for e in errs) and any("missing provenance" in e for e in errs))
+
+
 if __name__ == "__main__":
     unittest.main()

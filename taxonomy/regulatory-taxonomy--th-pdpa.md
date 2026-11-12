@@ -107,9 +107,9 @@
 ## A9 - Children
 
 - `age_source:` **statutory** - A minor is under 20 (unless married). Under 10: parental consent always. From 10 to under 20: parental consent unless the minor is competent to do the act alone. (PDPA s. 20)  
-  <sub>from 2022-06-01 · [secondary](https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/thailand), 2026-11-12</sub>
-- `child_age:` **20** - Upper bound of the minor rules; the unconditional parental-consent tier is under 10. (PDPA s. 20) `[VERIFY - 20 is the conservative reading for the floor; the hard tier is under 10.]`  
-  <sub>from 2022-06-01 · [secondary](https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/thailand), 2026-11-12</sub>
+  <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-13</sub>
+- `child_age:` **20** - A minor who is not sui juris needs parental consent as well, unless the act is one a minor may do alone under the Civil and Commercial Code; below 10, consent comes from the parent only. 20 is the age of majority that bounds the first rule. (PDPA s. 20) `[VERIFY - Section 20 does not state the number; 20 is the Civil and Commercial Code age of majority, taken from secondary sources. Text read in an unofficial translation.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-13</sub>
 - *Not located in suite sources* `[UNVERIFIED — the Act ties child consent to the Civil and Commercial Code's capacity rules (guardian consent below specified ages, incl. under-10 rule); confirm before use — do not assume a single GDPR-style age]`. Tag: `PROCEDURAL`.  
   <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
 

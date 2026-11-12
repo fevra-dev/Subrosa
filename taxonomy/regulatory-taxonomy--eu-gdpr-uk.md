@@ -46,19 +46,19 @@
   <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - [uk] PECR breaches now face the UK GDPR penalty regime (GBP 17.5M or 4% of global annual turnover) and investigation powers. (DUAA s. 115)  
   <sub>from 2026-02-05 · [secondary](https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/02/key-aspects-of-the-data--use-and-access--act-take-effect.html), 2026-11-12</sub>
-- `admin_penalties:` **yes** (Art. 83)  
-  <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `private_right_of_action:` **yes** - Right to an effective judicial remedy and to compensation from controller or processor. (Arts. 79, 82)  
-  <sub>from 2018-05-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `admin_penalties:` **yes** (Art. 83(4)-(5))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
+- `private_right_of_action:` **yes** - Right to an effective judicial remedy and to compensation from controller or processor. (Arts. 79(1), 82(1))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 
 ## A2 - Lawful basis & consent model
 
 - `basis_model:` **enumerated-bases** - Art. 6(1): consent (a), contract (b), legal obligation (c), vital interests (d), public task (e), legitimate interests (f). Consent per Art. 4(11): freely given, specific, informed, unambiguous affirmative action; no pre-ticked boxes (Planet49 C-673/17); withdrawal as easy as giving (Art. 7(3)). Legitimate interests need a documented LIA; objection to direct marketing is absolute (Art. 21(2)). Under ePrivacy Art. 5(3), GDPR bases do not substitute for consent to terminal-equipment access. (Arts. 6(1), 4(11), 7(3))  
   <sub>from 2018-05-25 · `PROCEDURAL` · suite: `skills/consent-language/SKILL.md`, 2026-07-17</sub>
-- `default_posture:` **opt-in** - No processing without a basis; consent, where relied on, is affirmative. (Arts. 6(1), 4(11))  
-  <sub>from 2018-05-25 · suite: `skills/consent-language/SKILL.md`, 2026-07-17</sub>
-- `sensitive_consent:` **opt-in-explicit** - Art. 9(1) prohibition absent explicit consent or an Art. 9(2) ground - opt-in by construction. (Art. 9)  
-  <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `default_posture:` **opt-in** - No processing without a basis; consent, where relied on, is affirmative. (Art. 6(1))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
+- `sensitive_consent:` **opt-in-explicit** - Art. 9(1) prohibition absent explicit consent or an Art. 9(2) ground - opt-in by construction. (Art. 9(2)(a))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - [uk] New lawful basis 'recognised legitimate interests' - five listed interests, no balancing test. (UK GDPR Art. 6(1)(ea), Annex 1 (DUAA s. 70))  
   <sub>from 2026-02-05 · `PROCEDURAL` · [secondary](https://bratby.law/data-use-and-access-act-2025-commencement/), 2026-11-12</sub>
 
@@ -81,24 +81,24 @@
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, restriction, portability, objection, adm** - Access Art. 15; rectification 16; erasure 17 (exceptions 17(3)); restriction 18; portability 20; objection 21(1), absolute for direct marketing 21(2); ADM 22 (human review, express a view, contest). Notice duties Arts. 13/14. (Arts. 15-22)  
-  <sub>from 2018-05-25 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `rights:` **access, rectification, erasure, restriction, portability, objection, adm** - Access Art. 15; rectification 16; erasure 17 (exceptions 17(3)); restriction 18; portability 20; objection 21(1), absolute for direct marketing 21(2); ADM 22 (human review, express a view, contest). Notice duties Arts. 13/14. (Arts. 15-18, 20-22)  
+  <sub>from 2018-05-25 · `PROCEDURAL` · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - `response_days:` **30** - One month, plus a two-month extension notified within the first month with reasons. (Art. 12(3)) `[VERIFY - the suite gives the clock without the article anchor; Art. 12(3) not confirmed this session]`  
-  <sub>from 2018-05-25 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - [uk] Art. 22 replaced by Arts. 22A-22D: solely automated significant decisions are allowed with safeguards (information, representations, human intervention, contest), except on special-category data without extra grounds. Access requests: the month runs from the latest of receipt, identity information or fee, and pauses while clarification is awaited (Art. 12A); searches need only be reasonable and proportionate (Art. 15(1A)). Art. 77 omitted; a controller-level complaints procedure applies from 2026-06-19. (UK GDPR Arts. 22A-22D, 12A, 15(1A) (DUAA ss. 80, 76, 78))  
   <sub>from 2026-02-05 · `PROCEDURAL` · [secondary](https://bratby.law/data-use-and-access-act-2025-commencement/), 2026-11-12</sub>
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **self-executing** - Storage limitation: not kept identifiable longer than necessary. Art. 17 erasure grounds with 17(3) exceptions. Immutability conflict: Art. 17 vs blockchain - EDPB Guidelines 05/2019 acknowledge without resolving; mitigations are encrypt-before-write with key deletion, content-addressed hashes on-chain, or personal data fully off-chain. Consult the DPA before relying on encryption-as-erasure. (Arts. 5(1)(e), 17)  
-  <sub>from 2018-05-25 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when the design is commitment-only or off-chain · `PROCEDURAL` when handling an erasure request · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `deletion_duty:` **self-executing** - Storage limitation: not kept identifiable longer than necessary. Art. 17 erasure grounds with 17(3) exceptions. Immutability conflict: Art. 17 vs blockchain - EDPB Guidelines 05/2019 acknowledge without resolving; mitigations are encrypt-before-write with key deletion, content-addressed hashes on-chain, or personal data fully off-chain. Consult the DPA before relying on encryption-as-erasure. (Art. 5(1)(e))  
+  <sub>from 2018-05-25 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when the design is commitment-only or off-chain · `PROCEDURAL` when handling an erasure request · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 
 ## A8 - Breach notification
 
-- `clock_model:` **fixed-clock** - Art. 34: individuals without undue delay where high risk; exempt where data is rendered unintelligible to unauthorised persons, such as by encryption (Art. 34(3)(a)). (Arts. 33, 34)  
-  <sub>from 2018-05-25 · `PROCEDURAL` · `ARCH-SATISFIES` when strong encryption defeats the individual-notice trigger · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-17</sub>
+- `clock_model:` **fixed-clock** - Art. 34: individuals without undue delay where high risk; exempt where data is rendered unintelligible to unauthorised persons, such as by encryption (Art. 34(3)(a)). (Art. 33(1))  
+  <sub>from 2018-05-25 · `PROCEDURAL` · `ARCH-SATISFIES` when strong encryption defeats the individual-notice trigger · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - `authority_deadline_hours:` **72** - From awareness (awareness is not certainty - notify, then update); late notification must carry reasons; phased disclosure allowed (Art. 33(4)). (Art. 33(1))  
-  <sub>from 2018-05-25 · [secondary](https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate), 2026-11-12</sub>
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - `threshold:` **All breaches to the regulator unless unlikely to result in a risk to the rights and freedoms of natural persons** (Art. 33(1))  
   <sub>from 2018-05-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - `authority_deadline_hours:` **96** - The proposal would lengthen the regulator clock and route incident reports through a single portal shared with NIS2 and DORA. Would move the suite's A8 floor if adopted. `[VERIFY - figure from one secondary source; the text has moved between the Commission proposal and the Council mandate]`  
@@ -106,8 +106,8 @@
 
 ## A9 - Children
 
-- `age_source:` **statutory**  
-  <sub>from 2018-05-25 · `PROCEDURAL` · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
+- `age_source:` **statutory** (Art. 8(1))  
+  <sub>from 2018-05-25 · `PROCEDURAL` · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - `child_age:` **16** - Consent-based processing lawful from 16; member states may lower to 13 (13: Nordics/Baltics et al.; 14: AT/HU/IT/ES; 15: FR; 16: DE/IE/NL et al.). Reasonable efforts to verify parental consent (Art. 8(2)). (Art. 8)  
   <sub>from 2018-05-25 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
 - [uk] `child_age:` **13** - Plus the Age Appropriate Design Code for all under-18-likely services: 15 standards incl. high-privacy defaults, geolocation off, profiling off, no nudges; DPIA expected.  
@@ -127,5 +127,5 @@
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **mandatory-triggered** - Art. 35(3) automatic triggers: systematic extensive automated evaluation with significant effects; large-scale Art. 9/10 processing; large-scale systematic monitoring of public areas. EDPB Guidelines 09/2022: nine criteria, two or more make a DPIA mandatory; national lists under Art. 35(4). Prior consultation (Art. 36) where high residual risk remains. (Arts. 35, 36)  
-  <sub>from 2018-05-25 · `PROCEDURAL` · suite: `skills/privacy-impact-assessment/references/dpia-triggers.md`, 2026-07-17</sub>
+- `dpia_model:` **mandatory-triggered** - Art. 35(3) automatic triggers: systematic extensive automated evaluation with significant effects; large-scale Art. 9/10 processing; large-scale systematic monitoring of public areas. EDPB Guidelines 09/2022: nine criteria, two or more make a DPIA mandatory; national lists under Art. 35(4). Prior consultation (Art. 36) where high residual risk remains. (Art. 35(1))  
+  <sub>from 2018-05-25 · `PROCEDURAL` · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>

@@ -80,7 +80,7 @@
 - `rights:` **access, rectification, erasure, restriction, objection**  
   <sub>from 2026-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - `response_days:` **10** - Respond within 2 working days. Complete access, correction or provision within 10 days; withdrawal, restriction or objection within 15; deletion within 20. Longer where a processor or third party is involved. (Decree 356/2025/ND-CP Art. 5)  
-  <sub>from 2026-01-01 · [secondary](https://vietanlaw.com/decree-356-2025-vs-decree-13-2023-updates-on-personal-data-protection-in-vietnam/), 2026-11-12</sub>
+  <sub>from 2026-01-01 · [primary](https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html), 2026-11-13</sub>
 - Rights retained from the Decree-13 regime with clarifications — **rights sit at Art. 4** (per PDPL check): informed, access, revoke consent, amend, erase, restrict, object. **Novel: statutory data-subject *obligations*** (self-protection, respecting others' data, accuracy) — unique among modeled regimes. Response clocks: *not located*. Tag: `PROCEDURAL`.  
   <sub>from 2026-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 

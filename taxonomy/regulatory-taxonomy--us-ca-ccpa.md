@@ -35,26 +35,26 @@
 
 ## A0 - Scope & applicability
 
-- `scope:` **For-profit businesses doing business in California meeting any of: gross revenue over USD 26.625M (2026 CPI-adjusted figure); buys/sells/shares PI of 100,000+ consumers or households; 50%+ of revenue from selling/sharing PI** (§ 1798.140(d))  
-  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `extraterritorial:` **yes** - Follows the consumer's California residency, subject to the doing-business-in-California nexus. (§ 1798.140(d))  
-  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `scope:` **For-profit businesses doing business in California meeting any of: annual gross revenue over USD 25M as CPI-adjusted; buys, sells or shares personal information of 100,000 or more consumers or households; 50% or more of revenue from selling or sharing personal information** - The statute states the revenue test as USD 25,000,000 'as adjusted' under § 1798.199.95(d) and marks it as updated; the adjusted 2026 figure reported elsewhere is USD 26.625M and is not in this document. (Civ. Code § 1798.140(d)(1))  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `extraterritorial:` **yes** - Applies to a business that does business in California, wherever established, in respect of consumers who are California residents. (Civ. Code § 1798.140(d)(1), (i))  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 
 ## A1 - Enforcement
 
-- `authority:` **California Privacy Protection Agency (CPPA / CalPrivacy)** (§ 1798.199.40)  
-  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `penalty_ceiling:` **USD 2,500 per violation; USD 7,500 per intentional violation or violation involving PI of consumers known to be under 16 (CPI-adjusted)** (§ 1798.155)  
-  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `admin_penalties:` **yes** (§ 1798.155)  
-  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `private_right_of_action:` **yes** - Breach-only: statutory damages where a breach results from failure to maintain reasonable security. No general private right of action. (§ 1798.150)  
-  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `authority:` **California Privacy Protection Agency (CPPA / CalPrivacy)** - The California Privacy Protection Agency is vested with full administrative power to implement and enforce the Act, governed by a five-member board. The Attorney General may also bring civil actions (§ 1798.199.90). (Civ. Code §§ 1798.199.10(a), 1798.199.40(a), 1798.199.90)  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `penalty_ceiling:` **USD 2,500 per violation; USD 7,500 per intentional violation or violation involving PI of consumers known to be under 16 (CPI-adjusted)** - Administrative fine (Agency) or civil penalty (Attorney General) of up to USD 2,500 per violation, or USD 7,500 per intentional violation or violation involving consumers known to be under 16. These are the base figures; both are CPI-adjusted under § 1798.199.95(d). (Civ. Code §§ 1798.155(a), 1798.199.55(a)(2), 1798.199.90(a))  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `admin_penalties:` **yes** - The Agency imposes administrative fines after a hearing on probable cause. (Civ. Code §§ 1798.155(a), 1798.199.55(a))  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `private_right_of_action:` **yes** - Breach only: a consumer whose non-encrypted, non-redacted personal information, or email with password, is taken because the business failed to keep reasonable security may sue for USD 100 to 750 per consumer per incident (base figures, CPI-adjusted) or actual damages, plus injunctive relief. Statutory damages need 30 days' written notice and a chance to cure. No general private right of action. (Civ. Code § 1798.150(a)-(b))  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **notice-and-optout** - No lawful-basis concept: processing is permitted subject to at-collection notice (§ 1798.100(b)) and consumer rights. At least two request-submission methods; opt-outs processed within 15 business days. (§ 1798.100(b))  
-  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `basis_model:` **notice-and-optout** - No lawful-basis concept: processing is permitted subject to notice at or before collection of the categories, purposes and retention periods, and to the consumer's rights. (Civ. Code § 1798.100(a)-(b))  
+  <sub>from 2020-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - `default_posture:` **opt-out** - Opt-out of sale and sharing. A business that sells or shares must treat a qualifying opt-out preference signal as a valid opt-out and show whether it honoured it. It may not ask an opted-out consumer to opt back in for 12 months. (Civ. Code §§ 1798.120, 1798.135; 11 CCR §§ 7025, 7026)  
   <sub>from 2026-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - `sensitive_consent:` **opt-out** - Not consent: a right to limit use of sensitive personal information to the listed permitted purposes, honoured within 15 business days; the business may not ask again for 12 months. Sensitive information not used to infer characteristics is outside the right. (Civ. Code § 1798.121; 11 CCR § 7027)  
@@ -66,29 +66,29 @@
 
 ## A3 - Collection limitation
 
-- `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. Wording confirmed against the Agency's Enforcement Advisory 2024-01, which quotes the subsection; 11 CCR § 7002(d) bases the test on the minimum data needed, the possible negative impacts and the safeguards in place. (§ 1798.100(c))  
-  <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-13</sub>
+- `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the purposes for which the information was collected or processed, or to another disclosed, compatible purpose. Read in the statute; 11 CCR § 7002(d) bases the test on the minimum data needed, the possible negative impacts and the safeguards in place. (Civ. Code § 1798.100(c); 11 CCR § 7002(d))  
+  <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - The minimisation principle also governs what a business may ask for when handling a consumer's own rights request: it may not demand more personal information than the request needs. (§ 1798.100(c); 11 CCR § 7002(d))  
   <sub>from 2020-01-01 · [secondary](https://cppa.ca.gov/pdf/enfadvisory202401.pdf), 2026-11-14</sub>
 
 ## A4 - Purpose limitation
 
-- `purpose_binding:` **No use incompatible with the purposes disclosed at collection** (§ 1798.100(a)(4))  
-  <sub>from 2020-01-01 · P2 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation and scoped identifiers · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `purpose_binding:` **No use incompatible with the purposes disclosed at collection** - A business may not collect further categories or use information for purposes incompatible with the disclosed purpose without new notice, and may not further process it incompatibly. (Civ. Code § 1798.100(a)(1), (c))  
+  <sub>from 2020-01-01 · P2 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation and scoped identifiers · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **rights-based-list** - Trigger is the right to limit use plus special notice, not a processing prohibition. Always CRITICAL tier. (§§ 1798.140(ae), 1798.121)  
-  <sub>from 2020-01-01 · `ARCH-DISSOLVES` when the attribute is never held in usable form (truncating geolocation takes it outside the 1,850 ft definition) · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `sensitive_model:` **rights-based-list** - Trigger is the right to limit use plus special notice, not a processing prohibition. Always CRITICAL tier. (Civ. Code §§ 1798.121, 1798.140(ae))  
+  <sub>from 2020-01-01 · `ARCH-DISSOLVES` when the attribute is never held in usable form (truncating geolocation takes it outside the 1,850 ft definition) · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation** - Government identifiers; account credentials; precise geolocation; racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric information used to identify; health; sex life or sexual orientation. Also citizenship or immigration status, neural data and the personal information of consumers the business knows are under 16, for which the vocabulary has no slug. Gender identity is not listed. Read in the regulations' definition, which restates the statute's list and adds under-16 data. (11 CCR § 7001(bbb); Civ. Code § 1798.140(ae))  
   <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Each right has a procedure in the regulations: delete (§ 7022), correct (§ 7023), know and access (§ 7024), opt out of sale and sharing (§§ 7025-7026), limit sensitive personal information (§ 7027), and, for automated decisionmaking used in significant decisions, pre-use notice, opt-out and access (§§ 7220-7222, compliance by 2027-01-01 for existing uses). No restriction or objection rights of the GDPR kind. (11 CCR §§ 7022-7027, 7220-7222; Civ. Code §§ 1798.100-1798.125) `[VERIFY - Portability is listed on the strength of the statute, which was not read; the regulations mention a portable copy only for self-service portals.]`  
-  <sub>from 2020-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
-- `response_days:` **45** - Requests to delete, correct and know: 45 calendar days from receipt, extendable once to 90 days in total with notice; receipt confirmed within 10 business days. Opt-outs and requests to limit: as soon as feasible and within 15 business days. (11 CCR §§ 7021(a)-(b), 7026(f)(1), 7027(g)(1))  
-  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
+- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Know and access (§§ 1798.110, 1798.115); delete (§ 1798.105); correct (§ 1798.106); opt out of sale and sharing (§ 1798.120); limit use of sensitive personal information (§ 1798.121); no retaliation (§ 1798.125); disclosures delivered in a readily usable format the consumer can transmit to another entity (§ 1798.130(a)). Automated decisionmaking: pre-use notice, opt-out and access under the regulations (11 CCR §§ 7220-7222). No restriction or objection rights of the GDPR kind. (Civ. Code §§ 1798.105-1798.130; 11 CCR §§ 7022-7027, 7220-7222)  
+  <sub>from 2020-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `response_days:` **45** - 45 days from receipt, extendable once by 45 days with notice in the first 45 (statute); the regulations state the same as 45 calendar days extendable to 90 in total, with receipt confirmed in 10 business days. Opt-outs and requests to limit: within 15 business days. (Civ. Code § 1798.130(a)(2); 11 CCR §§ 7021, 7026(f)(1), 7027(g)(1))  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - DROP (Delete Request and Opt-out Platform): a statutory one-stop erasure mechanism distinct from § 1798.105. Live for consumers 2026-01-01; registered data brokers process requests from 2026-08-01 (retrieve at least every 45 days, delete within 90 days absent an exception). Reaches registered data brokers only.  
   <sub>from 2026-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when the holding was never collected · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - DROP response cycle shortened from 45 to 30 days.  
@@ -100,22 +100,22 @@
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **self-executing** - PI may not be retained longer than reasonably necessary for the disclosed purpose; the notice must state the retention period per category or the criteria for it. Deletion on verifiable request under § 1798.105 - no soft-delete. (§§ 1798.100(a)(3), 1798.105)  
-  <sub>from 2020-01-01 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are never-collected or aggregate-only · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `deletion_duty:` **self-executing** - Personal information may not be kept for longer than is reasonably necessary for each disclosed purpose, and the notice must state the retention period per category or the criteria for it. Deletion on request under § 1798.105. (Civ. Code §§ 1798.100(a)(3), 1798.105)  
+  <sub>from 2020-01-01 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are never-collected or aggregate-only · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - A deletion request is met by permanently and completely erasing the data from existing systems (archived or backup systems excepted until next accessed), de-identifying it or aggregating it, and by telling service providers, contractors and third-party recipients to delete. (11 CCR § 7022(b)-(d))  
   <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A8 - Breach notification
 
-- `clock_model:` **none** - No regulator-notification duty in the CCPA; § 1798.150 creates breach liability instead. California's general breach statute (Civ. Code § 1798.82) is outside suite sources. The exposure is economic: reasonable security defeats the liability and minimized holdings shrink the class. (§ 1798.150)  
-  <sub>from 2020-01-01 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are minimized · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-17</sub>
+- `clock_model:` **none** - The Act sets no regulator-notification duty; § 1798.150 creates breach liability instead. California's general breach statute (Civ. Code § 1798.82) is outside this record. (Civ. Code § 1798.150)  
+  <sub>from 2020-01-01 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are minimized · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 
-- `age_source:` **statutory**  
-  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `child_age:` **16** - Selling or sharing the personal information of a consumer under 16 needs opt-in: from a parent or guardian under 13, from the consumer at 13 to 15. (Civ. Code § 1798.120(c); 11 CCR §§ 7070-7071)  
-  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
+- `age_source:` **statutory** - The age thresholds are in the statute. (Civ. Code § 1798.120(c))  
+  <sub>from 2020-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
+- `child_age:` **16** - A business with actual knowledge that a consumer is under 16 may not sell or share their personal information without opt-in: from the consumer at 13 to 15, from a parent or guardian under 13. Wilful disregard of age counts as actual knowledge. (Civ. Code § 1798.120(c); 11 CCR §§ 7070-7071)  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 - The personal information of consumers a business actually knows are under 16 is sensitive personal information, so the right to limit applies to it. Wilful disregard of age counts as actual knowledge. (11 CCR § 7001(bbb)(4))  
   <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
@@ -126,8 +126,8 @@
 
 ## A11 - Security safeguards
 
-- `standard:` **principles** - Duty to implement and maintain reasonable security procedures, enforced through the breach private right of action. (§ 1798.150)  
-  <sub>from 2020-01-01 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `standard:` **principles** - A business must implement reasonable security procedures and practices appropriate to the nature of the personal information; failure exposes it to the breach action in § 1798.150. (Civ. Code §§ 1798.100(e), 1798.150)  
+  <sub>from 2020-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-14</sub>
 
 ## A12 - DPIA / PIA
 

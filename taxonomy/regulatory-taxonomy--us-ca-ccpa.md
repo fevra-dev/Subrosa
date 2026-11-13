@@ -57,8 +57,8 @@
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
 - `default_posture:` **opt-out** - Opt-out of sale and sharing. A business that sells or shares must treat a qualifying opt-out preference signal as a valid opt-out and show whether it honoured it. It may not ask an opted-out consumer to opt back in for 12 months. (Civ. Code §§ 1798.120, 1798.135; 11 CCR §§ 7025, 7026)  
   <sub>from 2026-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
-- `sensitive_consent:` **opt-out** - Not consent: a consumer may direct a business to limit use of sensitive personal information to what is needed to provide the goods or services an average consumer would expect, plus listed purposes. After that direction, other uses need the consumer's later consent. Sensitive information not used to infer characteristics is outside the right. (§ 1798.121(a)-(d)) `[VERIFY - Read in a reproduction current to 2026-01-01, not the official publication.]`  
-  <sub>from 2020-01-01 · [secondary](https://codes.findlaw.com/ca/civil-code/civ-sect-1798-121/), 2026-11-14</sub>
+- `sensitive_consent:` **opt-out** - Not consent: a right to limit use of sensitive personal information to the listed permitted purposes, honoured within 15 business days; the business may not ask again for 12 months. Sensitive information not used to infer characteristics is outside the right. (Civ. Code § 1798.121; 11 CCR § 7027)  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - Online-only businesses with a direct consumer relationship must offer a web form or portal for requests in addition to an email address.  
   <sub>from 2027-01-01 · `PROCEDURAL` · [secondary](https://www.mondaq.com/unitedstates/privacy-protection/1858026/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more), 2026-11-12</sub>
 - Consent means a freely given, specific, informed and unambiguous indication of the consumer's wishes; agreement obtained through dark patterns is not consent. Choices must use plain language and be symmetrical. (§ 1798.140(h), (l); 11 CCR § 7004(a))  
@@ -80,13 +80,13 @@
 
 - `sensitive_model:` **rights-based-list** - Trigger is the right to limit use plus special notice, not a processing prohibition. Always CRITICAL tier. (§§ 1798.140(ae), 1798.121)  
   <sub>from 2020-01-01 · `ARCH-DISSOLVES` when the attribute is never held in usable form (truncating geolocation takes it outside the 1,850 ft definition) · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation** - Government identifiers; account credentials; precise geolocation (within 1,850 ft); racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric data used to identify; health; sex life or sexual orientation. Also citizenship or immigration status and neural data, for which the vocabulary has no slug. Gender identity is not in the list and was removed from this cell on 2026-11-14. (§ 1798.140(ae)) `[VERIFY - Read in a reproduction of the Legislature's text (updated 2026-01-01); the official page and the agency's statute PDF could not be fetched.]`  
-  <sub>from 2020-01-01 · [secondary](https://california.public.law/codes/civil_code_section_1798.140), 2026-11-14</sub>
+- `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation** - Government identifiers; account credentials; precise geolocation; racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric information used to identify; health; sex life or sexual orientation. Also citizenship or immigration status, neural data and the personal information of consumers the business knows are under 16, for which the vocabulary has no slug. Gender identity is not listed. Read in the regulations' definition, which restates the statute's list and adds under-16 data. (11 CCR § 7001(bbb); Civ. Code § 1798.140(ae))  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Know/access and portability § 1798.100; delete § 1798.105 (no soft-delete); correct § 1798.106; opt out of sale/sharing §§ 1798.120, 1798.135; limit sensitive PI § 1798.121; non-discrimination § 1798.125. ADMT (pre-use notice, opt-out, access to logic) under the 2026 regulations, compliance by 2027-01-01. No GDPR-style restriction or objection rights. (§§ 1798.100-1798.125; tit. 11)  
-  <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Each right has a procedure in the regulations: delete (§ 7022), correct (§ 7023), know and access (§ 7024), opt out of sale and sharing (§§ 7025-7026), limit sensitive personal information (§ 7027), and, for automated decisionmaking used in significant decisions, pre-use notice, opt-out and access (§§ 7220-7222, compliance by 2027-01-01 for existing uses). No restriction or objection rights of the GDPR kind. (11 CCR §§ 7022-7027, 7220-7222; Civ. Code §§ 1798.100-1798.125) `[VERIFY - Portability is listed on the strength of the statute, which was not read; the regulations mention a portable copy only for self-service portals.]`  
+  <sub>from 2020-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - `response_days:` **45** - Requests to delete, correct and know: 45 calendar days from receipt, extendable once to 90 days in total with notice; receipt confirmed within 10 business days. Opt-outs and requests to limit: as soon as feasible and within 15 business days. (11 CCR §§ 7021(a)-(b), 7026(f)(1), 7027(g)(1))  
   <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - DROP (Delete Request and Opt-out Platform): a statutory one-stop erasure mechanism distinct from § 1798.105. Live for consumers 2026-01-01; registered data brokers process requests from 2026-08-01 (retrieve at least every 45 days, delete within 90 days absent an exception). Reaches registered data brokers only.  
@@ -102,6 +102,8 @@
 
 - `deletion_duty:` **self-executing** - PI may not be retained longer than reasonably necessary for the disclosed purpose; the notice must state the retention period per category or the criteria for it. Deletion on verifiable request under § 1798.105 - no soft-delete. (§§ 1798.100(a)(3), 1798.105)  
   <sub>from 2020-01-01 · P4/P6 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when holdings are never-collected or aggregate-only · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- A deletion request is met by permanently and completely erasing the data from existing systems (archived or backup systems excepted until next accessed), de-identifying it or aggregating it, and by telling service providers, contractors and third-party recipients to delete. (11 CCR § 7022(b)-(d))  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A8 - Breach notification
 
@@ -114,8 +116,8 @@
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - `child_age:` **16** - Selling or sharing the personal information of a consumer under 16 needs opt-in: from a parent or guardian under 13, from the consumer at 13 to 15. (Civ. Code § 1798.120(c); 11 CCR §§ 7070-7071)  
   <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
-- From 2026-01-01 the personal information of consumers under 16 is treated as sensitive personal information and may be subject to the right to limit. (11 CCR § 7027)  
-  <sub>from 2026-01-01 · [secondary](https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf), 2026-11-14</sub>
+- The personal information of consumers a business actually knows are under 16 is sensitive personal information, so the right to limit applies to it. Wilful disregard of age counts as actual knowledge. (11 CCR § 7001(bbb)(4))  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A10 - Cross-border transfer
 

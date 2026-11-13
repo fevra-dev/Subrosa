@@ -174,14 +174,13 @@ checked = 2026-11-14
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
-instrument = "ccpa"
+instrument = "cppa-regs-2026"
 value = "opt-out"
-text = "Not consent: a consumer may direct a business to limit use of sensitive personal information to what is needed to provide the goods or services an average consumer would expect, plus listed purposes. After that direction, other uses need the consumer's later consent. Sensitive information not used to infer characteristics is outside the right."
-cite = "§ 1798.121(a)-(d)"
-evidence = "secondary"
-source = "https://codes.findlaw.com/ca/civil-code/civ-sect-1798-121/"
+text = "Not consent: a right to limit use of sensitive personal information to the listed permitted purposes, honoured within 15 business days; the business may not ask again for 12 months. Sensitive information not used to infer characteristics is outside the right."
+cite = "Civ. Code § 1798.121; 11 CCR § 7027"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
 checked = 2026-11-14
-doubt = "Read in a reproduction current to 2026-01-01, not the official publication."
 
 [[cell]]
 axis = "A2"
@@ -237,14 +236,13 @@ checked = 2026-07-17
 [[cell]]
 axis = "A5"
 field = "categories"
-instrument = "ccpa"
+instrument = "cppa-regs-2026"
 value = ["government-id-numbers", "financial-account-credentials", "precise-geolocation", "racial-ethnic-origin", "religious-beliefs", "trade-union-membership", "communications-contents", "genetic", "biometric", "health", "sexual-orientation"]
-text = "Government identifiers; account credentials; precise geolocation (within 1,850 ft); racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric data used to identify; health; sex life or sexual orientation. Also citizenship or immigration status and neural data, for which the vocabulary has no slug. Gender identity is not in the list and was removed from this cell on 2026-11-14."
-cite = "§ 1798.140(ae)"
-evidence = "secondary"
-source = "https://california.public.law/codes/civil_code_section_1798.140"
+text = "Government identifiers; account credentials; precise geolocation; racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric information used to identify; health; sex life or sexual orientation. Also citizenship or immigration status, neural data and the personal information of consumers the business knows are under 16, for which the vocabulary has no slug. Gender identity is not listed. Read in the regulations' definition, which restates the statute's list and adds under-16 data."
+cite = "11 CCR § 7001(bbb); Civ. Code § 1798.140(ae)"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
 checked = 2026-11-14
-doubt = "Read in a reproduction of the Legislature's text (updated 2026-01-01); the official page and the agency's statute PDF could not be fetched."
 
 # ---------------- A6 ----------------
 
@@ -253,12 +251,13 @@ axis = "A6"
 field = "rights"
 instrument = "ccpa"
 value = ["access", "rectification", "erasure", "portability", "opt-out-of-sale", "limit-sensitive", "adm"]
-text = "Know/access and portability § 1798.100; delete § 1798.105 (no soft-delete); correct § 1798.106; opt out of sale/sharing §§ 1798.120, 1798.135; limit sensitive PI § 1798.121; non-discrimination § 1798.125. ADMT (pre-use notice, opt-out, access to logic) under the 2026 regulations, compliance by 2027-01-01. No GDPR-style restriction or objection rights."
-cite = "§§ 1798.100-1798.125; tit. 11"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+text = "Each right has a procedure in the regulations: delete (§ 7022), correct (§ 7023), know and access (§ 7024), opt out of sale and sharing (§§ 7025-7026), limit sensitive personal information (§ 7027), and, for automated decisionmaking used in significant decisions, pre-use notice, opt-out and access (§§ 7220-7222, compliance by 2027-01-01 for existing uses). No restriction or objection rights of the GDPR kind."
+cite = "11 CCR §§ 7022-7027, 7220-7222; Civ. Code §§ 1798.100-1798.125"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
+doubt = "Portability is listed on the strength of the statute, which was not read; the regulations mention a portable copy only for self-service portals."
 
 [[cell]]
 axis = "A6"
@@ -415,10 +414,10 @@ checked = 2026-11-14
 axis = "A9"
 field = "note"
 instrument = "cppa-regs-2026"
-text = "From 2026-01-01 the personal information of consumers under 16 is treated as sensitive personal information and may be subject to the right to limit."
-cite = "11 CCR § 7027"
-evidence = "secondary"
-source = "https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf"
+text = "The personal information of consumers a business actually knows are under 16 is sensitive personal information, so the right to limit applies to it. Wilful disregard of age counts as actual knowledge."
+cite = "11 CCR § 7001(bbb)(4)"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -429,4 +428,14 @@ text = "The minimisation principle also governs what a business may ask for when
 cite = "§ 1798.100(c); 11 CCR § 7002(d)"
 evidence = "secondary"
 source = "https://cppa.ca.gov/pdf/enfadvisory202401.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "cppa-regs-2026"
+text = "A deletion request is met by permanently and completely erasing the data from existing systems (archived or backup systems excepted until next accessed), de-identifying it or aggregating it, and by telling service providers, contractors and third-party recipients to delete."
+cite = "11 CCR § 7022(b)-(d)"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
 checked = 2026-11-14

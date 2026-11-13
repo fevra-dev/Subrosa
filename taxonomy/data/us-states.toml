@@ -104,7 +104,7 @@ name = "Louisiana Data Privacy Act (SB 386, Act 502)"
 enacted = 2026-05-29
 in_force = 2027-01-01
 checked = 2026-11-13
-source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
 
 [[instrument]]
 id = "vt-2026"
@@ -112,12 +112,12 @@ name = "Vermont Data Privacy and Online Surveillance Act (S.71, Act 145)"
 enacted = 2026-06-16
 in_force = 2028-01-01
 checked = 2026-11-13
-source = "https://www.osano.com/articles/data-privacy-laws"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 
 [[watch]]
 id = "new-states"
 question = "Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island"
-finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). None of the four acts was read. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites."
+finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). Louisiana and Vermont were then read on the legislatures' sites and Alabama from a scanned enrolled copy; Oklahoma's official text could not be fetched. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites."
 checked = 2026-11-13
 source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
 
@@ -269,7 +269,7 @@ text = "100,000 Oklahoma consumers in a calendar year, or 25,000 plus over 50% o
 evidence = "secondary"
 source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A0"
@@ -277,23 +277,24 @@ field = "scope"
 scope = "al"
 instrument = "al-2026"
 value = "25,000 consumers, or over 25% of revenue from data sales"
-text = "Lower than the base: 25,000 Alabama consumers, or more than 25% of gross revenue from selling personal data. The thresholds are not tied to a calendar year, and 'sale' is defined narrowly."
-evidence = "secondary"
-source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+text = "Persons doing business in Alabama that control or process the personal data of more than 25,000 consumers, or derive more than 25% of gross revenue from selling personal data. Exempt: a business with fewer than 500 employees, or a nonprofit with fewer than 100, that does not sell personal data."
+cite = "Ala. Act 2026-552 (HB 351), §§ 3, 4(a)(7)-(8)"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
 axis = "A0"
 field = "scope"
 scope = "la"
 instrument = "la-2026"
-value = "USD 25M revenue, 75,000 consumers, or 50% of revenue from data sales"
-text = "Reported thresholds: USD 25 million in revenue, 75,000 consumers, or 50% of revenue from selling personal data."
-evidence = "secondary"
-source = "https://codamail.com/articles/privacy-law-directory/us/states-overview.html"
+value = "Doing business in the state and any of: revenue over USD 25M; data of 75,000 consumers, households or devices; 50% of revenue from selling personal information"
+text = "Applies to a person that does business in the state and meets one or more of three tests: annual gross revenue over USD 25 million; buying, receiving, selling or sharing the personal information of 75,000 or more consumers, households or devices; or 50% or more of annual revenue from selling consumers' personal information. The tests are alternatives. There is no 'targets residents' limb."
+cite = "La. R.S. 51:1780.2(A) (SB 386 enrolled, Act 502)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
 checked = 2026-11-13
-doubt = "Whether these are alternatives or cumulative was not clear from the summary read. The act itself was not read."
 
 [[cell]]
 axis = "A0"
@@ -301,11 +302,11 @@ field = "scope"
 scope = "vt"
 instrument = "vt-2026"
 value = "35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000"
-text = "Measured on the preceding calendar year. Consumer health data provisions apply to any business in or targeting Vermont regardless of threshold."
-evidence = "secondary"
-source = "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+text = "Measured on the preceding year: personal data of 35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000. The consumer health data provisions carry no threshold."
+cite = "9 V.S.A. § 2415b(a)-(b) (2026 Act 145)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
 
 [[cell]]
 axis = "A0"
@@ -429,7 +430,7 @@ text = "A permanent 30-day cure period precedes any penalty."
 evidence = "secondary"
 source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A1"
@@ -437,22 +438,24 @@ field = "penalty_ceiling"
 scope = "al"
 instrument = "al-2026"
 value = "USD 15,000 per violation"
-text = "Assessed by a court after a failure to cure; the 45-day cure period is permanent. Attorney General only; no private right of action."
-evidence = "secondary"
-source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+text = "Attorney General only. After a notice of violation the controller has 45 days to cure; a court may then assess up to USD 15,000 per violation. No private right of action appears."
+cite = "Ala. Act 2026-552, § 11"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
 axis = "A1"
 field = "note"
 scope = "la"
 instrument = "la-2026"
-text = "Attorney General exclusively, as a violation of the state's unfair trade practices law; no private right of action. A 30-day cure period runs only from 2027-01-01 to 2027-07-31."
-evidence = "secondary"
-source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+text = "Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31."
+cite = "La. R.S. 51:1780.5"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "The penalty amounts sit in the unfair trade practices law, which was not read."
 
 [[cell]]
 axis = "A1"
@@ -460,11 +463,12 @@ field = "penalty_ceiling"
 scope = "vt"
 instrument = "vt-2026"
 value = "USD 10,000 per violation"
-text = "Enforced under the Vermont Consumer Protection Act. A 60-day cure, where the Attorney General finds cure possible, runs from 2028-01-01 to 2029-06-30."
+text = "The act sets no amount; a violation is a violation of the Consumer Protection Act, enforced by the Attorney General under 9 V.S.A. ch. 63, subch. 1."
+cite = "9 V.S.A. § 2415j(a)"
 evidence = "secondary"
-source = "https://vaultjs.com/privacy-map/"
+source = "https://www.osano.com/articles/data-privacy-laws"
 checked = 2026-11-13
-doubt = "Single low-authority source for the amount. The act itself was not read."
+doubt = "The amount comes from one low-authority summary; Act 145 was read and states none. Chapter 63 was not read."
 
 [[cell]]
 axis = "A1"
@@ -488,6 +492,17 @@ text = "A violation is a deceptive trade practice. Intentional disclosure in vio
 cite = "R.I. Gen. Laws § 6-48.1-8"
 evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-8.htm"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "vt"
+instrument = "vt-2026"
+text = "Attorney General only; the act gives no basis for a private action. Where cure is possible, a 60-day cure after notice runs from 2028-01-01 to 2029-06-30."
+cite = "9 V.S.A. § 2415j(a); 2026 Act 145, Secs. 2-3"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
 
 [[cell]]
@@ -610,11 +625,11 @@ axis = "A2"
 field = "note"
 scope = "la"
 instrument = "la-2026"
-text = "A business deriving half or more of its revenue from selling personal information needs prior consent to sell sensitive data, on top of the general sensitive-data consent."
-evidence = "secondary"
-source = "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+text = "Sensitive data may not be processed without the consumer's consent. A person covered by the 50%-of-revenue test also needs prior consent to sell sensitive data, and a controller selling sensitive or biometric data must post a set notice."
+cite = "La. R.S. 51:1780.4(A)(2)(d), (B)(2)-(3), (P)(1)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
 checked = 2026-11-13
-doubt = "The act itself was not read."
 
 [[cell]]
 axis = "A2"
@@ -636,6 +651,17 @@ text = "From 2027-07-01 a controller may not collect automatic content recogniti
 cite = "KRS 367.3617(1)(f), as amended by 2026 Ky. Acts ch. 118"
 evidence = "primary"
 source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58309"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "vt"
+instrument = "vt-2026"
+text = "Sensitive data needs consent and must be reasonably necessary to the purpose of collection; selling it also needs consent. Consent excludes acceptance of broad terms and agreement obtained through dark patterns. Revocation must be as easy as consent, with processing stopped within 15 days."
+cite = "9 V.S.A. §§ 2415a(b)(7), 2415e(a)(4), (a)(6)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
 
 [[cell]]
@@ -698,6 +724,41 @@ evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm"
 checked = 2026-11-13
 doubt = "Sections 6-48.1-5 to 6-48.1-7 were not read; a minimisation duty could sit there. The variant therefore still inherits the base's necessity test, which may overstate Rhode Island."
+
+[[cell]]
+axis = "A3"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. Matches the base."
+cite = "La. R.S. 51:1780.4(A)(1)(a)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+scope = "vt"
+instrument = "vt-2026"
+value = "proportionality+necessity"
+text = "Collection is limited to what is reasonably necessary and proportionate to the disclosed purposes. No 'strictly necessary' tier."
+cite = "9 V.S.A. § 2415e(a)(1)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A3"
+field = "note"
+scope = "al"
+instrument = "al-2026"
+text = "Collection is limited to what is adequate, relevant and reasonably necessary. Matches the base."
+cite = "Ala. Act 2026-552, § 7(a)(1)"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+checked = 2026-11-13
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
 axis = "A4"
@@ -765,6 +826,29 @@ text = "Amended list. Also covers sex life, citizenship or immigration status, c
 cite = "Conn. Gen. Stat. § 42-515 (as amended effective 2026-07-01)"
 evidence = "primary"
 source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A5"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "Sensitive data: racial or ethnic origin, religious beliefs, mental or physical health diagnosis, sexuality, citizenship or immigration status, genetic or biometric data used to identify, a known child's data, precise geolocation. The vocabulary has no slug for citizenship or immigration status or for a known child's data, so the base list stands."
+cite = "La. R.S. 51:1780.1(29)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A5"
+field = "categories"
+scope = "vt"
+instrument = "vt-2026"
+value = ["racial-ethnic-origin", "religious-beliefs", "health", "disability", "sexual-orientation", "gender-identity", "genetic", "biometric", "precise-geolocation", "financial-account-credentials", "government-id-numbers"]
+text = "Also covers sex life, citizenship or immigration status, consumer health data, neural data and a child's data, for which the vocabulary has no slug."
+cite = "9 V.S.A. § 2415a(b)(47)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
 
 [[cell]]
@@ -889,29 +973,41 @@ text = "No duty to honour a universal opt-out preference signal. The Attorney Ge
 evidence = "secondary"
 source = "https://www.osano.com/articles/data-privacy-laws"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A6"
 field = "note"
 scope = "al"
 instrument = "al-2026"
-text = "No duty to honour a universal opt-out preference signal."
-evidence = "secondary"
-source = "https://www.osano.com/articles/data-privacy-laws"
+text = "Base rights. Response within 45 days with one 45-day extension. No appeal process appears. An opt-out preference signal is mentioned only to settle a conflict with a consumer's controller-specific settings; no duty to honour one is stated."
+cite = "Ala. Act 2026-552, §§ 5, 6(c)(1)"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
 axis = "A6"
 field = "note"
 scope = "vt"
 instrument = "vt-2026"
-text = "A universal opt-out preference signal must be honoured. Reported to include a data-minimisation duty closer to Connecticut's; its wording was not read, so no test_type is recorded."
-evidence = "secondary"
-source = "https://www.osano.com/articles/data-privacy-laws"
+text = "Base rights plus a list of third parties to which data was sold and rights to question significant automated decisions. Response within 45 days, one 45-day extension, appeals answered within 60 days. An opt-out preference signal must be honoured."
+cite = "9 V.S.A. §§ 2415d, 2415e(d)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "Rights: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and certain profiling. Response by the 45th day, one 45-day extension, appeal answered by the 60th day, free twice a year. No duty to honour an opt-out signal is stated; an authorised agent may opt a consumer out through a global device or browser setting."
+cite = "La. R.S. 51:1780.3"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A7"
@@ -1063,6 +1159,41 @@ checked = 2026-11-13
 doubt = "The enrolled bill was read; its operative date (reported as 2026-01-01) is not in the text read."
 
 [[cell]]
+axis = "A9"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "A child is under 13. The act has no separate rule for ages 13 to 17."
+cite = "La. R.S. 51:1780.1(5), (17)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "vt"
+instrument = "vt-2026"
+value = 18
+text = "A minor is a consumer under 18. Where the controller knows or wilfully disregards that a consumer is 13 to 17, it may not process their data for targeted advertising or sell it. A child (under 13) follows COPPA."
+cite = "9 V.S.A. §§ 2415a(b)(5), (30), 2415e(a)"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "al"
+instrument = "al-2026"
+text = "A child is under 13. For a consumer the controller actually knows is 13 to 15, targeted advertising and sale need the consumer's consent. This is a consent rule, not a prohibition, so child_age stays at the base's 13."
+cite = "Ala. Act 2026-552, §§ 2(4), 7(b)(4)"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+checked = 2026-11-13
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
+
+[[cell]]
 axis = "A10"
 field = "transfer_model"
 instrument = "va-model"
@@ -1137,9 +1268,32 @@ field = "dpia_model"
 scope = "al"
 instrument = "al-2026"
 value = "none"
-text = "The assessment duty was removed before passage."
-evidence = "secondary"
-source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
+text = "No data protection assessment duty appears in the enrolled text."
+cite = "Ala. Act 2026-552"
+evidence = "primary"
+source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
 checked = 2026-11-13
-doubt = "The act itself was not read."
+doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities from 2027-01-01. Matches the base model."
+cite = "La. R.S. 51:1780.4(E)"
+evidence = "primary"
+source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "vt"
+instrument = "vt-2026"
+text = "Assessments for targeted advertising, sale, risky profiling and sensitive data, plus impact assessments for significant-decision profiling, for activities created from 2028-01-01. Matches the base model."
+cite = "9 V.S.A. § 2415g"
+evidence = "primary"
+source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+checked = 2026-11-13
 

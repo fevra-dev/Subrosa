@@ -16,14 +16,14 @@
 | `ky-acr-2026` | Kentucky 2026 Acts ch. 118 (amends KRS 367.3617: automatic content recognition data) | in force 2027-07-01 | 2026-11-13 ([source](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58309)) |
 | `ok-2026` | Oklahoma Consumer Data Privacy Act (SB 546) | enacted 2026-03-20 · in force 2027-01-01 | 2026-11-13 ([source](https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer)) |
 | `al-2026` | Alabama Personal Data Protection Act (HB 351) | enacted 2026-04-17 · in force 2027-05-01 | 2026-11-13 ([source](https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer)) |
-| `la-2026` | Louisiana Data Privacy Act (SB 386, Act 502) | enacted 2026-05-29 · in force 2027-01-01 | 2026-11-13 ([source](https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer)) |
-| `vt-2026` | Vermont Data Privacy and Online Surveillance Act (S.71, Act 145) | enacted 2026-06-16 · in force 2028-01-01 | 2026-11-13 ([source](https://www.osano.com/articles/data-privacy-laws)) |
+| `la-2026` | Louisiana Data Privacy Act (SB 386, Act 502) | enacted 2026-05-29 · in force 2027-01-01 | 2026-11-13 ([source](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202)) |
+| `vt-2026` | Vermont Data Privacy and Online Surveillance Act (S.71, Act 145) | enacted 2026-06-16 · in force 2028-01-01 | 2026-11-13 ([source](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf)) |
 
 ## Standing watches
 
 | watch | finding | checked |
 |---|---|---|
-| Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island | Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). None of the four acts was read. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites. | 2026-11-13 ([source](https://www.regwatch.io/blog/us-state-privacy-laws-tracker)) |
+| Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island | Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). Louisiana and Vermont were then read on the legislatures' sites and Alabama from a scanned enrolled copy; Oklahoma's official text could not be fetched. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites. | 2026-11-13 ([source](https://www.regwatch.io/blog/us-state-privacy-laws-tracker)) |
 
 One record for the state omnibus laws other than California (which has its own record, `us-ca-ccpa`). The **base cells are the Virginia model** that most states copied; each **variant** carries only where that state departs from it. A state with no variant below follows the base closely on the typed fields.
 
@@ -57,14 +57,14 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
 - [fl] Definitions read on the Senate's statute site: sensitive data matches the base list (§ 501.702(31)); consent excludes acceptance of broad terms and agreement obtained through dark patterns (§ 501.702(7)). The rights, duties and enforcement sections were not read. (Fla. Stat. § 501.702)  
   <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
-- [ok] `scope:` **100,000 consumers, or 25,000 plus over 50% of revenue from data sales** - 100,000 Oklahoma consumers in a calendar year, or 25,000 plus over 50% of revenue from selling personal data. `[VERIFY - The act itself was not read.]`  
+- [ok] `scope:` **100,000 consumers, or 25,000 plus over 50% of revenue from data sales** - 100,000 Oklahoma consumers in a calendar year, or 25,000 plus over 50% of revenue from selling personal data. `[VERIFY - The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point.]`  
   <sub>from 2027-01-01 · [secondary](https://www.pactlio.com/blog/state-privacy-laws-2026-guide), 2026-11-13</sub>
-- [al] `scope:` **25,000 consumers, or over 25% of revenue from data sales** - Lower than the base: 25,000 Alabama consumers, or more than 25% of gross revenue from selling personal data. The thresholds are not tied to a calendar year, and 'sale' is defined narrowly. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-05-01 · [secondary](https://www.pactlio.com/blog/state-privacy-laws-2026-guide), 2026-11-13</sub>
-- [la] `scope:` **USD 25M revenue, 75,000 consumers, or 50% of revenue from data sales** - Reported thresholds: USD 25 million in revenue, 75,000 consumers, or 50% of revenue from selling personal data. `[VERIFY - Whether these are alternatives or cumulative was not clear from the summary read. The act itself was not read.]`  
-  <sub>from 2027-01-01 · [secondary](https://codamail.com/articles/privacy-law-directory/us/states-overview.html), 2026-11-13</sub>
-- [vt] `scope:` **35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000** - Measured on the preceding calendar year. Consumer health data provisions apply to any business in or targeting Vermont regardless of threshold. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2028-01-01 · [secondary](https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/), 2026-11-13</sub>
+- [al] `scope:` **25,000 consumers, or over 25% of revenue from data sales** - Persons doing business in Alabama that control or process the personal data of more than 25,000 consumers, or derive more than 25% of gross revenue from selling personal data. Exempt: a business with fewer than 500 employees, or a nonprofit with fewer than 100, that does not sell personal data. (Ala. Act 2026-552 (HB 351), §§ 3, 4(a)(7)-(8)) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
+- [la] `scope:` **Doing business in the state and any of: revenue over USD 25M; data of 75,000 consumers, households or devices; 50% of revenue from selling personal information** - Applies to a person that does business in the state and meets one or more of three tests: annual gross revenue over USD 25 million; buying, receiving, selling or sharing the personal information of 75,000 or more consumers, households or devices; or 50% or more of annual revenue from selling consumers' personal information. The tests are alternatives. There is no 'targets residents' limb. (La. R.S. 51:1780.2(A) (SB 386 enrolled, Act 502))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] `scope:` **35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000** - Measured on the preceding year: personal data of 35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000. The consumer health data provisions carry no threshold. (9 V.S.A. § 2415b(a)-(b) (2026 Act 145))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
 - [ky] Controller duties read on the Legislature's site: minimisation to what is adequate, relevant and reasonably necessary, purpose limitation, security, non-discrimination, consent for sensitive data and COPPA for a known child. Matches the base. In force since 2026-01-01. (KRS 367.3617(1))  
   <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55839), 2026-11-13</sub>
 - [ri] `scope:` **35,000 customers, or 10,000 plus over 20% of revenue from data sales** - For-profit entities doing business in or targeting Rhode Island that in the preceding year handled data of 35,000 customers (payment-only data excluded), or 10,000 customers with over 20% of revenue from selling personal data. (R.I. Gen. Laws § 6-48.1-4(a))  
@@ -88,18 +88,20 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 - [ut] Attorney General exclusively, and only on referral from the Division of Consumer Protection; 30-day cure; up to USD 7,500 per violation plus the consumer's actual damages, recovered by the Attorney General. (Utah Code § 13-61-402)  
   <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S402_2022050420231231.pdf), 2026-11-13</sub>
-- [ok] `penalty_ceiling:` **USD 7,500 per violation** - A permanent 30-day cure period precedes any penalty. `[VERIFY - The act itself was not read.]`  
+- [ok] `penalty_ceiling:` **USD 7,500 per violation** - A permanent 30-day cure period precedes any penalty. `[VERIFY - The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point.]`  
   <sub>from 2027-01-01 · [secondary](https://www.pactlio.com/blog/state-privacy-laws-2026-guide), 2026-11-13</sub>
-- [al] `penalty_ceiling:` **USD 15,000 per violation** - Assessed by a court after a failure to cure; the 45-day cure period is permanent. Attorney General only; no private right of action. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-05-01 · [secondary](https://www.pactlio.com/blog/state-privacy-laws-2026-guide), 2026-11-13</sub>
-- [la] Attorney General exclusively, as a violation of the state's unfair trade practices law; no private right of action. A 30-day cure period runs only from 2027-01-01 to 2027-07-31. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-01-01 · [secondary](https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer), 2026-11-13</sub>
-- [vt] `penalty_ceiling:` **USD 10,000 per violation** - Enforced under the Vermont Consumer Protection Act. A 60-day cure, where the Attorney General finds cure possible, runs from 2028-01-01 to 2029-06-30. `[VERIFY - Single low-authority source for the amount. The act itself was not read.]`  
-  <sub>from 2028-01-01 · [secondary](https://vaultjs.com/privacy-map/), 2026-11-13</sub>
+- [al] `penalty_ceiling:` **USD 15,000 per violation** - Attorney General only. After a notice of violation the controller has 45 days to cure; a court may then assess up to USD 15,000 per violation. No private right of action appears. (Ala. Act 2026-552, § 11) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
+- [la] Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31. (La. R.S. 51:1780.5) `[VERIFY - The penalty amounts sit in the unfair trade practices law, which was not read.]`  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] `penalty_ceiling:` **USD 10,000 per violation** - The act sets no amount; a violation is a violation of the Consumer Protection Act, enforced by the Attorney General under 9 V.S.A. ch. 63, subch. 1. (9 V.S.A. § 2415j(a)) `[VERIFY - The amount comes from one low-authority summary; Act 145 was read and states none. Chapter 63 was not read.]`  
+  <sub>from 2028-01-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
 - [ky] Reported: Attorney General only, 30-day cure, up to USD 7,500 per violation, no private right of action; 45-day response and 60-day appeal; no universal opt-out signal duty. (KRS 367.3615, 367.3627) `[VERIFY - These sections were not read on the official site.]`  
   <sub>from 2023-01-01 · [secondary](https://www.recordinglaw.com/us-laws/data-privacy-laws/kentucky-data-privacy-laws/kcdpa-consumer-rights/), 2026-11-13</sub>
 - [ri] `penalty_ceiling:` **USD 100 to 500 per intentional disclosure, plus deceptive-trade-practice remedies** - A violation is a deceptive trade practice. Intentional disclosure in violation of the chapter, or to an entity formed to evade it, carries USD 100 to 500 per disclosure. Attorney General only; no private right of action; no cure period appears in the section. (R.I. Gen. Laws § 6-48.1-8)  
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-8.htm), 2026-11-13</sub>
+- [vt] Attorney General only; the act gives no basis for a private action. Where cure is possible, a 60-day cure after notice runs from 2028-01-01 to 2029-06-30. (9 V.S.A. § 2415j(a); 2026 Act 145, Secs. 2-3)  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
 
 ## A2 - Lawful basis & consent model
 
@@ -123,12 +125,14 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
 - [nj] A 2026 amendment (P.L.2026, c.25, approved 2026-06-30) is reported to prohibit a controller from selling sensitive data and to add data-broker registration. (P.L.2026, c.25) `[VERIFY - The amending act was not read; its effective date was not located.]`  
   <sub>from 2023-01-01 · [secondary](https://fpf.org/?p=250241), 2026-11-13</sub>
-- [la] A business deriving half or more of its revenue from selling personal information needs prior consent to sell sensitive data, on top of the general sensitive-data consent. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-01-01 · [secondary](https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/), 2026-11-13</sub>
+- [la] Sensitive data may not be processed without the consumer's consent. A person covered by the 50%-of-revenue test also needs prior consent to sell sensitive data, and a controller selling sensitive or biometric data must post a set notice. (La. R.S. 51:1780.4(A)(2)(d), (B)(2)-(3), (P)(1))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
 - [or] Sale of precise geolocation data (within 1,750 feet) is prohibited outright, with no consent exception. (ORS 646A.578(2)(d)(B), as amended by HB 2008 (2025), enrolled)  
   <sub>from 2023-01-01 · [primary](https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008), 2026-11-13</sub>
 - [ky] From 2027-07-01 a controller may not collect automatic content recognition data without the consumer's consent. (KRS 367.3617(1)(f), as amended by 2026 Ky. Acts ch. 118)  
   <sub>from 2027-07-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58309), 2026-11-13</sub>
+- [vt] Sensitive data needs consent and must be reasonably necessary to the purpose of collection; selling it also needs consent. Consent excludes acceptance of broad terms and agreement obtained through dark patterns. Revocation must be as easy as consent, with processing stopped within 15 days. (9 V.S.A. §§ 2415a(b)(7), 2415e(a)(4), (a)(6))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
 
 ## A3 - Collection limitation
 
@@ -142,6 +146,12 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 - [ri] The processing section sets security and sensitive-data consent duties but contains no data-minimisation or purpose-limitation wording. (R.I. Gen. Laws § 6-48.1-4) `[VERIFY - Sections 6-48.1-5 to 6-48.1-7 were not read; a minimisation duty could sit there. The variant therefore still inherits the base's necessity test, which may overstate Rhode Island.]`  
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm), 2026-11-13</sub>
+- [la] Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. Matches the base. (La. R.S. 51:1780.4(A)(1)(a))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] `test_type:` **proportionality+necessity** - Collection is limited to what is reasonably necessary and proportionate to the disclosed purposes. No 'strictly necessary' tier. (9 V.S.A. § 2415e(a)(1))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
+- [al] Collection is limited to what is adequate, relevant and reasonably necessary. Matches the base. (Ala. Act 2026-552, § 7(a)(1)) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
 
 ## A4 - Purpose limitation
 
@@ -160,6 +170,10 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
 - [ct] `categories:` **racial-ethnic-origin, religious-beliefs, health, disability, sexual-orientation, gender-identity, genetic, biometric, precise-geolocation, crime-victim-status, financial-account-credentials, government-id-numbers** - Amended list. Also covers sex life, citizenship or immigration status, consumer health data, a known child's data, and neural data; none has a vocabulary slug. (Conn. Gen. Stat. § 42-515 (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
+- [la] Sensitive data: racial or ethnic origin, religious beliefs, mental or physical health diagnosis, sexuality, citizenship or immigration status, genetic or biometric data used to identify, a known child's data, precise geolocation. The vocabulary has no slug for citizenship or immigration status or for a known child's data, so the base list stands. (La. R.S. 51:1780.1(29))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] `categories:` **racial-ethnic-origin, religious-beliefs, health, disability, sexual-orientation, gender-identity, genetic, biometric, precise-geolocation, financial-account-credentials, government-id-numbers** - Also covers sex life, citizenship or immigration status, consumer health data, neural data and a child's data, for which the vocabulary has no slug. (9 V.S.A. § 2415a(b)(47))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
 
 ## A6 - Data-subject rights
 
@@ -183,12 +197,14 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4705.pdf), 2026-11-13</sub>
 - [ia] `response_days:` **90** - 90 days, extendable once by 45. The base's 45 days does not apply in Iowa. Appeals answered within 60 days. (Iowa Code § 715D.3(2)(a), (3))  
   <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
-- [ok] No duty to honour a universal opt-out preference signal. The Attorney General may request data protection assessments. `[VERIFY - The act itself was not read.]`  
+- [ok] No duty to honour a universal opt-out preference signal. The Attorney General may request data protection assessments. `[VERIFY - The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point.]`  
   <sub>from 2027-01-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
-- [al] No duty to honour a universal opt-out preference signal. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-05-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
-- [vt] A universal opt-out preference signal must be honoured. Reported to include a data-minimisation duty closer to Connecticut's; its wording was not read, so no test_type is recorded. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2028-01-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
+- [al] Base rights. Response within 45 days with one 45-day extension. No appeal process appears. An opt-out preference signal is mentioned only to settle a conflict with a consumer's controller-specific settings; no duty to honour one is stated. (Ala. Act 2026-552, §§ 5, 6(c)(1)) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
+- [vt] Base rights plus a list of third parties to which data was sold and rights to question significant automated decisions. Response within 45 days, one 45-day extension, appeals answered within 60 days. An opt-out preference signal must be honoured. (9 V.S.A. §§ 2415d, 2415e(d))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
+- [la] Rights: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and certain profiling. Response by the 45th day, one 45-day extension, appeal answered by the 60th day, free twice a year. No duty to honour an opt-out signal is stated; an authorised agent may opt a consumer out through a global device or browser setting. (La. R.S. 51:1780.3)  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
 
 ## A7 - Retention & erasure
 
@@ -224,6 +240,12 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008), 2026-11-13</sub>
 - [or] `child_age:` **16** - A controller may not process personal data for targeted advertising or significant-decision profiling, or sell it, where it has actual knowledge that, or wilfully disregards whether, the consumer is under 16. These are prohibitions; the earlier consent rule for ages 13 to 15 was struck. (ORS 646A.578(2)(c)-(d), as amended by HB 2008 (2025), enrolled) `[VERIFY - The enrolled bill was read; its operative date (reported as 2026-01-01) is not in the text read.]`  
   <sub>from 2023-01-01 · [primary](https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008), 2026-11-13</sub>
+- [la] A child is under 13. The act has no separate rule for ages 13 to 17. (La. R.S. 51:1780.1(5), (17))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] `child_age:` **18** - A minor is a consumer under 18. Where the controller knows or wilfully disregards that a consumer is 13 to 17, it may not process their data for targeted advertising or sell it. A child (under 13) follows COPPA. (9 V.S.A. §§ 2415a(b)(5), (30), 2415e(a))  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
+- [al] A child is under 13. For a consumer the controller actually knows is 13 to 15, targeted advertising and sale need the consumer's consent. This is a consent rule, not a prohibition, so child_age stays at the base's 13. (Ala. Act 2026-552, §§ 2(4), 7(b)(4)) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
 
 ## A10 - Cross-border transfer
 
@@ -245,5 +267,9 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [ia] `dpia_model:` **none** - No data protection assessment is required anywhere in the chapter. (Iowa Code ch. 715D)  
   <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
-- [al] `dpia_model:` **none** - The assessment duty was removed before passage. `[VERIFY - The act itself was not read.]`  
-  <sub>from 2027-05-01 · [secondary](https://www.regwatch.io/blog/us-state-privacy-laws-tracker), 2026-11-13</sub>
+- [al] `dpia_model:` **none** - No data protection assessment duty appears in the enrolled text. (Ala. Act 2026-552) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
+  <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
+- [la] Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities from 2027-01-01. Matches the base model. (La. R.S. 51:1780.4(E))  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [vt] Assessments for targeted advertising, sale, risky profiling and sensitive data, plus impact assessments for significant-decision profiling, for activities created from 2028-01-01. Matches the base model. (9 V.S.A. § 2415g)  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>

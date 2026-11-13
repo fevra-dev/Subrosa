@@ -131,7 +131,12 @@ def view(rec: dict, scope: str, today: dt.date, state: str = "in-force") -> dict
     out = {}
     for layer in ([""] if not scope else ["", scope]):
         for c in rec.get("cell", []):
-            if c.get("scope", "") != layer or c["field"] == NOTE or "value" not in c:
+            if c.get("scope", "") != layer or c["field"] == NOTE:
+                continue
+            if "value" not in c:
+                # A variant that says the rule is absent must not inherit the base's value.
+                if layer and c.get("absent") and cell_state(c, insts, today) == state:
+                    out.pop(f'{c["axis"]}.{c["field"]}', None)
                 continue
             if cell_state(c, insts, today) == state:
                 out[f'{c["axis"]}.{c["field"]}'] = c

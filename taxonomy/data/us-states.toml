@@ -148,6 +148,75 @@ checked = 2026-11-13
 doubt = "Not the official publication and not the current year's code; the minors' amendments in force since 2025 were not on the page."
 
 [[cell]]
+axis = "A0"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "Read against the Revisor's official chapter text. Matches the base on scope thresholds (100,000 consumers, or 25,000 plus over 25% of revenue from sales; § 325M.12), sensitive-data consent and minimisation wording (§ 325M.16 subd. 2), 45 days plus 45 (§ 325M.14 subd. 4), Attorney General enforcement, USD 7,500 per violation and no private action (§ 325M.20). A known child is under 13 (§ 325M.11)."
+cite = "Minn. Stat. §§ 325M.11-325M.20"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "nj"
+instrument = "va-model"
+text = "Read against the session law as enacted (P.L.2023, c.266). Matches the base on minimisation, purpose and security wording and sensitive-data consent (C.56:8-166.12), rights (C.56:8-166.10) and 45 days plus 45 (C.56:8-166.7). Scope: 100,000 consumers, or 25,000 plus any revenue or discount from selling data (C.56:8-166.5). Effective 2025-01-15."
+cite = "N.J.S.A. 56:8-166.4 et seq."
+evidence = "primary"
+source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
+checked = 2026-11-13
+doubt = "The enacted text was read, not the current compilation; later amendments (P.L.2025 c.367, P.L.2026 c.25) were not."
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "or"
+instrument = "va-model"
+text = "Controller duties read from a reproduction showing the text operative from 2026-01-01: minimisation to what is adequate, relevant and reasonably necessary; security tied to the state's information-security statute (ORS 646A.622); consent revocable within 15 days; sensitive-data consent; an opt-out signal must be honoured. Matches the base on those fields."
+cite = "ORS 646A.578"
+evidence = "secondary"
+source = "https://oregon.public.law/statutes/ors_646a.578"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "ia"
+instrument = "va-model"
+value = "100,000 consumers, or 25,000 plus over 50% of revenue from data sales"
+text = "100,000 consumers, or 25,000 consumers plus over 50% of gross revenue from selling personal data (the base uses 25%)."
+cite = "Iowa Code § 715D.2(1)"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "fl"
+instrument = "va-model"
+value = "Businesses over USD 1 billion in global revenue that also meet an advertising, smart-speaker or app-store test"
+text = "A controller must have more than USD 1 billion in global gross annual revenue and also derive at least half of it from online advertising, or run a voice-activated smart-speaker service, or run an app store with at least 250,000 applications. Most businesses are outside the Act; a separate section on selling sensitive data reaches further."
+cite = "Fla. Stat. § 501.702(9)"
+evidence = "primary"
+source = "https://m.flsenate.gov/Statutes/501.702"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Definitions read on the Senate's statute site: sensitive data matches the base list (§ 501.702(31)); consent excludes acceptance of broad terms and agreement obtained through dark patterns (§ 501.702(7)). The rights, duties and enforcement sections were not read."
+cite = "Fla. Stat. § 501.702"
+evidence = "primary"
+source = "https://m.flsenate.gov/Statutes/501.702"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A1"
 field = "authority"
 instrument = "va-model"
@@ -193,6 +262,50 @@ checked = 2026-11-13
 doubt = "Read in the version before the 2026-07-01 amendments; the amended § 42-525 was not reached."
 
 [[cell]]
+axis = "A1"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "The 30-day warning-letter cure period expired on 2026-01-31; the Attorney General may now sue without one."
+cite = "Minn. Stat. § 325M.20(a)"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "nj"
+instrument = "va-model"
+text = "Attorney General exclusively; a violation is an unlawful practice under the Consumer Fraud Act; no private right of action. The 30-day cure applied only for the first 18 months and has lapsed. The Division of Consumer Affairs has rulemaking power."
+cite = "N.J.S.A. 56:8-166.17 to 56:8-166.19"
+evidence = "primary"
+source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "ia"
+instrument = "va-model"
+text = "Attorney General exclusively; a 90-day cure period with no sunset; up to USD 7,500 per violation; no private right of action."
+cite = "Iowa Code § 715D.8"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "ut"
+instrument = "va-model"
+text = "Attorney General exclusively, and only on referral from the Division of Consumer Protection; 30-day cure; up to USD 7,500 per violation plus the consumer's actual damages, recovered by the Attorney General."
+cite = "Utah Code § 13-61-402"
+evidence = "primary"
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S402_2022050420231231.pdf"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A2"
 field = "basis_model"
 instrument = "va-model"
@@ -231,10 +344,12 @@ field = "sensitive_consent"
 scope = "ut"
 instrument = "va-model"
 value = "opt-out"
-text = "Notice and opt-out only; also no assessments, no profiling opt-out, no appeal right."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Clear notice and an opportunity to opt out before processing sensitive data."
+cite = "Utah Code § 13-61-302(3)"
+evidence = "primary"
+source = "https://le.utah.gov/interim/2025/pdf/00003568.pdf"
+checked = 2026-11-13
+doubt = "Read from the Attorney General's and Division's report to the Legislature quoting the section, not from the section page."
 
 [[cell]]
 axis = "A2"
@@ -242,10 +357,11 @@ field = "sensitive_consent"
 scope = "ia"
 instrument = "va-model"
 value = "opt-out"
-text = "Notice and opt-out only; no assessments; no correction right."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Clear notice and an opportunity to opt out before processing sensitive data; opt-in consent is not required. A known child's sensitive data follows COPPA."
+cite = "Iowa Code § 715D.4(2)"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
@@ -280,6 +396,29 @@ evidence = "primary"
 source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
 checked = 2026-11-13
 doubt = "The amended wording on processing sensitive data ties it to reasonable necessity as well as consent; the exact consent rule was not resolved from the text read."
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "A small business outside the Act still may not sell a consumer's sensitive data without prior consent. Consent revocation must be honoured within 15 days."
+cite = "Minn. Stat. §§ 325M.17, 325M.16 subd. 2(e)"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "nj"
+instrument = "va-model"
+text = "A 2026 amendment (P.L.2026, c.25, approved 2026-06-30) is reported to prohibit a controller from selling sensitive data and to add data-broker registration."
+cite = "P.L.2026, c.25"
+evidence = "secondary"
+source = "https://fpf.org/?p=250241"
+checked = 2026-11-13
+doubt = "The amending act was not read; its effective date was not located."
 
 [[cell]]
 axis = "A3"
@@ -319,6 +458,18 @@ source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
 checked = 2026-11-13
 
 [[cell]]
+axis = "A3"
+field = "test_type"
+scope = "ia"
+instrument = "va-model"
+absent = true
+text = "The chapter has no general data-minimisation duty. Necessity limits appear only for data processed under the exemptions in § 715D.7."
+cite = "Iowa Code § 715D.4"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A4"
 field = "purpose_binding"
 instrument = "va-model"
@@ -327,6 +478,18 @@ text = "Read for Virginia, the model statute; the other states are recorded as v
 cite = "Va. Code § 59.1-578(A)(2)"
 evidence = "primary"
 source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+scope = "ia"
+instrument = "va-model"
+absent = true
+text = "The chapter has no general purpose-limitation duty."
+cite = "Iowa Code § 715D.4"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
 checked = 2026-11-13
 
 [[cell]]
@@ -355,11 +518,12 @@ axis = "A5"
 field = "categories"
 scope = "nj"
 instrument = "va-model"
-value = ["racial-ethnic-origin", "religious-beliefs", "health", "sexual-orientation", "genetic", "biometric", "precise-geolocation", "financial-account-credentials"]
-text = "Financial information is sensitive data."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+value = ["racial-ethnic-origin", "religious-beliefs", "health", "sexual-orientation", "gender-identity", "genetic", "biometric", "precise-geolocation", "financial-account-credentials"]
+text = "Adds financial account information and transgender or non-binary status to the base list. Also covers sex life, citizenship or immigration status and a known child's data, which have no vocabulary slug."
+cite = "N.J.S.A. 56:8-166.4"
+evidence = "primary"
+source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A5"
@@ -391,30 +555,34 @@ field = "rights"
 scope = "ia"
 instrument = "va-model"
 value = ["access", "erasure", "portability", "opt-out-of-sale"]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Access, deletion of data the consumer provided, portability, opt-out of sale. No correction right and no profiling opt-out; the targeted-advertising opt-out is a disclosure duty (§ 715D.4(6)), not a listed right."
+cite = "Iowa Code § 715D.3(1)"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
 field = "rights"
 scope = "ut"
 instrument = "va-model"
-value = ["access", "erasure", "portability", "opt-out-of-sale"]
-doubt = "the source lists what Utah lacks (profiling opt-out, appeal); absence of a correction right is from general knowledge"
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+value = ["access", "rectification", "erasure", "portability", "opt-out-of-sale"]
+text = "Confirmation and access, deletion of data the consumer provided, portability, correction (in the section as effective 2026-07-01), and opt-out of targeted advertising and sale. No profiling opt-out."
+cite = "Utah Code § 13-61-201 (effective 2026-07-01)"
+evidence = "primary"
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S201_2026070120250507.html"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
 field = "note"
 scope = "mn"
 instrument = "va-model"
-text = "Adds a right to question the result of profiling and receive an explanation; requires a documented privacy program the attorney general can inspect."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Two rights beyond the base: to question the result of profiling, learn the reasons, review the data used and have the decision re-evaluated after correction; and to obtain a list of the specific third parties the data was disclosed to. An opt-out preference signal must be honoured. Appeals: 45 days, extendable by 60."
+cite = "Minn. Stat. § 325M.14 subd. 1(g)-(h), 3, 5"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
@@ -471,6 +639,18 @@ source = "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4705.pdf"
 checked = 2026-11-13
 
 [[cell]]
+axis = "A6"
+field = "response_days"
+scope = "ia"
+instrument = "va-model"
+value = 90
+text = "90 days, extendable once by 45. The base's 45 days does not apply in Iowa. Appeals answered within 60 days."
+cite = "Iowa Code § 715D.3(2)(a), (3)"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
@@ -479,6 +659,18 @@ text = "Read for Virginia, the model statute; the other states are recorded as v
 cite = "Va. Code § 59.1-577(A)(3)"
 evidence = "primary"
 source = "https://law.lis.virginia.gov/vacode/59.1-577"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+scope = "mn"
+instrument = "va-model"
+value = "self-executing"
+text = "Personal data that is no longer relevant and reasonably necessary may not be retained, unless the law requires it. Deletion on request also applies."
+cite = "Minn. Stat. § 325M.16 subd. 2(g)"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
 checked = 2026-11-13
 
 [[cell]]
@@ -545,10 +737,11 @@ field = "child_age"
 scope = "fl"
 instrument = "va-model"
 value = 18
-text = "Children are defined as under 18."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "A child is a person under 18."
+cite = "Fla. Stat. § 501.702(6)"
+evidence = "primary"
+source = "https://m.flsenate.gov/Statutes/501.702"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
@@ -559,6 +752,40 @@ text = "Biometric and minors' rules apply to controllers of any size; a 60-day c
 evidence = "secondary"
 source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
 checked = 2026-11-12
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "No targeted advertising to, or sale of the data of, a consumer the controller knows is 13 to 16 without consent."
+cite = "Minn. Stat. § 325M.16 subd. 2(f)"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "nj"
+instrument = "va-model"
+text = "Consent is needed for targeted advertising, sale or significant-effect profiling of a consumer the controller knows, or wilfully disregards, is at least 13 and under 17."
+cite = "N.J.S.A. 56:8-166.12"
+evidence = "primary"
+source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "or"
+instrument = "va-model"
+text = "Consent is needed for targeted advertising, sale or significant-decision profiling of a consumer the controller knows, or wilfully disregards, is 13 to 15."
+cite = "ORS 646A.578(2)(c)"
+evidence = "secondary"
+source = "https://oregon.public.law/statutes/ors_646a.578"
+checked = 2026-11-13
+doubt = "This record's A6 note says the sale of under-16s' data is banned from 2026. The text read shows a consent rule, not a ban; a 2025 amendment (HB 2008) may not be reflected in the reproduction. Unresolved."
 
 [[cell]]
 axis = "A10"
@@ -582,6 +809,17 @@ text = "Read for Virginia, the model statute; the other states are recorded as v
 cite = "Va. Code § 59.1-578(A)(3)"
 evidence = "primary"
 source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A11"
+field = "note"
+scope = "mn"
+instrument = "va-model"
+text = "The security duty expressly includes maintaining an inventory of the data. Controllers must also document their privacy policies and name the responsible individual."
+cite = "Minn. Stat. §§ 325M.16 subd. 2(c), 325M.18(a)"
+evidence = "primary"
+source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
 checked = 2026-11-13
 
 [[cell]]
@@ -612,6 +850,9 @@ field = "dpia_model"
 scope = "ia"
 instrument = "va-model"
 value = "none"
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "No data protection assessment is required anywhere in the chapter."
+cite = "Iowa Code ch. 715D"
+evidence = "primary"
+source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
+checked = 2026-11-13
+

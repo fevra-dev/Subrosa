@@ -75,7 +75,7 @@ Easier: "who has a child-age rule" is a query; an enacted-but-pending amendment 
 
 ## Dogfood
 
-Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 62 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 63 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
 
 ## Addendum 2026-11-13 — provenance, scope, export
 

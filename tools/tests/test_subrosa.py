@@ -88,6 +88,18 @@ class DerivedState(unittest.TestCase):
         bad = record(cell=[cell("A6", "response_days", 30, absent=True, text="x")])
         self.assertTrue(any("means the regime has no such rule" in e for e in errors(bad)))
 
+    def test_deny_variant_inheriting_a_rule_it_says_is_absent(self):
+        base = {"axis": "A3", "field": "test_type", "instrument": "act", "value": "necessity",
+                "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}
+        gone = {"axis": "A3", "field": "test_type", "scope": "xx", "instrument": "act", "absent": True,
+                "text": "No such duty.", "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}
+        rec = record(variant=[{"id": "xx", "name": "X"}], cell=[base, gone])
+        self.assertIn("A3.test_type", subrosa.view(rec, "", TODAY))
+        self.assertNotIn("A3.test_type", subrosa.view(rec, "xx", TODAY))
+        ia = next(r for r in subrosa.load_records() if r["id"] == "us-states")
+        self.assertNotIn("A3.test_type", subrosa.view(ia, "ia", TODAY))
+        self.assertEqual(subrosa.view(ia, "ia", TODAY)["A6.response_days"]["value"], 90)
+
     def test_variant_overlays_base(self):
         r = record(variant=[{"id": "qc", "name": "Quebec"}])
         r["cell"] = [cell("A12", "dpia_model", "none"),

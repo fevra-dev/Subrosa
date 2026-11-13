@@ -43,6 +43,18 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
 - [co] Controller duties read against a reproduction of the 2023 code: purpose specification (2), minimisation to what is adequate, relevant and reasonably necessary (3), no secondary use without consent (4), duty of care (5), consent for sensitive data and a parent's consent for a known child (7). Matches the base on those fields. (C.R.S. § 6-1-1308) `[VERIFY - Not the official publication and not the current year's code; the minors' amendments in force since 2025 were not on the page.]`  
   <sub>from 2023-01-01 · [secondary](https://colorado.public.law/statutes/crs_6-1-1308), 2026-11-13</sub>
+- [mn] Read against the Revisor's official chapter text. Matches the base on scope thresholds (100,000 consumers, or 25,000 plus over 25% of revenue from sales; § 325M.12), sensitive-data consent and minimisation wording (§ 325M.16 subd. 2), 45 days plus 45 (§ 325M.14 subd. 4), Attorney General enforcement, USD 7,500 per violation and no private action (§ 325M.20). A known child is under 13 (§ 325M.11). (Minn. Stat. §§ 325M.11-325M.20)  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
+- [nj] Read against the session law as enacted (P.L.2023, c.266). Matches the base on minimisation, purpose and security wording and sensitive-data consent (C.56:8-166.12), rights (C.56:8-166.10) and 45 days plus 45 (C.56:8-166.7). Scope: 100,000 consumers, or 25,000 plus any revenue or discount from selling data (C.56:8-166.5). Effective 2025-01-15. (N.J.S.A. 56:8-166.4 et seq.) `[VERIFY - The enacted text was read, not the current compilation; later amendments (P.L.2025 c.367, P.L.2026 c.25) were not.]`  
+  <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
+- [or] Controller duties read from a reproduction showing the text operative from 2026-01-01: minimisation to what is adequate, relevant and reasonably necessary; security tied to the state's information-security statute (ORS 646A.622); consent revocable within 15 days; sensitive-data consent; an opt-out signal must be honoured. Matches the base on those fields. (ORS 646A.578)  
+  <sub>from 2023-01-01 · [secondary](https://oregon.public.law/statutes/ors_646a.578), 2026-11-13</sub>
+- [ia] `scope:` **100,000 consumers, or 25,000 plus over 50% of revenue from data sales** - 100,000 consumers, or 25,000 consumers plus over 50% of gross revenue from selling personal data (the base uses 25%). (Iowa Code § 715D.2(1))  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
+- [fl] `scope:` **Businesses over USD 1 billion in global revenue that also meet an advertising, smart-speaker or app-store test** - A controller must have more than USD 1 billion in global gross annual revenue and also derive at least half of it from online advertising, or run a voice-activated smart-speaker service, or run an app store with at least 250,000 applications. Most businesses are outside the Act; a separate section on selling sensitive data reaches further. (Fla. Stat. § 501.702(9))  
+  <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
+- [fl] Definitions read on the Senate's statute site: sensitive data matches the base list (§ 501.702(31)); consent excludes acceptance of broad terms and agreement obtained through dark patterns (§ 501.702(7)). The rights, duties and enforcement sections were not read. (Fla. Stat. § 501.702)  
+  <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
 
 ## A1 - Enforcement
 
@@ -54,6 +66,14 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-584/), 2026-11-13</sub>
 - [ct] Attorney General only. A violation is an unfair trade practice under the state consumer-protection statute. The mandatory 60-day cure ended 2024-12-31; since then the Attorney General decides whether to offer one. No private right of action. (Conn. Gen. Stat. § 42-525) `[VERIFY - Read in the version before the 2026-07-01 amendments; the amended § 42-525 was not reached.]`  
   <sub>from 2023-01-01 · [primary](https://prdext2.cga.ct.gov/current/pub/chap_743jj.htm), 2026-11-13</sub>
+- [mn] The 30-day warning-letter cure period expired on 2026-01-31; the Attorney General may now sue without one. (Minn. Stat. § 325M.20(a))  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
+- [nj] Attorney General exclusively; a violation is an unlawful practice under the Consumer Fraud Act; no private right of action. The 30-day cure applied only for the first 18 months and has lapsed. The Division of Consumer Affairs has rulemaking power. (N.J.S.A. 56:8-166.17 to 56:8-166.19)  
+  <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
+- [ia] Attorney General exclusively; a 90-day cure period with no sunset; up to USD 7,500 per violation; no private right of action. (Iowa Code § 715D.8)  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
+- [ut] Attorney General exclusively, and only on referral from the Division of Consumer Protection; 30-day cure; up to USD 7,500 per violation plus the consumer's actual damages, recovered by the Attorney General. (Utah Code § 13-61-402)  
+  <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S402_2022050420231231.pdf), 2026-11-13</sub>
 
 ## A2 - Lawful basis & consent model
 
@@ -63,16 +83,20 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · `ARCH-SATISFIES` when the opt-out signal is honoured by a technical control · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 - `sensitive_consent:` **opt-in-explicit** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing of sensitive data without consent; a known child's data follows COPPA. (Va. Code § 59.1-578(A)(5))  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
-- [ut] `sensitive_consent:` **opt-out** - Notice and opt-out only; also no assessments, no profiling opt-out, no appeal right.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- [ia] `sensitive_consent:` **opt-out** - Notice and opt-out only; no assessments; no correction right.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [ut] `sensitive_consent:` **opt-out** - Clear notice and an opportunity to opt out before processing sensitive data. (Utah Code § 13-61-302(3)) `[VERIFY - Read from the Attorney General's and Division's report to the Legislature quoting the section, not from the section page.]`  
+  <sub>from 2023-01-01 · [primary](https://le.utah.gov/interim/2025/pdf/00003568.pdf), 2026-11-13</sub>
+- [ia] `sensitive_consent:` **opt-out** - Clear notice and an opportunity to opt out before processing sensitive data; opt-in consent is not required. A known child's sensitive data follows COPPA. (Iowa Code § 715D.4(2))  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 - [md] Sensitive data may be collected, processed or shared only where strictly necessary for the requested product or service; consent does not widen that. Selling sensitive data is prohibited with no exception. Consent must be as easy to revoke as to give, and processing stops within 30 days of revocation. (Md. Code, Com. Law § 14-4707(a)(1)-(2), (b)(1)(iii), (b)(2))  
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf), 2026-11-13</sub>
 - [tx] A small business exempt from the chapter still may not sell sensitive personal data without the consumer's prior consent; the chapter's civil penalty applies. A controller that sells sensitive or biometric data must post a specific notice saying so. (Tex. Bus. & Com. Code §§ 541.107, 541.102(b)-(c))  
   <sub>from 2023-01-01 · [primary](https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf), 2026-11-13</sub>
 - [ct] Selling sensitive data without consent is prohibited from 2026-07-01. Privacy notices must disclose use of personal data to train large language models. (Conn. Gen. Stat. § 42-520 (as amended effective 2026-07-01)) `[VERIFY - The amended wording on processing sensitive data ties it to reasonable necessity as well as consent; the exact consent rule was not resolved from the text read.]`  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
+- [mn] A small business outside the Act still may not sell a consumer's sensitive data without prior consent. Consent revocation must be honoured within 15 days. (Minn. Stat. §§ 325M.17, 325M.16 subd. 2(e))  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
+- [nj] A 2026 amendment (P.L.2026, c.25, approved 2026-06-30) is reported to prohibit a controller from selling sensitive data and to add data-broker registration. (P.L.2026, c.25) `[VERIFY - The amending act was not read; its effective date was not located.]`  
+  <sub>from 2023-01-01 · [secondary](https://fpf.org/?p=250241), 2026-11-13</sub>
 
 ## A3 - Collection limitation
 
@@ -82,11 +106,15 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf), 2026-11-13</sub>
 - [ct] `test_type:` **proportionality+necessity** - The standard changed on 2026-07-01 from 'adequate, relevant and reasonably necessary' to 'reasonably necessary and proportionate'. (Conn. Gen. Stat. § 42-520(a)(1) (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
+- [ia] `test_type:` **none** - The chapter has no general data-minimisation duty. Necessity limits appear only for data processed under the exemptions in § 715D.7. (Iowa Code § 715D.4)  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 
 ## A4 - Purpose limitation
 
 - `purpose_binding:` **No processing for purposes incompatible with those disclosed without consent** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing for purposes neither reasonably necessary to nor compatible with the disclosed purposes without consent. (Va. Code § 59.1-578(A)(2))  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
+- [ia] `purpose_binding:` **none** - The chapter has no general purpose-limitation duty. (Iowa Code § 715D.4)  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 
 ## A5 - Sensitive categories
 
@@ -94,8 +122,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Also covers citizenship or immigration status and personal data collected from a known child; neither has a slug in the controlled vocabulary. (Va. Code § 59.1-575)  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-575), 2026-11-13</sub>
-- [nj] `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation, financial-account-credentials** - Financial information is sensitive data.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [nj] `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, gender-identity, genetic, biometric, precise-geolocation, financial-account-credentials** - Adds financial account information and transgender or non-binary status to the base list. Also covers sex life, citizenship or immigration status and a known child's data, which have no vocabulary slug. (N.J.S.A. 56:8-166.4)  
+  <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
 - [ct] `categories:` **racial-ethnic-origin, religious-beliefs, health, disability, sexual-orientation, gender-identity, genetic, biometric, precise-geolocation, crime-victim-status, financial-account-credentials, government-id-numbers** - Amended list. Also covers sex life, citizenship or immigration status, consumer health data, a known child's data, and neural data; none has a vocabulary slug. (Conn. Gen. Stat. § 42-515 (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
 
@@ -103,12 +131,12 @@ One record for the state omnibus laws other than California (which has its own r
 
 - `rights:` **access, rectification, erasure, portability, opt-out-of-sale, adm** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Access, correction, deletion, portability, and opt-out of targeted advertising, sale and significant-effect profiling. `adm` stands for the profiling opt-out; the targeted-advertising opt-out has no slug. (Va. Code § 59.1-577(A))  
   <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
-- [ia] `rights:` **access, erasure, portability, opt-out-of-sale**  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- [ut] `rights:` **access, erasure, portability, opt-out-of-sale** `[VERIFY - the source lists what Utah lacks (profiling opt-out, appeal); absence of a correction right is from general knowledge]`  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- [mn] Adds a right to question the result of profiling and receive an explanation; requires a documented privacy program the attorney general can inspect.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [ia] `rights:` **access, erasure, portability, opt-out-of-sale** - Access, deletion of data the consumer provided, portability, opt-out of sale. No correction right and no profiling opt-out; the targeted-advertising opt-out is a disclosure duty (§ 715D.4(6)), not a listed right. (Iowa Code § 715D.3(1))  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
+- [ut] `rights:` **access, rectification, erasure, portability, opt-out-of-sale** - Confirmation and access, deletion of data the consumer provided, portability, correction (in the section as effective 2026-07-01), and opt-out of targeted advertising and sale. No profiling opt-out. (Utah Code § 13-61-201 (effective 2026-07-01))  
+  <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S201_2026070120250507.html), 2026-11-13</sub>
+- [mn] Two rights beyond the base: to question the result of profiling, learn the reasons, review the data used and have the decision re-evaluated after correction; and to obtain a list of the specific third parties the data was disclosed to. An opt-out preference signal must be honoured. Appeals: 45 days, extendable by 60. (Minn. Stat. § 325M.14 subd. 1(g)-(h), 3, 5)  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
 - [or] Consumers may obtain the specific third parties their data went to. From 2026: no selling of under-16s' data.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - `response_days:` **45** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. 45 days, extendable once by 45 with notice and reasons. Appeals answered within 60 days. (Va. Code § 59.1-577(B)(1))  
@@ -119,11 +147,15 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
 - [md] Adds a right to the categories of third parties that received the consumer's data. Response within 45 days, one 45-day extension; appeals answered within 60 days. Same as the base otherwise. (Md. Code, Com. Law § 14-4705(b), (e), (f))  
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4705.pdf), 2026-11-13</sub>
+- [ia] `response_days:` **90** - 90 days, extendable once by 45. The base's 45 days does not apply in Iowa. Appeals answered within 60 days. (Iowa Code § 715D.3(2)(a), (3))  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 
 ## A7 - Retention & erasure
 
 - `deletion_duty:` **on-request** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Deletion is a consumer right exercised on request. (Va. Code § 59.1-577(A)(3))  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
+- [mn] `deletion_duty:` **self-executing** - Personal data that is no longer relevant and reasonably necessary may not be retained, unless the law requires it. Deletion on request also applies. (Minn. Stat. § 325M.16 subd. 2(g))  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
 
 ## A8 - Breach notification
 
@@ -140,10 +172,16 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf), 2026-11-13</sub>
 - [ct] `child_age:` **18** - A minor is a consumer under 18. Controllers that know or wilfully disregard that a user is a minor may not process the minor's data for targeted advertising, sale or certain automated decisions, and owe a duty of reasonable care. From 2026-07-01 the consent rule for targeted advertising and sale also runs to under 18 (was under 16). (Conn. Gen. Stat. §§ 42-529(7), 42-529a, 42-520(a)(7)) `[VERIFY - § 42-529a was read in its pre-July-2026 version; the amended text was beyond the part of the supplement fetched.]`  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
-- [fl] `child_age:` **18** - Children are defined as under 18.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [fl] `child_age:` **18** - A child is a person under 18. (Fla. Stat. § 501.702(6))  
+  <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
 - [co] Biometric and minors' rules apply to controllers of any size; a 60-day cure for the minors' rules runs through 2026-12-31.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [mn] No targeted advertising to, or sale of the data of, a consumer the controller knows is 13 to 16 without consent. (Minn. Stat. § 325M.16 subd. 2(f))  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
+- [nj] Consent is needed for targeted advertising, sale or significant-effect profiling of a consumer the controller knows, or wilfully disregards, is at least 13 and under 17. (N.J.S.A. 56:8-166.12)  
+  <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
+- [or] Consent is needed for targeted advertising, sale or significant-decision profiling of a consumer the controller knows, or wilfully disregards, is 13 to 15. (ORS 646A.578(2)(c)) `[VERIFY - This record's A6 note says the sale of under-16s' data is banned from 2026. The text read shows a consent rule, not a ban; a 2025 amendment (HB 2008) may not be reflected in the reproduction. Unresolved.]`  
+  <sub>from 2023-01-01 · [secondary](https://oregon.public.law/statutes/ors_646a.578), 2026-11-13</sub>
 
 ## A10 - Cross-border transfer
 
@@ -154,6 +192,8 @@ One record for the state omnibus laws other than California (which has its own r
 
 - `standard:` **principles** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Reasonable administrative, technical and physical security practices appropriate to the volume and nature of the data. (Va. Code § 59.1-578(A)(3))  
   <sub>from 2023-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
+- [mn] The security duty expressly includes maintaining an inventory of the data. Controllers must also document their privacy policies and name the responsible individual. (Minn. Stat. §§ 325M.16 subd. 2(c), 325M.18(a))  
+  <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
 
 ## A12 - DPIA / PIA
 
@@ -161,5 +201,5 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-580), 2026-11-13</sub>
 - [ut] `dpia_model:` **none**  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- [ia] `dpia_model:` **none**  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [ia] `dpia_model:` **none** - No data protection assessment is required anywhere in the chapter. (Iowa Code ch. 715D)  
+  <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>

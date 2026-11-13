@@ -29,21 +29,22 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "au-apps"
 value = true
-text = "The Act has an extraterritorial-operation section; it reaches overseas organisations with an 'Australian link'."
-cite = "Privacy Act 1988 s. 5B"
+text = "The Act extends to acts and practices outside Australia by an organisation or small business operator with an Australian link, which includes any entity that carries on business in Australia."
+cite = "Privacy Act 1988 s. 5B(1A)-(3)"
 evidence = "primary"
-source = "https://www.legislation.gov.au/C2004A03712/2024-12-11"
-checked = 2026-11-12
-doubt = "Only the section heading was read in the compilation; the 'Australian link' wording is from secondary commentary."
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "au-apps"
 value = "APP entities: agencies and organisations; small businesses (annual turnover AUD 3M or less) generally exempt"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "APP entities are agencies and organisations; a small business operator, with annual turnover of AUD 3,000,000 or less in the previous financial year, is not an organisation. Read in Compilation No. 104 (4 June 2026)."
+cite = "Privacy Act 1988 ss. 6C, 6D"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -59,10 +60,11 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "au-apps"
 value = true
-text = "A statutory tort for serious invasions of privacy has been in force since 2025-06-10 (2024 amendment). The prose record had this as not located."
-evidence = "secondary"
-source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
-checked = 2026-11-12
+text = "A statutory tort: an individual may sue for an intentional or reckless serious invasion of privacy, by intrusion on seclusion or misuse of information, without proof of damage. Non-economic and exemplary damages are capped at the greater of AUD 478,550 or the defamation cap. It is not a general right to sue for APP breaches."
+cite = "Privacy Act 1988 Sch. 2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -78,9 +80,11 @@ axis = "A1"
 field = "penalty_ceiling"
 instrument = "au-apps"
 value = "AUD 50M, or 3x the benefit obtained, or 30% of adjusted turnover, for serious or repeated interferences"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Serious interference with privacy: for a body corporate the greatest of AUD 50 million, three times the benefit obtained, or 30% of adjusted turnover; up to AUD 2.5 million for an individual. Lower tiers of 2,000 and 200 penalty units apply to other interferences and to listed APP breaches."
+cite = "Privacy Act 1988 ss. 13G, 13H, 13K"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -114,9 +118,11 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "au-apps"
 value = "opt-in-explicit"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "An APP entity may collect sensitive information only if the individual consents and the collection is reasonably necessary, subject to listed exceptions such as collection required or authorised by law."
+cite = "APP 3.3-3.4"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -134,9 +140,11 @@ axis = "A3"
 field = "test_type"
 instrument = "au-apps"
 value = "necessity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "An organisation may collect personal information only where it is reasonably necessary for one or more of its functions or activities, and only by lawful and fair means."
+cite = "APP 3.2, 3.5"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -154,10 +162,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "au-apps"
 value = "Use or disclose only for the primary purpose of collection, or a secondary purpose with consent or an exception"
-cite = "APP 6"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Information collected for a primary purpose may not be used or disclosed for another purpose unless the individual consents or a listed exception applies, such as a related purpose the individual would reasonably expect."
+cite = "APP 6.1-6.2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -184,9 +193,11 @@ axis = "A5"
 field = "categories"
 instrument = "au-apps"
 value = ["racial-ethnic-origin", "political-opinions", "religious-beliefs", "creed", "trade-union-membership", "sexual-orientation", "criminal-data", "health", "genetic", "biometric"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Racial or ethnic origin; political opinions; membership of a political association; religious beliefs or affiliations; philosophical beliefs; membership of a professional or trade association or trade union; sexual orientation or practices; criminal record; health information; genetic information; biometric information used for automated verification or identification, and biometric templates."
+cite = "Privacy Act 1988 s. 6(1) 'sensitive information'"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -203,21 +214,23 @@ axis = "A6"
 field = "rights"
 instrument = "au-apps"
 value = ["access", "rectification"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Access to one's personal information (APP 12) and correction of it (APP 13). There is no erasure, portability or objection right; an individual may opt out of direct marketing (APP 7)."
+cite = "APP 7, 12, 13"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "au-apps"
 value = 30
-text = "APP 12 says 'within a reasonable period'. OAIC guidance: for organisations that will not usually exceed 30 calendar days; agencies have a fixed 30 days."
-cite = "APP 12; OAIC APP Guidelines ch. 12"
+text = "An agency must respond to an access request within 30 days; an organisation must respond within a reasonable period."
+cite = "APP 12.4"
+doubt = "The 30-day figure binds agencies. For organisations the principle says only 'a reasonable period'; 30 days is the regulator's guidance."
 evidence = "primary"
-source = "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/handling-personal-information/dealing-with-requests-for-access-to-personal-information"
-checked = 2026-11-12
-doubt = "For organisations the 30 days is the regulator's benchmark, not a statutory deadline."
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -234,9 +247,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "au-apps"
 value = "self-executing"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "An entity must take reasonable steps to destroy or de-identify personal information it no longer needs for a permitted purpose."
+cite = "APP 11.2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -301,12 +316,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "au-apps"
 value = "accountability"
-text = "Before disclosing overseas, take reasonable steps to ensure the recipient does not breach the APPs; the discloser stays accountable for the recipient's breaches. Exceptions include a substantially similar law the individual can enforce, and informed consent."
+text = "Before disclosing to an overseas recipient an entity must take reasonable steps to ensure the recipient does not breach the APPs, and the recipient's acts are treated as the entity's own."
 cite = "APP 8.1; Privacy Act 1988 s. 16C"
 evidence = "primary"
-source = "https://www.oaic.gov.au/__data/assets/pdf_file/0036/256959/APP-Guidelines-Chapter-8-Cross-border-disclosure-of-personal-information-October-2025-v1.3.PDF"
-checked = 2026-11-12
-doubt = "The October 2025 guidelines add an exception for countries or schemes prescribed by regulation; whether any has been prescribed was not checked."
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -323,9 +337,11 @@ axis = "A11"
 field = "standard"
 instrument = "au-apps"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Reasonable steps to protect information from misuse, interference, loss and unauthorised access, modification or disclosure; such steps include technical and organisational measures."
+cite = "APP 11.1, 11.3"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

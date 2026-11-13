@@ -26,8 +26,8 @@
 
 - `extraterritorial:` **yes**  
   <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `scope:` **Organisations collecting, using or disclosing personal data of individuals in Singapore**  
-  <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `scope:` **Organisations collecting, using or disclosing personal data of individuals in Singapore** - Organisations; not individuals acting in a personal or domestic capacity, employees acting in the course of employment, or public agencies. Data intermediaries carry only the protection, retention and breach duties. Business contact information is largely excluded. Read in the 2020 Revised Edition. (PDPA s. 4)  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/Act/PDPA2012?WholeDoc=1), 2026-11-14</sub>
 - Organisations collecting, using, or disclosing personal data of individuals in Singapore; extraterritorial where processing relates to individuals in Singapore.  
   <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
@@ -37,8 +37,8 @@
   <sub>from 2021-02-01 · [primary](https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-Enforcement-of-DP-Provisions_1oct2022.pdf), 2026-11-12</sub>
 - `authority:` **Personal Data Protection Commission (PDPC)**  
   <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `penalty_ceiling:` **SGD 1M, or 10% of annual Singapore turnover if higher**  
-  <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `penalty_ceiling:` **SGD 1M, or 10% of annual Singapore turnover if higher** - Up to SGD 1 million, or 10% of annual turnover in Singapore where that turnover exceeds SGD 10 million; the higher tier applies to contraventions from 2022-10-01. (PDPA s. 48J)  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/Acts-Supp/40-2020), 2026-11-14</sub>
 - PDPC. Penalties: up to SGD 1M or **10% of annual Singapore turnover** (whichever higher, egregious cases post-2020 amendment). Private right of action: *not located*.  
   <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - The 10%-of-annual-turnover ceiling applies to organisations with turnover above SGD 10M; otherwise SGD 1M.  
@@ -57,8 +57,8 @@
 
 ## A3 - Collection limitation
 
-- `test_type:` **reasonableness**  
-  <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `test_type:` **reasonableness** - The Act's stated purpose is to allow collection, use and disclosure for purposes that a reasonable person would consider appropriate in the circumstances. (PDPA s. 3)  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/Act/PDPA2012?WholeDoc=1), 2026-11-14</sub>
 - `test_type:` **reasonableness** — s. 18: collect only for purposes "that a reasonable person would consider appropriate." Explicitly contrasted in the source with GDPR's necessity test and CCPA's proportionality test: **a lower but vaguer standard**; PDPC advisory guidelines supply the concrete examples. P-mapping: **P1**. Tag: `ARCH-DISSOLVES` (a minimized design passes any reasonableness inquiry by construction).  
   <sub>from 2021-02-01 · P1 · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
@@ -94,10 +94,10 @@
 
 ## A8 - Breach notification
 
-- `clock_model:` **fixed-clock**  
-  <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `authority_deadline_hours:` **72**  
-  <sub>from 2021-02-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `clock_model:` **fixed-clock** - An organisation must assess a suspected breach in a reasonable and expeditious manner and notify the Commission as soon as practicable, and no later than 3 calendar days after assessing it as notifiable: one that causes or is likely to cause significant harm, or is of significant scale. Affected individuals are notified where significant harm is likely. (PDPA ss. 26B-26D)  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/Acts-Supp/40-2020), 2026-11-14</sub>
+- `authority_deadline_hours:` **72** - The Act says 3 calendar days after the day of assessment, recorded as 72 hours; the true limit can run a little longer than 72 hours from the assessment. (PDPA s. 26D(1))  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/Acts-Supp/40-2020), 2026-11-14</sub>
 - `clock_model:` fixed-clock. ss. 26C–26H (2020 amendment): **3 calendar days to PDPC** from determining a breach notifiable; individuals "as soon as practicable" where significant harm likely (financial loss, physical/psychological harm, humiliation, reputational damage per PDPC guidance); **500+ affected individuals triggers PDPC notification regardless of harm assessment**. Tag: duty `PROCEDURAL`; the 500-person and significant-harm thresholds are direct functions of holdings — minimization shrinks both.  
   <sub>from 2021-02-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 

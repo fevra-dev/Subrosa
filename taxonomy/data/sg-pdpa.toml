@@ -38,9 +38,11 @@ axis = "A0"
 field = "scope"
 instrument = "sg-pdpa"
 value = "Organisations collecting, using or disclosing personal data of individuals in Singapore"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Organisations; not individuals acting in a personal or domestic capacity, employees acting in the course of employment, or public agencies. Data intermediaries carry only the protection, retention and breach duties. Business contact information is largely excluded. Read in the 2020 Revised Edition."
+cite = "PDPA s. 4"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Act/PDPA2012?WholeDoc=1"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -76,9 +78,11 @@ axis = "A1"
 field = "penalty_ceiling"
 instrument = "sg-pdpa"
 value = "SGD 1M, or 10% of annual Singapore turnover if higher"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Up to SGD 1 million, or 10% of annual turnover in Singapore where that turnover exceeds SGD 10 million; the higher tier applies to contraventions from 2022-10-01."
+cite = "PDPA s. 48J"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Acts-Supp/40-2020"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -128,9 +132,11 @@ axis = "A3"
 field = "test_type"
 instrument = "sg-pdpa"
 value = "reasonableness"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act's stated purpose is to allow collection, use and disclosure for purposes that a reasonable person would consider appropriate in the circumstances."
+cite = "PDPA s. 3"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Act/PDPA2012?WholeDoc=1"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -236,18 +242,22 @@ axis = "A8"
 field = "clock_model"
 instrument = "sg-pdpa"
 value = "fixed-clock"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "An organisation must assess a suspected breach in a reasonable and expeditious manner and notify the Commission as soon as practicable, and no later than 3 calendar days after assessing it as notifiable: one that causes or is likely to cause significant harm, or is of significant scale. Affected individuals are notified where significant harm is likely."
+cite = "PDPA ss. 26B-26D"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Acts-Supp/40-2020"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "sg-pdpa"
 value = 72
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act says 3 calendar days after the day of assessment, recorded as 72 hours; the true limit can run a little longer than 72 hours from the assessment."
+cite = "PDPA s. 26D(1)"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Acts-Supp/40-2020"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"

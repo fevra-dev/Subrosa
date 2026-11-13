@@ -21,22 +21,23 @@ source = "https://nhimg.org/global-privacy-regulatory-map"
 axis = "A0"
 field = "extraterritorial"
 instrument = "za-popia"
-value = false
-text = "Applies to a responsible party domiciled in South Africa, or one not domiciled there that uses means in South Africa to process. No targeting test."
-cite = "POPIA s. 3"
-evidence = "secondary"
-source = "https://www.lexmundi.com/guides/data-privacy-guide/jurisdictions/africa/south-africa/"
-checked = 2026-11-12
-doubt = "A foreign party that processes through means located in South Africa is still caught."
+value = true
+text = "The Act reaches a responsible party not domiciled in South Africa where it makes use of means in the Republic, other than merely forwarding information through it. Recorded as true on that limb; previously recorded as false."
+cite = "POPIA s. 3(1)(b)(ii)"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "za-popia"
 value = "Responsible parties processing personal information"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing by a responsible party domiciled in South Africa, or by one not domiciled there that uses automated or non-automated means in the Republic, unless those means only forward information through it. Read in the Act as enacted (text as at 26 November 2013) on the Laws.Africa collection."
+cite = "POPIA s. 3(1)"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -52,22 +53,22 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "za-popia"
 value = true
-text = "A data subject (or the Regulator at their request) may sue a responsible party for damages, whether or not there was intent or negligence."
+text = "A data subject, or the Regulator at the data subject's request, may bring a civil action for damages whether or not there was intent or negligence; a court may award patrimonial, non-patrimonial and aggravated damages."
 cite = "POPIA s. 99"
-evidence = "secondary"
-source = "https://www.recordinglaw.com/world-laws/world-data-privacy-laws/south-africa-data-privacy-laws/"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "za-popia"
 value = true
-text = "Infringement notice with an administrative fine of up to R10 million."
-cite = "POPIA s. 109(2)(c)"
-evidence = "secondary"
-source = "https://www.acts.co.za/protection-of-personal-information-/109__administrative_fines"
-checked = 2026-11-12
+text = "The Regulator may serve an infringement notice carrying an administrative fine."
+cite = "POPIA s. 109"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -83,9 +84,11 @@ axis = "A1"
 field = "penalty_ceiling"
 instrument = "za-popia"
 value = "ZAR 10M administrative fine; imprisonment up to 10 years for listed offences"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Administrative fine of up to ZAR 10 million by infringement notice; on conviction, a fine or imprisonment of up to 10 years for the listed serious offences and up to 12 months for others."
+cite = "POPIA ss. 107, 109(2)(c)"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -101,9 +104,11 @@ axis = "A2"
 field = "basis_model"
 instrument = "za-popia"
 value = "enumerated-bases"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Six grounds: consent, contract, legal obligation, the data subject's legitimate interest, a public-law duty, and the legitimate interests of the responsible party or a third party."
+cite = "POPIA s. 11(1)"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -119,9 +124,11 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "za-popia"
 value = "opt-in-explicit"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing special personal information is prohibited unless the data subject consents or another listed authorisation applies."
+cite = "POPIA ss. 26-27"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -138,9 +145,11 @@ axis = "A3"
 field = "test_type"
 instrument = "za-popia"
 value = "necessity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Personal information may be processed only if, given its purpose, it is adequate, relevant and not excessive."
+cite = "POPIA s. 10"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -158,10 +167,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "za-popia"
 value = "Collect for a specific, explicitly defined, lawful purpose; further processing must be compatible"
-cite = "ss. 13, 15"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Collection for a specific, explicitly defined and lawful purpose related to a function or activity of the responsible party; further processing must be compatible with that purpose."
+cite = "POPIA ss. 13, 15"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -187,10 +197,12 @@ checked = 2026-07-17
 axis = "A5"
 field = "categories"
 instrument = "za-popia"
-value = ["religious-beliefs", "creed", "racial-ethnic-origin", "trade-union-membership", "political-opinions", "health", "biometric", "criminal-data"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = ["religious-beliefs", "creed", "racial-ethnic-origin", "trade-union-membership", "political-opinions", "health", "sexual-orientation", "biometric", "criminal-data"]
+text = "Religious or philosophical beliefs, race or ethnic origin, trade union membership, political persuasion, health or sex life, biometric information, and criminal behaviour relating to alleged offences or proceedings. 'Sex life' is recorded under the sexual-orientation slug, as for other regimes."
+cite = "POPIA s. 26"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -206,10 +218,12 @@ checked = 2026-07-17
 axis = "A6"
 field = "rights"
 instrument = "za-popia"
-value = ["access", "rectification", "erasure"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = ["access", "rectification", "erasure", "restriction", "objection", "adm"]
+text = "Access (s. 23); correction or deletion (s. 24); restriction of processing in listed cases (s. 14(6)); objection to processing on the interest-based grounds and to direct marketing (s. 11(3)); not to be subject to solely automated decisions with substantial effect, with a chance to make representations (s. 71)."
+cite = "POPIA ss. 11(3), 14(6), 23, 24, 71"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -238,9 +252,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "za-popia"
 value = "self-executing"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Records may not be kept longer than necessary for the purpose and must be destroyed, deleted or de-identified as soon as reasonably practicable once retention is no longer authorised."
+cite = "POPIA s. 14"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -258,9 +274,11 @@ axis = "A8"
 field = "clock_model"
 instrument = "za-popia"
 value = "promptness-standard"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Regulator and the data subject must be notified as soon as reasonably possible after discovery of a security compromise. No hour count."
+cite = "POPIA s. 22"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -277,18 +295,22 @@ axis = "A9"
 field = "age_source"
 instrument = "za-popia"
 value = "statutory"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act defines a child and prohibits processing a child's personal information without the prior consent of a competent person or another listed authorisation."
+cite = "POPIA ss. 1, 34-35"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "za-popia"
 value = 18
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "A child is a natural person under 18 who is not legally competent to act without the assistance of a competent person."
+cite = "POPIA s. 1 'child'"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -305,9 +327,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "za-popia"
 value = "adequacy+mechanisms"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Transfer to a third party abroad requires adequate protection through law, binding corporate rules or agreement, or consent, contract necessity or the data subject's benefit."
+cite = "POPIA s. 72"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -323,9 +347,11 @@ axis = "A11"
 field = "standard"
 instrument = "za-popia"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Appropriate, reasonable technical and organisational measures to secure integrity and confidentiality, with risks identified and safeguards maintained, verified and updated."
+cite = "POPIA s. 19"
+evidence = "primary"
+source = "https://lawlibrary.org.za/akn/za/act/2013/4/eng@2013-11-26/source"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

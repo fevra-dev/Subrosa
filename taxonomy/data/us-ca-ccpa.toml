@@ -176,11 +176,12 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "ccpa"
 value = "opt-out"
-text = "Not consent: a right to limit use of sensitive PI to what is necessary to perform the service, with special notice."
-cite = "§ 1798.121"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Not consent: a consumer may direct a business to limit use of sensitive personal information to what is needed to provide the goods or services an average consumer would expect, plus listed purposes. After that direction, other uses need the consumer's later consent. Sensitive information not used to infer characteristics is outside the right."
+cite = "§ 1798.121(a)-(d)"
+evidence = "secondary"
+source = "https://codes.findlaw.com/ca/civil-code/civ-sect-1798-121/"
+checked = 2026-11-14
+doubt = "Read in a reproduction current to 2026-01-01, not the official publication."
 
 [[cell]]
 axis = "A2"
@@ -237,12 +238,13 @@ checked = 2026-07-17
 axis = "A5"
 field = "categories"
 instrument = "ccpa"
-value = ["government-id-numbers", "financial-account-credentials", "precise-geolocation", "racial-ethnic-origin", "religious-beliefs", "trade-union-membership", "communications-contents", "genetic", "biometric", "health", "sexual-orientation", "gender-identity"]
-text = "Precise geolocation means within 1,850 ft (~565 m)."
+value = ["government-id-numbers", "financial-account-credentials", "precise-geolocation", "racial-ethnic-origin", "religious-beliefs", "trade-union-membership", "communications-contents", "genetic", "biometric", "health", "sexual-orientation"]
+text = "Government identifiers; account credentials; precise geolocation (within 1,850 ft); racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric data used to identify; health; sex life or sexual orientation. Also citizenship or immigration status and neural data, for which the vocabulary has no slug. Gender identity is not in the list and was removed from this cell on 2026-11-14."
 cite = "§ 1798.140(ae)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "secondary"
+source = "https://california.public.law/codes/civil_code_section_1798.140"
+checked = 2026-11-14
+doubt = "Read in a reproduction of the Legislature's text (updated 2026-01-01); the official page and the agency's statute PDF could not be fetched."
 
 # ---------------- A6 ----------------
 

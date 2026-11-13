@@ -211,7 +211,7 @@ cite = "N.J.S.A. 56:8-166.4 et seq."
 evidence = "primary"
 source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
 checked = 2026-11-13
-doubt = "The enacted text was read, not the current compilation; later amendments (P.L.2025 c.367, P.L.2026 c.25) were not."
+doubt = "The enacted text was read, not the current compilation. P.L.2026 c.25 was read on 2026-11-14; P.L.2025 c.367 was not."
 
 [[cell]]
 axis = "A0"
@@ -647,12 +647,11 @@ axis = "A2"
 field = "note"
 scope = "nj"
 instrument = "va-model"
-text = "A 2026 amendment (P.L.2026, c.25, approved 2026-06-30) is reported to prohibit a controller from selling sensitive data and to add data-broker registration."
-cite = "P.L.2026, c.25"
-evidence = "secondary"
-source = "https://fpf.org/?p=250241"
-checked = 2026-11-13
-doubt = "The amending act was not read; its effective date was not located."
+text = "Since 2026-06-30 a controller may not sell sensitive data. The ban has no consent exception and binds every person or entity regardless of how many consumers' data it handles, so it reaches businesses below the act's thresholds. Data brokers and data collectors may not sell or license sensitive data either, subject to listed sector exemptions. USD 50,000 per record. Broker registration starts 270 days after enactment. Consent must be as easy to revoke as to give, with processing stopped within 15 days."
+cite = "P.L.2026, c.25, §§ 1-5, 8 (amending C.56:8-166.12)"
+evidence = "primary"
+source = "https://pub.njleg.gov/Bills/2026/AL26/25_.HTM"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"

@@ -57,8 +57,8 @@
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
 - `default_posture:` **opt-out** - Opt-out of sale/sharing; a GPC signal is a valid opt-out and must be honoured. (§§ 1798.120, 1798.135; tit. 11 § 7026)  
   <sub>from 2020-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-17</sub>
-- `sensitive_consent:` **opt-out** - Not consent: a right to limit use of sensitive PI to what is necessary to perform the service, with special notice. (§ 1798.121)  
-  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `sensitive_consent:` **opt-out** - Not consent: a consumer may direct a business to limit use of sensitive personal information to what is needed to provide the goods or services an average consumer would expect, plus listed purposes. After that direction, other uses need the consumer's later consent. Sensitive information not used to infer characteristics is outside the right. (§ 1798.121(a)-(d)) `[VERIFY - Read in a reproduction current to 2026-01-01, not the official publication.]`  
+  <sub>from 2020-01-01 · [secondary](https://codes.findlaw.com/ca/civil-code/civ-sect-1798-121/), 2026-11-14</sub>
 - Online-only businesses with a direct consumer relationship must offer a web form or portal for requests in addition to an email address.  
   <sub>from 2027-01-01 · `PROCEDURAL` · [secondary](https://www.mondaq.com/unitedstates/privacy-protection/1858026/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more), 2026-11-12</sub>
 
@@ -76,8 +76,8 @@
 
 - `sensitive_model:` **rights-based-list** - Trigger is the right to limit use plus special notice, not a processing prohibition. Always CRITICAL tier. (§§ 1798.140(ae), 1798.121)  
   <sub>from 2020-01-01 · `ARCH-DISSOLVES` when the attribute is never held in usable form (truncating geolocation takes it outside the 1,850 ft definition) · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation, gender-identity** - Precise geolocation means within 1,850 ft (~565 m). (§ 1798.140(ae))  
-  <sub>from 2020-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `categories:` **government-id-numbers, financial-account-credentials, precise-geolocation, racial-ethnic-origin, religious-beliefs, trade-union-membership, communications-contents, genetic, biometric, health, sexual-orientation** - Government identifiers; account credentials; precise geolocation (within 1,850 ft); racial or ethnic origin; religious or philosophical beliefs; union membership; contents of mail, email and text messages not addressed to the business; genetic data; biometric data used to identify; health; sex life or sexual orientation. Also citizenship or immigration status and neural data, for which the vocabulary has no slug. Gender identity is not in the list and was removed from this cell on 2026-11-14. (§ 1798.140(ae)) `[VERIFY - Read in a reproduction of the Legislature's text (updated 2026-01-01); the official page and the agency's statute PDF could not be fetched.]`  
+  <sub>from 2020-01-01 · [secondary](https://california.public.law/codes/civil_code_section_1798.140), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 

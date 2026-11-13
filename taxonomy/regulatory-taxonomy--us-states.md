@@ -43,7 +43,7 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf), 2026-11-13</sub>
 - [ct] `scope:` **35,000 consumers, or any processing of sensitive data, or offering personal data for sale** - Thresholds lowered on 2026-07-01: 35,000 consumers (payment-only data excluded) replaces 100,000, and the 25,000-plus-revenue limb is gone. Two groups are covered regardless of volume: persons that control or process sensitive data, and persons that offer personal data for sale. (Conn. Gen. Stat. § 42-516 (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
-- [co] Controller duties read against a reproduction of the 2023 code: purpose specification (2), minimisation to what is adequate, relevant and reasonably necessary (3), no secondary use without consent (4), duty of care (5), consent for sensitive data and a parent's consent for a known child (7). Matches the base on those fields. (C.R.S. § 6-1-1308) `[VERIFY - Not the official publication and not the current year's code; the minors' amendments in force since 2025 were not on the page.]`  
+- [co] Controller duties read against a reproduction of the 2023 code: purpose specification (2), minimisation to what is adequate, relevant and reasonably necessary (3), no secondary use without consent (4), duty of care (5), consent for sensitive data and a parent's consent for a known child (7). Matches the base on those fields. (C.R.S. § 6-1-1308) `[VERIFY - Not the official publication. Rechecked on 2026-11-14 against a second reproduction dated 2026, whose history shows one later change, to subsection (7) in 2025; the wording of (2) to (4) is unchanged.]`  
   <sub>from 2023-01-01 · [secondary](https://colorado.public.law/statutes/crs_6-1-1308), 2026-11-13</sub>
 - [mn] Read against the Revisor's official chapter text. Matches the base on scope thresholds (100,000 consumers, or 25,000 plus over 25% of revenue from sales; § 325M.12), sensitive-data consent and minimisation wording (§ 325M.16 subd. 2), 45 days plus 45 (§ 325M.14 subd. 4), Attorney General enforcement, USD 7,500 per violation and no private action (§ 325M.20). A known child is under 13 (§ 325M.11). (Minn. Stat. §§ 325M.11-325M.20)  
   <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
@@ -69,6 +69,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55839), 2026-11-13</sub>
 - [ri] `scope:` **35,000 customers, or 10,000 plus over 20% of revenue from data sales** - For-profit entities doing business in or targeting Rhode Island that in the preceding year handled data of 35,000 customers (payment-only data excluded), or 10,000 customers with over 20% of revenue from selling personal data. (R.I. Gen. Laws § 6-48.1-4(a))  
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm), 2026-11-13</sub>
+- [ky] `scope:` **100,000 consumers, or 25,000 plus over 50% of revenue from data sales** - Persons that conduct business in Kentucky or target its residents and, in a calendar year, control or process the personal data of at least 100,000 consumers, or of at least 25,000 while deriving over 50% of gross revenue from selling personal data. Same as the base. (KRS 367.3613(1))  
+  <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56648), 2026-11-14</sub>
 
 ## A1 - Enforcement
 
@@ -96,12 +98,14 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
 - [vt] `penalty_ceiling:` **USD 10,000 per violation** - The act sets no amount; a violation is a violation of the Consumer Protection Act, enforced by the Attorney General under 9 V.S.A. ch. 63, subch. 1. (9 V.S.A. § 2415j(a)) `[VERIFY - The amount comes from one low-authority summary; Act 145 was read and states none. Chapter 63 was not read.]`  
   <sub>from 2028-01-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
-- [ky] Reported: Attorney General only, 30-day cure, up to USD 7,500 per violation, no private right of action; 45-day response and 60-day appeal; no universal opt-out signal duty. (KRS 367.3615, 367.3627) `[VERIFY - These sections were not read on the official site.]`  
-  <sub>from 2023-01-01 · [secondary](https://www.recordinglaw.com/us-laws/data-privacy-laws/kentucky-data-privacy-laws/kcdpa-consumer-rights/), 2026-11-13</sub>
+- [ky] Rights, response times, assessments and enforcement were read on the Legislature's site on 2026-11-14; see the A1, A6 and A12 cells. (KRS 367.3615, 367.3621, 367.3627)  
+  <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844), 2026-11-14</sub>
 - [ri] `penalty_ceiling:` **USD 100 to 500 per intentional disclosure, plus deceptive-trade-practice remedies** - A violation is a deceptive trade practice. Intentional disclosure in violation of the chapter, or to an entity formed to evade it, carries USD 100 to 500 per disclosure. Attorney General only; no private right of action; no cure period appears in the section. (R.I. Gen. Laws § 6-48.1-8)  
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-8.htm), 2026-11-13</sub>
 - [vt] Attorney General only; the act gives no basis for a private action. Where cure is possible, a 60-day cure after notice runs from 2028-01-01 to 2029-06-30. (9 V.S.A. § 2415j(a); 2026 Act 145, Secs. 2-3)  
   <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
+- [ky] `penalty_ceiling:` **USD 7,500 per violation** - Attorney General has exclusive authority. Thirty days' written notice; no action for damages if the violation is cured and a written statement given. After that, up to USD 7,500 for each continued violation, plus expenses. The cure step has no end date. No private right of action. (KRS 367.3627)  
+  <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
@@ -217,6 +221,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
 - [ri] Rights match the base: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and solely automated significant-decision profiling. Response within 45 days, one 45-day extension, appeals answered within 60 days, free once every 12 months. No opt-out preference signal duty appears. (R.I. Gen. Laws §§ 6-48.1-5(e), 6-48.1-6(b))  
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-6.htm), 2026-11-13</sub>
+- [ky] Base rights: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and significant-decision profiling. Response within 45 days, one 45-day extension, appeals answered within 60 days, free twice a year. No opt-out preference signal duty appears. (KRS 367.3615)  
+  <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55838), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
@@ -242,8 +248,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
 - [fl] `child_age:` **18** - A child is a person under 18. (Fla. Stat. § 501.702(6))  
   <sub>from 2023-01-01 · [primary](https://m.flsenate.gov/Statutes/501.702), 2026-11-13</sub>
-- [co] Biometric and minors' rules apply to controllers of any size; a 60-day cure for the minors' rules runs through 2026-12-31.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [co] A minor is a consumer under 18. A controller that actually knows or wilfully disregards that a user is a minor needs consent (the minor's, or a parent's for a child) for targeted advertising, sale, significant-decision profiling, undisclosed purposes and retention beyond what the service needs, and owes a duty of reasonable care. These sections apply to controllers of any size. A 60-day cure applies until its repeal on 2026-12-31. This is a consent rule, not a prohibition, so child_age stays at the base's 13. (C.R.S. §§ 6-1-1303(16.5), 6-1-1304(1)(b), 6-1-1308.5, 6-1-1311(1)(d)(II) (2024 Colo. Sess. Laws ch. 296))  
+  <sub>from 2023-01-01 · [primary](https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf), 2026-11-14</sub>
 - [mn] No targeted advertising to, or sale of the data of, a consumer the controller knows is 13 to 16 without consent. (Minn. Stat. § 325M.16 subd. 2(f))  
   <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
 - [nj] Consent is needed for targeted advertising, sale or significant-effect profiling of a consumer the controller knows, or wilfully disregards, is at least 13 and under 17. (N.J.S.A. 56:8-166.12)  
@@ -293,3 +299,7 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm), 2026-11-13</sub>
 - [ct] Amended § 42-522 read: assessments for targeted advertising, sale, risky profiling and sensitive data, plus impact assessments for profiling behind decisions with legal or similarly significant effect, for processing created on or after 2026-08-01. (Conn. Gen. Stat. § 42-522 (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
+- [ky] Impact assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities created on or after 2026-06-01. Matches the base model. (KRS 367.3621)  
+  <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56649), 2026-11-14</sub>
+- [co] Separate assessments are required for online services offered to known minors that pose a heightened risk of harm, for processing created after 2025-10-01. (C.R.S. § 6-1-1309.5)  
+  <sub>from 2023-01-01 · [primary](https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf), 2026-11-14</sub>

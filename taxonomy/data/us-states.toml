@@ -188,7 +188,7 @@ cite = "C.R.S. § 6-1-1308"
 evidence = "secondary"
 source = "https://colorado.public.law/statutes/crs_6-1-1308"
 checked = 2026-11-13
-doubt = "Not the official publication and not the current year's code; the minors' amendments in force since 2025 were not on the page."
+doubt = "Not the official publication. Rechecked on 2026-11-14 against a second reproduction dated 2026, whose history shows one later change, to subsection (7) in 2025; the wording of (2) to (4) is unchanged."
 
 [[cell]]
 axis = "A0"
@@ -330,6 +330,18 @@ cite = "R.I. Gen. Laws § 6-48.1-4(a)"
 evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "ky"
+instrument = "va-model"
+value = "100,000 consumers, or 25,000 plus over 50% of revenue from data sales"
+text = "Persons that conduct business in Kentucky or target its residents and, in a calendar year, control or process the personal data of at least 100,000 consumers, or of at least 25,000 while deriving over 50% of gross revenue from selling personal data. Same as the base."
+cite = "KRS 367.3613(1)"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56648"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -475,12 +487,11 @@ axis = "A1"
 field = "note"
 scope = "ky"
 instrument = "va-model"
-text = "Reported: Attorney General only, 30-day cure, up to USD 7,500 per violation, no private right of action; 45-day response and 60-day appeal; no universal opt-out signal duty."
-cite = "KRS 367.3615, 367.3627"
-evidence = "secondary"
-source = "https://www.recordinglaw.com/us-laws/data-privacy-laws/kentucky-data-privacy-laws/kcdpa-consumer-rights/"
-checked = 2026-11-13
-doubt = "These sections were not read on the official site."
+text = "Rights, response times, assessments and enforcement were read on the Legislature's site on 2026-11-14; see the A1, A6 and A12 cells."
+cite = "KRS 367.3615, 367.3621, 367.3627"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -504,6 +515,18 @@ cite = "9 V.S.A. § 2415j(a); 2026 Act 145, Secs. 2-3"
 evidence = "primary"
 source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "ky"
+instrument = "va-model"
+value = "USD 7,500 per violation"
+text = "Attorney General has exclusive authority. Thirty days' written notice; no action for damages if the violation is cured and a written statement given. After that, up to USD 7,500 for each continued violation, plus expenses. The cure step has no end date. No private right of action."
+cite = "KRS 367.3627"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -1079,6 +1102,17 @@ source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-6.ht
 checked = 2026-11-13
 
 [[cell]]
+axis = "A6"
+field = "note"
+scope = "ky"
+instrument = "va-model"
+text = "Base rights: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and significant-decision profiling. Response within 45 days, one 45-day extension, appeals answered within 60 days, free twice a year. No opt-out preference signal duty appears."
+cite = "KRS 367.3615"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55838"
+checked = 2026-11-14
+
+[[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
@@ -1175,10 +1209,11 @@ axis = "A9"
 field = "note"
 scope = "co"
 instrument = "va-model"
-text = "Biometric and minors' rules apply to controllers of any size; a 60-day cure for the minors' rules runs through 2026-12-31."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "A minor is a consumer under 18. A controller that actually knows or wilfully disregards that a user is a minor needs consent (the minor's, or a parent's for a child) for targeted advertising, sale, significant-decision profiling, undisclosed purposes and retention beyond what the service needs, and owes a duty of reasonable care. These sections apply to controllers of any size. A 60-day cure applies until its repeal on 2026-12-31. This is a consent rule, not a prohibition, so child_age stays at the base's 13."
+cite = "C.R.S. §§ 6-1-1303(16.5), 6-1-1304(1)(b), 6-1-1308.5, 6-1-1311(1)(d)(II) (2024 Colo. Sess. Laws ch. 296)"
+evidence = "primary"
+source = "https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -1408,4 +1443,26 @@ cite = "Conn. Gen. Stat. § 42-522 (as amended effective 2026-07-01)"
 evidence = "primary"
 source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "ky"
+instrument = "va-model"
+text = "Impact assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities created on or after 2026-06-01. Matches the base model."
+cite = "KRS 367.3621"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56649"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "co"
+instrument = "va-model"
+text = "Separate assessments are required for online services offered to known minors that pose a heightened risk of harm, for processing created after 2025-10-01."
+cite = "C.R.S. § 6-1-1309.5"
+evidence = "primary"
+source = "https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf"
+checked = 2026-11-14
 

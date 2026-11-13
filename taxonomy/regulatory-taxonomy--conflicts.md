@@ -6,7 +6,7 @@
 
 **Derived 2026-07-04 from schema v1.0 records + suite prose.** Obligations that are mutually incompatible — or in structural tension — across regimes. Each entry: the colliding obligations, why they collide, the suite's recommended resolution, residual risk, and the enforcement-mode reading (which side architecture dissolves). Not legal advice.
 
-**Computed as of 2026-11-13**: the "Parties in the data" lines are derived from record cells in force on that date, so a new record joins a conflict by its cells.
+**Computed as of 2026-11-14**: the "Parties in the data" lines are derived from record cells in force on that date, so a new record joins a conflict by its cells.
 
 ---
 

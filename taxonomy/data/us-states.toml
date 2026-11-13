@@ -44,8 +44,8 @@ name = "Oregon Consumer Privacy Act (2024-07-01)"
 id = "va-model"
 name = "Virginia Consumer Data Protection Act and the state laws modelled on it (19 in effect besides California)"
 in_force = 2023-01-01
-checked = 2026-11-12
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
+checked = 2026-11-13
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
 
 [[instrument]]
 id = "ok-la-2026"
@@ -83,44 +83,55 @@ axis = "A0"
 field = "scope"
 instrument = "va-model"
 value = "Controllers doing business in the state or targeting its residents, above a volume threshold (Virginia: 100,000 consumers, or 25,000 with over 50% of revenue from data sales)"
-text = "Thresholds vary widely: Texas and Nebraska have none (small-business carve-out instead); Connecticut, Delaware, Maryland and New Hampshire use 35,000; Montana 25,000; Tennessee needs USD 25M revenue and 175,000 consumers; Florida's full obligations reach only USD 1B+ platforms. Most exclude employee and B2B data; Colorado also covers non-profits."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Persons that conduct business in the Commonwealth or target its residents, above a consumer-count threshold (100,000 consumers a year is the first limb)."
+cite = "Va. Code § 59.1-576(A)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A0"
 field = "extraterritorial"
 instrument = "va-model"
 value = true
-text = "Reach follows residents of the state, not the controller's location."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. The targeting limb reaches businesses outside the state."
+cite = "Va. Code § 59.1-576(A)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "va-model"
 value = "State attorney general (exclusively, in most states)"
-text = "Colorado adds district attorneys. Cure periods are disappearing: permanent 30 days in Virginia, Utah, Texas, Nebraska, Indiana; 60 in Tennessee; 90 in Iowa; sunset in Colorado, Connecticut, Oregon, Montana, Delaware, New Hampshire, New Jersey, Minnesota."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. The Attorney General has exclusive enforcement authority."
+cite = "Va. Code § 59.1-584(A)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-584/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "va-model"
 value = "Civil penalties per violation set by each state (Virginia: up to USD 7,500)"
-text = "New Hampshire up to USD 10,000; New Jersey USD 10,000 then 20,000; Tennessee trebles for willful violations."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Up to USD 7,500 per violation, after a 30-day cure period."
+cite = "Va. Code § 59.1-584(B)-(C)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-584/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A1"
 field = "private_right_of_action"
 instrument = "va-model"
 value = false
-text = "None in the Virginia-model states; Maryland says so expressly."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. The chapter creates no private right of action and cannot ground one under another law."
+cite = "Va. Code § 59.1-584(E)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-584/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
@@ -137,21 +148,23 @@ axis = "A2"
 field = "default_posture"
 instrument = "va-model"
 value = "opt-out"
-text = "Opt-out of targeted advertising, sale, and profiling with significant effects. A universal opt-out signal (GPC) is binding in most states that have enacted since 2023 - see the roster."
 tags = [{mode = "ARCH-SATISFIES", when = "the opt-out signal is honoured by a technical control"}]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Opt out of targeted advertising, sale, and profiling with legal or similarly significant effects."
+cite = "Va. Code § 59.1-577(A)(5)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-577"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "va-model"
 value = "opt-in-explicit"
-text = "The structural difference from California: sensitive data needs consent, not a limit-use right."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing of sensitive data without consent; a known child's data follows COPPA."
+cite = "Va. Code § 59.1-578(A)(5)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
@@ -201,9 +214,13 @@ axis = "A3"
 field = "test_type"
 instrument = "va-model"
 value = "necessity"
-text = "Collection limited to what is adequate, relevant and reasonably necessary for the disclosed purposes."
 p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Collection limited to what is adequate, relevant and reasonably necessary for the disclosed purposes."
+cite = "Va. Code § 59.1-578(A)(1)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A3"
@@ -223,6 +240,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "va-model"
 value = "No processing for purposes incompatible with those disclosed without consent"
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing for purposes neither reasonably necessary to nor compatible with the disclosed purposes without consent."
+cite = "Va. Code § 59.1-578(A)(2)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A5"
@@ -239,7 +261,11 @@ axis = "A5"
 field = "categories"
 instrument = "va-model"
 value = ["racial-ethnic-origin", "religious-beliefs", "health", "sexual-orientation", "genetic", "biometric", "precise-geolocation"]
-text = "Plus personal data of a known child and, in most states, citizenship or immigration status (no slug in the vocabulary)."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Also covers citizenship or immigration status and personal data collected from a known child; neither has a slug in the controlled vocabulary."
+cite = "Va. Code § 59.1-575"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-575"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A5"
@@ -257,8 +283,12 @@ axis = "A6"
 field = "rights"
 instrument = "va-model"
 value = ["access", "rectification", "erasure", "portability", "opt-out-of-sale", "adm"]
-text = "The ADM right is an opt-out of profiling with legal or similarly significant effects, plus an appeal of refused requests. Oregon and Delaware add a right to the list of specific third-party recipients."
 tags = [{mode = "PROCEDURAL"}]
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Access, correction, deletion, portability, and opt-out of targeted advertising, sale and significant-effect profiling. `adm` stands for the profiling opt-out; the targeted-advertising opt-out has no slug."
+cite = "Va. Code § 59.1-577(A)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-577"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
@@ -306,34 +336,55 @@ axis = "A6"
 field = "response_days"
 instrument = "va-model"
 value = 45
-text = "Extendable once by 45 days."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. 45 days, extendable once by 45 with notice and reasons. Appeals answered within 60 days."
+cite = "Va. Code § 59.1-577(B)(1)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-577"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
 value = "on-request"
-text = "Deletion is a consumer right; retention is bounded only through the necessity test."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Deletion is a consumer right exercised on request."
+cite = "Va. Code § 59.1-577(A)(3)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-577"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A8"
 field = "clock_model"
 instrument = "va-model"
 value = "none"
-text = "No breach clock in the privacy statutes; each state's separate breach-notification law applies."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. The chapter has no breach-notification duty; the controller duties in § 59.1-578 were read and the section list checked. Breach notice lives in each state's separate breach statute, which this record does not model."
+cite = "Va. Code Title 59.1 ch. 53 (sections 575-585)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
 field = "age_source"
 instrument = "va-model"
 value = "statutory"
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. A child is a person under 13; processing follows COPPA. A 2026 section adds duties for social media platforms toward minors (§ 59.1-577.1), not folded here."
+cite = "Va. Code §§ 59.1-575, 59.1-578(A)(5)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-575"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "va-model"
 value = 13
-text = "Data of a known child under 13 is sensitive and handled per COPPA. Most newer laws add teen protections above that."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Child: under 13."
+cite = "Va. Code § 59.1-575"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-575"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
@@ -383,27 +434,36 @@ axis = "A10"
 field = "transfer_model"
 instrument = "va-model"
 value = "none"
-text = "No transfer regime; processor contracts carry the obligations."
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. No cross-border transfer rule appears in the chapter's section list or in the controller duties read."
+cite = "Va. Code Title 59.1 ch. 53 (sections 575-585)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A11"
 field = "standard"
 instrument = "va-model"
 value = "principles"
-text = "Reasonable administrative, technical and physical security practices. Tennessee makes a NIST-aligned privacy program an affirmative defense."
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Reasonable administrative, technical and physical security practices appropriate to the volume and nature of the data."
+cite = "Va. Code § 59.1-578(A)(3)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A12"
 field = "dpia_model"
 instrument = "va-model"
 value = "mandatory-triggered"
-text = "Data protection assessments for targeted advertising, sale, sensitive data and significant profiling, producible to the attorney general."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute; the other states are recorded as variants where they differ. Assessment required for targeted advertising, sale, risky profiling, sensitive data, and other heightened-risk processing."
+cite = "Va. Code § 59.1-580(A)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-580"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A12"

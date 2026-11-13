@@ -27,6 +27,10 @@
 23. A retention crate was proposed in the audit and withdrawn: ADR-0002 deferred `retain` as a system property.
 24. Overlay place bug fixed: `ca-on-phipa` fired for any Canadian regime and `us-il-bipa` for any US one. Both now carry `trigger.within`. Illinois has no omnibus record, so market `il` selects no regime and the floor there comes from the overlay alone. Other state-level overlays, when added, need a `[place]` entry.
 25. Known limit: a place lists the omnibus regimes that govern it by hand (`on` -> `ca-pipeda-law25`). Alberta, British Columbia and Quebec are variants, not places; they did not need this because no overlay is confined to them.
+26. `us-states` base read against the Code of Virginia on law.lis.virginia.gov: §§ 59.1-575 (sensitive data, child under 13), 576(A) (scope, via search extract; the section page was not fetchable), 577 (rights; 45 + 45 days; 60-day appeal), 578 (minimisation, purpose, security, sensitive-data consent), 580(A) (five assessment triggers), 584 (AG exclusive; 30-day cure; USD 7,500; no private action). Nineteen cells to `primary`. The values did not change; the single-table sourcing did.
+27. Two "none" cells (breach clock, transfer rule) rest on the chapter's section list plus the duties read, not on a full read of every section. Sections 579, 581, 582 and 583 were not read.
+28. Virginia's sensitive data also covers citizenship or immigration status and a known child's data. Neither has a vocabulary slug; adding them is a controlled-vocabulary change and was not made.
+29. The ten state variants are still on the secondary table. Virginia § 59.1-577.1 (social media and minors, 2026) is not folded.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

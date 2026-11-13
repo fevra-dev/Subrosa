@@ -12,7 +12,7 @@
 
 | id | instrument | dates | checked |
 |---|---|---|---|
-| `va-model` | Virginia Consumer Data Protection Act and the state laws modelled on it (19 in effect besides California) | in force 2023-01-01 | 2026-11-12 ([source](https://www.enzuzo.com/blog/us-state-privacy-laws)) |
+| `va-model` | Virginia Consumer Data Protection Act and the state laws modelled on it (19 in effect besides California) | in force 2023-01-01 | 2026-11-13 ([source](https://law.lis.virginia.gov/vacode/title59.1/chapter53/)) |
 | `ok-la-2026` | Oklahoma and Louisiana comprehensive privacy laws (enacted 2026) | enacted 2026-06-30 · in force 2027-01-01 | 2026-11-12 ([source](https://captaincompliance.com/solutions/new-privacy-laws)) |
 | `al-2026` | Alabama comprehensive privacy law (enacted 2026) | enacted 2026-06-30 · in force 2027-05-01 | 2026-11-12 ([source](https://captaincompliance.com/solutions/new-privacy-laws)) |
 | `vt-2026` | Vermont comprehensive privacy law (enacted 2026) | enacted 2026-06-30 · in force 2028-01-01 | 2026-11-12 ([source](https://captaincompliance.com/solutions/new-privacy-laws)) |
@@ -31,28 +31,28 @@ One record for the state omnibus laws other than California (which has its own r
 
 ## A0 - Scope & applicability
 
-- `scope:` **Controllers doing business in the state or targeting its residents, above a volume threshold (Virginia: 100,000 consumers, or 25,000 with over 50% of revenue from data sales)** - Thresholds vary widely: Texas and Nebraska have none (small-business carve-out instead); Connecticut, Delaware, Maryland and New Hampshire use 35,000; Montana 25,000; Tennessee needs USD 25M revenue and 175,000 consumers; Florida's full obligations reach only USD 1B+ platforms. Most exclude employee and B2B data; Colorado also covers non-profits.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `extraterritorial:` **yes** - Reach follows residents of the state, not the controller's location. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `scope:` **Controllers doing business in the state or targeting its residents, above a volume threshold (Virginia: 100,000 consumers, or 25,000 with over 50% of revenue from data sales)** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Persons that conduct business in the Commonwealth or target its residents, above a consumer-count threshold (100,000 consumers a year is the first limb). (Va. Code § 59.1-576(A))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/), 2026-11-13</sub>
+- `extraterritorial:` **yes** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. The targeting limb reaches businesses outside the state. (Va. Code § 59.1-576(A))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/), 2026-11-13</sub>
 
 ## A1 - Enforcement
 
-- `authority:` **State attorney general (exclusively, in most states)** - Colorado adds district attorneys. Cure periods are disappearing: permanent 30 days in Virginia, Utah, Texas, Nebraska, Indiana; 60 in Tennessee; 90 in Iowa; sunset in Colorado, Connecticut, Oregon, Montana, Delaware, New Hampshire, New Jersey, Minnesota.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `penalty_ceiling:` **Civil penalties per violation set by each state (Virginia: up to USD 7,500)** - New Hampshire up to USD 10,000; New Jersey USD 10,000 then 20,000; Tennessee trebles for willful violations. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
-- `private_right_of_action:` **no** - None in the Virginia-model states; Maryland says so expressly.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- `authority:` **State attorney general (exclusively, in most states)** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. The Attorney General has exclusive enforcement authority. (Va. Code § 59.1-584(A))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-584/), 2026-11-13</sub>
+- `penalty_ceiling:` **Civil penalties per violation set by each state (Virginia: up to USD 7,500)** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Up to USD 7,500 per violation, after a 30-day cure period. (Va. Code § 59.1-584(B)-(C))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-584/), 2026-11-13</sub>
+- `private_right_of_action:` **no** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. The chapter creates no private right of action and cannot ground one under another law. (Va. Code § 59.1-584(E))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-584/), 2026-11-13</sub>
 
 ## A2 - Lawful basis & consent model
 
 - `basis_model:` **notice-and-optout**  
   <sub>from 2023-01-01 · `PROCEDURAL` · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `default_posture:` **opt-out** - Opt-out of targeted advertising, sale, and profiling with significant effects. A universal opt-out signal (GPC) is binding in most states that have enacted since 2023 - see the roster.  
-  <sub>from 2023-01-01 · `ARCH-SATISFIES` when the opt-out signal is honoured by a technical control · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `sensitive_consent:` **opt-in-explicit** - The structural difference from California: sensitive data needs consent, not a limit-use right.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- `default_posture:` **opt-out** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Opt out of targeted advertising, sale, and profiling with legal or similarly significant effects. (Va. Code § 59.1-577(A)(5))  
+  <sub>from 2023-01-01 · `ARCH-SATISFIES` when the opt-out signal is honoured by a technical control · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
+- `sensitive_consent:` **opt-in-explicit** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing of sensitive data without consent; a known child's data follows COPPA. (Va. Code § 59.1-578(A)(5))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
 - [ut] `sensitive_consent:` **opt-out** - Notice and opt-out only; also no assessments, no profiling opt-out, no appeal right.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [ia] `sensitive_consent:` **opt-out** - Notice and opt-out only; no assessments; no correction right.  
@@ -64,29 +64,29 @@ One record for the state omnibus laws other than California (which has its own r
 
 ## A3 - Collection limitation
 
-- `test_type:` **necessity** - Collection limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01 · P1 · `ARCH-DISSOLVES`</sub>
+- `test_type:` **necessity** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Collection limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. (Va. Code § 59.1-578(A)(1))  
+  <sub>from 2023-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
 - [md] `test_type:` **minimum-necessary** - The strictest state test: collection limited to what is strictly necessary for the specific product or service requested.  
   <sub>from 2023-01-01 · P1 · `ARCH-DISSOLVES` · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 
 ## A4 - Purpose limitation
 
-- `purpose_binding:` **No processing for purposes incompatible with those disclosed without consent** `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `purpose_binding:` **No processing for purposes incompatible with those disclosed without consent** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing for purposes neither reasonably necessary to nor compatible with the disclosed purposes without consent. (Va. Code § 59.1-578(A)(2))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
 
 ## A5 - Sensitive categories
 
 - `sensitive_model:` **prohibitive-list** - Consent-escalation form.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation** - Plus personal data of a known child and, in most states, citizenship or immigration status (no slug in the vocabulary). `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Also covers citizenship or immigration status and personal data collected from a known child; neither has a slug in the controlled vocabulary. (Va. Code § 59.1-575)  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-575), 2026-11-13</sub>
 - [nj] `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation, financial-account-credentials** - Financial information is sensitive data.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, adm** - The ADM right is an opt-out of profiling with legal or similarly significant effects, plus an appeal of refused requests. Oregon and Delaware add a right to the list of specific third-party recipients. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01 · `PROCEDURAL`</sub>
+- `rights:` **access, rectification, erasure, portability, opt-out-of-sale, adm** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Access, correction, deletion, portability, and opt-out of targeted advertising, sale and significant-effect profiling. `adm` stands for the profiling opt-out; the targeted-advertising opt-out has no slug. (Va. Code § 59.1-577(A))  
+  <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 - [ia] `rights:` **access, erasure, portability, opt-out-of-sale**  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [ut] `rights:` **access, erasure, portability, opt-out-of-sale** `[VERIFY - the source lists what Utah lacks (profiling opt-out, appeal); absence of a correction right is from general knowledge]`  
@@ -95,25 +95,25 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [or] Consumers may obtain the specific third parties their data went to. From 2026: no selling of under-16s' data.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
-- `response_days:` **45** - Extendable once by 45 days. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `response_days:` **45** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. 45 days, extendable once by 45 with notice and reasons. Appeals answered within 60 days. (Va. Code § 59.1-577(B)(1))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **on-request** - Deletion is a consumer right; retention is bounded only through the necessity test. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `deletion_duty:` **on-request** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Deletion is a consumer right exercised on request. (Va. Code § 59.1-577(A)(3))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 
 ## A8 - Breach notification
 
-- `clock_model:` **none** - No breach clock in the privacy statutes; each state's separate breach-notification law applies. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `clock_model:` **none** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. The chapter has no breach-notification duty; the controller duties in § 59.1-578 were read and the section list checked. Breach notice lives in each state's separate breach statute, which this record does not model. (Va. Code Title 59.1 ch. 53 (sections 575-585))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/title59.1/chapter53/), 2026-11-13</sub>
 
 ## A9 - Children
 
-- `age_source:` **statutory** `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
-- `child_age:` **13** - Data of a known child under 13 is sensitive and handled per COPPA. Most newer laws add teen protections above that. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `age_source:` **statutory** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. A child is a person under 13; processing follows COPPA. A 2026 section adds duties for social media platforms toward minors (§ 59.1-577.1), not folded here. (Va. Code §§ 59.1-575, 59.1-578(A)(5))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-575), 2026-11-13</sub>
+- `child_age:` **13** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Child: under 13. (Va. Code § 59.1-575)  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-575), 2026-11-13</sub>
 - [md] `child_age:` **18** - No targeted advertising to, or sale of data of, under-18s.  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [ct] `child_age:` **18** - Bans targeted advertising and sales for known 13-17-year-olds; consent to sell sensitive data. Thresholds lowered and scope widened by the 2026-07-01 amendments.  
@@ -125,18 +125,18 @@ One record for the state omnibus laws other than California (which has its own r
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **none** - No transfer regime; processor contracts carry the obligations. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01</sub>
+- `transfer_model:` **none** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No cross-border transfer rule appears in the chapter's section list or in the controller duties read. (Va. Code Title 59.1 ch. 53 (sections 575-585))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/title59.1/chapter53/), 2026-11-13</sub>
 
 ## A11 - Security safeguards
 
-- `standard:` **principles** - Reasonable administrative, technical and physical security practices. Tennessee makes a NIST-aligned privacy program an affirmative defense. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-01-01 · P7 · `ARCH-SATISFIES`</sub>
+- `standard:` **principles** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Reasonable administrative, technical and physical security practices appropriate to the volume and nature of the data. (Va. Code § 59.1-578(A)(3))  
+  <sub>from 2023-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **mandatory-triggered** - Data protection assessments for targeted advertising, sale, sensitive data and significant profiling, producible to the attorney general.  
-  <sub>from 2023-01-01 · `PROCEDURAL` · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- `dpia_model:` **mandatory-triggered** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Assessment required for targeted advertising, sale, risky profiling, sensitive data, and other heightened-risk processing. (Va. Code § 59.1-580(A))  
+  <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-580), 2026-11-13</sub>
 - [ut] `dpia_model:` **none**  
   <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
 - [ia] `dpia_model:` **none**  

@@ -294,12 +294,11 @@ checked = 2026-07-17
 axis = "A10"
 field = "transfer_model"
 instrument = "vn-pdpl"
-value = "accountability"
+value = "filing"
 text = "Filing, not approval: a transfer impact assessment goes to the Ministry of Public Security within 60 days of the first transfer; the Ministry can order transfers stopped."
 evidence = "secondary"
 source = "https://connectontech.bakermckenzie.com/?p=5530"
 checked = 2026-11-12
-doubt = "No enum value fits a filing model exactly; `accountability` is the nearest. Not `approval-based`."
 
 [[cell]]
 axis = "A10"

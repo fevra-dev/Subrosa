@@ -182,7 +182,9 @@ name = "Cross-border transfer"
 [axis.A10.field.transfer_model]
 type = "enum"
 # "none" added 2026-11-12 (us-ca-ccpa carried the off-enum `none-specific`). Approved by the operator 2026-11-12.
-values = ["none", "accountability", "adequacy+mechanisms", "approval-based", "localization"]
+# "filing" added 2026-11-13 (vn-pdpl: an assessment is filed with the authority; no approval is needed, but the
+# authority can halt transfers). Approved by the operator 2026-11-13.
+values = ["none", "accountability", "filing", "adequacy+mechanisms", "approval-based", "localization"]
 join = "none"
 required = true
 

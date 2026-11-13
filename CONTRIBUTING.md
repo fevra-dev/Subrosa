@@ -72,4 +72,6 @@ The Rust crates under `code/` are unaudited reference primitives. Each must have
 
 ## Licence
 
-Tooling and code are Apache-2.0. Taxonomy records and prose are CC BY 4.0. By contributing you agree your contribution is licensed the same way.
+Tooling and code are Apache-2.0. Taxonomy records and prose are CC BY 4.0. Contributions come in under the same licences as the files they touch. There is no contributor licence agreement.
+
+Sign your commits off (`git commit -s`). The `Signed-off-by` line is your statement, under the [Developer Certificate of Origin 1.1](https://developercertificate.org/), that you wrote the change or have the right to submit it under those licences.

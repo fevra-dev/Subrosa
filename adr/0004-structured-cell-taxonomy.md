@@ -1,6 +1,6 @@
 # ADR-0004 — Structured-Cell Taxonomy (records as data, state as derivation)
 
-**Status:** Proposed · **Date:** 2026-11-12 · **Self-grilled:** 2026-11-12 (8 findings below; independent `grill-with-threat-model` pass and operator sign-off still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Accepted (operator, 2026-11-13) · **Date:** 2026-11-12 · **Self-grilled:** 2026-11-12 (8 findings below; independent `grill-with-threat-model` pass and operator sign-off still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Numbering:** ADR-0003 is reserved by ADR-0002 for the system-scoped primitives (`lockbox`, `retain`, `auditlog`).
 
@@ -103,6 +103,16 @@ Export `format_version` is 1.1 (adds `conflicts` and `code`; additive).
 - **Scaffold.** `new` writes a record with an empty cell per required field. A record containing `TODO` fails `check`, so a scaffold cannot merge half-filled while looking finished.
 
 Export `format_version` stays 1.1; `places` is an added top-level key.
+
+## Addendum 2026-11-13 (fourth) — operator decisions
+
+The operator delegated five open items on 2026-11-13 ("do what you suggest"). Recorded here so each can be reversed by name.
+
+1. **ADR accepted.** Status moves from Proposed to Accepted. The independent threat-model grill named in the header is still outstanding and is not waived by acceptance.
+2. **`transfer_model` gains `filing`.** Vietnam's rule is a filed assessment with no approval step; `accountability` misdescribed it. `vn-pdpl` now records `filing`. The field does not fold, so no floor moves.
+3. **Thailand `child_age` stays 20.** The field folds by maximum and means "the age below which child rules can apply"; the under-10 tier is the stricter sub-rule and is kept in the cell text. The cell keeps its `doubt` because the number 20 comes from the Civil and Commercial Code through secondary sources, not from section 20 itself.
+4. **Contributor terms: inbound = outbound, with a DCO sign-off.** No contributor licence agreement. The sign-off is asked for in CONTRIBUTING.md and the pull-request template; nothing enforces it in CI yet.
+5. **Conflict matchers.** Left as written; the table of matchers was put to the operator for review, and none is confirmed by this addendum.
 
 ## Output Schema Impact
 **Schema Change Type:** additive — schema v2.0 encodes A0–A12 without altering them; unmigrated records stay on v1.0/v1.1. Approved by the operator on 2026-11-12: the A3 strictness order (F10), `transfer_model: none`, and the A5 `categories` controlled vocabulary. Approved 2026-11-13: `basis_model` gains `principles-based` (Switzerland; not folded). Nothing is awaiting approval.

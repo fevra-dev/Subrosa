@@ -109,7 +109,7 @@
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **accountability** - Filing, not approval: a transfer impact assessment goes to the Ministry of Public Security within 60 days of the first transfer; the Ministry can order transfers stopped. `[VERIFY - No enum value fits a filing model exactly; `accountability` is the nearest. Not `approval-based`.]`  
+- `transfer_model:` **filing** - Filing, not approval: a transfer impact assessment goes to the Ministry of Public Security within 60 days of the first transfer; the Ministry can order transfers stopped.  
   <sub>from 2026-01-01 · [secondary](https://connectontech.bakermckenzie.com/?p=5530), 2026-11-12</sub>
 - `transfer_model:` assessment-dossier (filing, not approval): **Data Processing Impact Assessment + Transfer Impact Assessment dossiers to A05**; 6-month update cycle on change; immediate update on restructuring/new provider/new business line. **No data-localization requirement appears in the PDPL text reviewed** — the Decree-13-era localization claim did not carry over `[UNVERIFIED — Vietnam's separate Cybersecurity Law 2018 / Decree 53/2022 localization regime may still apply to in-scope services; confirm before relying on the absence]`. Enforcement teeth: 5%-of-revenue penalty tier attaches here. Tag: `PROCEDURAL` (dossiers) + `ARCH-DISSOLVES` for non-personal-before-export.  
   <sub>from 2026-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>

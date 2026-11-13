@@ -42,6 +42,7 @@
 38. 2026 state laws. The placeholder enacted date (2026-06-30 on all) is replaced by the reported signing dates: Oklahoma 2026-03-20, Alabama 2026-04-17 (one source says 16 April), Louisiana 2026-05-29, Vermont 2026-06-16. The combined `ok-la-2026` instrument is split.
 39. **Design gap closed.** Adding them as plain variants would have made four regimes fold today on inherited base values. Variants can now name their instrument and stay dormant until it is in force. Every cell on them is `secondary` with a `doubt`; Louisiana's thresholds are ambiguous in the source (alternative or cumulative); Vermont's penalty figure has one weak source; no `test_type` is recorded for Vermont although a minimisation duty is reported.
 40. Inheritance caveat: on commencement these variants take the base's value for any field they do not set. That is the reported Virginia-model shape, not a reading of the acts.
+41. Digital Omnibus, data track. The records already carried the status (Council mandate 2026-10-21). Added the substance as cells on the bill instrument: breach rule (96 hours and a high-risk threshold, agreed by Commission and Council), the Art. 4(1) definition change (dropped by the Council; do not design to it), AI development on legitimate interest, and the cookie rules staying in ePrivacy Art. 5(3) with the browser-signal duty deleted. All secondary; the Council text (ST 14756/26) was not read.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

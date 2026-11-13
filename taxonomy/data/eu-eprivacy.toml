@@ -28,7 +28,7 @@ id = "digital-omnibus"
 name = "Digital Omnibus Regulation proposal, COM(2025) 837 - ePrivacy elements"
 note = "Council mandate 2026-10-21 rewrites Art. 5(3); Parliament has no position; cookie changes would allow 24 months for national transposition after adoption"
 introduced = 2025-11-19
-checked = 2026-11-12
+checked = 2026-11-13
 source = "https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/"
 
 [[cell]]
@@ -75,10 +75,10 @@ checked = 2026-07-05
 axis = "S2"
 field = "note"
 instrument = "digital-omnibus"
-text = "Would rewrite Art. 5(3) (Council version) and repeal this Directive's incident-reporting rules in favour of a single EU entry point shared with GDPR, NIS2 and DORA."
+text = "The Commission proposed moving terminal-equipment rules for personal data into new GDPR Arts. 88a and 88b, with a duty on browsers to carry machine-readable consent signals. The Council mandate (2026-10-21) deletes both: the rules stay in Art. 5(3), amended directly, and the browser-signal duty is gone. Incident reporting would move to shared entry points with GDPR, NIS2 and DORA. Cookie changes would allow 24 months for national transposition after adoption."
 evidence = "secondary"
-source = "https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/"
-checked = 2026-11-12
+source = "https://legal247.no/en/insights/digital-omnibus-gdpr/"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"

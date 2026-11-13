@@ -12,7 +12,7 @@
 | id | instrument | dates | checked |
 |---|---|---|---|
 | `eprivacy` | Directive 2002/58/EC as amended by 2009/136/EC; implemented in member-state law (UK: PECR 2003; DE: TKG 2021) | enacted 2002-07-12 · in force 2003-10-31 | 2026-11-12 ([source](https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate)) |
-| `digital-omnibus` | Digital Omnibus Regulation proposal, COM(2025) 837 - ePrivacy elements - Council mandate 2026-10-21 rewrites Art. 5(3); Parliament has no position; cookie changes would allow 24 months for national transposition after adoption | introduced 2025-11-19 | 2026-11-12 ([source](https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/)) |
+| `digital-omnibus` | Digital Omnibus Regulation proposal, COM(2025) 837 - ePrivacy elements - Council mandate 2026-10-21 rewrites Art. 5(3); Parliament has no position; cookie changes would allow 24 months for national transposition after adoption | introduced 2025-11-19 | 2026-11-13 ([source](https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/)) |
 
 ***Lex specialis* to GDPR:** where ePrivacy applies, GDPR legal bases do not substitute for ePrivacy consent. The only exit that is not a banner is truly anonymous analytics.
 
@@ -37,8 +37,8 @@
   <sub>from 2003-10-31 · `PROCEDURAL` · `ARCH-DISSOLVES` when analytics are truly anonymous (Recital 26 grade) and nothing is stored on or read from the device · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-05</sub>
 - **Art. 6 traffic data:** only for transmission, billing, interconnection, fraud detection and network management; erase or anonymize afterwards. Not usable for analytics or advertising without consent. **Art. 9 location data:** consent per value-added service, withdrawable per session. **Art. 13:** prior consent for email/SMS/automated marketing, with a soft opt-in for existing customers. (Arts. 6, 9, 13)  
   <sub>from 2003-10-31 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- Would rewrite Art. 5(3) (Council version) and repeal this Directive's incident-reporting rules in favour of a single EU entry point shared with GDPR, NIS2 and DORA.  
-  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/), 2026-11-12</sub>
+- The Commission proposed moving terminal-equipment rules for personal data into new GDPR Arts. 88a and 88b, with a duty on browsers to carry machine-readable consent signals. The Council mandate (2026-10-21) deletes both: the rules stay in Art. 5(3), amended directly, and the browser-signal duty is gone. Incident reporting would move to shared entry points with GDPR, NIS2 and DORA. Cookie changes would allow 24 months for national transposition after adoption.  
+  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://legal247.no/en/insights/digital-omnibus-gdpr/), 2026-11-13</sub>
 
 ## S3 - Overlay map (values imposed when S0 fires)
 

@@ -15,13 +15,13 @@
 | `gdpr` | Regulation (EU) 2016/679 (GDPR) | enacted 2016-04-27 · in force 2018-05-25 | 2026-11-12 ([source](https://www.themio.ai/en/blog/gdpr-digital-omnibus-council-position-sme-2026)) |
 | `uk-gdpr` | UK GDPR + Data Protection Act 2018, c. 12 | enacted 2018-05-23 · in force 2018-05-25 | 2026-11-12 ([source](https://bratby.law/data-use-and-access-act-2025-commencement/)) |
 | `duaa` | Data (Use and Access) Act 2025 (UK) - staged commencement; principal data-protection provisions via SI 2026/82 | enacted 2025-06-19 · in force 2026-02-05 | 2026-11-12 ([source](https://bratby.law/data-use-and-access-act-2025-commencement/)) |
-| `digital-omnibus` | Digital Omnibus Regulation proposal, COM(2025) 837 (data track) - would amend the GDPR, ePrivacy Art. 5(3), the Data Act and incident reporting; Council mandate 2026-10-21 (ST 14756/26); Parliament has no position; trilogues not begun | introduced 2025-11-19 | 2026-11-12 ([source](https://eudigitalpolicy.eu/instruments/data-omnibus/)) |
+| `digital-omnibus` | Digital Omnibus Regulation proposal, COM(2025) 837 (data track) - would amend the GDPR, ePrivacy Art. 5(3), the Data Act and incident reporting; Council mandate 2026-10-21 (ST 14756/26); Parliament has no position; trilogues not begun | introduced 2025-11-19 | 2026-11-13 ([source](https://www.nicfab.eu/en/posts/digital-omnibus-council/)) |
 
 ## Standing watches
 
 | watch | finding | checked |
 |---|---|---|
-| European Parliament position on the Digital Omnibus (data track) and start of trilogues | No position adopted; joint ITRE-LIBE committee vote expected early 2027; nothing in the data omnibus is in force | 2026-11-12 ([source](https://www.themio.ai/en/blog/gdpr-digital-omnibus-council-position-sme-2026)) |
+| European Parliament position on the Digital Omnibus (data track) and start of trilogues | No position adopted. Joint ITRE-LIBE draft report 2026-06-22; amendments tabled 2026-07-27 (over 1,000); committee vote expected early 2027, not scheduled. Trilogues cannot start until Parliament has a position. Nothing in the data omnibus is in force. | 2026-11-13 ([source](https://www.themio.ai/en/blog/gdpr-digital-omnibus-council-position-sme-2026)) |
 | Omnibus IV (record-keeping relief for SMEs and small mid-caps) formal adoption | Provisional agreement 2026-06-09; reported as awaiting formal adoption, application date not set | 2026-11-12 ([source](https://complydog.com/blog/gdpr-changes)) |
 | Remaining DUAA commencement stages and ICO / Information Commission guidance | Complaints-procedure duty in force 2026-06-19; regulator reported renamed Information Commission on 2026-09-30 (single secondary source) | 2026-11-12 ([source](https://shifter.io/blog/uk-data-use-and-access-act-web-data)) |
 
@@ -35,6 +35,8 @@
   <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `extraterritorial:` **yes** - Applies regardless of establishment where goods or services are offered to, or behaviour is monitored of, data subjects in the Union. (Art. 3)  
   <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- **Proposed, and contested.** The Commission would add that information is not personal data for an entity that cannot identify the person. The Council mandate deletes that and leaves Art. 4(1) unchanged, adding instead an article under which pseudonymised data is not personal for a third party that cannot identify the person but stays personal for processors. Parliament's rapporteurs are split. Design consequence: do not build on the narrower definition.  
+  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-council-position/), 2026-11-13</sub>
 
 ## A1 - Enforcement
 
@@ -61,6 +63,8 @@
   <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - [uk] New lawful basis 'recognised legitimate interests' - five listed interests, no balancing test. (UK GDPR Art. 6(1)(ea), Annex 1 (DUAA s. 70))  
   <sub>from 2026-02-05 · `PROCEDURAL` · [secondary](https://bratby.law/data-use-and-access-act-2025-commencement/), 2026-11-12</sub>
+- **Proposed.** The Council mandate allows development of AI systems on the legitimate-interest basis. Not law; Parliament has no position.  
+  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://legal247.no/en/insights/digital-omnibus-gdpr/), 2026-11-13</sub>
 
 ## A3 - Collection limitation
 
@@ -101,8 +105,8 @@
   <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 - `threshold:` **All breaches to the regulator unless unlikely to result in a risk to the rights and freedoms of natural persons** (Art. 33(1))  
   <sub>from 2018-05-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `authority_deadline_hours:` **96** - The proposal would lengthen the regulator clock and route incident reports through a single portal shared with NIS2 and DORA. Would move the suite's A8 floor if adopted. `[VERIFY - figure from one secondary source; the text has moved between the Commission proposal and the Council mandate]`  
-  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://trueprivacy.io/blog/gdpr-digital-omnibus-council-mandate), 2026-11-12</sub>
+- `authority_deadline_hours:` **96** - Commission proposal and Council mandate (2026-10-21) agree on two changes: notify the authority only where a breach is likely to result in high risk, and within 96 hours instead of 72. They differ on routing: a single EU entry point (Commission) or national entry points (Council). Would move the suite's A8 floor if adopted. Parliament has no position.  
+  <sub>**proposed** (digital-omnibus, not law) · [secondary](https://legal247.no/en/insights/digital-omnibus-gdpr/), 2026-11-13</sub>
 
 ## A9 - Children
 

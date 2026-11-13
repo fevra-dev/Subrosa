@@ -46,8 +46,8 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 | A10 Cross-border transfer | 9 | 0 | 0 | 16 | 16 |
 | A11 Security safeguards | 0 | 24 | 0 | 0 | 24 |
 | A12 DPIA / PIA | 0 | 0 | 0 | 13 | 13 |
-| S2 Obligation spine | 7 | 8 | 4 | 18 | 26 |
-| **All** | 56 (19%) | 78 (27%) | 5 (2%) | 153 (52%) | 235 |
+| S2 Obligation spine | 7 | 8 | 5 | 18 | 27 |
+| **All** | 56 (19%) | 78 (27%) | 6 (2%) | 153 (52%) | 236 |
 
 ## Reference code
 

@@ -81,11 +81,11 @@ checked = 2026-11-14
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "phipa"
-value = "Administrative: CAD 50,000 individuals / 500,000 organizations. Offences (s. 72): CAD 200,000 and/or 1 year (individuals) / 1,000,000 (organizations)"
-cite = "s. 72(2); s. 61.1(2); O. Reg. 329/04"
-doubt = "Offence maxima read in s. 72(2). The administrative amounts are set by regulation, which was not read: the Act says only that the Commissioner determines the amount in accordance with the regulations."
+value = "Administrative: CAD 50,000 individuals / 500,000 others, per order for any number of contraventions, plus any economic benefit gained. Offences (s. 72): CAD 200,000 and/or 1 year (individuals) / 1,000,000 (others)"
+text = "Administrative maxima are set by regulation and cover all the contraventions in one order; the Commissioner may add the economic benefit gained, and weighs eight listed factors including prevention, harm, mitigation, the number affected, whether the Commissioner and individuals were notified, and prior contraventions. Offence maxima are in the Act."
+cite = "s. 72(2); O. Reg. 329/04 s. 35"
 evidence = "primary"
-source = "https://www.ontario.ca/laws/statute/04p03"
+source = "https://www.ontario.ca/laws/regulation/040329"
 checked = 2026-11-14
 
 [[cell]]
@@ -207,22 +207,22 @@ field = "clock_model"
 instrument = "phipa"
 value = "promptness-standard"
 tags = [{mode = "PROCEDURAL"}]
-text = "No fixed clock: notify the individual at the first reasonable opportunity, telling them of the right to complain to the Commissioner; notify the Commissioner where the prescribed requirements are met. A researcher who received the PHI under s. 44 notifies only through the disclosing custodian. Annual breach statistics come from the regulation."
-cite = "s. 12(2)-(4); O. Reg. 329/04"
-doubt = "O. Reg. 329/04 was not read; the parts of this cell that rest on the regulation are carried from the suite record."
+text = "No fixed clock: notify the individual at the first reasonable opportunity, telling them of the right to complain to the Commissioner; notify the Commissioner at the first reasonable opportunity where a prescribed circumstance exists. A researcher who received the PHI under s. 44 notifies only through the disclosing custodian. Every custodian also files an annual count of thefts, losses and unauthorised uses, disclosures and EHR collections by March 1."
+cite = "s. 12(2)-(4); O. Reg. 329/04 ss. 6.3(3), 6.4"
 evidence = "primary"
-source = "https://www.ontario.ca/laws/statute/04p03"
+source = "https://www.ontario.ca/laws/regulation/040329"
 checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold"
 instrument = "phipa"
-value = "Individual: any theft, loss or unauthorized use or disclosure. IPC: prescribed circumstances (use or disclosure without authority, stolen information, further use after a breach, patterns, disciplinary events)"
-cite = "s. 12(2)-(3); O. Reg. 329/04"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-24
+value = "Individual: any theft, loss or unauthorized use or disclosure. Commissioner: seven prescribed circumstances, including knowing unauthorised use or disclosure, theft, further use after a breach, a pattern, a College-reportable event, or a breach judged significant"
+text = "Commissioner notice is required where the custodian has reasonable grounds to believe PHI was used or disclosed without authority by someone who knew or ought to have known it; was stolen; was or will be further misused after an initial breach; where the breach is part of a pattern; where a College must be (or would be, for an agent) notified; or where the custodian judges it significant, weighing sensitivity, volume, number of individuals and whether more than one custodian or agent was responsible."
+cite = "s. 12(2)-(3); O. Reg. 329/04 s. 6.3(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -241,12 +241,12 @@ axis = "A12"
 field = "dpia_model"
 instrument = "phipa"
 value = "mandatory-triggered"
-text = "Mandatory only for health information network providers: a written PIA made available to custodians. For ordinary custodians a PIA is best practice, not statute."
-cite = "O. Reg. 329/04 s. 6(3)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-24
+text = "Mandatory only for health information network providers (services to two or more custodians mainly to let them exchange PHI electronically): a written assessment of security threats, vulnerabilities and risks and of privacy effects, given to each custodian. For ordinary custodians a PIA is best practice, not law."
+cite = "O. Reg. 329/04 s. 6(2), (3) para. 5"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -304,4 +304,15 @@ text = "Clauses (a) to (h), with (c) repealed and (c.1), the home and community 
 cite = "s. 4(1)-(4); Part V.2"
 evidence = "primary"
 source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+text = "**Health-tech vendors** - a supplier enabling a custodian's electronic handling of PHI, if not its agent, may use PHI only as needed to provide the service, may not disclose it, and must bind staff to the same terms; on those terms supplying the service is not a disclosure by the custodian. A health information network provider must also tell each custodian at the first reasonable opportunity of its own unauthorised handling or any unauthorised access; publish a plain-language description of its services and safeguards; keep, and produce on request, logs of every access (who, when) and every transfer (who, to whom, when); give each custodian a written threat-and-privacy assessment; flow the terms down to subcontractors; and sign a written agreement with each custodian."
+cite = "PHIPA s. 10(4); O. Reg. 329/04 s. 6(1)-(4)"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
 checked = 2026-11-14

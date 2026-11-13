@@ -204,3 +204,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Illinois, HIPAA security, India and Malaysia read.** BIPA fully primary. India's Act and Malaysia's Act read; both leave their breach-clock hours to subordinate instruments that were not read. Malaysia is recorded as reaching controllers abroad that use equipment in Malaysia.
 - **2026-11-14 — HIPAA Privacy Rule read; Ontario PHIPA blocked.** Minimum necessary and the safe-harbor identifiers read in the 2018 annual CFR edition and flagged for version. Ontario's e-Laws site could not be fetched.
 - **2026-11-14 — Ontario PHIPA read.** The Act read from an e-Laws download of the 2026-01-01 consolidation; identifier list corrected for s. 4(1)(c.1). O. Reg. 329/04 still unread.
+- **2026-11-14 — O. Reg. 329/04 read.** Penalty maxima, breach-report circumstances, annual statistics and network-provider duties now primary; vendor-duties note added.

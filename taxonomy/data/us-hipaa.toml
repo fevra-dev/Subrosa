@@ -102,12 +102,13 @@ axis = "A3"
 field = "test_type"
 instrument = "hipaa"
 value = "minimum-necessary"
-text = "Per-disclosure scoping."
-cite = "§ 164.502(b)"
 p = ["P1"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Reasonable efforts to limit PHI used, disclosed or requested to the minimum necessary for the purpose. Not applicable to disclosures to a provider for treatment, to the individual, under an authorisation, to the Secretary, or as required by law or for compliance. Implemented through role-based access, standard protocols for routine disclosures and case-by-case review of others; an entire medical record needs specific justification."
+cite = "45 CFR §§ 164.502(b), 164.514(d)"
+doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -211,8 +212,42 @@ axis = "S5"
 field = "identifiers"
 instrument = "hipaa"
 value = ["names", "geographic-subdivisions-below-state", "dates-except-year", "phone-numbers", "fax-numbers", "email-addresses", "social-security-numbers", "medical-record-numbers", "health-plan-beneficiary-numbers", "account-numbers", "certificate-license-numbers", "vehicle-identifiers", "device-identifiers", "urls", "ip-addresses", "biometric-identifiers", "full-face-photographs", "any-other-unique-identifier"]
-text = "The 18 Safe Harbor identifiers, compared line by line against the suite table on 2026-11-12: all 18 match, in order. Nuances (ZIP rules, ages over 89, full IP) are in that table."
-cite = "§ 164.514(b)(2)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-11-12
+text = "The eighteen safe-harbor identifiers, (A) to (R), which must be removed for the individual and for relatives, employers and household members, with no actual knowledge that the remainder could identify anyone. Geographic units below state level go, except the first three ZIP digits where the area holds more than 20,000 people; dates keep the year only, and ages over 89 are grouped as 90 or older. The alternative is an expert's documented determination that re-identification risk is very small."
+cite = "45 CFR § 164.514(a)-(b)"
+doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "hipaa"
+text = "Individuals may get access to their PHI within 30 days, with one extension of up to 30 days, in the form requested if readily producible and for a reasonable cost-based fee; ask for amendment, answered within 60 days plus one 30-day extension; receive an accounting of disclosures for the past six years; and request restrictions, which must be honoured for disclosures to a health plan about items paid for in full out of pocket."
+cite = "45 CFR §§ 164.522, 164.524, 164.526, 164.528"
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
+checked = 2026-11-14
+doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "hipaa"
+text = "Uses and disclosures outside treatment, payment and health care operations generally need a written authorisation; psychotherapy notes, marketing and the sale of PHI always do, subject to narrow exceptions. A covered entity may pass PHI to a business associate only under a written contract giving satisfactory assurances."
+cite = "45 CFR §§ 164.502(a), (e), 164.506, 164.508(a)"
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
+checked = 2026-11-14
+doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "hipaa"
+text = "De-identified information is outside the rule. A re-identification code may be kept if it is not derived from the individual's information and the mechanism is not disclosed. A limited data set, with direct identifiers removed, may be shared for research, public health or operations under a data use agreement. Required documentation is kept six years."
+cite = "45 CFR §§ 164.502(d), 164.514(c), (e), 164.530(j)"
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
+checked = 2026-11-14
+doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."

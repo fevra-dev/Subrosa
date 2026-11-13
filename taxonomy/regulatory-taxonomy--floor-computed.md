@@ -20,8 +20,8 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 | A3.test_type | rank | proportionality+necessity | br-lgpd, ch-nfadp, us-ca-ccpa, us-states/ct, us-states/md | primary | 31/35 | same | ca-on-phipa |
 | A5.categories | union | biometric, communications-contents, creed, crime-victim-status, criminal-data, disability, financial-account-credentials, gender-identity, genetic, government-id-numbers, health, health-examination-results, medical-history, political-opinions, precise-geolocation, racial-ethnic-origin, religious-beliefs, sexual-orientation, social-status, trade-union-membership | ae-pdpl, au-apps, br-lgpd, ch-nfadp, cn-pipl, eu-gdpr-uk +22 more | primary (weakest: trade-union-membership) | 28/35 | same | ca-on-phipa, eu-ai-act, uk-osa, us-hipaa, us-il-bipa |
 | A6.rights | union | access, adm, de-indexing, erasure, limit-sensitive, objection, opt-out-of-sale, portability, rectification, restriction | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +28 more | primary (weakest: restriction) | 34/35 | same | ca-on-phipa, us-ferpa |
-| A6.response_days | min | 10 | kr-pipa, vn-pdpl | primary | 30/35 | same | - |
-| A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +13 more | primary | 34/35 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
+| A6.response_days | min | 10 | kr-pipa, vn-pdpl | primary | 29/35 | same | - |
+| A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +14 more | primary | 34/35 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
 | A8.clock_model | rank | fixed-clock | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa +4 more | primary | 33/35 | same | eu-dora, eu-nis2, us-glba, us-hipaa |
 | A8.authority_deadline_hours | min | 72 | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa +3 more | primary | 10/35 | 4 | eu-dora |
 | A9.age_source | rank | statutory | br-lgpd, ca-pipeda-law25/qc, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +19 more | primary | 33/35 | same | uk-osa, us-coppa |
@@ -45,9 +45,9 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 | A9 Children | 0 | 1 | 0 | 10 | 10 |
 | A10 Cross-border transfer | 9 | 0 | 0 | 16 | 16 |
 | A11 Security safeguards | 0 | 24 | 0 | 0 | 24 |
-| A12 DPIA / PIA | 0 | 0 | 0 | 13 | 13 |
+| A12 DPIA / PIA | 0 | 0 | 0 | 14 | 14 |
 | S2 Obligation spine | 7 | 8 | 5 | 18 | 27 |
-| **All** | 56 (19%) | 78 (27%) | 6 (2%) | 153 (52%) | 236 |
+| **All** | 56 (19%) | 78 (27%) | 6 (2%) | 154 (52%) | 237 |
 
 ## Reference code
 

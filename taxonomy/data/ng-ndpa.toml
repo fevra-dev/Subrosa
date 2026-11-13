@@ -33,9 +33,12 @@ axis = "A0"
 field = "scope"
 instrument = "ng-ndpa"
 value = "Processing of personal data of persons in Nigeria, regardless of where the controller is"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Automated or manual processing where the controller or processor is domiciled, resident or operating in Nigeria, where processing occurs in Nigeria, or where a controller or processor outside Nigeria processes personal data of a data subject in Nigeria."
+cite = "NDPA s. 2"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -51,30 +54,36 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "ng-ndpa"
 value = true
-text = "The Act has a civil-remedies section."
+text = "A data subject who suffers injury, loss or harm from a violation may recover damages in civil proceedings; the section sets no further condition."
 cite = "NDPA s. 51"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
 evidence = "primary"
-source = "https://ncc.gov.ng/media/801/view"
-checked = 2026-11-12
-doubt = "Only the section heading was read; the conditions of the claim were not."
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "ng-ndpa"
 value = "Nigeria Data Protection Commission (NDPC)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Data subjects may complain to the Commission, which investigates complaints that are not frivolous and may act on its own initiative; it issues compliance orders and then enforcement orders (remedy, compensation, disgorgement of profits or a penalty). Judicial review within 30 days of an order."
+cite = "NDPA ss. 46-48, 50"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "ng-ndpa"
-value = "NGN 10M or 2% of annual gross revenue, whichever is higher"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "Data controllers or processors of major importance: the greater of NGN 10M or 2% of annual gross revenue; others: the greater of NGN 2M or 2%. Failing to obey a compliance order is also an offence: the same fine, up to one year in prison, or both"
+text = "Weighed on nature, gravity, duration, number of data subjects, damage and mitigation, intent or negligence, cooperation and data types. Corrects the suite, which carried only the higher tier."
+cite = "NDPA ss. 48(4)-(6), 49(1)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -90,30 +99,36 @@ axis = "A2"
 field = "basis_model"
 instrument = "ng-ndpa"
 value = "enumerated-bases"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Consent for a specific purpose not withdrawn, or necessity for a contract, legal obligation, vital interests, public task or legitimate interests. Legitimate interests fail where they override the data subject's rights or the processing would not reasonably be expected."
+cite = "NDPA s. 25"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "ng-ndpa"
 value = "opt-in"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Consent must be affirmative: silence, inactivity and pre-ticked boxes are not consent; the controller proves it; it cannot be a condition of a contract for unnecessary data; the right to withdraw is stated first and withdrawal must be as easy as giving it."
+cite = "NDPA ss. 26, 35"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "ng-ndpa"
 value = "opt-in-explicit"
-text = "The GAID lists processing of sensitive personal data among the cases where consent is required."
-cite = "NDPA s. 30; GAID 2025"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/data-protection/1624030/highlights-of-the-nigeria-data-protection-act-general-application-and-implementation-directive-2025"
-checked = 2026-11-12
-doubt = "s. 30 itself may allow grounds other than consent; not read."
+text = "Prohibited unless one of nine grounds applies, the first being explicit consent; others include employment and social-security law, vital interests, non-profit members, legal claims, substantial public interest under law, medical care, public health and archiving or research under law."
+cite = "NDPA s. 30(1)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -130,6 +145,12 @@ axis = "A3"
 field = "test_type"
 instrument = "ng-ndpa"
 value = "necessity"
+text = "Adequate, relevant and limited to the minimum necessary for the purposes."
+cite = "NDPA s. 24(1)(c)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -146,10 +167,12 @@ checked = 2026-07-04
 axis = "A4"
 field = "purpose_binding"
 instrument = "ng-ndpa"
-value = "Within the GDPR-aligned processing principles; no dedicated anchor located"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "Specified, explicit and legitimate purposes; no further processing incompatible with them"
+cite = "NDPA s. 24(1)(b)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -167,23 +190,24 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "ng-ndpa"
 value = "prohibitive-list"
-text = "Sensitive personal data has its own section and a higher standard; the GAID lists it among the cases needing consent."
-cite = "NDPA s. 30"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/data-protection/1624030/highlights-of-the-nigeria-data-protection-act-general-application-and-implementation-directive-2025"
-checked = 2026-11-12
-doubt = "Classified as prohibitive-list by analogy with the GDPR model; s. 30's wording was not read."
+text = "Processing is prohibited unless a listed ground applies; the Commission may prescribe further categories and grounds."
+cite = "NDPA ss. 30, 65"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "categories"
 instrument = "ng-ndpa"
 value = ["genetic", "biometric", "racial-ethnic-origin", "religious-beliefs", "health", "political-opinions", "trade-union-membership"]
-text = "Also covers sex life, which has no slug in the vocabulary."
-cite = "NDPA s. 30"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/data-protection/1624030/highlights-of-the-nigeria-data-protection-act-general-application-and-implementation-directive-2025"
-checked = 2026-11-12
+text = "Genetic and biometric data used to identify, race or ethnic origin, religious or similar beliefs, health status, sex life (no slug), political opinions or affiliations, trade union membership, and categories the Commission prescribes."
+cite = "NDPA s. 65"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -198,24 +222,24 @@ checked = 2026-07-04
 axis = "A6"
 field = "rights"
 instrument = "ng-ndpa"
-value = ["access", "rectification", "erasure", "objection", "adm", "portability"]
-text = "Part VI: access, rectification and erasure (s. 34), withdrawal of consent (s. 35), objection (s. 36), automated decision making (s. 37), portability (s. 38)."
+value = ["access", "rectification", "erasure", "restriction", "objection", "adm", "portability"]
+text = "Access to information and a copy in a common electronic format; correction; erasure without undue delay; restriction pending a request, objection or legal claim; withdrawal of consent; objection, absolute for direct marketing; no solely automated decisions with significant effects, with human review; portability."
 cite = "NDPA ss. 34-38"
-evidence = "secondary"
-source = "https://tnp.com.ng/?p=5129"
-checked = 2026-11-12
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "ng-ndpa"
-value = 30
-text = "The Act sets no period. The GAID 2025 is reported to expect a response within 30 days of a valid, complete request."
-cite = "GAID 2025"
-evidence = "secondary"
-source = "https://globallawexperts.com/news/how-to-make-a-data-subject-access-request-in-nigeria-online"
-checked = 2026-11-12
-doubt = "The GAID article was not read; one other secondary source says 'one month'."
+absent = true
+text = "No fixed period. The Act asks for responses without constraint or unreasonable delay; the GAID sets none for rights requests, says untimed obligations are discharged timeously, and expects inaccuracy complaints resolved in practice within 21 days. The 30-day figure in secondary sources was not found."
+cite = "NDPA s. 34(1); GAID 2025 art. 49(2), Sch. 2"
+evidence = "primary"
+source = "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -231,13 +255,13 @@ checked = 2026-07-04
 axis = "A7"
 field = "deletion_duty"
 instrument = "ng-ndpa"
-value = "on-request"
-text = "Erasure is a data-subject right and is not absolute; the controller can refuse on grounds such as a legal obligation."
-cite = "NDPA s. 34"
-evidence = "secondary"
-source = "https://www.techhiveadvisory.africa/insights/data-subject-rights-under-the-nigeria-data-protection-act-building-an-effective-data-subject-rights-request-procedure"
-checked = 2026-11-12
-doubt = "Whether the storage-limitation principle in s. 24 amounts to a self-executing duty was not checked."
+value = "self-executing"
+text = "Erase without undue delay where the data is no longer needed or no other lawful basis remains, and on request; storage limited to what the lawful basis needs. The GAID sets an outer limit of six months after the purpose is accomplished where no law sets a period."
+cite = "NDPA ss. 24(1)(d), 34(1)(d), 34(2); GAID 2025 art. 49(3)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -254,20 +278,24 @@ axis = "A8"
 field = "clock_model"
 instrument = "ng-ndpa"
 value = "fixed-clock"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Processor tells the controller on becoming aware. Controller tells the Commission within 72 hours of becoming aware where the breach is likely to risk individuals' rights, and data subjects immediately where the risk is high; information may follow in phases; every breach is recorded. The GAID treats a breach as high-risk where it may enable fraud, identity theft or exposure of sensitive data."
+cite = "NDPA s. 40(1)-(3), (8)-(9); GAID 2025 art. 33"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "ng-ndpa"
 value = 72
-text = "Notify the Commission within 72 hours of becoming aware, where the breach is likely to result in a risk to individuals' rights."
-cite = "NDPA s. 40"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/data-protection/1366934/the-nigerias-data-protection-act-2023-a-look-at-key-provisions"
-checked = 2026-11-12
+text = "Within 72 hours of becoming aware of a breach likely to result in a risk to individuals' rights and freedoms."
+cite = "NDPA s. 40(2)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -284,24 +312,24 @@ axis = "A9"
 field = "age_source"
 instrument = "ng-ndpa"
 value = "statutory"
-text = "Consent of a parent or guardian is required for a child or a person lacking capacity."
+text = "A parent's or legal guardian's consent for a child or a person lacking legal capacity, checked by age and consent verification (a government-approved ID is appropriate), with exceptions for vital interests, care by a bound professional and court proceedings. The Commission is to regulate children aged 13 and above using services at their own request."
 cite = "NDPA s. 31"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/privacy-protection/1700306/gaid-2025-unpacked-series-ii-data-protection-officers-mandatory-consents-and-emerging-technologies"
-checked = 2026-11-12
-doubt = "The age that defines a child was not located this pass."
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "ng-ndpa"
 value = 18
-text = "A child is a person under 18, in line with the Child Rights Act."
+text = "'Child' takes its meaning from the Child's Rights Act 2003, which sets the age at 18; s. 31(5) contemplates regulations for children 13 and over."
 cite = "NDPA ss. 31, 65"
-evidence = "secondary"
-source = "https://recording-law.vercel.app/world-data-privacy-laws/nigeria-data-privacy-laws"
-checked = 2026-11-12
-doubt = "Single low-authority source; the s. 65 definition was not read."
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online. The age itself was taken from the Child's Rights Act, which was not read."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -337,12 +365,12 @@ axis = "A11"
 field = "standard"
 instrument = "ng-ndpa"
 value = "principles"
-text = "The Act has a general security, integrity and confidentiality section."
-cite = "NDPA s. 39"
+text = "Appropriate measures weighed on sensitivity, potential harm, extent, retention and cost relative to size, including pseudonymisation, encryption, resilience, timely restoration, periodic risk assessment, regular testing and updates."
+cite = "NDPA ss. 24(1)(f), 39"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
 evidence = "primary"
-source = "https://ncc.gov.ng/media/801/view"
-checked = 2026-11-12
-doubt = "Only the section heading was read; the GAID may add prescriptive measures."
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -360,11 +388,12 @@ axis = "A12"
 field = "dpia_model"
 instrument = "ng-ndpa"
 value = "mandatory-triggered"
-text = "A data privacy impact assessment is required where processing is likely to result in high risk to rights and freedoms."
-cite = "NDPA s. 28"
-evidence = "secondary"
-source = "https://www.mondaq.com/nigeria/data-protection/1366934/the-nigerias-data-protection-act-2023-a-look-at-key-provisions"
-checked = 2026-11-12
+text = "Before processing that may result in high risk; consult the Commission if high risk remains. The GAID lists fifteen triggers, among them profiling, systematic monitoring, sensitive data, vulnerable subjects, health care, digital financial services, e-commerce, education records, surveillance cameras and cross-border transfers."
+cite = "NDPA s. 28; GAID 2025 art. 28(3)"
+doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online."
+evidence = "primary"
+source = "https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -383,3 +412,14 @@ text = "Nigeria joined the Global CBPR Forum as an Associate in 2025 - a signal 
 evidence = "secondary"
 source = "https://nhimg.org/global-privacy-regulatory-map"
 checked = 2026-11-12
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "ng-ndpa"
+text = "Controllers and processors of major importance register with the Commission (NDPA s. 44). The GAID sets three tiers by data subjects processed in six months: over 5,000 (Ultra-High), over 1,000 (Extra-High) and over 200 (Ordinary-High). Compliance audits within 15 months of starting business and annually after; Ultra- and Extra-High file returns by 31 March each year."
+cite = "NDPA s. 44; GAID 2025 arts. 7-10, Sch. 7"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+checked = 2026-11-14

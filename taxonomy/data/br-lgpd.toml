@@ -22,19 +22,24 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "br-lgpd"
 value = true
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "The offering and collection limbs reach processors outside Brazil."
+cite = "LGPD Art. 3(II)-(III)"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "br-lgpd"
-value = "Any processing of personal data of individuals in Brazil, regardless of where the processor is"
-cite = "Art. 3"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+value = "Any processing carried out in Brazil, aimed at offering goods or services to or processing data of individuals in Brazil, or of data collected in Brazil"
+text = "Three alternative limbs, regardless of medium or of where the processor is based."
+cite = "LGPD Art. 3"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -50,30 +55,36 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "br-lgpd"
 value = true
-text = "Individual claims for damages, and collective claims by consumer bodies and the Public Prosecutor."
-cite = "Art. 42"
-evidence = "secondary"
-source = "https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/latin-america/brazil/topics/regulators-enforcement-priorities-and-penalties"
-checked = 2026-11-12
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "A controller or operator that causes patrimonial, moral, individual or collective damage by breaching the law must repair it; liability can be joint."
+cite = "LGPD Art. 42"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "br-lgpd"
 value = "Autoridade Nacional de Proteção de Dados (ANPD)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "The Autoridade Nacional de Proteção de Dados oversees compliance, issues guidance, applies sanctions and handles data subject complaints."
+cite = "LGPD Arts. 55-A, 55-J"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "br-lgpd"
 value = "2% of revenue in Brazil in the last year, excluding taxes, capped at BRL 50M per infraction"
-cite = "Art. 52(II)"
-evidence = "secondary"
-source = "https://lgpd-brazil.info/chapter_08/article_52"
-checked = 2026-11-12
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Simple fine of up to 2% of revenue in Brazil in the last financial year, excluding taxes, capped at BRL 50 million per infraction; also warnings, daily fines, publication, blocking or deletion of data and suspension of activities."
+cite = "LGPD Art. 52"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -89,9 +100,12 @@ axis = "A2"
 field = "basis_model"
 instrument = "br-lgpd"
 value = "enumerated-bases"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Ten legal bases, including consent, legal obligation, contract, legitimate interest and credit protection."
+cite = "LGPD Art. 7"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -107,9 +121,12 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "br-lgpd"
 value = "opt-in-explicit"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Consent to process sensitive data must be specific and highlighted, for specific purposes; other bases without consent are listed."
+cite = "LGPD Art. 11"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -125,10 +142,13 @@ checked = 2026-07-17
 axis = "A3"
 field = "test_type"
 instrument = "br-lgpd"
-value = "necessity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+value = "proportionality+necessity"
+text = "The necessity principle limits processing to the minimum needed for its purposes, covering data that is relevant, proportionate and not excessive. Recorded as the two-limb test because the article states both; previously recorded as necessity only."
+cite = "LGPD Art. 6(III)"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -146,10 +166,12 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "br-lgpd"
 value = "Legitimate, explicit, informed purpose; further processing must be compatible with it"
-cite = "Art. 6(I)-(II)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Processing for legitimate, specific, explicit purposes made known to the data subject, with no later processing incompatible with them, and adequate to those purposes in context."
+cite = "LGPD Art. 6(I)-(II)"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -176,9 +198,12 @@ axis = "A5"
 field = "categories"
 instrument = "br-lgpd"
 value = ["racial-ethnic-origin", "religious-beliefs", "political-opinions", "trade-union-membership", "health", "sexual-orientation", "genetic", "biometric"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Racial or ethnic origin, religious belief, political opinion, membership of a union or of a religious, philosophical or political organisation, health, sex life, and genetic or biometric data."
+cite = "LGPD Art. 5(II)"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -194,22 +219,25 @@ checked = 2026-07-17
 axis = "A6"
 field = "rights"
 instrument = "br-lgpd"
-value = ["access", "rectification", "erasure", "portability", "objection"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+value = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm"]
+text = "Confirmation and access; correction; anonymisation, blocking or deletion of unnecessary or unlawfully processed data; portability; deletion of data processed on consent; information on sharing and on refusing consent; revocation of consent (Art. 18); review of decisions taken solely by automated processing (Art. 20). Blocking is recorded as restriction."
+cite = "LGPD Arts. 18, 20"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "br-lgpd"
 value = 15
-text = "Confirmation in simplified form immediately; the full declaration within 15 days."
-cite = "Art. 19"
-evidence = "secondary"
-source = "https://www.secureprivacy.ai/blog/lgpd-compliance-requirements"
-checked = 2026-11-12
-doubt = "The 15 days is the access clock; no statutory period for the other rights was located."
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Confirmation or access in simplified form at once; a complete declaration within 15 days."
+cite = "LGPD Art. 19"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -226,9 +254,12 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "br-lgpd"
 value = "self-executing"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Processing ends when the purpose is met or the data is no longer needed, and the data is then deleted, subject to listed exceptions such as legal obligations and research."
+cite = "LGPD Arts. 15-16"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -305,9 +336,12 @@ axis = "A10"
 field = "transfer_model"
 instrument = "br-lgpd"
 value = "adequacy+mechanisms"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Transfers to countries with adequate protection, or with safeguards such as specific or standard contractual clauses, global corporate rules or certifications; other routes include ANPD authorisation and specific, highlighted consent."
+cite = "LGPD Art. 33"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -333,9 +367,12 @@ axis = "A11"
 field = "standard"
 instrument = "br-lgpd"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+doubt = "Read in the Planalto compilation as printed on 2021-06-18 and hosted by a state audit court; Planalto's own site blocked the fetch. Later amending laws, including Lei 15.352/2026, were not read; one secondary source describes the 2026 changes as institutional only."
+text = "Processing agents must adopt technical and administrative security measures against unauthorised access and accidental or unlawful destruction, loss or alteration, from design onward."
+cite = "LGPD Art. 46"
+evidence = "primary"
+source = "https://www.tce.rn.gov.br/as/Ouvidoria/Legislação/Lei_137092018_compilado_LGPD.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

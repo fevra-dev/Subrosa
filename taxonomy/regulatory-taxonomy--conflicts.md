@@ -36,7 +36,7 @@
 **Residual risk:** CAC discretion and reciprocity countermeasures are policy-driven and can shift without statutory change.
 **Arch reading:** `ARCH-DISSOLVES` under local-only/edge processing; PSI/MPC/HE let global functions run without the data crossing (`skills/privacy-architecture/SKILL.md`).
 **Parties in the data — Transfer control:** ae-pdpl, cn-pipl, vn-pdpl
-**Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/fl, us-states/ia, us-states/ky, us-states/md, us-states/mn, us-states/nj, us-states/or, us-states/ri, us-states/tx, us-states/ut · design condition: global processing topologies
+**Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/fl, us-states/ia, us-states/ky, us-states/md, us-states/mn, us-states/nj, us-states/or, us-states/ri, us-states/tx, us-states/ut, vn-pdpl · design condition: global processing topologies
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 
 ## C4 — Quebec outbound-communication assessment vs cloud defaults

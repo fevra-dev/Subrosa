@@ -33,9 +33,11 @@ axis = "A0"
 field = "scope"
 instrument = "vn-pdpl"
 value = "Vietnamese and foreign agencies, organisations and individuals processing personal data of Vietnamese citizens; small and micro enterprises get graduated relief"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Vietnamese agencies, organisations and individuals; foreign ones in Vietnam; and foreign ones directly engaged or involved in processing the personal data of Vietnamese citizens. Read in the Official Gazette's English translation."
+cite = "Law 91/2025/QH15 Art. 1(2)"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -51,29 +53,33 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "vn-pdpl"
 value = true
-text = "Compensation for damages is available alongside administrative and criminal sanctions."
-evidence = "secondary"
-source = "https://biopreviewuat.hoganlovells.com/en/publications/vietnam-enacts-landmark-law-on-personal-data-protection-stable-standing-with-stricter-compliance"
-checked = 2026-11-12
-doubt = "The source says compensation is 'possible'; the article and the procedure were not read."
+text = "A data subject may complain, denounce, sue and claim compensation; controllers are liable to data subjects for damage caused by violations. No amounts are set."
+cite = "Law 91/2025/QH15 Arts. 4(1)(dd), 8(1), 37"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "vn-pdpl"
 value = "Ministry of Public Security (A05 department)"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "The agency in charge of personal data protection under the Ministry of Public Security; the Ministry is the focal state management body, except for matters under the Ministry of National Defence."
+cite = "Law 91/2025/QH15 Arts. 33, 36"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "vn-pdpl"
-value = "5% of prior-year revenue for cross-border violations; 10x revenue gained for illegal data trading; VND 3B otherwise"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = "5% of prior-year revenue for cross-border violations; 10 times the illicit gain for buying or selling personal data; VND 3 billion otherwise; half for individuals"
+text = "Maximum administrative fines for organisations. The multiple for data trading is of the illicit gain, not of revenue. Where there is no revenue or gain the VND 3 billion cap applies."
+cite = "Law 91/2025/QH15 Art. 8"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -98,9 +104,11 @@ axis = "A2"
 field = "default_posture"
 instrument = "vn-pdpl"
 value = "opt-in"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Consent must be voluntary, informed, clear and specific, given per purpose and not bundled; silence or non-response is not consent."
+cite = "Law 91/2025/QH15 Art. 9"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -145,10 +153,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "vn-pdpl"
 value = "Per-purpose granular consent binds processing"
-cite = "Art. 9"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Consent is given for each specific purpose and may not be bundled with other purposes; data may be collected and processed only within the stated scope and purpose."
+cite = "Law 91/2025/QH15 Arts. 3(2), 9"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -174,10 +183,12 @@ checked = 2026-07-17
 axis = "A5"
 field = "categories"
 instrument = "vn-pdpl"
-value = ["health", "financial-account-credentials", "biometric", "precise-geolocation"]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = ["racial-ethnic-origin", "political-opinions", "religious-beliefs", "health", "biometric", "genetic", "sexual-orientation", "criminal-data", "precise-geolocation", "financial-account-credentials"]
+text = "The Law leaves the list to the Government. The Decree lists: racial or ethnic origin; political and religious views; private life and personal or family secrets; health; biometric and genetic data; sexual life or orientation; crime and violation data held by law enforcement; location from positioning services; e-identification credentials and images of identity cards; banking credentials, card details and financial transaction records; tracking of online behaviour; and other data the law requires to be kept confidential. Private-life secrets, identity-card images and behavioural tracking have no vocabulary slug."
+cite = "Decree 356/2025/ND-CP Art. 4; Law 91/2025/QH15 Art. 2"
+evidence = "primary"
+source = "https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -193,21 +204,23 @@ checked = 2026-07-17
 axis = "A6"
 field = "rights"
 instrument = "vn-pdpl"
-value = ["access", "rectification", "erasure", "restriction", "objection"]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = ["access", "rectification", "erasure", "restriction", "objection", "portability"]
+text = "To be informed; to consent, refuse or withdraw consent; to access and have data corrected; to request provision, deletion or restriction and to object; to complain, sue and claim compensation; to request protective measures. The Decree's time limits treat provision of data as data portability."
+cite = "Law 91/2025/QH15 Art. 4(1); Decree 356/2025/ND-CP Art. 5"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "vn-pdpl"
 value = 10
-text = "Respond within 2 working days. Complete access, correction or provision within 10 days; withdrawal, restriction or objection within 15; deletion within 20. Longer where a processor or third party is involved."
-cite = "Decree 356/2025/ND-CP Art. 5"
+text = "Reply within 2 working days. Access, correction and portability carried out within 10 days; withdrawal of consent, restriction and objection within 15; deletion within 20. One extension per request, of 10, 15 or 20 days respectively. The floor field takes the shortest performance period."
+cite = "Decree 356/2025/ND-CP Art. 5(2)-(5)"
 evidence = "primary"
 source = "https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html"
-checked = 2026-11-13
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -246,18 +259,22 @@ axis = "A8"
 field = "clock_model"
 instrument = "vn-pdpl"
 value = "fixed-clock"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Violations that may harm national defence, security, public order or a data subject's life, health, honour, dignity or property must be reported to the agency in charge within 72 hours of detection. The trigger is a violation of the law, not only a security breach."
+cite = "Law 91/2025/QH15 Art. 23"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "vn-pdpl"
 value = 72
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "72 hours from detection."
+cite = "Law 91/2025/QH15 Art. 23"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -274,11 +291,11 @@ axis = "A9"
 field = "age_source"
 instrument = "vn-pdpl"
 value = "statutory"
-text = "The Law has specific rules for children's data, with a tier at age 7."
-evidence = "secondary"
-source = "https://conventuslaw.com/?p=128377"
-checked = 2026-11-12
-doubt = "Sources conflict: the record's note says parental consent is general with dual consent from age 7; one firm reads the Law as requiring dual consent only for processing that discloses a child's private life. No child_age is recorded."
+text = "Legal representatives exercise rights for children; publishing a child's private information needs the consent of both the child and the representative once the child is seven or older. The Law sets no general age of digital consent."
+cite = "Law 91/2025/QH15 Art. 24"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -295,10 +312,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "vn-pdpl"
 value = "filing"
-text = "Filing, not approval: a transfer impact assessment goes to the Ministry of Public Security within 60 days of the first transfer; the Ministry can order transfers stopped."
-evidence = "secondary"
-source = "https://connectontech.bakermckenzie.com/?p=5530"
-checked = 2026-11-12
+text = "A cross-border transfer impact assessment dossier must be filed with the agency in charge within 60 days of the first transfer, once for the organisation's operating life and then kept up to date."
+cite = "Law 91/2025/QH15 Arts. 20, 22"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -338,9 +356,11 @@ axis = "A12"
 field = "dpia_model"
 instrument = "vn-pdpl"
 value = "mandatory-triggered"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Controllers file a processing impact assessment dossier within 60 days of first processing and update it every six months on change, or at once after listed events."
+cite = "Law 91/2025/QH15 Arts. 21-22"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"

@@ -22,18 +22,22 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "ch-nfadp"
 value = true
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Applies to circumstances that have effects in Switzerland, even if they were initiated abroad."
+cite = "FADP Art. 3"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "ch-nfadp"
 value = "Private persons and federal bodies; processing in Switzerland or with effects in Switzerland"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing of natural persons' personal data by private persons and federal bodies; purely personal use is excluded. Read in the federal English translation of SR 235.1 (status 1 April 2025) on a university-hosted copy; English is not an official language of Switzerland."
+cite = "FADP Art. 2"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -49,29 +53,33 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "ch-nfadp"
 value = true
-text = "Data subjects can bring civil claims for protection of personality before the civil courts."
-cite = "FADP Art. 32"
-evidence = "secondary"
-source = "https://www.mondaq.com/privacy-protection/1645580/what-privacy-rights-to-individuals-have-under-the-federal-act-on-data-protection-fadp"
-checked = 2026-11-12
+text = "A data subject may bring civil claims for breach of personality rights: correction, prohibition of processing or disclosure, deletion or destruction, a note that the data is disputed, and publication. Civil Code Arts. 28 ff. apply."
+cite = "FADP Arts. 30-32"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "ch-nfadp"
 value = "Federal Data Protection and Information Commissioner (FDPIC)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Federal Data Protection and Information Commissioner supervises the application of federal data protection law."
+cite = "FADP Art. 4"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "ch-nfadp"
 value = "Criminal fines up to CHF 250,000 against the responsible individual, not the entity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Criminal fines of up to CHF 250,000 for listed offences, mostly on complaint, against the responsible individual. Where the fine would not exceed CHF 50,000 the authority may pursue the business instead."
+cite = "FADP Arts. 60-64"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -87,30 +95,33 @@ axis = "A2"
 field = "basis_model"
 instrument = "ch-nfadp"
 value = "principles-based"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "No list of legal bases for private persons: processing must follow the Art. 6 principles and must not unlawfully breach personality rights; a breach can be justified by consent, an overriding private or public interest, or law."
+cite = "FADP Arts. 6, 30-31"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "ch-nfadp"
 value = "mixed"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Consent is one justification among several, not a general precondition; where it is relied on it must be voluntary, informed and specific."
+cite = "FADP Arts. 6(6), 31"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "ch-nfadp"
 value = "opt-in-explicit"
-text = "Where consent is the justification, it must be express for sensitive data and for high-risk profiling by private persons."
+text = "Where consent is relied on, it must be explicit for sensitive personal data, high-risk profiling by a private person and profiling by a federal body."
 cite = "FADP Art. 6(7)"
-evidence = "secondary"
-source = "https://oercs.berkeley.edu/privacy/international-privacy-laws/switzerland-privacy-law"
-checked = 2026-11-12
-doubt = "Consent is not required as such; the explicitness rule bites only when consent is relied on."
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -127,9 +138,11 @@ axis = "A3"
 field = "test_type"
 instrument = "ch-nfadp"
 value = "proportionality+necessity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing must be carried out in good faith and be proportionate. Swiss law treats necessity as part of proportionality; the Act's own wording is 'proportionate', with a separate duty to destroy or anonymise data no longer needed."
+cite = "FADP Art. 6(2), (4)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -147,10 +160,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "ch-nfadp"
 value = "Purpose-bound processing within the Art. 6 principles"
-cite = "Art. 6"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Data may be collected only for a specific purpose the data subject can recognise, and further processing must be compatible with it."
+cite = "FADP Art. 6(3)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -168,18 +182,21 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "ch-nfadp"
 value = "prohibitive-list"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+cite = "FADP Arts. 5(c), 6(7), 30(2)(c)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "categories"
 instrument = "ch-nfadp"
 value = ["religious-beliefs", "creed", "political-opinions", "trade-union-membership", "health", "racial-ethnic-origin", "criminal-data", "genetic", "biometric"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Religious, philosophical, political or trade union views or activities; health, the private sphere, race or ethnicity; genetic data; biometric data that uniquely identifies a person; administrative and criminal proceedings or sanctions; social assistance measures. The private sphere and social assistance have no vocabulary slug."
+cite = "FADP Art. 5(c)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -195,23 +212,23 @@ checked = 2026-07-17
 axis = "A6"
 field = "rights"
 instrument = "ch-nfadp"
-value = ["access", "rectification", "erasure", "portability", "objection"]
-text = "Access (Art. 25), portability (Art. 28), correction and deletion (Art. 32), objection (Art. 30)."
-cite = "FADP Arts. 25, 28, 30, 32"
-evidence = "secondary"
-source = "https://onlinekommentar.ch/en/kommentare/dsg25"
-checked = 2026-11-12
+value = ["access", "rectification", "erasure", "portability", "objection", "adm"]
+text = "Information on whether and how one's data is processed (Art. 25); delivery or transfer of data in a conventional electronic format (Art. 28); correction, deletion and a prohibition on processing through the personality-rights claims, including an express objection (Arts. 30, 32); for decisions based solely on automated processing with legal or considerable adverse effect, notice, a chance to state one's view and human review (Art. 21)."
+cite = "FADP Arts. 21, 25, 28, 30, 32"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "ch-nfadp"
 value = 30
-text = "Access information within 30 days, free of charge. The FDPIC found against a bank in January 2025 for late answers."
-cite = "FADP Art. 25"
-evidence = "secondary"
-source = "https://www.mondaq.com/privacy-protection/1645580/what-privacy-rights-to-individuals-have-under-the-federal-act-on-data-protection-fadp"
-checked = 2026-11-12
+text = "Information must in general be provided within 30 days, free of charge."
+cite = "FADP Art. 25(6)-(7)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -228,11 +245,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "ch-nfadp"
 value = "self-executing"
-text = "Personal data must be destroyed or anonymised as soon as it is no longer required for the purpose of processing. The FDPIC also reads a deletion request right out of this paragraph."
+text = "Personal data must be destroyed or anonymised as soon as it is no longer needed for the purpose of processing."
 cite = "FADP Art. 6(4)"
-evidence = "secondary"
-source = "https://prighter.com/resources/laws/swiss-fadp/fadp/articles/article-6"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -250,9 +267,11 @@ axis = "A8"
 field = "clock_model"
 instrument = "ch-nfadp"
 value = "promptness-standard"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The controller must notify the Commissioner 'as quickly as possible' of a breach likely to lead to a high risk; processors notify the controller likewise. No hour count."
+cite = "FADP Art. 24"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -269,9 +288,11 @@ axis = "A9"
 field = "age_source"
 instrument = "ch-nfadp"
 value = "none"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act contains no child-age rule; capacity follows general civil law."
+cite = "FADP (whole Act)"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -287,9 +308,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "ch-nfadp"
 value = "adequacy+mechanisms"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Disclosure abroad is allowed where the Federal Council has found adequate protection, or with safeguards such as a treaty, contractual clauses, standard clauses or binding corporate rules; exceptions include explicit consent and contract necessity."
+cite = "FADP Arts. 16-17"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -306,9 +329,11 @@ axis = "A11"
 field = "standard"
 instrument = "ch-nfadp"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Controllers and processors must ensure security through technical and organisational measures appropriate to the risk; the Federal Council sets minimum requirements."
+cite = "FADP Art. 8"
+evidence = "primary"
+source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

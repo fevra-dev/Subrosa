@@ -198,3 +198,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Thailand's child age settled; Korea's Act read.** Thailand's 20 now rests on the Civil and Commercial Code. Korea's rights and private action are primary; its 10-day response figure still depends on the unread Enforcement Decree.
 - **2026-11-14 — California statute read.** The Civil Code text now anchors California's scope, enforcement, private action, minimisation, purpose, retention, security and rights cells.
 - **2026-11-14 — every floor field now has a primary setter.** Japan's and the EU's sensitive lists and Quebec's rights read in official texts.
+- **2026-11-14 — Switzerland, Vietnam and Brazil read.** Switzerland and Vietnam are now mostly primary. Brazil was read in an older official compilation and is flagged throughout; its minimisation test is now recorded as two-limb.

@@ -41,6 +41,14 @@ id = "or"
 name = "Oregon Consumer Privacy Act (2024-07-01)"
 
 [[variant]]
+id = "ky"
+name = "Kentucky Consumer Data Protection Act (2026-01-01)"
+
+[[variant]]
+id = "ri"
+name = "Rhode Island Data Transparency and Privacy Protection Act (2026-01-01)"
+
+[[variant]]
 id = "ok"
 name = "Oklahoma Consumer Data Privacy Act (2027-01-01)"
 instrument = "ok-2026"
@@ -66,6 +74,13 @@ name = "Virginia Consumer Data Protection Act and the state laws modelled on it 
 in_force = 2023-01-01
 checked = 2026-11-13
 source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
+
+[[instrument]]
+id = "ky-acr-2026"
+name = "Kentucky 2026 Acts ch. 118 (amends KRS 367.3617: automatic content recognition data)"
+in_force = 2027-07-01
+checked = 2026-11-13
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58309"
 
 [[instrument]]
 id = "ok-2026"
@@ -102,7 +117,7 @@ source = "https://www.osano.com/articles/data-privacy-laws"
 [[watch]]
 id = "new-states"
 question = "Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island"
-finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). None of the four acts was read. Kentucky and Rhode Island are still not modelled."
+finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). None of the four acts was read. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites."
 checked = 2026-11-13
 source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
 
@@ -293,6 +308,29 @@ checked = 2026-11-13
 doubt = "The act itself was not read."
 
 [[cell]]
+axis = "A0"
+field = "note"
+scope = "ky"
+instrument = "va-model"
+text = "Controller duties read on the Legislature's site: minimisation to what is adequate, relevant and reasonably necessary, purpose limitation, security, non-discrimination, consent for sensitive data and COPPA for a known child. Matches the base. In force since 2026-01-01."
+cite = "KRS 367.3617(1)"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55839"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "ri"
+instrument = "va-model"
+value = "35,000 customers, or 10,000 plus over 20% of revenue from data sales"
+text = "For-profit entities doing business in or targeting Rhode Island that in the preceding year handled data of 35,000 customers (payment-only data excluded), or 10,000 customers with over 20% of revenue from selling personal data."
+cite = "R.I. Gen. Laws § 6-48.1-4(a)"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A1"
 field = "authority"
 instrument = "va-model"
@@ -429,6 +467,30 @@ checked = 2026-11-13
 doubt = "Single low-authority source for the amount. The act itself was not read."
 
 [[cell]]
+axis = "A1"
+field = "note"
+scope = "ky"
+instrument = "va-model"
+text = "Reported: Attorney General only, 30-day cure, up to USD 7,500 per violation, no private right of action; 45-day response and 60-day appeal; no universal opt-out signal duty."
+cite = "KRS 367.3615, 367.3627"
+evidence = "secondary"
+source = "https://www.recordinglaw.com/us-laws/data-privacy-laws/kentucky-data-privacy-laws/kcdpa-consumer-rights/"
+checked = 2026-11-13
+doubt = "These sections were not read on the official site."
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "ri"
+instrument = "va-model"
+value = "USD 100 to 500 per intentional disclosure, plus deceptive-trade-practice remedies"
+text = "A violation is a deceptive trade practice. Intentional disclosure in violation of the chapter, or to an entity formed to evade it, carries USD 100 to 500 per disclosure. Attorney General only; no private right of action; no cure period appears in the section."
+cite = "R.I. Gen. Laws § 6-48.1-8"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-8.htm"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A2"
 field = "basis_model"
 instrument = "va-model"
@@ -555,6 +617,28 @@ checked = 2026-11-13
 doubt = "The act itself was not read."
 
 [[cell]]
+axis = "A2"
+field = "note"
+scope = "or"
+instrument = "va-model"
+text = "Sale of precise geolocation data (within 1,750 feet) is prohibited outright, with no consent exception."
+cite = "ORS 646A.578(2)(d)(B), as amended by HB 2008 (2025), enrolled"
+evidence = "primary"
+source = "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "ky"
+instrument = "ky-acr-2026"
+text = "From 2027-07-01 a controller may not collect automatic content recognition data without the consumer's consent."
+cite = "KRS 367.3617(1)(f), as amended by 2026 Ky. Acts ch. 118"
+evidence = "primary"
+source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58309"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A3"
 field = "test_type"
 instrument = "va-model"
@@ -602,6 +686,18 @@ cite = "Iowa Code § 715D.4"
 evidence = "primary"
 source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A3"
+field = "note"
+scope = "ri"
+instrument = "va-model"
+text = "The processing section sets security and sensitive-data consent duties but contains no data-minimisation or purpose-limitation wording."
+cite = "R.I. Gen. Laws § 6-48.1-4"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm"
+checked = 2026-11-13
+doubt = "Sections 6-48.1-5 to 6-48.1-7 were not read; a minimisation duty could sit there. The variant therefore still inherits the base's necessity test, which may overstate Rhode Island."
 
 [[cell]]
 axis = "A4"
@@ -947,12 +1043,24 @@ axis = "A9"
 field = "note"
 scope = "or"
 instrument = "va-model"
-text = "Consent is needed for targeted advertising, sale or significant-decision profiling of a consumer the controller knows, or wilfully disregards, is 13 to 15."
+text = "Superseded reading: a reproduction of ORS 646A.578 still showed a consent rule for ages 13 to 15. The enrolled HB 2008 replaces it with the under-16 prohibitions recorded in child_age."
 cite = "ORS 646A.578(2)(c)"
-evidence = "secondary"
-source = "https://oregon.public.law/statutes/ors_646a.578"
+evidence = "primary"
+source = "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008"
 checked = 2026-11-13
-doubt = "This record's A6 note says the sale of under-16s' data is banned from 2026. The text read shows a consent rule, not a ban; a 2025 amendment (HB 2008) may not be reflected in the reproduction. Unresolved."
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+scope = "or"
+instrument = "va-model"
+value = 16
+text = "A controller may not process personal data for targeted advertising or significant-decision profiling, or sell it, where it has actual knowledge that, or wilfully disregards whether, the consumer is under 16. These are prohibitions; the earlier consent rule for ages 13 to 15 was struck."
+cite = "ORS 646A.578(2)(c)-(d), as amended by HB 2008 (2025), enrolled"
+evidence = "primary"
+source = "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008"
+checked = 2026-11-13
+doubt = "The enrolled bill was read; its operative date (reported as 2026-01-01) is not in the text read."
 
 [[cell]]
 axis = "A10"

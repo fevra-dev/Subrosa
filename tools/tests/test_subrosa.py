@@ -88,6 +88,13 @@ class DerivedState(unittest.TestCase):
         bad = record(cell=[cell("A6", "response_days", 30, absent=True, text="x")])
         self.assertTrue(any("means the regime has no such rule" in e for e in errors(bad)))
 
+    def test_commencement_date_without_signing_date_is_enacted_not_a_bill(self):
+        future = {"id": "x", "in_force": D(2027, 7, 1)}
+        self.assertEqual(subrosa.instrument_state(future, TODAY), "enacted")
+        self.assertEqual(subrosa.instrument_state(future, D(2027, 7, 1)), "in-force")
+        # A bill that states its own commencement date is still a bill.
+        self.assertEqual(subrosa.instrument_state({"id": "b", "introduced": D(2026, 1, 1), "in_force": D(2027, 7, 1)}, TODAY), "bill")
+
     def test_deny_variant_folding_before_its_own_law_is_in_force(self):
         # A state law signed but not yet in force must not inherit the base and fold as if it applied.
         recs = subrosa.load_records()

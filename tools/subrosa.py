@@ -64,6 +64,10 @@ def instrument_state(inst: dict, today: dt.date) -> str:
         return "in-force"
     if inst.get("enacted") and inst["enacted"] <= today:
         return "enacted"
+    # A commencement date with no `introduced` date is enacted law whose signing date was not
+    # read. Recording it as a bill would hide a fixed future change; inventing a date would be worse.
+    if inst.get("in_force") and not inst.get("introduced") and not inst.get("enacted"):
+        return "enacted"
     return "bill"
 
 

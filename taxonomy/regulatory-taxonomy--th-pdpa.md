@@ -108,8 +108,8 @@
 
 - `age_source:` **statutory** - A minor is under 20 (unless married). Under 10: parental consent always. From 10 to under 20: parental consent unless the minor is competent to do the act alone. (PDPA s. 20)  
   <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-13</sub>
-- `child_age:` **20** - A minor who is not sui juris needs parental consent as well, unless the act is one a minor may do alone under the Civil and Commercial Code; below 10, consent comes from the parent only. 20 is the age of majority that bounds the first rule. (PDPA s. 20) `[VERIFY - Section 20 does not state the number; 20 is the Civil and Commercial Code age of majority, taken from secondary sources. Text read in an unofficial translation.]`  
-  <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-13</sub>
+- `child_age:` **20** - Section 20 turns on minority, not a stated number: a minor who is not sui juris needs the consent of the holder of parental responsibility as well, unless the act is one a minor may do alone under ss. 22-24 of the Civil and Commercial Code; below 10, consent comes from that person only. Minority ends on completing 20 years (Civil and Commercial Code s. 19) or earlier by marriage (s. 20). Both texts were read in English translations; Thailand publishes no official English version. A 2026 law-journal article confirms the threshold is still 20. (PDPA s. 20; Civil and Commercial Code ss. 19-20)  
+  <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-14</sub>
 - *Not located in suite sources* `[UNVERIFIED — the Act ties child consent to the Civil and Commercial Code's capacity rules (guardian consent below specified ages, incl. under-10 rule); confirm before use — do not assume a single GDPR-style age]`. Tag: `PROCEDURAL`.  
   <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
 

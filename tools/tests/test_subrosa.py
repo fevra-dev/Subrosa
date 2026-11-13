@@ -430,7 +430,7 @@ class Product(unittest.TestCase):
         prov = subrosa.provenance(self.recs, SCHEMA, TODAY, res)
         weak = sorted(k for k, v in prov.items() if v["best"] != "primary")
         # Known gaps; shrink this list, never grow it.
-        self.assertEqual(weak, ["A5.categories", "A6.rights", "A9.child_age"])
+        self.assertEqual(weak, ["A5.categories", "A6.rights"])
 
     def test_market_code_never_pulls_in_a_variant_by_country(self):
         got, unknown, left, _ = subrosa.resolve_markets(self.recs, {"eu"}, SCHEMA)

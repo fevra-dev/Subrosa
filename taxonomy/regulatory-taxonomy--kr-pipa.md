@@ -32,8 +32,8 @@
 
 ## A1 - Enforcement
 
-- `private_right_of_action:` **yes** - Damages claim with the burden on the controller; punitive damages up to five times actual loss; statutory damages up to KRW 3M where loss is hard to prove. (Arts. 39, 39-2)  
-  <sub>from 2011-09-30 · [secondary](https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/south-korea/topics/regulators-enforcement-priorities-and-penalties), 2026-11-12</sub>
+- `private_right_of_action:` **yes** - Damages claim with the burden on the controller to prove no intent or negligence; a court may award up to five times the damage for loss, theft or leakage; statutory damages up to KRW 3 million without proof of actual loss. (PIPA Arts. 39, 39-2)  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=75275), 2026-11-14</sub>
 - `authority:` **Personal Information Protection Commission (PIPC)**  
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `penalty_ceiling:` **Surcharge up to 3% of total revenue; up to 10% for serious or repeated violations from 2026-09-11; criminal up to 5 years or KRW 50M** - The 10% tier covers intentional or grossly negligent repeat violations within three years and incidents affecting 10 million or more people. (Art. 64-2; Art. 71)  
@@ -76,12 +76,14 @@
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `sensitive_model:` prohibitive-list (separate-consent + segregation form). **Art. 23:** ideology; religion; labor-union/political-party membership; political views; health/medical; sexual life; genetic information; criminal records; **biometrics for unique identification**; racial/ethnic origin. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; segregation limb `ARCH-SATISFIES`.  
   <sub>from 2011-09-30 · `ARCH-DISSOLVES` · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- Sensitive information, including ideology, belief, and trade union or political party membership, may not be processed without separate consent or a statutory basis; unique identifiers are restricted in the same way. (PIPA Arts. 23(1), 24(1)) `[VERIFY - Read in the KLRI translation current to Act No. 20897 (2025-04-01); whether the 2026-03-10 amendment touched this article was not checked.]`  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, restriction, portability**  
-  <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `response_days:` **10** - Access, suspension of processing and automated-decision requests: within 10 days. `[VERIFY - Single low-authority source; the Enforcement Decree provision was not read.]`  
+- `rights:` **access, rectification, erasure, restriction, portability, adm** - Access (Art. 35); transmission of one's data to oneself or to a designated institution or controller (Art. 35-2); correction or erasure (Art. 36); suspension of processing and withdrawal of consent (Art. 37); refusal of, and explanation for, fully automated decisions (Art. 37-2). A legal representative acts for a child under 14 (Art. 38). Read in the KLRI translation of the version that includes the 2026-03-10 amendment; these articles carry no 2026 changes. (PIPA Arts. 4, 35-38)  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=75275), 2026-11-14</sub>
+- `response_days:` **10** - Access, suspension of processing and automated-decision requests: within 10 days. The Act itself only says 'within the period prescribed by Presidential Decree' (Art. 35) and 'without delay' (Art. 36); the number sits in the Enforcement Decree. (PIPA Art. 35(3); Enforcement Decree Arts. 41, 43, 44) `[VERIFY - The 10-day figure comes from a single low-authority source; the Enforcement Decree's article text could not be fetched, only its table of contents.]`  
   <sub>from 2011-09-30 · [secondary](https://ecosire.com/blog/south-korea-pipa-compliance), 2026-11-12</sub>
 - **Arts. 35–40:** access, correction, deletion, suspension of processing; **portability added 2023 (Art. 35-2, machine-readable, transfer to other controllers)**. Response clock: *not located*. Pseudonymization safe harbor expanded (Art. 28-2, 2023). Tag: `PROCEDURAL`.  
   <sub>from 2011-09-30 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
@@ -101,13 +103,15 @@
   <sub>from 2011-09-30 · [secondary](https://law.asia/doing-business-in-korea-data-privacy-compliance), 2026-11-12</sub>
 - `clock_model:` promptness-standard with guidance clock — **Art. 34:** notify individuals "without delay" (PIPC guidance: within **5 days**); notify PIPC for breaches over **1,000 individuals**. Tag: duty `PROCEDURAL`; the 1,000-threshold is holdings-dependent.  
   <sub>from 2011-09-30 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- The Act requires notice to data subjects and a report to the Commission 'without delay'; the 72-hour figures are in the Enforcement Decree, which was not read. (PIPA Art. 34(1), (3)) `[VERIFY - Read in the KLRI translation current to Act No. 20897 (2025-04-01); whether the 2026-03-10 amendment touched this article was not checked.]`  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 
 ## A9 - Children
 
 - `age_source:` **statutory**  
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `child_age:` **14**  
-  <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `child_age:` **14** - Where consent is needed to process the data of a child under 14, it must come from the legal representative, and the controller must confirm it. (PIPA Art. 22-2(1)) `[VERIFY - Read in the KLRI translation current to Act No. 20897 (2025-04-01); whether the 2026-03-10 amendment touched this article was not checked.]`  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 - **Art. 22-2 (web-verified 2026-07-17):** under-14 processing requires **legal-representative consent plus confirmation the representative actually consented** (verification element, e.g. SMS); notices to under-14s must use clear, plain language.  
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
@@ -117,6 +121,8 @@
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `transfer_model:` adequacy+mechanisms (2023 update, sourced): adequacy decisions and **Standard Protection Clauses (SPCs — Korea's SCC equivalent)**. Tag: `PROCEDURAL` + `ARCH-DISSOLVES` for non-personal-before-export (Art. 28-2 pseudonymization ladder).  
   <sub>from 2011-09-30 · `PROCEDURAL` · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- Cross-border transfers are barred unless an exception applies: separate consent, treaty, contract necessity with disclosure, certification, or recognition of an equivalent level of protection. (PIPA Art. 28-8(1)) `[VERIFY - Read in the KLRI translation current to Act No. 20897 (2025-04-01); whether the 2026-03-10 amendment touched this article was not checked.]`  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 
@@ -131,3 +137,5 @@
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - **Art. 33 (web-verified 2026-07-17): PIAs mandatory for public institutions** (personal-information-file triggers; submitted to the PIPC); **voluntary for the private sector**.  
   <sub>from 2011-09-30 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- The Act requires privacy impact assessments of public institutions for risky personal information files, with results sent to the Commission; other controllers need only endeavour to conduct one. The value 'none' describes the private sector. (PIPA Art. 33(1), (11)) `[VERIFY - Read in the KLRI translation current to Act No. 20897 (2025-04-01); whether the 2026-03-10 amendment touched this article was not checked.]`  
+  <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>

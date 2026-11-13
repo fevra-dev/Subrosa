@@ -33,31 +33,31 @@
 
 ## A0 - Scope & applicability
 
-- `scope:` **Private-sector organizations (federal statute); enforcement under s. 11** - Organisations that collect, use or disclose personal information in the course of commercial activities, and employee information of federal works, undertakings and businesses. (PIPEDA s. 4(1)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- [qc] `scope:` **Stricter obligations for Quebec data subjects, CAI-enforced**  
-  <sub>from 2023-09-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `scope:` **Private-sector organizations (federal statute); enforcement under s. 11** - Organisations that collect, use or disclose personal information in the course of commercial activities, and employee information of federal works, undertakings and businesses. (PIPEDA s. 4(1))  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- [qc] `scope:` **Every enterprise that collects, holds, uses or communicates personal information about others in carrying on an enterprise in Quebec, in any medium, whether it keeps the information itself or through a third party; CAI-enforced** - Excludes journalistic, historical and genealogical material; Divisions II and III do not reach information public by law or work-role contact information. (PPIPS s. 1)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - `extraterritorial:` **yes** - Applies to a foreign organization where there is a real and substantial connection to Canada, weighed on connecting factors; physical location is not determinative (*A.T. v. Globe24h.com*, 2017 FC 114).  
   <sub>from 2001-01-01 · [secondary](https://news.bloomberglaw.com/privacy-and-data-security/federal-court-of-canada-finds-pipeda-has-extraterritorial-application), 2026-11-12</sub>
 
 ## A1 - Enforcement
 
-- `authority:` **Office of the Privacy Commissioner of Canada (OPC)** - Individuals complain to the Privacy Commissioner, who may also open a complaint on reasonable grounds; the Commissioner reports and the complainant may then go to the Federal Court. (PIPEDA ss. 11, 14) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- [qc] `authority:` **Commission d'accès à l'information (CAI)**  
-  <sub>from 2023-09-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `penalty_ceiling:` **Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine** - No administrative penalties. Knowingly failing to retain requested information, to report or record a breach, or obstructing the Commissioner is an offence: fine of up to CAD 10,000 on summary conviction or CAD 100,000 on indictment. (PIPEDA s. 28) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- `admin_penalties:` **no** - The Act gives the Commissioner no power to impose monetary penalties. (PIPEDA Part 1, Division 2) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- [qc] `admin_penalties:` **yes** - The CAI imposes administrative monetary penalties directly: up to CAD 10M or 2% of worldwide turnover (CAD 50,000 for natural persons).  
-  <sub>from 2023-09-22 · [secondary](https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/), 2026-11-12</sub>
-- [qc] `penalty_ceiling:` **Penal: CAD 25M or 4% of worldwide turnover. Administrative: CAD 10M or 2%** - Two tiers. Monetary administrative penalties sit in ss. 90.1-90.17 (the maximum at s. 90.12); penal offences in ss. 91-93. The suite had attached the penal figure to 'Art. 90.1', which is the administrative regime. (ss. 90.1-90.17 (administrative); ss. 91-93 (penal))  
-  <sub>from 2023-09-22 · [secondary](https://www.blg.com/-/media/insights/documents/blg-quebec-bill-64-guide-en-upd.pdf), 2026-11-12</sub>
+- `authority:` **Office of the Privacy Commissioner of Canada (OPC)** - Individuals complain to the Privacy Commissioner, who may also open a complaint on reasonable grounds; the Commissioner reports and the complainant may then go to the Federal Court. (PIPEDA ss. 11, 14)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- [qc] `authority:` **Commission d'accès à l'information (CAI)** - Inquires on its own initiative or on a complaint, which may be anonymous; may demand information from any person; may order protective measures after a confidentiality incident and remedial measures after an inquiry. (PPIPS ss. 81, 81.3, 81.4, 83)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- `penalty_ceiling:` **Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine** - No administrative penalties. Knowingly failing to retain requested information, to report or record a breach, or obstructing the Commissioner is an offence: fine of up to CAD 10,000 on summary conviction or CAD 100,000 on indictment. (PIPEDA s. 28)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- `admin_penalties:` **no** - The Act gives the Commissioner no power to impose monetary penalties. (PIPEDA Part 1, Division 2)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- [qc] `admin_penalties:` **yes** - Imposed by a person the Commission designates, outside its adjudicative divisions, for six kinds of failure: transparency (ss. 7-8), unlawful collection, use, communication, retention or destruction, failure to report an incident, security (s. 10), automated-decision notice (s. 12.1), and personal-information-agent duties. Up to CAD 50,000 for a natural person; otherwise CAD 10 million or 2% of worldwide turnover, whichever is greater. The person may instead give an undertaking to remedy. (PPIPS ss. 90.1, 90.12)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- [qc] `penalty_ceiling:` **Penal: CAD 15,000 to 25M or 4% of worldwide turnover (natural persons CAD 5,000 to 100,000), doubled for a subsequent offence. Administrative: CAD 10M or 2% (natural persons CAD 50,000)** - Two tiers: administrative penalties under ss. 90.1-90.12, penal fines under s. 91, doubled on a subsequent offence (s. 92.1). (PPIPS ss. 90.12, 91, 92.1)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - `private_right_of_action:` **yes** - After the Commissioner's report, the complainant may apply to the Federal Court (s. 14), which may order compliance and award damages, including for humiliation (s. 16). The bar for damages is high in practice. (ss. 14, 16)  
   <sub>from 2001-01-01 · [primary](https://priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda-complaints-and-enforcement-process/federal-court-applications-under-pipeda), 2026-11-12</sub>
-- [qc] `private_right_of_action:` **yes** - Statutory punitive damages of at least CAD 1,000 where an infringement of a right under the Act (or arts. 35-40 of the Civil Code) is intentional or results from gross fault and causes injury. (s. 93.1 PPIPS)  
-  <sub>from 2023-09-22 · [secondary](https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/), 2026-11-12</sub>
+- [qc] `private_right_of_action:` **yes** - Statutory punitive damages of at least CAD 1,000 where an infringement of a right under the Act (or arts. 35-40 of the Civil Code) is intentional or results from gross fault and causes injury. (PPIPS s. 93.1)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - `authority:` **Digital Safety and Data Protection Commission of Canada (Privacy and Consumer Data Commissioner)** - Would take over private-sector enforcement from the OPC, with audit, compliance-order and penalty powers.  
   <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
 - `admin_penalties:` **yes**  
@@ -73,8 +73,8 @@
   <sub>from 2001-01-01 · P1/P2 · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - `default_posture:` **mixed** - Express or implied as appropriate to sensitivity.  
   <sub>from 2001-01-01 · suite: `skills/consent-language/SKILL.md`, 2026-07-17</sub>
-- [qc] `sensitive_consent:` **opt-in-explicit** - Explicit opt-in for sensitive PI; opt-out insufficient. (Art. 12 PPIPS)  
-  <sub>from 2023-09-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- [qc] `sensitive_consent:` **opt-in-explicit** - Consent to use sensitive information for a secondary purpose must be express. Sensitive means information that, by its nature (medical, biometric or otherwise intimate) or by context, carries a high reasonable expectation of privacy. Commercial or philanthropic prospection is not a consistent purpose. (PPIPS s. 12)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - Consent stays central with higher validity standards; purposes stated and recorded before collection; narrow legitimate-interest exceptions; mandatory privacy management program producible to the regulator on request.  
   <sub>**proposed** (c-36, not law) · `PROCEDURAL` · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
 
@@ -99,10 +99,10 @@
   <sub>from 2001-01-01 · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - [qc] `rights:` **access, rectification, erasure, portability, de-indexing, adm** - Access and a copy, with computerised information the person supplied also available in a structured, commonly used format and sendable to an authorised person or body (s. 27); rectification of inaccurate, incomplete or equivocal information, or where collection, communication or keeping is not authorised by law (s. 28; s. 35 provides for an attestation of deletion); cessation of dissemination, de-indexing or re-indexing where dissemination breaks the law or a court order, or causes serious injury that clearly outweighs the public interest (s. 28.1); for decisions based exclusively on automated processing, notice, the factors used and a chance to submit observations to a person who can review the decision (s. 12.1). Reply within 30 days (s. 32). Read in the official consolidation updated to 2026-10-15. The Act has no free-standing deletion right; 'erasure' here rests on ss. 28 and 35. (Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), ss. 12.1, 27, 28, 28.1, 32, 35)  
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- `response_days:` **30** - With due diligence and not later than thirty days after receipt; extendable by up to thirty more days on listed grounds, with notice inside the first thirty. (PIPEDA s. 8(3)-(4)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- [qc] `response_days:` **30** - Plus a 10-day extension with notice.  
-  <sub>from 2023-09-22 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `response_days:` **30** - With due diligence and not later than thirty days after receipt; extendable by up to thirty more days on listed grounds, with notice inside the first thirty. (PIPEDA s. 8(3)-(4))  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- [qc] `response_days:` **30** - In writing, promptly and no later than 30 days after receipt; silence past 30 days is deemed a refusal. The Act sets no extension. Corrects the suite's '10-day extension', which belongs to the public-sector Access Act. (PPIPS s. 32)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - Data-mobility right: on request, an organization must disclose the individual's personal information to another organization - only where both are subject to a data-mobility framework prescribed by regulation. Narrower than Law 25 or GDPR portability; aimed first at open banking. (PIPEDA s. 10.4 (as added))  
   <sub>**enacted, commencement not fixed** · `PROCEDURAL` · [secondary](https://www.blakes.com/insights/budget-implementation-act-financial-services-highlights/), 2026-11-12</sub>
 - `rights:` **access, rectification, erasure, objection, portability, adm** - Adds a disposal right (deletion or anonymization, with retention exceptions), data mobility by regulation, and obligations on automated decision systems. Access/rectification/objection carried over from PIPEDA by assumption. `[VERIFY - source confirms deletion, mobility and ADM; carry-over of the existing rights is assumed, not read from the bill]`  
@@ -115,14 +115,14 @@
 
 ## A8 - Breach notification
 
-- `clock_model:` **promptness-standard** - Report to the Commissioner and notify affected individuals as soon as feasible after determining that a breach has occurred; keep a record of every breach. (PIPEDA ss. 10.1(2), (6), 10.3) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized or commitment-only (the threshold is a function of what was held) · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- `threshold:` **Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse** - Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act. (PIPEDA s. 10.1(1), (7), (8)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
-  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
-- [qc] `clock_model:` **promptness-standard** - Notify the CAI and affected individuals promptly; the suite's earlier 72-hour clock was folklore (corrected 2026-07-05).  
-  <sub>from 2023-09-22 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-05</sub>
-- [qc] `threshold:` **Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold**  
-  <sub>from 2023-09-22 · suite: `.fable/reconciliation-log.md`, 2026-07-05</sub>
+- `clock_model:` **promptness-standard** - Report to the Commissioner and notify affected individuals as soon as feasible after determining that a breach has occurred; keep a record of every breach. (PIPEDA ss. 10.1(2), (6), 10.3)  
+  <sub>from 2001-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized or commitment-only (the threshold is a function of what was held) · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- `threshold:` **Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse** - Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act. (PIPEDA s. 10.1(1), (7), (8))  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- [qc] `clock_model:` **promptness-standard** - On cause to believe an incident occurred, take reasonable measures to reduce the risk of injury and prevent recurrence. Where there is a risk of serious injury, notify the CAI and each affected person promptly; the CAI may order notice. Notice to individuals may be deferred while it could hamper an investigation. (PPIPS s. 3.5)  
+  <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- [qc] `threshold:` **Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold** - Assessed on the sensitivity of the information, the anticipated consequences of its use and the likelihood of injurious use, after consulting the person in charge of protection. Every incident goes in the register, which the CAI may request. (PPIPS ss. 3.5, 3.7, 3.8)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 
@@ -130,8 +130,8 @@
   <sub>from 2001-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
 - `child_age:` **13** - OPC guidance: under 13 needs meaningful parental consent.  
   <sub>from 2001-01-01 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
-- [qc] `age_source:` **statutory**  
-  <sub>from 2023-09-22 · [secondary](https://www.clydeco.com/en/insights/2023/09/law-25-quebec-s-second-wave-of-new-privacy-amendme), 2026-11-12</sub>
+- [qc] `age_source:` **statutory** - Information about a minor under 14 may not be collected from the minor without the consent of the person with parental authority or the tutor, unless collection is clearly for the minor's benefit. (PPIPS s. 4.1)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - [qc] `child_age:` **14** - For a minor under 14, consent is given by the person having parental authority or the tutor. The prose record carried no Quebec age: 'no statutory threshold' was true of PIPEDA only. (ss. 4.1, 14)  
   <sub>from 2023-09-22 · [primary](https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2202-A.pdf), 2026-11-12</sub>
 
@@ -139,8 +139,8 @@
 
 - `transfer_model:` **accountability** - An organisation remains responsible for information it transfers to a third party for processing and must use contractual or other means to ensure a comparable level of protection. No adequacy or approval mechanism. (PIPEDA Sch. 1, cl. 4.1.3)  
   <sub>from 2001-01-01 · P6 · `PROCEDURAL` · `ARCH-DISSOLVES` when processing is local-only or data is non-personal before transfer · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
-- [qc] PI may not be communicated outside Quebec without an adequate-protection assessment. (Art. 17 PPIPS)  
-  <sub>from 2023-09-22 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- [qc] Before communicating personal information outside Quebec, or entrusting it to someone outside Quebec, conduct a privacy impact assessment weighing sensitivity, purposes, protection measures including contractual ones, and the destination's legal framework. Communicate only if the assessment shows adequate protection, under a written agreement. (PPIPS s. 17)  
+  <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain.  
   <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
 
@@ -153,5 +153,5 @@
 
 - `dpia_model:` **none** - No statutory duty; OPC guidance recommends PIAs for significant new projects.  
   <sub>from 2001-01-01 · suite: `skills/privacy-impact-assessment/SKILL.md`, 2026-07-17</sub>
-- [qc] `dpia_model:` **mandatory-triggered** - PIA mandatory for any technology project involving PI that presents privacy risks, before implementation, updated on material change. CAI consultation only if the PIA finds unmitigable high risk. Triggers: new or redesigned systems, new collection or use, new third-party sharing, cross-border transfer, AI/ML, outsourcing, new retention processes, M&A, marketing projects. (Art. 63.5 PPIPS)  
-  <sub>from 2023-09-22 · `PROCEDURAL` · suite: `skills/privacy-impact-assessment/references/dpia-triggers.md`, 2026-07-17</sub>
+- [qc] `dpia_model:` **mandatory-triggered** - Mandatory for any project to acquire, develop or overhaul an information system or electronic service delivery system involving personal information, and before any communication outside Quebec. The person in charge of protection is consulted from the outset; the assessment is proportionate to sensitivity, purposes, quantity, distribution and medium. Correction: the suite cited 'Art. 63.5', which is the public-sector Access Act, and listed triggers and a CAI-consultation step that the private-sector Act does not contain. (PPIPS ss. 3.3, 17)  
+  <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>

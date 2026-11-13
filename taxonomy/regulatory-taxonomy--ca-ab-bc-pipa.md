@@ -34,13 +34,15 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
 - `extraterritorial:` **no** - None asserted; provincial constitutional scope.  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- [bc] Read on the King's Printer site (current to 2026-11-10). Applies to every organisation except for personal or domestic, journalistic or artistic purposes, matters under the federal Act or FIPPA, and listed court and legislative records (s. 3). Matches the record on: reasonable-person standard for collection and use (ss. 11, 14); consent required unless deemed or excepted, with an opt-out route scaled to sensitivity (ss. 6-8); access to the information, its uses and recipients, and correction with notice to recipients of the past year (ss. 23-24); reasonable security (s. 34); keep information used for a decision at least one year, then destroy or de-identify (s. 35); offence fines of CAD 10,000 for individuals and 100,000 otherwise (s. 56); damages for actual harm after a final order or conviction (s. 57). (BC ss. 3, 6-8, 11, 14, 23-24, 34-35, 56-57)  
+  <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
 ## A1 - Enforcement
 
 - [ab] `authority:` **Office of the Information and Privacy Commissioner of Alberta (orders)**  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- [bc] `authority:` **Office of the Information and Privacy Commissioner for British Columbia (orders)**  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- [bc] `authority:` **Office of the Information and Privacy Commissioner for British Columbia (orders)** - Monitors the Act, investigates and audits on reasonable grounds, and resolves complaints; after an inquiry must make an order, including stopping unlawful collection, use or disclosure and requiring destruction of improperly collected information. (BC ss. 36, 52)  
+  <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 - `penalty_ceiling:` **Offence fines: CAD 10,000 individuals / 100,000 organizations** (AB s. 59; BC s. 56)  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
 - `admin_penalties:` **no** - Neither statute has administrative penalties. The Alberta committee recommended adding them.  
@@ -78,8 +80,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
   <sub>from 2004-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
 - [ab] `response_days:` **45** - Extension under s. 31. Slack, never the design target. (s. 28)  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- [bc] `response_days:` **30** - Extension of up to 30 more days. (ss. 29(1), 31)  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- [bc] `response_days:` **30** - Within 30 days; extendable by up to 30 more days, or longer with the Commissioner's permission, for insufficient detail, volume or consultation, with notice of reasons and complaint rights. (BC ss. 29, 31)  
+  <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
@@ -92,8 +94,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
   <sub>from 2004-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized (the harm threshold is a function of what was held) · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
 - [ab] `threshold:` **A reasonable person would consider there to be a real risk of significant harm** (s. 34.1)  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- [bc] `clock_model:` **none** - No statutory duty; reporting to the OIPC is voluntary. Run one breach playbook to the Alberta standard.  
-  <sub>from 2004-01-01 · [secondary](https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3), 2026-11-12</sub>
+- [bc] `clock_model:` **none** - No statutory breach notification duty; the Act requires reasonable security arrangements only. Run one breach playbook to the Alberta standard. (BC s. 34)  
+  <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
 ## A9 - Children
 

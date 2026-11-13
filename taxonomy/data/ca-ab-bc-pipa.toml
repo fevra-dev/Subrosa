@@ -81,9 +81,11 @@ field = "authority"
 scope = "bc"
 instrument = "bc-pipa"
 value = "Office of the Information and Privacy Commissioner for British Columbia (orders)"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-24
+text = "Monitors the Act, investigates and audits on reasonable grounds, and resolves complaints; after an inquiry must make an order, including stopping unlawful collection, use or disclosure and requiring destruction of improperly collected information."
+cite = "BC ss. 36, 52"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -213,11 +215,11 @@ field = "response_days"
 scope = "bc"
 instrument = "bc-pipa"
 value = 30
-text = "Extension of up to 30 more days."
-cite = "ss. 29(1), 31"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-24
+text = "Within 30 days; extendable by up to 30 more days, or longer with the Commissioner's permission, for insufficient detail, volume or consultation, with notice of reasons and complaint rights."
+cite = "BC ss. 29, 31"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -262,10 +264,11 @@ field = "clock_model"
 scope = "bc"
 instrument = "bc-pipa"
 value = "none"
-text = "No statutory duty; reporting to the OIPC is voluntary. Run one breach playbook to the Alberta standard."
-evidence = "secondary"
-source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
-checked = 2026-11-12
+text = "No statutory breach notification duty; the Act requires reasonable security arrangements only. Run one breach playbook to the Alberta standard."
+cite = "BC s. 34"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -312,3 +315,15 @@ text = "No PIA duty in either statute."
 evidence = "suite"
 source = ".fable/reconciliation-log.md"
 checked = 2026-07-24
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "bc"
+instrument = "bc-pipa"
+text = "Read on the King's Printer site (current to 2026-11-10). Applies to every organisation except for personal or domestic, journalistic or artistic purposes, matters under the federal Act or FIPPA, and listed court and legislative records (s. 3). Matches the record on: reasonable-person standard for collection and use (ss. 11, 14); consent required unless deemed or excepted, with an opt-out route scaled to sensitivity (ss. 6-8); access to the information, its uses and recipients, and correction with notice to recipients of the past year (ss. 23-24); reasonable security (s. 34); keep information used for a decision at least one year, then destroy or de-identify (s. 35); offence fines of CAD 10,000 for individuals and 100,000 otherwise (s. 56); damages for actual harm after a final order or conviction (s. 57)."
+cite = "BC ss. 3, 6-8, 11, 14, 23-24, 34-35, 56-57"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
+

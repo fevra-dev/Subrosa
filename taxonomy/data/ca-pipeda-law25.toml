@@ -80,9 +80,8 @@ instrument = "pipeda"
 value = "Private-sector organizations (federal statute); enforcement under s. 11"
 text = "Organisations that collect, use or disclose personal information in the course of commercial activities, and employee information of federal works, undertakings and businesses."
 cite = "PIPEDA s. 4(1)"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -90,10 +89,12 @@ axis = "A0"
 field = "scope"
 scope = "qc"
 instrument = "law25"
-value = "Stricter obligations for Quebec data subjects, CAI-enforced"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = "Every enterprise that collects, holds, uses or communicates personal information about others in carrying on an enterprise in Quebec, in any medium, whether it keeps the information itself or through a third party; CAI-enforced"
+text = "Excludes journalistic, historical and genealogical material; Divisions II and III do not reach information public by law or work-role contact information."
+cite = "PPIPS s. 1"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -114,9 +115,8 @@ instrument = "pipeda"
 value = "Office of the Privacy Commissioner of Canada (OPC)"
 text = "Individuals complain to the Privacy Commissioner, who may also open a complaint on reasonable grounds; the Commissioner reports and the complainant may then go to the Federal Court."
 cite = "PIPEDA ss. 11, 14"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -125,9 +125,11 @@ field = "authority"
 scope = "qc"
 instrument = "law25"
 value = "Commission d'accès à l'information (CAI)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Inquires on its own initiative or on a complaint, which may be anonymous; may demand information from any person; may order protective measures after a confidentiality incident and remedial measures after an inquiry."
+cite = "PPIPS ss. 81, 81.3, 81.4, 83"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -136,9 +138,8 @@ instrument = "pipeda"
 value = "Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine"
 text = "No administrative penalties. Knowingly failing to retain requested information, to report or record a breach, or obstructing the Commissioner is an offence: fine of up to CAD 10,000 on summary conviction or CAD 100,000 on indictment."
 cite = "PIPEDA s. 28"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -148,9 +149,8 @@ instrument = "pipeda"
 value = false
 text = "The Act gives the Commissioner no power to impose monetary penalties."
 cite = "PIPEDA Part 1, Division 2"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -159,22 +159,23 @@ field = "admin_penalties"
 scope = "qc"
 instrument = "law25"
 value = true
-text = "The CAI imposes administrative monetary penalties directly: up to CAD 10M or 2% of worldwide turnover (CAD 50,000 for natural persons)."
-evidence = "secondary"
-source = "https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/"
-checked = 2026-11-12
+text = "Imposed by a person the Commission designates, outside its adjudicative divisions, for six kinds of failure: transparency (ss. 7-8), unlawful collection, use, communication, retention or destruction, failure to report an incident, security (s. 10), automated-decision notice (s. 12.1), and personal-information-agent duties. Up to CAD 50,000 for a natural person; otherwise CAD 10 million or 2% of worldwide turnover, whichever is greater. The person may instead give an undertaking to remedy."
+cite = "PPIPS ss. 90.1, 90.12"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 scope = "qc"
 instrument = "law25"
-value = "Penal: CAD 25M or 4% of worldwide turnover. Administrative: CAD 10M or 2%"
-text = "Two tiers. Monetary administrative penalties sit in ss. 90.1-90.17 (the maximum at s. 90.12); penal offences in ss. 91-93. The suite had attached the penal figure to 'Art. 90.1', which is the administrative regime."
-cite = "ss. 90.1-90.17 (administrative); ss. 91-93 (penal)"
-evidence = "secondary"
-source = "https://www.blg.com/-/media/insights/documents/blg-quebec-bill-64-guide-en-upd.pdf"
-checked = 2026-11-12
+value = "Penal: CAD 15,000 to 25M or 4% of worldwide turnover (natural persons CAD 5,000 to 100,000), doubled for a subsequent offence. Administrative: CAD 10M or 2% (natural persons CAD 50,000)"
+text = "Two tiers: administrative penalties under ss. 90.1-90.12, penal fines under s. 91, doubled on a subsequent offence (s. 92.1)."
+cite = "PPIPS ss. 90.12, 91, 92.1"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -194,10 +195,10 @@ scope = "qc"
 instrument = "law25"
 value = true
 text = "Statutory punitive damages of at least CAD 1,000 where an infringement of a right under the Act (or arts. 35-40 of the Civil Code) is intentional or results from gross fault and causes injury."
-cite = "s. 93.1 PPIPS"
-evidence = "secondary"
-source = "https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/"
-checked = 2026-11-12
+cite = "PPIPS s. 93.1"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -269,11 +270,11 @@ field = "sensitive_consent"
 scope = "qc"
 instrument = "law25"
 value = "opt-in-explicit"
-text = "Explicit opt-in for sensitive PI; opt-out insufficient."
-cite = "Art. 12 PPIPS"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Consent to use sensitive information for a secondary purpose must be express. Sensitive means information that, by its nature (medical, biometric or otherwise intimate) or by context, carries a high reasonable expectation of privacy. Commercial or philanthropic prospection is not a consistent purpose."
+cite = "PPIPS s. 12"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -362,9 +363,8 @@ instrument = "pipeda"
 value = 30
 text = "With due diligence and not later than thirty days after receipt; extendable by up to thirty more days on listed grounds, with notice inside the first thirty."
 cite = "PIPEDA s. 8(3)-(4)"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -373,10 +373,11 @@ field = "response_days"
 scope = "qc"
 instrument = "law25"
 value = 30
-text = "Plus a 10-day extension with notice."
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+text = "In writing, promptly and no later than 30 days after receipt; silence past 30 days is deemed a refusal. The Act sets no extension. Corrects the suite's '10-day extension', which belongs to the public-sector Access Act."
+cite = "PPIPS s. 32"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -425,9 +426,8 @@ value = "promptness-standard"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "holdings are minimized or commitment-only (the threshold is a function of what was held)"}]
 text = "Report to the Commissioner and notify affected individuals as soon as feasible after determining that a breach has occurred; keep a record of every breach."
 cite = "PIPEDA ss. 10.1(2), (6), 10.3"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -437,9 +437,8 @@ instrument = "pipeda"
 value = "Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse"
 text = "Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act."
 cite = "PIPEDA s. 10.1(1), (7), (8)"
-doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
 evidence = "primary"
-source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 checked = 2026-11-14
 
 [[cell]]
@@ -448,11 +447,12 @@ field = "clock_model"
 scope = "qc"
 instrument = "law25"
 value = "promptness-standard"
-text = "Notify the CAI and affected individuals promptly; the suite's earlier 72-hour clock was folklore (corrected 2026-07-05)."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-05
+text = "On cause to believe an incident occurred, take reasonable measures to reduce the risk of injury and prevent recurrence. Where there is a risk of serious injury, notify the CAI and each affected person promptly; the CAI may order notice. Notice to individuals may be deferred while it could hamper an investigation."
+cite = "PPIPS s. 3.5"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -460,9 +460,11 @@ field = "threshold"
 scope = "qc"
 instrument = "law25"
 value = "Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-05
+text = "Assessed on the sensitivity of the information, the anticipated consequences of its use and the likelihood of injurious use, after consulting the person in charge of protection. Every incident goes in the register, which the CAI may request."
+cite = "PPIPS ss. 3.5, 3.7, 3.8"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 # ---------------- A9 ----------------
 
@@ -493,9 +495,11 @@ field = "age_source"
 scope = "qc"
 instrument = "law25"
 value = "statutory"
-evidence = "secondary"
-source = "https://www.clydeco.com/en/insights/2023/09/law-25-quebec-s-second-wave-of-new-privacy-amendme"
-checked = 2026-11-12
+text = "Information about a minor under 14 may not be collected from the minor without the consent of the person with parental authority or the tutor, unless collection is clearly for the minor's benefit."
+cite = "PPIPS s. 4.1"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -529,12 +533,12 @@ axis = "A10"
 field = "note"
 scope = "qc"
 instrument = "law25"
-text = "PI may not be communicated outside Quebec without an adequate-protection assessment."
-cite = "Art. 17 PPIPS"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Before communicating personal information outside Quebec, or entrusting it to someone outside Quebec, conduct a privacy impact assessment weighing sensitivity, purposes, protection measures including contractual ones, and the destination's legal framework. Communicate only if the assessment shows adequate protection, under a written agreement."
+cite = "PPIPS s. 17"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -578,9 +582,9 @@ field = "dpia_model"
 scope = "qc"
 instrument = "law25"
 value = "mandatory-triggered"
-text = "PIA mandatory for any technology project involving PI that presents privacy risks, before implementation, updated on material change. CAI consultation only if the PIA finds unmitigable high risk. Triggers: new or redesigned systems, new collection or use, new third-party sharing, cross-border transfer, AI/ML, outsourcing, new retention processes, M&A, marketing projects."
-cite = "Art. 63.5 PPIPS"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/privacy-impact-assessment/references/dpia-triggers.md"
-checked = 2026-07-17
+text = "Mandatory for any project to acquire, develop or overhaul an information system or electronic service delivery system involving personal information, and before any communication outside Quebec. The person in charge of protection is consulted from the outset; the assessment is proportionate to sensitivity, purposes, quantity, distribution and medium. Correction: the suite cited 'Art. 63.5', which is the public-sector Access Act, and listed triggers and a CAI-consultation step that the private-sector Act does not contain."
+cite = "PPIPS ss. 3.3, 17"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14

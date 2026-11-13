@@ -205,3 +205,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — HIPAA Privacy Rule read; Ontario PHIPA blocked.** Minimum necessary and the safe-harbor identifiers read in the 2018 annual CFR edition and flagged for version. Ontario's e-Laws site could not be fetched.
 - **2026-11-14 — Ontario PHIPA read.** The Act read from an e-Laws download of the 2026-01-01 consolidation; identifier list corrected for s. 4(1)(c.1). O. Reg. 329/04 still unread.
 - **2026-11-14 — O. Reg. 329/04 read.** Penalty maxima, breach-report circumstances, annual statistics and network-provider duties now primary; vendor-duties note added.
+- **2026-11-14 — PIPEDA current text, Quebec PPIPS and BC PIPA read.** Version doubts on PIPEDA removed; Quebec response time and PIA cells corrected. Alberta PIPA still unread.

@@ -12,7 +12,7 @@
 
 | id | instrument | dates | checked |
 |---|---|---|---|
-| `ab-pipa` | Alberta PIPA, S.A. 2003, c. P-6.5 | in force 2004-01-01 | 2026-11-12 ([source](https://www.alberta.ca/modernizing-albertas-personal-information-protection-act-private-sector-organization-representative-survey)) |
+| `ab-pipa` | Alberta PIPA, S.A. 2003, c. P-6.5 | in force 2004-01-01 | 2026-11-14 ([source](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf)) |
 | `bc-pipa` | British Columbia PIPA, S.B.C. 2003, c. 63 | in force 2004-01-01 | 2026-11-12 ([source](https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3)) |
 
 ## Standing watches
@@ -30,8 +30,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 ## A0 - Scope & applicability
 
-- `scope:` **Private-sector organizations, for personal information collected, used or disclosed within the province. Federal works and cross-border commercial flows stay under PIPEDA** - BC covers all organizations including non-profits; Alberta covers non-profits only for commercial activity (s. 56(1)). The only Canadian regimes with a first-class employee-personal-information category.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `scope:` **Private-sector organizations, for personal information collected, used or disclosed within the province. Federal works and cross-border commercial flows stay under PIPEDA** - Alberta: every organisation and all personal information, except public bodies and listed purposes (s. 4); non-profits only for commercial activity (s. 56). BC: every organisation, including non-profits (s. 3). Read in the King's Printer consolidation current to 2025-09-01; the 2026 review has produced no amending bill. (AB ss. 4, 56; BC s. 3)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - `extraterritorial:` **no** - None asserted; provincial constitutional scope.  
   <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
 - [bc] Read on the King's Printer site (current to 2026-11-10). Applies to every organisation except for personal or domestic, journalistic or artistic purposes, matters under the federal Act or FIPPA, and listed court and legislative records (s. 3). Matches the record on: reasonable-person standard for collection and use (ss. 11, 14); consent required unless deemed or excepted, with an opt-out route scaled to sensitivity (ss. 6-8); access to the information, its uses and recipients, and correction with notice to recipients of the past year (ss. 23-24); reasonable security (s. 34); keep information used for a decision at least one year, then destroy or de-identify (s. 35); offence fines of CAD 10,000 for individuals and 100,000 otherwise (s. 56); damages for actual harm after a final order or conviction (s. 57). (BC ss. 3, 6-8, 11, 14, 23-24, 34-35, 56-57)  
@@ -39,35 +39,35 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 ## A1 - Enforcement
 
-- [ab] `authority:` **Office of the Information and Privacy Commissioner of Alberta (orders)**  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- [ab] `authority:` **Office of the Information and Privacy Commissioner of Alberta (orders)** (AB Parts 4-5, s. 52)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - [bc] `authority:` **Office of the Information and Privacy Commissioner for British Columbia (orders)** - Monitors the Act, investigates and audits on reasonable grounds, and resolves complaints; after an inquiry must make an order, including stopping unlawful collection, use or disclosure and requiring destruction of improperly collected information. (BC ss. 36, 52)  
   <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
-- `penalty_ceiling:` **Offence fines: CAD 10,000 individuals / 100,000 organizations** (AB s. 59; BC s. 56)  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- `admin_penalties:` **no** - Neither statute has administrative penalties. The Alberta committee recommended adding them.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- `private_right_of_action:` **yes** - Damages after a Commissioner order becomes final (AB: loss or injury; BC: actual harm, also after a conviction). (AB s. 60(1); BC s. 57)  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `penalty_ceiling:` **Offence fines: CAD 10,000 individuals / 100,000 organizations** - Both provinces: offences only, fines up to CAD 10,000 for individuals and 100,000 otherwise. Alberta's offences include contravening Part 2 in collecting, using or disclosing, destroying records to evade an access request, and obstructing or misleading the Commissioner. (AB s. 59(1)-(2); BC s. 56)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- `admin_penalties:` **no** - Neither statute gives the Commissioner a power to impose monetary penalties; enforcement is by order and by prosecution of offences. (AB ss. 52, 59; BC ss. 52, 56)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- `private_right_of_action:` **yes** - In both provinces, damages once a Commissioner's order or a conviction is final: Alberta for loss or injury, BC for actual harm. Corrects the earlier text, which gave the conviction route to BC only. (AB s. 60(1)-(2); BC s. 57)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
 - `basis_model:` **consent-centric** - Express, implied/deemed, or opt-out as appropriate (AB s. 8; BC ss. 6-9). **Employee-PI carve-out:** collection, use and disclosure of employee personal information without consent where reasonable for establishing, managing or terminating the employment relationship, with prior notice (AB ss. 15/18/21; BC ss. 13/16/19). Withdrawal on reasonable notice (s. 9 in both).  
   <sub>from 2004-01-01 · P1/P2 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- `default_posture:` **mixed**  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- `sensitive_consent:` **none** - No sensitive-category concept in either statute.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `default_posture:` **mixed** - Consent written or oral, deemed where information is volunteered for an obvious purpose, or by opt-out notice where reasonable for the sensitivity (AB s. 8; BC s. 8). (AB ss. 7-8; BC ss. 6-8)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- `sensitive_consent:` **none** - No sensitive-category concept: neither Act lists categories; sensitivity appears only as a factor, for example in when an opt-out notice is enough (AB s. 8(3)(c)). (AB s. 8(3); BC s. 8)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A3 - Collection limitation
 
-- `test_type:` **reasonableness** - AB s. 11: only for reasonable purposes and only to the extent reasonable. BC s. 11: only for purposes a reasonable person would consider appropriate. No non-indiscriminate limb (contrast PIPEDA Cl. 4.4.1). (s. 11 (both))  
-  <sub>from 2004-01-01 · P1 · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `test_type:` **reasonableness** - AB s. 11: collect only for reasonable purposes and only to the extent reasonable for them. BC s. 11: only for purposes a reasonable person would consider appropriate. No non-indiscriminate limb (contrast PIPEDA Cl. 4.4.1). (AB s. 11; BC s. 11)  
+  <sub>from 2004-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A4 - Purpose limitation
 
 - `purpose_binding:` **Use and disclosure only for reasonable purposes and to a reasonable extent; without-consent grounds enumerated** (AB ss. 16-17, 19-20; BC ss. 14-15, 17-18)  
-  <sub>from 2004-01-01 · P2/P4 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation and scoped identifiers · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+  <sub>from 2004-01-01 · P2/P4 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation and scoped identifiers · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A5 - Sensitive categories
 
@@ -76,43 +76,43 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification** - Access AB s. 24 / BC s. 23; correction AB s. 25 / BC s. 24. No erasure, portability, objection, de-indexing or ADM rights.  
-  <sub>from 2004-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- [ab] `response_days:` **45** - Extension under s. 31. Slack, never the design target. (s. 28)  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `rights:` **access, rectification** - Access to one's information and to information about its use and disclosure (AB s. 24; BC s. 23); correction of errors or omissions, made as soon as reasonably possible, or annotation if refused (AB s. 25; BC s. 24). No erasure, portability, objection, de-indexing or ADM rights. (AB ss. 24-25; BC ss. 23-24)  
+  <sub>from 2004-01-01 · `PROCEDURAL` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- [ab] `response_days:` **45** - No later than 45 days from receipt of the written request; silence is a refusal. Extendable by up to 30 days, or longer with the Commissioner's permission, for insufficient detail, volume, interference with operations or consultation. (AB ss. 28, 31)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - [bc] `response_days:` **30** - Within 30 days; extendable by up to 30 more days, or longer with the Commissioner's permission, for insufficient detail, volume or consultation, with notice of reasons and complaint rights. (BC ss. 29, 31)  
   <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **self-executing** - AB s. 35: retain only as long as reasonably required for legal or business purposes, then destroy or render non-identifying - anonymization is a statutory alternative to destruction. BC s. 35: destroy when the purpose is no longer served, **but** PI used to make a decision that directly affects the individual must be kept at least one year - TTL automation must encode that floor as well as the ceiling. (s. 35 (both))  
-  <sub>from 2004-01-01 · P4 · `ARCH-SATISFIES` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `deletion_duty:` **self-executing** - AB s. 35: keep only as long as reasonably required for legal or business purposes, then within a reasonable time destroy or render non-identifying; withdrawal of consent does not shorten the period. BC s. 35: keep information used for a decision about the individual at least one year, then destroy or de-identify once no purpose remains. (AB s. 35; BC s. 35)  
+  <sub>from 2004-01-01 · P4 · `ARCH-SATISFIES` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A8 - Breach notification
 
-- [ab] `clock_model:` **promptness-standard** - Report to the Commissioner without unreasonable delay; the Commissioner may then require the organization to notify individuals (s. 37.1). The regulator, not the organization, controls individual notification. (ss. 34.1, 37.1)  
-  <sub>from 2004-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized (the harm threshold is a function of what was held) · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
-- [ab] `threshold:` **A reasonable person would consider there to be a real risk of significant harm** (s. 34.1)  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- [ab] `clock_model:` **promptness-standard** - Notify the Commissioner without unreasonable delay; the Commissioner may then require notice to individuals, in a prescribed form and within a time the Commissioner sets, with an expedited route where the risk is obvious and immediate. The regulator, not the organisation, controls individual notification. (AB ss. 34.1, 37.1)  
+  <sub>from 2004-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized (the harm threshold is a function of what was held) · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- [ab] `threshold:` **A reasonable person would consider there to be a real risk of significant harm** - Loss of, or unauthorised access to or disclosure of, personal information under the organisation's control. (AB s. 34.1(1))  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - [bc] `clock_model:` **none** - No statutory breach notification duty; the Act requires reasonable security arrangements only. Run one breach playbook to the Alberta standard. (BC s. 34)  
   <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
 ## A9 - Children
 
-- `age_source:` **none** - No children's provisions in either statute. The Alberta committee recommended adding them.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `age_source:` **none** - Neither statute has children's provisions or an age threshold; the Alberta review raised adding them. (AB; BC)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **accountability** - No transfer restriction, localization or assessment duty; organizations stay responsible for PI handled by service providers. Alberta adds a notice duty when a service provider outside Canada collects or receives PI (s. 13.1); BC has no equivalent. (AB s. 13.1)  
-  <sub>from 2004-01-01 · P6 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `transfer_model:` **accountability** - No transfer restriction, localisation or assessment duty; organisations stay responsible for information handled for them. Alberta adds notice: before or when a service provider outside Canada collects, or is sent, personal information collected with consent, tell the individual how to get information about the provider's policies and whom to ask. BC has no equivalent. (AB s. 13.1; BC s. 4(2))  
+  <sub>from 2004-01-01 · P6 · `PROCEDURAL` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 
-- `standard:` **principles** - Reasonable security arrangements against unauthorized access, collection, use, disclosure, copying, modification or disposal. (s. 34 (both))  
-  <sub>from 2004-01-01 · P7 · `ARCH-SATISFIES` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `standard:` **principles** - Reasonable security arrangements against unauthorized access, collection, use, disclosure, copying, modification or disposal. (AB s. 34; BC s. 34)  
+  <sub>from 2004-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **none** - No PIA duty in either statute.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `dpia_model:` **none** - Neither statute requires a privacy impact assessment. (AB; BC)  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>

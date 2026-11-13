@@ -223,9 +223,8 @@ instrument = "phase3"
 value = 90
 text = "Grievances answered within a reasonable period not exceeding 90 days, with measures in place to meet it; the means of making rights requests must be published prominently on the website or app. The Rules set no shorter clock for access or correction."
 cite = "DPDP Rules 2025 r. 14(1), (3)"
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -267,9 +266,8 @@ instrument = "phase3"
 value = "fixed-clock"
 text = "Two steps to the Board: intimation without delay, then a detailed report within 72 hours of becoming aware, or a longer period the Board allows on written request. The report covers the facts, mitigation, findings on who caused the breach, remedial measures and the notices sent. Each affected Data Principal is told without delay, in plain language, through their account or registered channel, of the breach, its likely consequences, the mitigation, protective steps they can take and a contact."
 cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7(1)-(2)"
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -279,9 +277,8 @@ instrument = "phase3"
 value = 72
 text = "Detailed report to the Board within 72 hours of becoming aware of the breach; the Board may allow longer on written request. An intimation without delay precedes it."
 cite = "DPDP Rules 2025 r. 7(2)(b)"
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -407,9 +404,8 @@ value = "Any personal data breach"
 text = "Every personal data breach is reported to the Board and to each affected Data Principal; there is no harm threshold."
 cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7"
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 
 [[cell]]
 axis = "A7"
@@ -419,9 +415,8 @@ text = "Erase personal data once the purpose is no longer served, unless law req
 cite = "DPDP Rules 2025 r. 8(1)-(3); Third and Seventh Schedules"
 tags = [{mode = "ARCH-MANDATES"}]
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 
 [[cell]]
 axis = "A11"
@@ -431,9 +426,8 @@ text = "Reasonable safeguards include encryption, obfuscation, masking or virtua
 cite = "DPDP Rules 2025 r. 6"
 tags = [{mode = "ARCH-MANDATES"}]
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 
 [[cell]]
 axis = "A12"
@@ -443,9 +437,8 @@ text = "A Significant Data Fiduciary carries out a Data Protection Impact Assess
 cite = "DPDP Rules 2025 r. 13"
 tags = [{mode = "PROCEDURAL"}]
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 
 [[cell]]
 axis = "A9"
@@ -454,9 +447,8 @@ instrument = "phase3"
 text = "Verifiable parental consent before processing a child's data: the fiduciary checks that the person claiming to be the parent is an identifiable adult, using identity and age details it already holds, details voluntarily given, or a virtual token from an authorised entity such as a Digital Locker provider."
 cite = "DPDP Rules 2025 r. 10"
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
 
 [[cell]]
 axis = "A0"
@@ -465,6 +457,15 @@ instrument = "phase3"
 text = "Rules 1, 2 and 17-21 in force on publication; rule 4 (Consent Managers) one year later; rules 3, 5-16, 22 and 23 eighteen months after publication. Transfers abroad may be subjected by Government order to requirements on making data available to a foreign State or entities under its control."
 cite = "DPDP Rules 2025 rr. 1(2)-(4), 15"
 evidence = "primary"
-source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
-doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "phase3"
+text = "Corrigenda (G.S.R. 892(E), 10 December 2025) fix wording only: rule 1(3)-(4) now count from publication 'in the Official Gazette', plus spelling and cross-reference fixes. No clock or threshold changes."
+cite = "G.S.R. 892(E)"
+evidence = "primary"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
+checked = 2026-11-14

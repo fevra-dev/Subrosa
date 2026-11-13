@@ -253,7 +253,7 @@ axis = "A0"
 field = "note"
 scope = "fl"
 instrument = "va-model"
-text = "Definitions read on the Senate's statute site: sensitive data matches the base list (§ 501.702(31)); consent excludes acceptance of broad terms and agreement obtained through dark patterns (§ 501.702(7)). The rights, duties and enforcement sections were not read."
+text = "Definitions read on the Senate's statute site: sensitive data matches the base list (§ 501.702(31)); consent excludes acceptance of broad terms and agreement obtained through dark patterns (§ 501.702(7)). The rights, duties and enforcement sections were read on 2026-11-14; see the A1 to A12 cells."
 cite = "Fla. Stat. § 501.702"
 evidence = "primary"
 source = "https://m.flsenate.gov/Statutes/501.702"
@@ -529,6 +529,18 @@ source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844"
 checked = 2026-11-14
 
 [[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "fl"
+instrument = "va-model"
+value = "USD 50,000 per violation, tripled in listed cases"
+text = "Department of Legal Affairs only, as an unfair and deceptive trade practice. Up to USD 50,000 per violation, which may be tripled for violations involving a known child, failure to delete or correct, or continued sale after an opt-out. The Department may grant a 45-day cure at its discretion, never for child-related violations. No private cause of action."
+cite = "Fla. Stat. § 501.72 (2025)"
+evidence = "primary"
+source = "https://www.flsenate.gov/Laws/Statutes/2025/501.72"
+checked = 2026-11-14
+
+[[cell]]
 axis = "A2"
 field = "basis_model"
 instrument = "va-model"
@@ -567,12 +579,11 @@ field = "sensitive_consent"
 scope = "ut"
 instrument = "va-model"
 value = "opt-out"
-text = "Clear notice and an opportunity to opt out before processing sensitive data."
+text = "Clear notice and an opportunity to opt out before processing sensitive data; a known child's data follows COPPA. Read on the Legislature's code site."
 cite = "Utah Code § 13-61-302(3)"
 evidence = "primary"
-source = "https://le.utah.gov/interim/2025/pdf/00003568.pdf"
-checked = 2026-11-13
-doubt = "Read from the Attorney General's and Division's report to the Legislature quoting the section, not from the section page."
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S302_2022050420231231.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -699,6 +710,18 @@ source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20
 checked = 2026-11-13
 
 [[cell]]
+axis = "A2"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Sensitive data needs consent; for a known child aged 13 to 17 the child's own affirmative authorisation, and under 13 COPPA compliance. Selling sensitive data needs consent, and a controller that sells sensitive or biometric data must post a set notice."
+cite = "Fla. Stat. §§ 501.71(2)(d), 501.711(2)-(3), 501.715(1)"
+evidence = "primary"
+source = "https://laws.flrules.org/2023/201"
+checked = 2026-11-14
+doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+
+[[cell]]
 axis = "A3"
 field = "test_type"
 instrument = "va-model"
@@ -747,6 +770,18 @@ evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
 checked = 2026-11-13
 doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+scope = "ut"
+instrument = "va-model"
+absent = true
+text = "Despite its heading, the section sets no data-minimisation duty: it covers the privacy notice, security, sensitive data, non-discrimination and waivers only."
+cite = "Utah Code § 13-61-302"
+evidence = "primary"
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S302_2022050420231231.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -818,6 +853,18 @@ source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20
 checked = 2026-11-13
 
 [[cell]]
+axis = "A3"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes; no incompatible further processing without consent. Matches the base."
+cite = "Fla. Stat. § 501.71(1)(a), (2)(a)"
+evidence = "primary"
+source = "https://laws.flrules.org/2023/201"
+checked = 2026-11-14
+doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+
+[[cell]]
 axis = "A4"
 field = "purpose_binding"
 instrument = "va-model"
@@ -840,6 +887,18 @@ evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
 checked = 2026-11-13
 doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+scope = "ut"
+instrument = "va-model"
+absent = true
+text = "The section requires purposes to be disclosed in the notice but sets no purpose-limitation or secondary-use duty."
+cite = "Utah Code § 13-61-302"
+evidence = "primary"
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S302_2022050420231231.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -1113,6 +1172,18 @@ source = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55838"
 checked = 2026-11-14
 
 [[cell]]
+axis = "A6"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Base rights plus opt-outs from the collection or processing of sensitive data, including precise geolocation, and from collection through voice or facial recognition. Response within 45 days with one extension of only 15 days; appeals answered within 60 days. Devices may not be used for surveillance when not in active use without express authorisation."
+cite = "Fla. Stat. §§ 501.705-501.707"
+evidence = "primary"
+source = "https://laws.flrules.org/2023/201"
+checked = 2026-11-14
+doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+
+[[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
@@ -1134,6 +1205,18 @@ cite = "Minn. Stat. § 325M.16 subd. 2(g)"
 evidence = "primary"
 source = "https://www.revisor.mn.gov/statutes/cite/325M/pdf"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A7"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Personal data must be deleted once the purpose is met, the contract ends, or two years after the consumer's last interaction, subject to listed exceptions."
+cite = "Fla. Stat. § 501.719(3)"
+evidence = "primary"
+source = "https://laws.flrules.org/2023/201"
+checked = 2026-11-14
+doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
 
 [[cell]]
 axis = "A8"
@@ -1465,4 +1548,16 @@ cite = "C.R.S. § 6-1-1309.5"
 evidence = "primary"
 source = "https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "fl"
+instrument = "va-model"
+text = "Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities generated on or after 2023-07-01. Matches the base model."
+cite = "Fla. Stat. § 501.713"
+evidence = "primary"
+source = "https://laws.flrules.org/2023/201"
+checked = 2026-11-14
+doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
 

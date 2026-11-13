@@ -270,10 +270,11 @@ axis = "A5"
 field = "categories"
 instrument = "gdpr"
 value = ["health", "biometric", "genetic", "racial-ethnic-origin", "political-opinions", "religious-beliefs", "trade-union-membership", "sexual-orientation", "criminal-data"]
-cite = "Arts. 9(1), 10"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs or trade union membership; genetic data; biometric data used to identify; health; sex life or sexual orientation (Art. 9(1)). Data on criminal convictions and offences is handled separately: only under official authority or where law authorises it with safeguards (Art. 10)."
+cite = "GDPR Arts. 9(1), 10"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+evidence = "primary"
+checked = 2026-11-14
 
 # ---------------- A6 ----------------
 
@@ -294,12 +295,11 @@ axis = "A6"
 field = "response_days"
 instrument = "gdpr"
 value = 30
-text = "One month, plus a two-month extension notified within the first month with reasons."
-cite = "Art. 12(3)"
-doubt = "the suite gives the clock without the article anchor; Art. 12(3) not confirmed this session"
-evidence = "primary"
+text = "Without undue delay and within one month of receipt; extendable by two further months for complex or numerous requests, with notice and reasons inside the first month."
+cite = "GDPR Art. 12(3)"
 source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
-checked = 2026-11-13
+evidence = "primary"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"

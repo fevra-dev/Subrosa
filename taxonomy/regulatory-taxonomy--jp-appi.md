@@ -76,8 +76,8 @@
 
 - `sensitive_model:` **prohibitive-list** - Consent-escalation form (要配慮個人情報). (Art. 2(3))  
   <sub>from 2005-04-01 · `ARCH-DISSOLVES` when provable-not-disclosable · `PROCEDURAL` · [secondary](https://dcmpx.remotevs.com/jp/go/ppc/www/SL/files/pdf/Supplementary_Rules_en.pdf), 2026-11-12</sub>
-- `categories:` **racial-ethnic-origin, creed, social-status, medical-history, criminal-data, crime-victim-status, disability, health-examination-results** - The last two are Cabinet Order categories. (Art. 2(3); Cabinet Order Art. 2)  
-  <sub>from 2005-04-01 · [secondary](https://dcmpx.remotevs.com/jp/go/ppc/www/SL/files/pdf/APPI_english.pdf), 2026-11-12</sub>
+- `categories:` **racial-ethnic-origin, creed, social-status, medical-history, criminal-data, crime-victim-status, disability, health-examination-results** - The Act lists race, creed, social status, medical history, criminal record and the fact of having suffered damage by a crime. The Cabinet Order adds disabilities, the results of medical check-ups, medical guidance or treatment given on that basis, and having been subject to criminal or juvenile-protection procedures. Read in the government's English translations (Act as last amended by Act No. 37 of 2021; Order as amended by Cabinet Order No. 19 of 2025). (APPI Art. 2(3); Cabinet Order Art. 2)  
+  <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
 - New category 'specified biometric personal information' (identifiers from physical characteristics obtainable without special technology, where collection may go unnoticed) - a distinct regime, not an addition to 要配慮個人情報: advance notice of purpose and characteristic (Art. 21-2(1)), suspension-of-use on request without unlawful processing (Art. 35(7)), opt-out provision prohibited (Art. 27(2)). (new Art. 16(5))  
   <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · `ARCH-DISSOLVES` when matching is on-device and no template leaves it · `PROCEDURAL` · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
 

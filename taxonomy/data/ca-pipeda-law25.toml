@@ -337,13 +337,13 @@ axis = "A6"
 field = "rights"
 scope = "qc"
 instrument = "law25"
-value = ["access", "rectification", "erasure", "portability", "de-indexing"]
-text = "Access, rectification and machine-readable portability Art. 27; erasure Art. 28; de-indexing Art. 28.1 (unique among modeled regimes). Complaints to the CAI."
-cite = "Arts. 27, 28, 28.1 PPIPS"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+value = ["access", "rectification", "erasure", "portability", "de-indexing", "adm"]
+text = "Access and a copy, with computerised information the person supplied also available in a structured, commonly used format and sendable to an authorised person or body (s. 27); rectification of inaccurate, incomplete or equivocal information, or where collection, communication or keeping is not authorised by law (s. 28; s. 35 provides for an attestation of deletion); cessation of dissemination, de-indexing or re-indexing where dissemination breaks the law or a court order, or causes serious injury that clearly outweighs the public interest (s. 28.1); for decisions based exclusively on automated processing, notice, the factors used and a chance to submit observations to a person who can review the decision (s. 12.1). Reply within 30 days (s. 32). Read in the official consolidation updated to 2026-10-15. The Act has no free-standing deletion right; 'erasure' here rests on ss. 28 and 35."
+cite = "Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), ss. 12.1, 27, 28, 28.1, 32, 35"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+evidence = "primary"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"

@@ -425,12 +425,12 @@ class Product(unittest.TestCase):
         self.assertEqual(p["elements"]["access"]["best"], "primary")
         self.assertEqual((p["best"], p["weakest_element"]), ("secondary", "erasure"))
 
-    def test_most_floor_values_rest_on_a_primary_source(self):
+    def test_every_floor_value_rests_on_a_primary_source(self):
         res = subrosa.floor(self.recs, SCHEMA, TODAY)
         prov = subrosa.provenance(self.recs, SCHEMA, TODAY, res)
         weak = sorted(k for k, v in prov.items() if v["best"] != "primary")
-        # Known gaps; shrink this list, never grow it.
-        self.assertEqual(weak, ["A5.categories", "A6.rights"])
+        # Reached zero on 2026-11-14. A new entry here is a regression: read the law or drop the value.
+        self.assertEqual(weak, [])
 
     def test_market_code_never_pulls_in_a_variant_by_country(self):
         got, unknown, left, _ = subrosa.resolve_markets(self.recs, {"eu"}, SCHEMA)

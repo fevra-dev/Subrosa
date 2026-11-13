@@ -80,15 +80,15 @@
 
 - `sensitive_model:` **prohibitive-list** - Processing prohibited absent explicit consent or an Art. 9(2) ground; criminal data under Art. 10. Any Art. 9 field is CRITICAL tier. Derived data counts: a model inferring an Art. 9 attribute produces special-category data even if none was collected. (Arts. 9(1), 10)  
   <sub>from 2018-05-25 · `ARCH-DISSOLVES` when the attribute is proven, not disclosed (ZKP predicates, anonymous credentials) · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `categories:` **health, biometric, genetic, racial-ethnic-origin, political-opinions, religious-beliefs, trade-union-membership, sexual-orientation, criminal-data** (Arts. 9(1), 10)  
-  <sub>from 2018-05-25 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `categories:` **health, biometric, genetic, racial-ethnic-origin, political-opinions, religious-beliefs, trade-union-membership, sexual-orientation, criminal-data** - Data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs or trade union membership; genetic data; biometric data used to identify; health; sex life or sexual orientation (Art. 9(1)). Data on criminal convictions and offences is handled separately: only under official authority or where law authorises it with safeguards (Art. 10). (GDPR Arts. 9(1), 10)  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
 - `rights:` **access, rectification, erasure, restriction, portability, objection, adm** - Access Art. 15; rectification 16; erasure 17 (exceptions 17(3)); restriction 18; portability 20; objection 21(1), absolute for direct marketing 21(2); ADM 22 (human review, express a view, contest). Notice duties Arts. 13/14. (Arts. 15-18, 20-22)  
   <sub>from 2018-05-25 · `PROCEDURAL` · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
-- `response_days:` **30** - One month, plus a two-month extension notified within the first month with reasons. (Art. 12(3)) `[VERIFY - the suite gives the clock without the article anchor; Art. 12(3) not confirmed this session]`  
-  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
+- `response_days:` **30** - Without undue delay and within one month of receipt; extendable by two further months for complex or numerous requests, with notice and reasons inside the first month. (GDPR Art. 12(3))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-14</sub>
 - [uk] Art. 22 replaced by Arts. 22A-22D: solely automated significant decisions are allowed with safeguards (information, representations, human intervention, contest), except on special-category data without extra grounds. Access requests: the month runs from the latest of receipt, identity information or fee, and pauses while clarification is awaited (Art. 12A); searches need only be reasonable and proportionate (Art. 15(1A)). Art. 77 omitted; a controller-level complaints procedure applies from 2026-06-19. (UK GDPR Arts. 22A-22D, 12A, 15(1A) (DUAA ss. 80, 76, 78))  
   <sub>from 2026-02-05 · `PROCEDURAL` · [secondary](https://bratby.law/data-use-and-access-act-2025-commencement/), 2026-11-12</sub>
 

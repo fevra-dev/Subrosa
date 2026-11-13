@@ -39,6 +39,9 @@
 35. **Correction - Iowa.** The variant inherited the base's 45-day response clock and its minimisation and purpose duties. The statute gives 90 days (+45) and has no general minimisation or purpose-limitation duty. Recorded as 90 and as two `absent` cells.
 36. **Engine bug found by 35.** `view()` skipped cells without a value, so a variant's `absent` cell could not remove an inherited base value: Iowa would still have shown `necessity`. Fixed; a test pins it. No other record had a variant-level absent cell, so no published value was wrong because of it.
 37. Unresolved: Oregon's A6 note (from the secondary table) says selling under-16s' data is banned from 2026; the text read shows a consent rule. New Jersey's 2026 amendment (sale of sensitive data) is on a secondary source. Florida's rights, duties and enforcement sections and Utah § 13-61-302 itself were not read.
+38. 2026 state laws. The placeholder enacted date (2026-06-30 on all) is replaced by the reported signing dates: Oklahoma 2026-03-20, Alabama 2026-04-17 (one source says 16 April), Louisiana 2026-05-29, Vermont 2026-06-16. The combined `ok-la-2026` instrument is split.
+39. **Design gap closed.** Adding them as plain variants would have made four regimes fold today on inherited base values. Variants can now name their instrument and stay dormant until it is in force. Every cell on them is `secondary` with a `doubt`; Louisiana's thresholds are ambiguous in the source (alternative or cumulative); Vermont's penalty figure has one weak source; no `test_type` is recorded for Vermont although a minimisation duty is reported.
+40. Inheritance caveat: on commencement these variants take the base's value for any field they do not set. That is the reported Virginia-model shape, not a reading of the acts.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

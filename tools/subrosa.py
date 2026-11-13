@@ -121,6 +121,19 @@ def scopes(rec: dict) -> list[str]:
     return [""] + [v["id"] for v in rec.get("variant", [])]
 
 
+def variant_live(rec: dict, scope: str, today: dt.date) -> bool:
+    """A variant may name the `instrument` that creates it (a state law not yet in force).
+    Until that instrument is in force the variant is not a regime: it must not inherit the
+    base and fold as if the law applied."""
+    if not scope:
+        return True
+    v = next((x for x in rec.get("variant", []) if x["id"] == scope), {})
+    if "instrument" not in v:
+        return True
+    inst = next((i for i in rec.get("instrument", []) if i["id"] == v["instrument"]), None)
+    return inst is not None and instrument_state(inst, today) == "in-force"
+
+
 def regime_id(rec: dict, scope: str) -> str:
     return rec["id"] + (f"/{scope}" if scope else "")
 
@@ -129,6 +142,8 @@ def view(rec: dict, scope: str, today: dt.date, state: str = "in-force") -> dict
     """field key -> cell, for one regime (base overlaid by `scope`) in `state`."""
     insts = {i["id"]: i for i in rec.get("instrument", [])}
     out = {}
+    if state == "in-force" and not variant_live(rec, scope, today):
+        return out
     for layer in ([""] if not scope else ["", scope]):
         for c in rec.get("cell", []):
             if c.get("scope", "") != layer or c["field"] == NOTE:
@@ -276,6 +291,9 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
         errs += _evidence_errors(w, it, schema, root, today)
 
     variants = {v["id"] for v in rec.get("variant", [])}
+    for v in rec.get("variant", []):
+        if "instrument" in v and v["instrument"] not in {i.get("id") for i in rec.get("instrument", [])}:
+            errs.append(f"{rid}: variant {v['id']!r} names instrument {v['instrument']!r}, which does not exist")
     intervals: dict[tuple, list] = {}
     for n, c in enumerate(rec.get("cell", [])):
         key = f'{c.get("axis")}.{c.get("field")}'
@@ -404,7 +422,7 @@ def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | No
             continue
         for s in scopes(rec):
             rg = regime_id(rec, s)
-            if regimes is None or rg in regimes:
+            if (regimes is None or rg in regimes) and variant_live(rec, s, today):
                 views[rg] = view(rec, s, today)
     countries = frozenset(schema["place"][p]["country"] for p in (places or ()) if p in schema.get("place", {}))
     fired = fired_overlays(recs, set(views), data or set(), overlays or set(), places, countries)
@@ -497,7 +515,7 @@ def render(rec: dict, schema: dict) -> str:
          f"| **Record** | `{rec['id']}` · **Schema:** v{rec['schema']} ({profile}, ADR-0004) |",
          f"| **Current as of** | {cur} (derived: oldest instrument/watch check) |"]
     if rec.get("variant"):
-        L.append("| **Variants** | " + " · ".join(f"`{v['id']}` {v['name']}" for v in rec["variant"]) + " |")
+        L.append("| **Variants** | " + " · ".join(f"`{v['id']}` {v['name']}" + (" *(not yet in force)*" if "instrument" in v else "") for v in rec["variant"]) + " |")
     L += ["", "## Instruments", "", "| id | instrument | dates | checked |", "|---|---|---|---|"]
     for i in rec["instrument"]:
         dates = " · ".join(f"{k.replace('_', ' ')} {i[k]}" for k in
@@ -771,7 +789,9 @@ def scope_report(recs: list[dict], schema: dict, today: dt.date, markets: set[st
             for n, meta in load_crates().items() for sv in meta.get("serves", [])]
     return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data),
             "conflicts": conflicts, "code": code,
-            "regimes": sorted(regimes), "places": sorted(places), "variants_not_selected": left, "overlays_fired": res["overlays"],
+            "regimes": sorted(regimes), "places": sorted(places),
+            "regimes_not_yet_in_force": sorted(rg for rg in regimes if not variant_live(
+                next(r for r in recs if r["id"] == rg.partition("/")[0]), rg.partition("/")[2], today)), "variants_not_selected": left, "overlays_fired": res["overlays"],
             "overlays_dormant": dormant, "floor": res["fields"], "provenance": prov,
             "unanswered": [k for k in required if k not in res["fields"] and schema["fields"][k]["join"] != "none"],
             "horizon": horizon,
@@ -784,6 +804,9 @@ def scope_text(rep: dict, md: bool = False) -> str:
     L = [f"{'# ' if md else ''}Scope as of {rep['as_of']}: markets {', '.join(rep['markets'])}"
          + (f"; data {', '.join(rep['data'])}" if rep["data"] else "")]
     L += [h("Regimes in scope"), ", ".join(rep["regimes"]) or "none"]
+    if rep["regimes_not_yet_in_force"]:
+        L.append(f"Not yet in force (nothing folds from these until they commence; see Changes ahead): "
+                 f"{', '.join(rep['regimes_not_yet_in_force'])}")
     if rep["places"]:
         L.append(f"Sub-national places in scope: {', '.join(rep['places'])}")
     if rep["variants_not_selected"]:

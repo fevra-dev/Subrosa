@@ -40,6 +40,26 @@ name = "Texas Data Privacy and Security Act (2024-07-01)"
 id = "or"
 name = "Oregon Consumer Privacy Act (2024-07-01)"
 
+[[variant]]
+id = "ok"
+name = "Oklahoma Consumer Data Privacy Act (2027-01-01)"
+instrument = "ok-2026"
+
+[[variant]]
+id = "la"
+name = "Louisiana Data Privacy Act (2027-01-01)"
+instrument = "la-2026"
+
+[[variant]]
+id = "al"
+name = "Alabama Personal Data Protection Act (2027-05-01)"
+instrument = "al-2026"
+
+[[variant]]
+id = "vt"
+name = "Vermont Data Privacy and Online Surveillance Act (2028-01-01)"
+instrument = "vt-2026"
+
 [[instrument]]
 id = "va-model"
 name = "Virginia Consumer Data Protection Act and the state laws modelled on it (19 in effect besides California)"
@@ -48,35 +68,43 @@ checked = 2026-11-13
 source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
 
 [[instrument]]
-id = "ok-la-2026"
-name = "Oklahoma and Louisiana comprehensive privacy laws (enacted 2026)"
-enacted = 2026-06-30
+id = "ok-2026"
+name = "Oklahoma Consumer Data Privacy Act (SB 546)"
+enacted = 2026-03-20
 in_force = 2027-01-01
-checked = 2026-11-12
-source = "https://captaincompliance.com/solutions/new-privacy-laws"
+checked = 2026-11-13
+source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
 
 [[instrument]]
 id = "al-2026"
-name = "Alabama comprehensive privacy law (enacted 2026)"
-enacted = 2026-06-30
+name = "Alabama Personal Data Protection Act (HB 351)"
+enacted = 2026-04-17
 in_force = 2027-05-01
-checked = 2026-11-12
-source = "https://captaincompliance.com/solutions/new-privacy-laws"
+checked = 2026-11-13
+source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+
+[[instrument]]
+id = "la-2026"
+name = "Louisiana Data Privacy Act (SB 386, Act 502)"
+enacted = 2026-05-29
+in_force = 2027-01-01
+checked = 2026-11-13
+source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
 
 [[instrument]]
 id = "vt-2026"
-name = "Vermont comprehensive privacy law (enacted 2026)"
-enacted = 2026-06-30
+name = "Vermont Data Privacy and Online Surveillance Act (S.71, Act 145)"
+enacted = 2026-06-16
 in_force = 2028-01-01
-checked = 2026-11-12
-source = "https://captaincompliance.com/solutions/new-privacy-laws"
+checked = 2026-11-13
+source = "https://www.osano.com/articles/data-privacy-laws"
 
 [[watch]]
 id = "new-states"
 question = "Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island"
-finding = "NOT DONE: effective dates only. The enacted-date fields on the 2026 instruments are a placeholder (all four were enacted by mid-2026); exact signing dates were not read"
-checked = 2026-11-12
-source = "https://captaincompliance.com/solutions/new-privacy-laws"
+finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). None of the four acts was read. Kentucky and Rhode Island are still not modelled."
+checked = 2026-11-13
+source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
 
 [[cell]]
 axis = "A0"
@@ -217,6 +245,54 @@ source = "https://m.flsenate.gov/Statutes/501.702"
 checked = 2026-11-13
 
 [[cell]]
+axis = "A0"
+field = "scope"
+scope = "ok"
+instrument = "ok-2026"
+value = "100,000 consumers, or 25,000 plus over 50% of revenue from data sales"
+text = "100,000 Oklahoma consumers in a calendar year, or 25,000 plus over 50% of revenue from selling personal data."
+evidence = "secondary"
+source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "al"
+instrument = "al-2026"
+value = "25,000 consumers, or over 25% of revenue from data sales"
+text = "Lower than the base: 25,000 Alabama consumers, or more than 25% of gross revenue from selling personal data. The thresholds are not tied to a calendar year, and 'sale' is defined narrowly."
+evidence = "secondary"
+source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "la"
+instrument = "la-2026"
+value = "USD 25M revenue, 75,000 consumers, or 50% of revenue from data sales"
+text = "Reported thresholds: USD 25 million in revenue, 75,000 consumers, or 50% of revenue from selling personal data."
+evidence = "secondary"
+source = "https://codamail.com/articles/privacy-law-directory/us/states-overview.html"
+checked = 2026-11-13
+doubt = "Whether these are alternatives or cumulative was not clear from the summary read. The act itself was not read."
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "vt"
+instrument = "vt-2026"
+value = "35,000 consumers, or sensitive data of 3,000, or offering for sale the data of 3,000"
+text = "Measured on the preceding calendar year. Consumer health data provisions apply to any business in or targeting Vermont regardless of threshold."
+evidence = "secondary"
+source = "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
 axis = "A1"
 field = "authority"
 instrument = "va-model"
@@ -304,6 +380,53 @@ cite = "Utah Code § 13-61-402"
 evidence = "primary"
 source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S402_2022050420231231.pdf"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "ok"
+instrument = "ok-2026"
+value = "USD 7,500 per violation"
+text = "A permanent 30-day cure period precedes any penalty."
+evidence = "secondary"
+source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "al"
+instrument = "al-2026"
+value = "USD 15,000 per violation"
+text = "Assessed by a court after a failure to cure; the 45-day cure period is permanent. Attorney General only; no private right of action."
+evidence = "secondary"
+source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "Attorney General exclusively, as a violation of the state's unfair trade practices law; no private right of action. A 30-day cure period runs only from 2027-01-01 to 2027-07-31."
+evidence = "secondary"
+source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "vt"
+instrument = "vt-2026"
+value = "USD 10,000 per violation"
+text = "Enforced under the Vermont Consumer Protection Act. A 60-day cure, where the Attorney General finds cure possible, runs from 2028-01-01 to 2029-06-30."
+evidence = "secondary"
+source = "https://vaultjs.com/privacy-map/"
+checked = 2026-11-13
+doubt = "Single low-authority source for the amount. The act itself was not read."
 
 [[cell]]
 axis = "A2"
@@ -419,6 +542,17 @@ evidence = "secondary"
 source = "https://fpf.org/?p=250241"
 checked = 2026-11-13
 doubt = "The amending act was not read; its effective date was not located."
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "la"
+instrument = "la-2026"
+text = "A business deriving half or more of its revenue from selling personal information needs prior consent to sell sensitive data, on top of the general sensitive-data consent."
+evidence = "secondary"
+source = "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+checked = 2026-11-13
+doubt = "The act itself was not read."
 
 [[cell]]
 axis = "A3"
@@ -651,6 +785,39 @@ source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
 checked = 2026-11-13
 
 [[cell]]
+axis = "A6"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "No duty to honour a universal opt-out preference signal. The Attorney General may request data protection assessments."
+evidence = "secondary"
+source = "https://www.osano.com/articles/data-privacy-laws"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "al"
+instrument = "al-2026"
+text = "No duty to honour a universal opt-out preference signal."
+evidence = "secondary"
+source = "https://www.osano.com/articles/data-privacy-laws"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "vt"
+instrument = "vt-2026"
+text = "A universal opt-out preference signal must be honoured. Reported to include a data-minimisation duty closer to Connecticut's; its wording was not read, so no test_type is recorded."
+evidence = "secondary"
+source = "https://www.osano.com/articles/data-privacy-laws"
+checked = 2026-11-13
+doubt = "The act itself was not read."
+
+[[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
@@ -855,4 +1022,16 @@ cite = "Iowa Code ch. 715D"
 evidence = "primary"
 source = "https://www.legis.iowa.gov/docs/code/2026/715D.html"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+scope = "al"
+instrument = "al-2026"
+value = "none"
+text = "The assessment duty was removed before passage."
+evidence = "secondary"
+source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
+checked = 2026-11-13
+doubt = "The act itself was not read."
 

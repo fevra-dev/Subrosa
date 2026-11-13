@@ -75,7 +75,7 @@ Easier: "who has a child-age rule" is a query; an enacted-but-pending amendment 
 
 ## Dogfood
 
-Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 63 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
+Run this session, not asserted: all 30 live records structured (five hand-migrated omnibus records, eleven overlays, thirteen Tier 2-3 records converted with their prose preserved, and the new `us-states`); `tools/validate.py` green; 64 tests pass; `cargo test` and `clippy -D warnings` green; appending one character to a generated page fails CI; the Tier-1 fold reproduces the hand-derived floor.
 
 ## Addendum 2026-11-13 — provenance, scope, export
 
@@ -113,6 +113,12 @@ The operator delegated five open items on 2026-11-13 ("do what you suggest"). Re
 3. **Thailand `child_age` stays 20.** The field folds by maximum and means "the age below which child rules can apply"; the under-10 tier is the stricter sub-rule and is kept in the cell text. The cell keeps its `doubt` because the number 20 comes from the Civil and Commercial Code through secondary sources, not from section 20 itself.
 4. **Contributor terms: inbound = outbound, with a DCO sign-off.** No contributor licence agreement. The sign-off is asked for in CONTRIBUTING.md and the pull-request template; nothing enforces it in CI yet.
 5. **Conflict matchers.** Left as written; the table of matchers was put to the operator for review, and none is confirmed by this addendum.
+
+## Addendum 2026-11-13 (fifth) — variants that are not yet law
+
+A variant may name the `instrument` that creates it. Until that instrument is in force the variant is not a regime: its view is empty, it is left out of the fold, and `scope` lists it as not yet in force. Without this, a state law signed for 2027 would have inherited every base value and folded today. When it commences it inherits the base where it has no cell of its own; for the four 2026 state laws that inheritance is an assumption (they are reported to follow the Virginia model) and none of the four acts has been read.
+
+Also fixed in this pass: a variant cell marked `absent` now removes the value it would otherwise inherit.
 
 ## Output Schema Impact
 **Schema Change Type:** additive — schema v2.0 encodes A0–A12 without altering them; unmigrated records stay on v1.0/v1.1. Approved by the operator on 2026-11-12: the A3 strictness order (F10), `transfer_model: none`, and the A5 `categories` controlled vocabulary. Approved 2026-11-13: `basis_model` gains `principles-based` (Switzerland; not folded). Nothing is awaiting approval.

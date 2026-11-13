@@ -88,6 +88,20 @@ class DerivedState(unittest.TestCase):
         bad = record(cell=[cell("A6", "response_days", 30, absent=True, text="x")])
         self.assertTrue(any("means the regime has no such rule" in e for e in errors(bad)))
 
+    def test_deny_variant_folding_before_its_own_law_is_in_force(self):
+        # A state law signed but not yet in force must not inherit the base and fold as if it applied.
+        recs = subrosa.load_records()
+        us = next(r for r in recs if r["id"] == "us-states")
+        self.assertEqual(subrosa.view(us, "ok", D(2026, 11, 13)), {})
+        self.assertEqual(subrosa.view(us, "ok", D(2027, 1, 1))["A1.penalty_ceiling"]["value"], "USD 7,500 per violation")
+        self.assertNotIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2026, 11, 13))["regimes"])
+        self.assertIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2027, 1, 1))["regimes"])
+        self.assertNotIn("us-states/vt", subrosa.floor(recs, SCHEMA, D(2027, 12, 31))["regimes"])
+        rep = subrosa.scope_report(recs, SCHEMA, D(2026, 11, 13), {"ok"}, set())
+        self.assertEqual((rep["regimes_not_yet_in_force"], rep["floor"]), (["us-states/ok"], {}))
+        bad = copy.deepcopy(us); bad["variant"][-1]["instrument"] = "nope"
+        self.assertTrue(any("does not exist" in e for e in subrosa.validate(bad, SCHEMA, TODAY)[0]))
+
     def test_deny_variant_inheriting_a_rule_it_says_is_absent(self):
         base = {"axis": "A3", "field": "test_type", "instrument": "act", "value": "necessity",
                 "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}

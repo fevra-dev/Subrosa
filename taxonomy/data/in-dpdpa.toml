@@ -221,12 +221,12 @@ axis = "A6"
 field = "response_days"
 instrument = "phase3"
 value = 90
-text = "Grievances must be resolved within a reasonable time not exceeding 90 days."
-cite = "DPDP Rules 2025 r. 14(3)"
-evidence = "secondary"
-source = "https://www.mondaq.com/india/privacy-protection/1707558/digital-personal-data-protection-rules-2025-highlights"
-checked = 2026-11-12
-doubt = "This is the grievance ceiling; no separate shorter clock for access or correction was located."
+text = "Grievances answered within a reasonable period not exceeding 90 days, with measures in place to meet it; the means of making rights requests must be published prominently on the website or app. The Rules set no shorter clock for access or correction."
+cite = "DPDP Rules 2025 r. 14(1), (3)"
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -265,22 +265,24 @@ axis = "A8"
 field = "clock_model"
 instrument = "phase3"
 value = "fixed-clock"
-text = "Intimate the Board without delay, then file a detailed report within 72 hours of becoming aware (extendable by the Board on request); notify each affected Data Principal without delay."
-cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7"
-evidence = "secondary"
-source = "https://www.mondaq.com/india/privacy-protection/1707558/digital-personal-data-protection-rules-2025-highlights"
-checked = 2026-11-12
+text = "Two steps to the Board: intimation without delay, then a detailed report within 72 hours of becoming aware, or a longer period the Board allows on written request. The report covers the facts, mitigation, findings on who caused the breach, remedial measures and the notices sent. Each affected Data Principal is told without delay, in plain language, through their account or registered channel, of the breach, its likely consequences, the mitigation, protective steps they can take and a contact."
+cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7(1)-(2)"
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "phase3"
 value = 72
-text = "Detailed report to the Board within 72 hours of becoming aware."
-cite = "DPDP Rules 2025 r. 7"
-evidence = "secondary"
-source = "https://www.mondaq.com/india/privacy-protection/1707558/digital-personal-data-protection-rules-2025-highlights"
-checked = 2026-11-12
+text = "Detailed report to the Board within 72 hours of becoming aware of the breach; the Board may allow longer on written request. An intimation without delay precedes it."
+cite = "DPDP Rules 2025 r. 7(2)(b)"
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -396,3 +398,73 @@ cite = "DPDP Act s. 8(6)"
 evidence = "primary"
 source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "phase3"
+value = "Any personal data breach"
+text = "Every personal data breach is reported to the Board and to each affected Data Principal; there is no harm threshold."
+cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7"
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "phase3"
+text = "Erase personal data once the purpose is no longer served, unless law requires retention. For large e-commerce (2 crore users), online gaming (50 lakh) and social media (2 crore) platforms, the purpose is taken as served three years after the user's last engagement, with 48 hours' notice before erasure. Separately, every Data Fiduciary keeps personal data, associated traffic data and processing logs for at least one year from processing for the State purposes in the Seventh Schedule."
+cite = "DPDP Rules 2025 r. 8(1)-(3); Third and Seventh Schedules"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "phase3"
+text = "Reasonable safeguards include encryption, obfuscation, masking or virtual tokens; access controls; logs and monitoring to detect unauthorised access, kept with the relevant personal data for one year unless law says otherwise; backups for continuity; and security terms in processor contracts."
+cite = "DPDP Rules 2025 r. 6"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "phase3"
+text = "A Significant Data Fiduciary carries out a Data Protection Impact Assessment and an audit once every twelve months and gives the Board the significant observations; it must also check that its algorithmic software does not risk Data Principals' rights, and keep data the Government specifies within India."
+cite = "DPDP Rules 2025 r. 13"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "phase3"
+text = "Verifiable parental consent before processing a child's data: the fiduciary checks that the person claiming to be the parent is an identifiable adult, using identity and age details it already holds, details voluntarily given, or a virtual token from an authorised entity such as a Digital Locker provider."
+cite = "DPDP Rules 2025 r. 10"
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "phase3"
+text = "Rules 1, 2 and 17-21 in force on publication; rule 4 (Consent Managers) one year later; rules 3, 5-16, 22 and 23 eighteen months after publication. Transfers abroad may be subjected by Government order to requirements on making data available to a foreign State or entities under its control."
+cite = "DPDP Rules 2025 rr. 1(2)-(4), 15"
+evidence = "primary"
+source = "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+checked = 2026-11-14
+doubt = "Read from a copy of the Gazette notification (G.S.R. 846(E), 13 November 2025) on a non-government host; the e-Gazette and MeitY copies could not be fetched."

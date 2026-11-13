@@ -271,19 +271,24 @@ axis = "A8"
 field = "clock_model"
 instrument = "my-pdpa"
 value = "fixed-clock"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Commissioner: as soon as practicable and no later than 72 hours; missing items may follow in phases within 30 days; a late notice must give reasons with evidence (timeline, internal communications). Affected data subjects: without unnecessary delay and no later than 7 days after the Commissioner notification. A notification counts only once the Commissioner confirms receipt. The duty is the controller's; processors must be bound by contract to tell the controller promptly and help."
+cite = "PDPA s. 12B; DBN Guideline paras. 6.1, 7.3, 7.5, 7.7, 9.1, 12"
+doubt = "Read from the Commissioner's Guideline (Versi 1.0, 25 February 2025) as reproduced by MAICSA, not from pdp.gov.my. The guideline is guidance read with Circular No. 2/2025; the Act itself says only 'as soon as practicable'."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "my-pdpa"
 value = 72
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
-doubt = "A February 2026 secondary summary describes the s. 12B duty to the Commissioner as 'as soon as possible'; the 72-hour figure was not re-read against the Commissioner's guideline."
+text = "72 hours. Para 6.1 runs it from the occurrence of the breach, but the worked examples in para 6.2 start it when the controller is informed, realises the mistake or confirms the compromise. Design to the earlier reading."
+cite = "DBN Guideline paras. 6.1-6.2"
+doubt = "Read from the Commissioner's Guideline (Versi 1.0, 25 February 2025) as reproduced by MAICSA, not from pdp.gov.my. The guideline is guidance read with Circular No. 2/2025; the Act itself says only 'as soon as practicable'."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -399,7 +404,7 @@ checked = 2026-11-12
 axis = "A8"
 field = "note"
 instrument = "my-pdpa"
-text = "The Act requires a controller to notify the Commissioner of a personal data breach as soon as practicable, and affected data subjects without unnecessary delay where significant harm is likely. It states no number of hours; the 72-hour figure comes from the Commissioner's guideline, which was not read."
+text = "The Act requires a controller to notify the Commissioner of a personal data breach as soon as practicable, and affected data subjects without unnecessary delay where significant harm is likely. It states no number of hours; the 72-hour figure comes from the Commissioner's guideline, read on 2026-11-14 (see the A8 clock cells)."
 cite = "PDPA s. 12B (inserted by Act A1727)"
 evidence = "primary"
 source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
@@ -414,3 +419,15 @@ cite = "PDPA s. 12A (inserted by Act A1727)"
 evidence = "primary"
 source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "my-pdpa"
+value = "Significant harm (five listed tests, including more than 1,000 data subjects); individuals on the same tests without the scale limb"
+text = "Commissioner: breaches that cause or are likely to cause significant harm, meaning the data could cause physical harm, financial loss, credit damage or loss of property; be misused for illegal purposes; is sensitive personal data; could enable identity fraud with other information; or affects more than 1,000 data subjects. Individuals: the same tests without the scale limb; encrypted, unintelligible data needs no individual notice. Keep a register of every breach, notified or not, for at least two years."
+cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+doubt = "Read from the Commissioner's Guideline (Versi 1.0, 25 February 2025) as reproduced by MAICSA, not from pdp.gov.my. The guideline is guidance read with Circular No. 2/2025; the Act itself says only 'as soon as practicable'."

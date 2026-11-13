@@ -162,14 +162,14 @@ checked = 2026-07-17
 [[cell]]
 axis = "A2"
 field = "default_posture"
-instrument = "ccpa"
+instrument = "cppa-regs-2026"
 value = "opt-out"
-text = "Opt-out of sale/sharing; a GPC signal is a valid opt-out and must be honoured."
-cite = "§§ 1798.120, 1798.135; tit. 11 § 7026"
 tags = [{mode = "ARCH-SATISFIES", when = "GPC is honoured by a technical control"}]
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-17
+text = "Opt-out of sale and sharing. A business that sells or shares must treat a qualifying opt-out preference signal as a valid opt-out and show whether it honoured it. It may not ask an opted-out consumer to opt back in for 12 months."
+cite = "Civ. Code §§ 1798.120, 1798.135; 11 CCR §§ 7025, 7026"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -200,7 +200,7 @@ axis = "A3"
 field = "test_type"
 instrument = "ccpa"
 value = "proportionality+necessity"
-text = "Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate."
+text = "Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. Wording confirmed against the Agency's Enforcement Advisory 2024-01, which quotes the subsection; 11 CCR § 7002(d) bases the test on the minimum data needed, the possible negative impacts and the safeguards in place."
 cite = "§ 1798.100(c)"
 p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
@@ -263,12 +263,13 @@ checked = 2026-07-17
 [[cell]]
 axis = "A6"
 field = "response_days"
-instrument = "ccpa"
+instrument = "cppa-regs-2026"
 value = 45
-text = "Plus a 45-day extension notified within the first 45. Opt-outs: 15 business days."
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+text = "Requests to delete, correct and know: 45 calendar days from receipt, extendable once to 90 days in total with notice; receipt confirmed within 10 business days. Opt-outs and requests to limit: as soon as feasible and within 15 business days."
+cite = "11 CCR §§ 7021(a)-(b), 7026(f)(1), 7027(g)(1)"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -344,13 +345,13 @@ checked = 2026-07-17
 [[cell]]
 axis = "A9"
 field = "child_age"
-instrument = "ccpa"
+instrument = "cppa-regs-2026"
 value = 16
-text = "No sale/sharing with actual knowledge the consumer is under 16 unless 13-16 authorize it themselves; under 13 needs parent or guardian authorization; willful disregard of age is actual knowledge. COPPA overlays for under 13."
-cite = "§ 1798.120(c)"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Selling or sharing the personal information of a consumer under 16 needs opt-in: from a parent or guardian under 13, from the consumer at 13 to 15."
+cite = "Civ. Code § 1798.120(c); 11 CCR §§ 7070-7071"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
 
 # ---------------- A10 ----------------
 
@@ -383,9 +384,49 @@ axis = "A12"
 field = "dpia_model"
 instrument = "cppa-regs-2026"
 value = "risk-analysis-equivalent"
-text = "Not in the statute: the regulations require documented risk assessments before significant-risk processing (selling/sharing PI, sensitive PI, ADMT for significant decisions, training ADMT on PI). Pre-2026 activities assessed by 2027-12-31; first filing to the CPPA 2028-04-01. Annual cybersecurity audits for larger sellers/sharers, submissions phased 2028-04-01 / 2029 / 2030."
-cite = "Cal. Code Regs. tit. 11"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Not in the statute: the regulations require a documented risk assessment before selling or sharing personal information, processing sensitive personal information, using automated decisionmaking technology for a significant decision, certain automated inference, and training such technology. Activities begun before 2026 must be assessed by 2027-12-31; assessments from 2026 and 2027 go to the Agency by 2028-04-01; review every three years. Cybersecurity audit reports are due 2028-04-01, 2029-04-01 or 2030-04-01 by revenue band."
+cite = "11 CCR §§ 7150-7157, 7120-7124"
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "ccpa"
+text = "Consent means a freely given, specific, informed and unambiguous indication of the consumer's wishes; agreement obtained through dark patterns is not consent. Choices must use plain language and be symmetrical."
+cite = "§ 1798.140(h), (l); 11 CCR § 7004(a)"
+evidence = "secondary"
+source = "https://cppa.ca.gov/pdf/enfadvisory202402.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "cppa-regs-2026"
+text = "From 2026-01-01: a business must let a consumer confirm the status of an opt-out, including one sent by an opt-out preference signal; requests to know reach back to 2022-01-01 where data is kept over 12 months; on correction the business must name the source of inaccurate data or tell the source itself, and keep corrected data corrected."
+cite = "11 CCR §§ 7023(c), (i), 7025(c)(6), 7026(g)"
+evidence = "secondary"
+source = "https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "cppa-regs-2026"
+text = "From 2026-01-01 the personal information of consumers under 16 is treated as sensitive personal information and may be subject to the right to limit."
+cite = "11 CCR § 7027"
+evidence = "secondary"
+source = "https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "ccpa"
+text = "The minimisation principle also governs what a business may ask for when handling a consumer's own rights request: it may not demand more personal information than the request needs."
+cite = "§ 1798.100(c); 11 CCR § 7002(d)"
+evidence = "secondary"
+source = "https://cppa.ca.gov/pdf/enfadvisory202401.pdf"
+checked = 2026-11-14

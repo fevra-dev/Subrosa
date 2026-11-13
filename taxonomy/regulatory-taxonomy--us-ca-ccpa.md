@@ -55,17 +55,21 @@
 
 - `basis_model:` **notice-and-optout** - No lawful-basis concept: processing is permitted subject to at-collection notice (§ 1798.100(b)) and consumer rights. At least two request-submission methods; opt-outs processed within 15 business days. (§ 1798.100(b))  
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
-- `default_posture:` **opt-out** - Opt-out of sale/sharing; a GPC signal is a valid opt-out and must be honoured. (§§ 1798.120, 1798.135; tit. 11 § 7026)  
-  <sub>from 2020-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-17</sub>
+- `default_posture:` **opt-out** - Opt-out of sale and sharing. A business that sells or shares must treat a qualifying opt-out preference signal as a valid opt-out and show whether it honoured it. It may not ask an opted-out consumer to opt back in for 12 months. (Civ. Code §§ 1798.120, 1798.135; 11 CCR §§ 7025, 7026)  
+  <sub>from 2026-01-01 · `ARCH-SATISFIES` when GPC is honoured by a technical control · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - `sensitive_consent:` **opt-out** - Not consent: a consumer may direct a business to limit use of sensitive personal information to what is needed to provide the goods or services an average consumer would expect, plus listed purposes. After that direction, other uses need the consumer's later consent. Sensitive information not used to infer characteristics is outside the right. (§ 1798.121(a)-(d)) `[VERIFY - Read in a reproduction current to 2026-01-01, not the official publication.]`  
   <sub>from 2020-01-01 · [secondary](https://codes.findlaw.com/ca/civil-code/civ-sect-1798-121/), 2026-11-14</sub>
 - Online-only businesses with a direct consumer relationship must offer a web form or portal for requests in addition to an email address.  
   <sub>from 2027-01-01 · `PROCEDURAL` · [secondary](https://www.mondaq.com/unitedstates/privacy-protection/1858026/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more), 2026-11-12</sub>
+- Consent means a freely given, specific, informed and unambiguous indication of the consumer's wishes; agreement obtained through dark patterns is not consent. Choices must use plain language and be symmetrical. (§ 1798.140(h), (l); 11 CCR § 7004(a))  
+  <sub>from 2020-01-01 · [secondary](https://cppa.ca.gov/pdf/enfadvisory202402.pdf), 2026-11-14</sub>
 
 ## A3 - Collection limitation
 
-- `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. (§ 1798.100(c))  
+- `test_type:` **proportionality+necessity** - Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose; a necessary field can still fail as disproportionate. Wording confirmed against the Agency's Enforcement Advisory 2024-01, which quotes the subsection; 11 CCR § 7002(d) bases the test on the minimum data needed, the possible negative impacts and the safeguards in place. (§ 1798.100(c))  
   <sub>from 2020-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf), 2026-11-13</sub>
+- The minimisation principle also governs what a business may ask for when handling a consumer's own rights request: it may not demand more personal information than the request needs. (§ 1798.100(c); 11 CCR § 7002(d))  
+  <sub>from 2020-01-01 · [secondary](https://cppa.ca.gov/pdf/enfadvisory202401.pdf), 2026-11-14</sub>
 
 ## A4 - Purpose limitation
 
@@ -83,14 +87,16 @@
 
 - `rights:` **access, rectification, erasure, portability, opt-out-of-sale, limit-sensitive, adm** - Know/access and portability § 1798.100; delete § 1798.105 (no soft-delete); correct § 1798.106; opt out of sale/sharing §§ 1798.120, 1798.135; limit sensitive PI § 1798.121; non-discrimination § 1798.125. ADMT (pre-use notice, opt-out, access to logic) under the 2026 regulations, compliance by 2027-01-01. No GDPR-style restriction or objection rights. (§§ 1798.100-1798.125; tit. 11)  
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
-- `response_days:` **45** - Plus a 45-day extension notified within the first 45. Opt-outs: 15 business days.  
-  <sub>from 2020-01-01 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `response_days:` **45** - Requests to delete, correct and know: 45 calendar days from receipt, extendable once to 90 days in total with notice; receipt confirmed within 10 business days. Opt-outs and requests to limit: as soon as feasible and within 15 business days. (11 CCR §§ 7021(a)-(b), 7026(f)(1), 7027(g)(1))  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 - DROP (Delete Request and Opt-out Platform): a statutory one-stop erasure mechanism distinct from § 1798.105. Live for consumers 2026-01-01; registered data brokers process requests from 2026-08-01 (retrieve at least every 45 days, delete within 90 days absent an exception). Reaches registered data brokers only.  
   <sub>from 2026-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when the holding was never collected · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - DROP response cycle shortened from 45 to 30 days.  
   <sub>**enacted, commencement not fixed** · [secondary](https://www.mcdermottlaw.com/insights/californias-fall-2026-privacy-roundup-expanded-ccpa-deletion-rights-and-more/), 2026-11-12</sub>
 - The deletion right extends to all information the business has collected about the consumer, including third-party-sourced data, not only what it collected from them. A business may keep a suppression list so the data stays deleted as new third-party data arrives. (§ 1798.105 (as amended))  
   <sub>from 2027-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when no third-party enrichment data is acquired · [primary](https://privacy.ca.gov/2026/09/california-expands-privacy-protections-by-strengthening-deletion-rights/), 2026-11-12</sub>
+- From 2026-01-01: a business must let a consumer confirm the status of an opt-out, including one sent by an opt-out preference signal; requests to know reach back to 2022-01-01 where data is kept over 12 months; on correction the business must name the source of inaccurate data or tell the source itself, and keep corrected data corrected. (11 CCR §§ 7023(c), (i), 7025(c)(6), 7026(g))  
+  <sub>from 2026-01-01 · [secondary](https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
@@ -106,8 +112,10 @@
 
 - `age_source:` **statutory**  
   <sub>from 2020-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `child_age:` **16** - No sale/sharing with actual knowledge the consumer is under 16 unless 13-16 authorize it themselves; under 13 needs parent or guardian authorization; willful disregard of age is actual knowledge. COPPA overlays for under 13. (§ 1798.120(c))  
-  <sub>from 2020-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `child_age:` **16** - Selling or sharing the personal information of a consumer under 16 needs opt-in: from a parent or guardian under 13, from the consumer at 13 to 15. (Civ. Code § 1798.120(c); 11 CCR §§ 7070-7071)  
+  <sub>from 2026-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
+- From 2026-01-01 the personal information of consumers under 16 is treated as sensitive personal information and may be subject to the right to limit. (11 CCR § 7027)  
+  <sub>from 2026-01-01 · [secondary](https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf), 2026-11-14</sub>
 
 ## A10 - Cross-border transfer
 
@@ -121,5 +129,5 @@
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **risk-analysis-equivalent** - Not in the statute: the regulations require documented risk assessments before significant-risk processing (selling/sharing PI, sensitive PI, ADMT for significant decisions, training ADMT on PI). Pre-2026 activities assessed by 2027-12-31; first filing to the CPPA 2028-04-01. Annual cybersecurity audits for larger sellers/sharers, submissions phased 2028-04-01 / 2029 / 2030. (Cal. Code Regs. tit. 11)  
-  <sub>from 2026-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `dpia_model:` **risk-analysis-equivalent** - Not in the statute: the regulations require a documented risk assessment before selling or sharing personal information, processing sensitive personal information, using automated decisionmaking technology for a significant decision, certain automated inference, and training such technology. Activities begun before 2026 must be assessed by 2027-12-31; assessments from 2026 and 2027 go to the Agency by 2028-04-01; review every three years. Cybersecurity audit reports are due 2028-04-01, 2029-04-01 or 2030-04-01 by revenue band. (11 CCR §§ 7150-7157, 7120-7124)  
+  <sub>from 2026-01-01 · `PROCEDURAL` · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>

@@ -50,16 +50,16 @@
 
 ## S3 - Overlay map (values imposed when S0 fires)
 
-- **A2** `default_posture:` **opt-in** - Parent-mediated opt-in; no deemed or implied consent path.  
-  <sub>from 2000-04-21 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
-- **A3** `test_type:` **necessity** - Conditioning ban: participation may not be conditioned on more PI than reasonably necessary - a statutory minimization test keyed to service necessity. (15 U.S.C. § 6502(b)(1)(D); 16 CFR § 312.7)  
-  <sub>from 2000-04-21 · P1 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- **A7** `deletion_duty:` **self-executing** - Keep only as long as reasonably necessary; protected deletion. From 2026-04-22: a written, published retention policy is required and indefinite retention is barred. (16 CFR § 312.10)  
-  <sub>from 2000-04-21 · P4 · `ARCH-SATISFIES` · [secondary](https://privacylawmap.com/blog/coppa-rule-amendments-april-2026-compliance-checklist), 2026-11-12</sub>
-- **A9** `age_source:` **statutory**  
-  <sub>from 2000-04-21 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
-- **A9** `child_age:` **13** - For US children the under-13 regime is COPPA: its consent methods, notice mechanics and parental rights replace the omnibus children's provisions.  
-  <sub>from 2000-04-21 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
+- **A2** `default_posture:` **opt-in** - Verifiable parental consent before any collection, use or disclosure of a child's personal information; disclosure to third parties needs separate consent unless integral to the service. Read in the eCFR as of 2026-10-22. (16 CFR § 312.5(a))  
+  <sub>from 2000-04-21 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>
+- **A3** `test_type:` **necessity** - An operator may not condition a child's participation on disclosing more personal information than is reasonably necessary to take part. (16 CFR § 312.7)  
+  <sub>from 2000-04-21 · P1 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>
+- **A7** `deletion_duty:` **self-executing** - Personal information collected from a child may be kept only as long as reasonably necessary for the purpose it was collected for, never indefinitely, under a written retention policy published in the notice. Parents may direct deletion. (16 CFR §§ 312.6, 312.10)  
+  <sub>from 2000-04-21 · P4 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>
+- **A9** `age_source:` **statutory** - The Rule defines a child. (16 CFR § 312.2)  
+  <sub>from 2000-04-21 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>
+- **A9** `child_age:` **13** - A child is an individual under the age of 13. (16 CFR § 312.2)  
+  <sub>from 2000-04-21 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>
 
 ## S4 - Interactions
 
@@ -71,5 +71,5 @@
 
 - `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact** - Persistent identifiers (cookie, IP, device ID, advertising ID) are PI when associated with a child - quasi-identifiers promoted to PI by rule. (16 CFR § 312.2)  
   <sub>from 2000-04-21 until 2026-04-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact, biometric-identifiers, government-issued-identifiers** - Adds biometric identifiers (face templates, fingerprints, retina scans, voiceprints) and government-issued identifiers. (16 CFR § 312.2 (as amended))  
-  <sub>from 2026-04-22 · [secondary](https://bbbprograms.org/media/insights/blog/coppa-amended), 2026-11-12</sub>
+- `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact, biometric-identifiers, government-issued-identifiers** - The definition lists: name; address; online contact information; screen or user name functioning as contact information; telephone number; government-issued identifiers such as Social Security, state ID, birth certificate or passport numbers; persistent identifiers; photo, video or audio of the child; geolocation precise to street and city; biometric identifiers such as fingerprints, iris patterns, DNA, voiceprints, gait and faceprints; and information combined with any of these. (16 CFR § 312.2 'personal information')  
+  <sub>from 2026-04-22 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>

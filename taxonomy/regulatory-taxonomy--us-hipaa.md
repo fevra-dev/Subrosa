@@ -54,12 +54,12 @@
   <sub>from 2003-04-14 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
 - **A7** De-identification is the sanctioned exit from scope - a dissolution with a statutory recipe. (§ 164.514(b))  
   <sub>from 2003-04-14 · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A8** `clock_model:` **fixed-clock** - Encryption per NIST with an uncompromised key is a safe harbor: not a reportable breach. (45 CFR §§ 164.400-164.414)  
-  <sub>from 2003-04-14 · `PROCEDURAL` · `ARCH-SATISFIES` when PHI is encrypted and the key is uncompromised · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-05</sub>
-- **A8** `authority_deadline_hours:` **1440** - 60 days: individuals § 164.404(b); HHS § 164.408; media where more than 500 residents of a state are affected § 164.406. (§§ 164.404-164.408)  
-  <sub>from 2003-04-14 · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-05</sub>
-- **A8** `threshold:` **Breach of unsecured PHI unless a 4-factor assessment shows a low probability of compromise** (§ 164.402(2))  
-  <sub>from 2003-04-14 · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-05</sub>
+- **A8** `clock_model:` **fixed-clock** - Individuals: without unreasonable delay and no later than 60 calendar days after discovery, which is the first day the breach is known or would be known with reasonable diligence. Secretary: at the same time for breaches of 500 or more; within 60 days after the end of the calendar year for smaller ones. Media: for more than 500 residents of a state. Business associates notify the covered entity within 60 days. Read in the eCFR as of 2026-10-22. (45 CFR §§ 164.404, 164.406, 164.408, 164.410)  
+  <sub>from 2003-04-14 · `PROCEDURAL` · `ARCH-SATISFIES` when PHI is encrypted and the key is uncompromised · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
+- **A8** `authority_deadline_hours:` **1440** - 60 calendar days, recorded as 1,440 hours; applies to breaches affecting 500 or more individuals. Smaller breaches are reported annually. (45 CFR § 164.408(b)-(c))  
+  <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
+- **A8** `threshold:` **Breach of unsecured PHI unless a 4-factor assessment shows a low probability of compromise** - An impermissible acquisition, access, use or disclosure of unsecured PHI is presumed a breach unless a risk assessment shows a low probability of compromise, weighing the nature of the PHI, who received it, whether it was actually acquired or viewed, and mitigation. (45 CFR § 164.402)  
+  <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
 - **A11** `standard:` **prescriptive** - Encryption in transit (§ 164.312(e)(1)); audit controls; unique user IDs. (§ 164.312)  
   <sub>from 2003-04-14 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
 - **A11** Would remove the required/addressable distinction, making implementation specifications required with narrow exceptions. If finalized as proposed: effective 60 days after publication, most provisions due within 180 days after that.  

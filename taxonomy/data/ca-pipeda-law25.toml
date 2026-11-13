@@ -78,9 +78,12 @@ axis = "A0"
 field = "scope"
 instrument = "pipeda"
 value = "Private-sector organizations (federal statute); enforcement under s. 11"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Organisations that collect, use or disclose personal information in the course of commercial activities, and employee information of federal works, undertakings and businesses."
+cite = "PIPEDA s. 4(1)"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -109,10 +112,12 @@ axis = "A1"
 field = "authority"
 instrument = "pipeda"
 value = "Office of the Privacy Commissioner of Canada (OPC)"
-cite = "s. 11"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Individuals complain to the Privacy Commissioner, who may also open a complaint on reasonable grounds; the Commissioner reports and the complainant may then go to the Federal Court."
+cite = "PIPEDA ss. 11, 14"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -129,20 +134,24 @@ axis = "A1"
 field = "penalty_ceiling"
 instrument = "pipeda"
 value = "Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine"
-cite = "s. 28"
-evidence = "secondary"
-source = "https://constangy.com/data-privacy-ca"
-checked = 2026-11-12
+text = "No administrative penalties. Knowingly failing to retain requested information, to report or record a breach, or obstructing the Commissioner is an offence: fine of up to CAD 10,000 on summary conviction or CAD 100,000 on indictment."
+cite = "PIPEDA s. 28"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "pipeda"
 value = false
-text = "The OPC investigates, reports and recommends; it has no power to impose monetary penalties."
-evidence = "secondary"
-source = "https://www.clym.io/blog/quebec-law-25"
-checked = 2026-11-12
+text = "The Act gives the Commissioner no power to impose monetary penalties."
+cite = "PIPEDA Part 1, Division 2"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -236,13 +245,13 @@ axis = "A2"
 field = "basis_model"
 instrument = "pipeda"
 value = "consent-centric"
-text = "No enumerated basis list; meaningful consent for collection, use and disclosure. Withdrawal hook Cl. 4.3.8."
-cite = "Cl. 4.3"
 p = ["P1", "P2"]
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "Knowledge and consent are required for collection, use or disclosure, except where inappropriate; s. 7 lists the exceptions."
+cite = "PIPEDA Sch. 1, cl. 4.3; s. 7"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -283,25 +292,26 @@ axis = "A3"
 field = "test_type"
 instrument = "pipeda"
 value = "necessity"
-text = "Necessity plus non-indiscriminate: collect only what is necessary for the stated purpose; Cl. 4.4.1 bars indiscriminate collection, so every field without a documented purpose is a 4.4.1 violation. Law 25 overlay: Art. 9 (necessity)."
-cite = "Cl. 4.4, 4.4.1"
 p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "Collection is limited to what is necessary for the purposes identified, and those purposes must be ones a reasonable person would consider appropriate."
+cite = "PIPEDA Sch. 1, cl. 4.4, 4.4.1; s. 5(3)"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
 field = "purpose_binding"
 instrument = "pipeda"
 value = "Identify purposes before or at collection; no use or disclosure for other purposes without consent"
-cite = "Cl. 4.2, 4.5"
 p = ["P2", "P4"]
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation (P6) and scoped identifiers (P5)"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "Purposes are identified at or before collection; information may not be used or disclosed for other purposes without consent or legal requirement."
+cite = "PIPEDA Sch. 1, cl. 4.2, 4.5"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 # ---------------- A5 ----------------
 
@@ -310,13 +320,13 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "pipeda"
 value = "contextual"
-text = "No closed list; safeguards scale to sensitivity. Law 25 requires explicit consent for 'sensitive PI' but the suite sources enumerate no Quebec category list."
-cite = "Cl. 4.7.1"
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "No list of sensitive categories: the form of consent and the level of safeguards scale with the sensitivity of the information in context, with express consent generally expected for sensitive information."
+cite = "PIPEDA Sch. 1, cl. 4.3.4-4.3.6, 4.7.2"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 # ---------------- A6 ----------------
 
@@ -325,12 +335,12 @@ axis = "A6"
 field = "rights"
 instrument = "pipeda"
 value = ["access", "rectification", "erasure", "objection"]
-text = "Access and rectification Cl. 4.9; destruction when no longer required Cl. 4.5.3; objection/withdrawal Cl. 4.3.8. Complaints to the OPC."
-cite = "Cl. 4.9, 4.5.3, 4.3.8"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+text = "Access to one's information and an account of its use and disclosure (cl. 4.9); correction, deletion or addition where inaccuracy or incompleteness is shown (cl. 4.9.5); withdrawal of consent, recorded here as objection (cl. 4.3.8); and disposal of information no longer needed (cl. 4.5.3), the basis for 'erasure'."
+cite = "PIPEDA Sch. 1, cl. 4.3.8, 4.5.3, 4.9, 4.9.5"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -350,10 +360,12 @@ axis = "A6"
 field = "response_days"
 instrument = "pipeda"
 value = 30
-text = "Reasonable extension with notice before expiry."
-evidence = "suite"
-source = "skills/consent-language/references/rights-language.md"
-checked = 2026-07-17
+text = "With due diligence and not later than thirty days after receipt; extendable by up to thirty more days on listed grounds, with notice inside the first thirty."
+cite = "PIPEDA s. 8(3)-(4)"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -395,13 +407,13 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "pipeda"
 value = "self-executing"
-text = "PI no longer required should be destroyed, erased or made anonymous."
-cite = "Cl. 4.5.3"
 p = ["P4"]
 tags = [{mode = "ARCH-SATISFIES"}, {mode = "ARCH-DISSOLVES", when = "data is held only in anonymized or aggregate form"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "Information no longer required for the identified purposes should be destroyed, erased or made anonymous, under guidelines and procedures the organisation sets."
+cite = "PIPEDA Sch. 1, cl. 4.5.3"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 # ---------------- A8 ----------------
 
@@ -410,22 +422,25 @@ axis = "A8"
 field = "clock_model"
 instrument = "pipeda"
 value = "promptness-standard"
-text = "Report to the OPC and notify individuals as soon as feasible."
-cite = "ss. 10.1-10.3"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "holdings are minimized or commitment-only (the threshold is a function of what was held)"}]
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-17
+text = "Report to the Commissioner and notify affected individuals as soon as feasible after determining that a breach has occurred; keep a record of every breach."
+cite = "PIPEDA ss. 10.1(2), (6), 10.3"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold"
 instrument = "pipeda"
-value = "Real risk of significant harm (RROSH); factors: sensitivity, number affected, systemic nature"
-cite = "s. 10.1(3)"
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-17
+value = "Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse"
+text = "Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act."
+cite = "PIPEDA s. 10.1(1), (7), (8)"
+doubt = "Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked."
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -501,10 +516,13 @@ axis = "A10"
 field = "transfer_model"
 instrument = "pipeda"
 value = "accountability"
-text = "The organization remains responsible for PI transferred for processing. The specific OPC transfer-for-processing guideline is not in suite sources."
-cite = "Cl. 4.1"
 p = ["P6"]
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "processing is local-only or data is non-personal before transfer"}]
+text = "An organisation remains responsible for information it transfers to a third party for processing and must use contractual or other means to ensure a comparable level of protection. No adequacy or approval mechanism."
+cite = "PIPEDA Sch. 1, cl. 4.1.3"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -534,13 +552,13 @@ axis = "A11"
 field = "standard"
 instrument = "pipeda"
 value = "principles"
-text = "Safeguards appropriate to sensitivity (4.7.1); methods must include physical, organizational and technical measures (4.7.3)."
-cite = "Cl. 4.7"
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/pipeda-gdpr.md"
-checked = 2026-07-17
+text = "Safeguards appropriate to the sensitivity of the information, against loss, theft and unauthorised access, disclosure, copying, use or modification, using physical, organisational and technological measures."
+cite = "PIPEDA Sch. 1, cl. 4.7-4.7.3"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14
 
 # ---------------- A12 ----------------
 

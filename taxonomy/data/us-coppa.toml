@@ -116,54 +116,58 @@ axis = "A2"
 field = "default_posture"
 instrument = "coppa"
 value = "opt-in"
-text = "Parent-mediated opt-in; no deemed or implied consent path."
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+text = "Verifiable parental consent before any collection, use or disclosure of a child's personal information; disclosure to third parties needs separate consent unless integral to the service. Read in the eCFR as of 2026-10-22."
+cite = "16 CFR § 312.5(a)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
 field = "test_type"
 instrument = "coppa"
 value = "necessity"
-text = "Conditioning ban: participation may not be conditioned on more PI than reasonably necessary - a statutory minimization test keyed to service necessity."
-cite = "15 U.S.C. § 6502(b)(1)(D); 16 CFR § 312.7"
 p = ["P1"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "An operator may not condition a child's participation on disclosing more personal information than is reasonably necessary to take part."
+cite = "16 CFR § 312.7"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "coppa"
 value = "self-executing"
-text = "Keep only as long as reasonably necessary; protected deletion. From 2026-04-22: a written, published retention policy is required and indefinite retention is barred."
-cite = "16 CFR § 312.10"
 p = ["P4"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "secondary"
-source = "https://privacylawmap.com/blog/coppa-rule-amendments-april-2026-compliance-checklist"
-checked = 2026-11-12
+text = "Personal information collected from a child may be kept only as long as reasonably necessary for the purpose it was collected for, never indefinitely, under a written retention policy published in the notice. Parents may direct deletion."
+cite = "16 CFR §§ 312.6, 312.10"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "age_source"
 instrument = "coppa"
 value = "statutory"
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+text = "The Rule defines a child."
+cite = "16 CFR § 312.2"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "coppa"
 value = 13
-text = "For US children the under-13 regime is COPPA: its consent methods, notice mechanics and parental rights replace the omnibus children's provisions."
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+text = "A child is an individual under the age of 13."
+cite = "16 CFR § 312.2"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "layers"
@@ -206,8 +210,9 @@ field = "identifiers"
 instrument = "rule-2025"
 from = 2026-04-22
 value = ["name", "address", "email", "phone", "social-security-number", "persistent-identifiers", "photo-video-audio-of-child", "geolocation", "anything-permitting-contact", "biometric-identifiers", "government-issued-identifiers"]
-text = "Adds biometric identifiers (face templates, fingerprints, retina scans, voiceprints) and government-issued identifiers."
-cite = "16 CFR § 312.2 (as amended)"
-evidence = "secondary"
-source = "https://bbbprograms.org/media/insights/blog/coppa-amended"
-checked = 2026-11-12
+text = "The definition lists: name; address; online contact information; screen or user name functioning as contact information; telephone number; government-issued identifiers such as Social Security, state ID, birth certificate or passport numbers; persistent identifiers; photo, video or audio of the child; geolocation precise to street and city; biometric identifiers such as fingerprints, iris patterns, DNA, voiceprints, gait and faceprints; and information combined with any of these."
+cite = "16 CFR § 312.2 'personal information'"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+checked = 2026-11-14
+

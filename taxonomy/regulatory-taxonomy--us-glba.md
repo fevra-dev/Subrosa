@@ -42,18 +42,18 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
 
 - **A2** `default_posture:` **opt-out** - Privacy Rule: initial and annual notices, and an opt-out before NPI is shared with nonaffiliated third parties. (16 CFR Part 313)  
   <sub>from 2023-06-09 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A7** `deletion_duty:` **self-executing** - Secure disposal no later than 2 years after last use - the most specific retention mandate in US law. Schemas need a last-used date and an enforcement job. (§ 314.4(c)(8))  
-  <sub>from 2023-06-09 · P4 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A8** `clock_model:` **fixed-clock** - Notice goes to the FTC, not to individuals; consumer notice still comes from state breach laws. Data is treated as unencrypted if the key was also taken.  
-  <sub>from 2024-05-13 · `PROCEDURAL` · `ARCH-SATISFIES` when customer information is encrypted and the key is not exposed · [secondary](https://www.radarfirst.com/blog/what-you-need-to-know-about-the-ftc-safeguards-rule-amendment/), 2026-11-12</sub>
-- **A8** `authority_deadline_hours:` **720** - As soon as possible and no later than 30 days after discovery.  
-  <sub>from 2024-05-13 · [primary](https://public-inspection.federalregister.gov/2026-17331.pdf), 2026-11-12</sub>
-- **A8** `threshold:` **Notification event: unencrypted customer information of 500 or more consumers acquired without authorization**  
-  <sub>from 2024-05-13 · [primary](https://public-inspection.federalregister.gov/2026-17331.pdf), 2026-11-12</sub>
-- **A11** `standard:` **prescriptive** - Encryption and MFA are mandatory, with no low-sensitivity carve-out. (§ 314.4(c)(5)-(6))  
-  <sub>from 2023-06-09 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A12** `dpia_model:` **risk-analysis-equivalent** - Written risk assessment plus annual board reporting. (§ 314.4(b), (i))  
-  <sub>from 2023-06-09 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A7** `deletion_duty:` **self-executing** - Customer information must be securely disposed of no later than two years after it was last used to serve the customer, unless needed for business or legal reasons, with periodic review of the retention policy. The earlier cite to (c)(8) was wrong; (c)(8) is monitoring and logging. Read in the eCFR as of 2026-08-13. (16 CFR § 314.4(c)(6))  
+  <sub>from 2023-06-09 · P4 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A8** `clock_model:` **fixed-clock** - The FTC must be notified as soon as possible and no later than 30 days after discovery of a notification event involving at least 500 consumers. (16 CFR § 314.4(j))  
+  <sub>from 2024-05-13 · `PROCEDURAL` · `ARCH-SATISFIES` when customer information is encrypted and the key is not exposed · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A8** `authority_deadline_hours:` **720** - 30 days after discovery, recorded as 720 hours. (16 CFR § 314.4(j)(1))  
+  <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A8** `threshold:` **Notification event: unencrypted customer information of 500 or more consumers acquired without authorization** - A notification event is the acquisition of unencrypted customer information without the authorisation of the individual it pertains to. (16 CFR §§ 314.2, 314.4(j))  
+  <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A11** `standard:` **prescriptive** - Named controls: access limits, data and system inventory, encryption in transit and at rest, secure development, multi-factor authentication, disposal, change management, and monitoring and logging, under a qualified individual. (16 CFR § 314.4(a), (c)(1)-(8))  
+  <sub>from 2023-06-09 · P7 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A12** `dpia_model:` **risk-analysis-equivalent** - A written risk assessment, repeated periodically, and a written report to the board at least annually. Institutions holding data on fewer than 5,000 consumers are exempt from the written assessment, incident response plan and board report. (16 CFR §§ 314.4(b), (i), 314.6)  
+  <sub>from 2023-06-09 · `PROCEDURAL` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 
 ## S4 - Interactions
 

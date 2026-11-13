@@ -43,9 +43,11 @@ axis = "A1"
 field = "penalty_ceiling"
 instrument = "ferpa"
 value = "Withholding or termination of federal education funding; no monetary penalty scale"
-evidence = "secondary"
-source = "https://www.everycrsreport.com/files/2026-06-05_R46799_ab046875ffe38de60406c87fb0aa78a0fbb1ba84.html"
-checked = 2026-11-12
+text = "If an institution does not comply voluntarily, the Secretary may withhold payments, issue a cease-and-desist order or terminate eligibility for funding. A third party that violates the rules can be barred from receiving records for at least five years. Read on the Department of Education's page reproducing 34 CFR Part 99."
+cite = "34 CFR § 99.67"
+evidence = "primary"
+source = "https://studentprivacy.ed.gov/Ferpa"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -72,10 +74,11 @@ axis = "A2"
 field = "default_posture"
 instrument = "ferpa"
 value = "opt-in"
-text = "Written consent or an enumerated exception. Directory information inverts the default: disclosable unless the student opts out."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Signed and dated written consent, specifying the records, purpose and recipients, is required before disclosing personally identifiable information from education records, subject to listed exceptions. Directory information may be disclosed after public notice and a chance to opt out."
+cite = "34 CFR §§ 99.30, 99.31, 99.37"
+evidence = "primary"
+source = "https://studentprivacy.ed.gov/Ferpa"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -84,20 +87,23 @@ instrument = "ferpa"
 value = "Legitimate educational interest: staff may access only the records their function needs"
 p = ["P1", "P2", "P6"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Without consent, records may go to school officials, including qualifying contractors, only where they have legitimate educational interests."
+cite = "34 CFR § 99.31(a)(1)"
+evidence = "primary"
+source = "https://studentprivacy.ed.gov/Ferpa"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "rights"
 instrument = "ferpa"
 value = ["access", "rectification"]
-text = "Parents (and students from 18 or in post-secondary education) may inspect and review, request amendment, and complain to SPPO."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Parents, or students once 18 or in postsecondary education, may inspect and review education records within 45 days of a request, and may ask for amendment of records that are inaccurate, misleading or in violation of privacy, with a hearing if refused and a right to add a statement."
+cite = "34 CFR §§ 99.5, 99.10, 99.20-99.21"
+evidence = "primary"
+source = "https://studentprivacy.ed.gov/Ferpa"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "exempts"
@@ -112,7 +118,9 @@ axis = "S5"
 field = "identifiers"
 instrument = "ferpa"
 value = ["name", "address", "phone", "attendance-dates", "degrees"]
-text = "Directory information: disclosable by default, with an opt-out."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Directory information is information not generally considered harmful if disclosed: name, address, telephone listing, email, photograph, major field, grade level, enrolment status, dates of attendance, participation in sports, degrees and honours. Social Security numbers are excluded. Personally identifiable information is wider: family names, identifiers including biometric records, indirect identifiers such as date and place of birth, and anything linkable to a student."
+cite = "34 CFR § 99.3"
+evidence = "primary"
+source = "https://studentprivacy.ed.gov/Ferpa"
+checked = 2026-11-14
+

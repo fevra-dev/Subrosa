@@ -200,3 +200,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — every floor field now has a primary setter.** Japan's and the EU's sensitive lists and Quebec's rights read in official texts.
 - **2026-11-14 — Switzerland, Vietnam and Brazil read.** Switzerland and Vietnam are now mostly primary. Brazil was read in an older official compilation and is flagged throughout; its minimisation test is now recorded as two-limb.
 - **2026-11-14 — Australia, South Africa and Singapore read.** Australia and South Africa are now largely primary; Singapore partly. South Africa is recorded as reaching responsible parties abroad that use means in the Republic.
+- **2026-11-14 — federal Canada and the US overlays read.** PIPEDA's Schedule 1 and key sections, HIPAA breach notification, the GLBA Safeguards Rule, the COPPA Rule and the FERPA regulations read in official texts. Two corrections: PIPEDA's breach factors and the GLBA disposal cite.

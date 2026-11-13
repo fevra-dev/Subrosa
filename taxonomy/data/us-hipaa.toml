@@ -135,33 +135,34 @@ axis = "A8"
 field = "clock_model"
 instrument = "hipaa"
 value = "fixed-clock"
-text = "Encryption per NIST with an uncompromised key is a safe harbor: not a reportable breach."
-cite = "45 CFR §§ 164.400-164.414"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "PHI is encrypted and the key is uncompromised"}]
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-05
+text = "Individuals: without unreasonable delay and no later than 60 calendar days after discovery, which is the first day the breach is known or would be known with reasonable diligence. Secretary: at the same time for breaches of 500 or more; within 60 days after the end of the calendar year for smaller ones. Media: for more than 500 residents of a state. Business associates notify the covered entity within 60 days. Read in the eCFR as of 2026-10-22."
+cite = "45 CFR §§ 164.404, 164.406, 164.408, 164.410"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "hipaa"
 value = 1440
-text = "60 days: individuals § 164.404(b); HHS § 164.408; media where more than 500 residents of a state are affected § 164.406."
-cite = "§§ 164.404-164.408"
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-05
+text = "60 calendar days, recorded as 1,440 hours; applies to breaches affecting 500 or more individuals. Smaller breaches are reported annually."
+cite = "45 CFR § 164.408(b)-(c)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold"
 instrument = "hipaa"
 value = "Breach of unsecured PHI unless a 4-factor assessment shows a low probability of compromise"
-cite = "§ 164.402(2)"
-evidence = "suite"
-source = "skills/consent-language/references/breach-notification.md"
-checked = 2026-07-05
+text = "An impermissible acquisition, access, use or disclosure of unsecured PHI is presumed a breach unless a risk assessment shows a low probability of compromise, weighing the nature of the PHI, who received it, whether it was actually acquired or viewed, and mitigation."
+cite = "45 CFR § 164.402"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

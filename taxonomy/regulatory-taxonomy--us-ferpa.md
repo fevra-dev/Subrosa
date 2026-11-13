@@ -33,8 +33,8 @@ The exposure model is institutional (federal funding), not litigational. Role-sc
 
 - `authority:` **US Department of Education, Student Privacy Policy Office (SPPO); with the Department of Justice since June 2026**  
   <sub>from 1974-11-19 · [primary](https://www.ed.gov/about/news/press-release/us-department-of-education-partners-us-department-of-justice-protect-parental-rights), 2026-11-12</sub>
-- `penalty_ceiling:` **Withholding or termination of federal education funding; no monetary penalty scale**  
-  <sub>from 1974-11-19 · [secondary](https://www.everycrsreport.com/files/2026-06-05_R46799_ab046875ffe38de60406c87fb0aa78a0fbb1ba84.html), 2026-11-12</sub>
+- `penalty_ceiling:` **Withholding or termination of federal education funding; no monetary penalty scale** - If an institution does not comply voluntarily, the Secretary may withhold payments, issue a cease-and-desist order or terminate eligibility for funding. A third party that violates the rules can be barred from receiving records for at least five years. Read on the Department of Education's page reproducing 34 CFR Part 99. (34 CFR § 99.67)  
+  <sub>from 1974-11-19 · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>
 - `private_right_of_action:` **no**  
   <sub>from 1974-11-19 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
 
@@ -45,12 +45,12 @@ The exposure model is institutional (federal funding), not litigational. Role-sc
 
 ## S3 - Overlay map (values imposed when S0 fires)
 
-- **A2** `default_posture:` **opt-in** - Written consent or an enumerated exception. Directory information inverts the default: disclosable unless the student opts out.  
-  <sub>from 1974-11-19 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A4** `purpose_binding:` **Legitimate educational interest: staff may access only the records their function needs**  
-  <sub>from 1974-11-19 · P1/P2/P6 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A6** `rights:` **access, rectification** - Parents (and students from 18 or in post-secondary education) may inspect and review, request amendment, and complain to SPPO.  
-  <sub>from 1974-11-19 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A2** `default_posture:` **opt-in** - Signed and dated written consent, specifying the records, purpose and recipients, is required before disclosing personally identifiable information from education records, subject to listed exceptions. Directory information may be disclosed after public notice and a chance to opt out. (34 CFR §§ 99.30, 99.31, 99.37)  
+  <sub>from 1974-11-19 · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>
+- **A4** `purpose_binding:` **Legitimate educational interest: staff may access only the records their function needs** - Without consent, records may go to school officials, including qualifying contractors, only where they have legitimate educational interests. (34 CFR § 99.31(a)(1))  
+  <sub>from 1974-11-19 · P1/P2/P6 · `ARCH-SATISFIES` · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>
+- **A6** `rights:` **access, rectification** - Parents, or students once 18 or in postsecondary education, may inspect and review education records within 45 days of a request, and may ask for amendment of records that are inaccurate, misleading or in violation of privacy, with a hearing if refused and a right to add a statement. (34 CFR §§ 99.5, 99.10, 99.20-99.21)  
+  <sub>from 1974-11-19 · `PROCEDURAL` · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>
 
 ## S4 - Interactions
 
@@ -58,5 +58,5 @@ The exposure model is institutional (federal funding), not litigational. Role-sc
 
 ## S5 - Defined lists
 
-- `identifiers:` **name, address, phone, attendance-dates, degrees** - Directory information: disclosable by default, with an opt-out.  
-  <sub>from 1974-11-19 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `identifiers:` **name, address, phone, attendance-dates, degrees** - Directory information is information not generally considered harmful if disclosed: name, address, telephone listing, email, photograph, major field, grade level, enrolment status, dates of attendance, participation in sports, degrees and honours. Social Security numbers are excluded. Personally identifiable information is wider: family names, identifiers including biometric records, indirect identifiers such as date and place of birth, and anything linkable to a student. (34 CFR § 99.3)  
+  <sub>from 1974-11-19 · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>

@@ -33,8 +33,8 @@
 
 ## A0 - Scope & applicability
 
-- `scope:` **Private-sector organizations (federal statute); enforcement under s. 11**  
-  <sub>from 2001-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `scope:` **Private-sector organizations (federal statute); enforcement under s. 11** - Organisations that collect, use or disclose personal information in the course of commercial activities, and employee information of federal works, undertakings and businesses. (PIPEDA s. 4(1)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
 - [qc] `scope:` **Stricter obligations for Quebec data subjects, CAI-enforced**  
   <sub>from 2023-09-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `extraterritorial:` **yes** - Applies to a foreign organization where there is a real and substantial connection to Canada, weighed on connecting factors; physical location is not determinative (*A.T. v. Globe24h.com*, 2017 FC 114).  
@@ -42,14 +42,14 @@
 
 ## A1 - Enforcement
 
-- `authority:` **Office of the Privacy Commissioner of Canada (OPC)** (s. 11)  
-  <sub>from 2001-01-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `authority:` **Office of the Privacy Commissioner of Canada (OPC)** - Individuals complain to the Privacy Commissioner, who may also open a complaint on reasonable grounds; the Commissioner reports and the complainant may then go to the Federal Court. (PIPEDA ss. 11, 14) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
 - [qc] `authority:` **Commission d'accès à l'information (CAI)**  
   <sub>from 2023-09-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
-- `penalty_ceiling:` **Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine** (s. 28)  
-  <sub>from 2001-01-01 · [secondary](https://constangy.com/data-privacy-ca), 2026-11-12</sub>
-- `admin_penalties:` **no** - The OPC investigates, reports and recommends; it has no power to impose monetary penalties.  
-  <sub>from 2001-01-01 · [secondary](https://www.clym.io/blog/quebec-law-25), 2026-11-12</sub>
+- `penalty_ceiling:` **Offence fines only: maximum CAD 10,000 or CAD 100,000 depending on the offence - e.g. for failing to report a breach or notify individuals. The OPC cannot fine** - No administrative penalties. Knowingly failing to retain requested information, to report or record a breach, or obstructing the Commissioner is an offence: fine of up to CAD 10,000 on summary conviction or CAD 100,000 on indictment. (PIPEDA s. 28) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
+- `admin_penalties:` **no** - The Act gives the Commissioner no power to impose monetary penalties. (PIPEDA Part 1, Division 2) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
 - [qc] `admin_penalties:` **yes** - The CAI imposes administrative monetary penalties directly: up to CAD 10M or 2% of worldwide turnover (CAD 50,000 for natural persons).  
   <sub>from 2023-09-22 · [secondary](https://www.osler.com/en/insights/updates/law-25-a-new-enforcement-scheme-for-protection-of-personal-information-in-the-private-sector-in-que/), 2026-11-12</sub>
 - [qc] `penalty_ceiling:` **Penal: CAD 25M or 4% of worldwide turnover. Administrative: CAD 10M or 2%** - Two tiers. Monetary administrative penalties sit in ss. 90.1-90.17 (the maximum at s. 90.12); penal offences in ss. 91-93. The suite had attached the penal figure to 'Art. 90.1', which is the administrative regime. (ss. 90.1-90.17 (administrative); ss. 91-93 (penal))  
@@ -69,8 +69,8 @@
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **consent-centric** - No enumerated basis list; meaningful consent for collection, use and disclosure. Withdrawal hook Cl. 4.3.8. (Cl. 4.3)  
-  <sub>from 2001-01-01 · P1/P2 · `PROCEDURAL` · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `basis_model:` **consent-centric** - Knowledge and consent are required for collection, use or disclosure, except where inappropriate; s. 7 lists the exceptions. (PIPEDA Sch. 1, cl. 4.3; s. 7)  
+  <sub>from 2001-01-01 · P1/P2 · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - `default_posture:` **mixed** - Express or implied as appropriate to sensitivity.  
   <sub>from 2001-01-01 · suite: `skills/consent-language/SKILL.md`, 2026-07-17</sub>
 - [qc] `sensitive_consent:` **opt-in-explicit** - Explicit opt-in for sensitive PI; opt-out insufficient. (Art. 12 PPIPS)  
@@ -80,27 +80,27 @@
 
 ## A3 - Collection limitation
 
-- `test_type:` **necessity** - Necessity plus non-indiscriminate: collect only what is necessary for the stated purpose; Cl. 4.4.1 bars indiscriminate collection, so every field without a documented purpose is a 4.4.1 violation. Law 25 overlay: Art. 9 (necessity). (Cl. 4.4, 4.4.1)  
-  <sub>from 2001-01-01 · P1 · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `test_type:` **necessity** - Collection is limited to what is necessary for the purposes identified, and those purposes must be ones a reasonable person would consider appropriate. (PIPEDA Sch. 1, cl. 4.4, 4.4.1; s. 5(3))  
+  <sub>from 2001-01-01 · P1 · `ARCH-DISSOLVES` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A4 - Purpose limitation
 
-- `purpose_binding:` **Identify purposes before or at collection; no use or disclosure for other purposes without consent** (Cl. 4.2, 4.5)  
-  <sub>from 2001-01-01 · P2/P4 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation (P6) and scoped identifiers (P5) · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `purpose_binding:` **Identify purposes before or at collection; no use or disclosure for other purposes without consent** - Purposes are identified at or before collection; information may not be used or disclosed for other purposes without consent or legal requirement. (PIPEDA Sch. 1, cl. 4.2, 4.5)  
+  <sub>from 2001-01-01 · P2/P4 · `PROCEDURAL` · `ARCH-SATISFIES` when purpose-binding is enforced by separation (P6) and scoped identifiers (P5) · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **contextual** - No closed list; safeguards scale to sensitivity. Law 25 requires explicit consent for 'sensitive PI' but the suite sources enumerate no Quebec category list. (Cl. 4.7.1)  
-  <sub>from 2001-01-01 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `sensitive_model:` **contextual** - No list of sensitive categories: the form of consent and the level of safeguards scale with the sensitivity of the information in context, with express consent generally expected for sensitive information. (PIPEDA Sch. 1, cl. 4.3.4-4.3.6, 4.7.2)  
+  <sub>from 2001-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, objection** - Access and rectification Cl. 4.9; destruction when no longer required Cl. 4.5.3; objection/withdrawal Cl. 4.3.8. Complaints to the OPC. (Cl. 4.9, 4.5.3, 4.3.8)  
-  <sub>from 2001-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `rights:` **access, rectification, erasure, objection** - Access to one's information and an account of its use and disclosure (cl. 4.9); correction, deletion or addition where inaccuracy or incompleteness is shown (cl. 4.9.5); withdrawal of consent, recorded here as objection (cl. 4.3.8); and disposal of information no longer needed (cl. 4.5.3), the basis for 'erasure'. (PIPEDA Sch. 1, cl. 4.3.8, 4.5.3, 4.9, 4.9.5)  
+  <sub>from 2001-01-01 · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - [qc] `rights:` **access, rectification, erasure, portability, de-indexing, adm** - Access and a copy, with computerised information the person supplied also available in a structured, commonly used format and sendable to an authorised person or body (s. 27); rectification of inaccurate, incomplete or equivocal information, or where collection, communication or keeping is not authorised by law (s. 28; s. 35 provides for an attestation of deletion); cessation of dissemination, de-indexing or re-indexing where dissemination breaks the law or a court order, or causes serious injury that clearly outweighs the public interest (s. 28.1); for decisions based exclusively on automated processing, notice, the factors used and a chance to submit observations to a person who can review the decision (s. 12.1). Reply within 30 days (s. 32). Read in the official consolidation updated to 2026-10-15. The Act has no free-standing deletion right; 'erasure' here rests on ss. 28 and 35. (Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), ss. 12.1, 27, 28, 28.1, 32, 35)  
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- `response_days:` **30** - Reasonable extension with notice before expiry.  
-  <sub>from 2001-01-01 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
+- `response_days:` **30** - With due diligence and not later than thirty days after receipt; extendable by up to thirty more days on listed grounds, with notice inside the first thirty. (PIPEDA s. 8(3)-(4)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
 - [qc] `response_days:` **30** - Plus a 10-day extension with notice.  
   <sub>from 2023-09-22 · suite: `skills/consent-language/references/rights-language.md`, 2026-07-17</sub>
 - Data-mobility right: on request, an organization must disclose the individual's personal information to another organization - only where both are subject to a data-mobility framework prescribed by regulation. Narrower than Law 25 or GDPR portability; aimed first at open banking. (PIPEDA s. 10.4 (as added))  
@@ -110,15 +110,15 @@
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **self-executing** - PI no longer required should be destroyed, erased or made anonymous. (Cl. 4.5.3)  
-  <sub>from 2001-01-01 · P4 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when data is held only in anonymized or aggregate form · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `deletion_duty:` **self-executing** - Information no longer required for the identified purposes should be destroyed, erased or made anonymous, under guidelines and procedures the organisation sets. (PIPEDA Sch. 1, cl. 4.5.3)  
+  <sub>from 2001-01-01 · P4 · `ARCH-SATISFIES` · `ARCH-DISSOLVES` when data is held only in anonymized or aggregate form · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A8 - Breach notification
 
-- `clock_model:` **promptness-standard** - Report to the OPC and notify individuals as soon as feasible. (ss. 10.1-10.3)  
-  <sub>from 2001-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized or commitment-only (the threshold is a function of what was held) · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-17</sub>
-- `threshold:` **Real risk of significant harm (RROSH); factors: sensitivity, number affected, systemic nature** (s. 10.1(3))  
-  <sub>from 2001-01-01 · suite: `skills/consent-language/references/breach-notification.md`, 2026-07-17</sub>
+- `clock_model:` **promptness-standard** - Report to the Commissioner and notify affected individuals as soon as feasible after determining that a breach has occurred; keep a record of every breach. (PIPEDA ss. 10.1(2), (6), 10.3) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized or commitment-only (the threshold is a function of what was held) · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
+- `threshold:` **Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse** - Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act. (PIPEDA s. 10.1(1), (7), (8)) `[VERIFY - Read in the 2024-08-19 consolidation; the Justice Laws site shows the Act as last amended on 2025-03-04, and that amendment was not checked.]`  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/20240819/P1TT3xt3.html), 2026-11-14</sub>
 - [qc] `clock_model:` **promptness-standard** - Notify the CAI and affected individuals promptly; the suite's earlier 72-hour clock was folklore (corrected 2026-07-05).  
   <sub>from 2023-09-22 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-05</sub>
 - [qc] `threshold:` **Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold**  
@@ -137,8 +137,8 @@
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **accountability** - The organization remains responsible for PI transferred for processing. The specific OPC transfer-for-processing guideline is not in suite sources. (Cl. 4.1) `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2001-01-01 · P6 · `PROCEDURAL` · `ARCH-DISSOLVES` when processing is local-only or data is non-personal before transfer</sub>
+- `transfer_model:` **accountability** - An organisation remains responsible for information it transfers to a third party for processing and must use contractual or other means to ensure a comparable level of protection. No adequacy or approval mechanism. (PIPEDA Sch. 1, cl. 4.1.3)  
+  <sub>from 2001-01-01 · P6 · `PROCEDURAL` · `ARCH-DISSOLVES` when processing is local-only or data is non-personal before transfer · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - [qc] PI may not be communicated outside Quebec without an adequate-protection assessment. (Art. 17 PPIPS)  
   <sub>from 2023-09-22 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain.  
@@ -146,8 +146,8 @@
 
 ## A11 - Security safeguards
 
-- `standard:` **principles** - Safeguards appropriate to sensitivity (4.7.1); methods must include physical, organizational and technical measures (4.7.3). (Cl. 4.7)  
-  <sub>from 2001-01-01 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/pipeda-gdpr.md`, 2026-07-17</sub>
+- `standard:` **principles** - Safeguards appropriate to the sensitivity of the information, against loss, theft and unauthorised access, disclosure, copying, use or modification, using physical, organisational and technological measures. (PIPEDA Sch. 1, cl. 4.7-4.7.3)  
+  <sub>from 2001-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A12 - DPIA / PIA
 

@@ -60,12 +60,12 @@
   <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
 - **A8** `threshold:` **Breach of unsecured PHI unless a 4-factor assessment shows a low probability of compromise** - An impermissible acquisition, access, use or disclosure of unsecured PHI is presumed a breach unless a risk assessment shows a low probability of compromise, weighing the nature of the PHI, who received it, whether it was actually acquired or viewed, and mitigation. (45 CFR § 164.402)  
   <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
-- **A11** `standard:` **prescriptive** - Encryption in transit (§ 164.312(e)(1)); audit controls; unique user IDs. (§ 164.312)  
-  <sub>from 2003-04-14 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A11** `standard:` **prescriptive** - Named administrative, physical and technical standards with implementation specifications marked required or addressable. Unique user identification, audit controls and authentication are required; encryption at rest and in transit is addressable, meaning it must be assessed and either implemented or replaced by a documented equivalent. Documentation is kept six years. Read in the eCFR as of 2026-06-04. (45 CFR §§ 164.306, 164.312, 164.316)  
+  <sub>from 2003-04-14 · P7 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C), 2026-11-14</sub>
 - **A11** Would remove the required/addressable distinction, making implementation specifications required with narrow exceptions. If finalized as proposed: effective 60 days after publication, most provisions due within 180 days after that.  
   <sub>**proposed** (security-nprm, not law) · [secondary](https://medcurity.com/hipaa-security-rule-2026/), 2026-11-12</sub>
-- **A12** `dpia_model:` **risk-analysis-equivalent** - Risk analysis is effectively mandatory - the most-cited violation; must be ongoing and documented. (§ 164.308(a)(1))  
-  <sub>from 2003-04-14 · `PROCEDURAL` · suite: `skills/privacy-impact-assessment/references/dpia-triggers.md`, 2026-07-05</sub>
+- **A12** `dpia_model:` **risk-analysis-equivalent** - An accurate and thorough assessment of risks to electronic PHI is a required specification, followed by measures that reduce those risks to a reasonable and appropriate level, with periodic evaluation. (45 CFR § 164.308(a)(1)(ii)(A)-(B), (a)(8))  
+  <sub>from 2003-04-14 · `PROCEDURAL` · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C), 2026-11-14</sub>
 
 ## S4 - Interactions
 

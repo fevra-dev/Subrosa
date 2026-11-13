@@ -28,19 +28,23 @@ source = "https://www.dlapiperdataprotection.com/?c=MY"
 axis = "A0"
 field = "extraterritorial"
 instrument = "my-pdpa"
-value = false
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = true
+text = "Besides persons established in Malaysia, the Act applies to a person not established there who uses equipment in Malaysia to process personal data otherwise than for transit. Data processed wholly outside Malaysia is excluded unless intended for further processing in Malaysia. Recorded as true on the equipment limb; previously false."
+cite = "PDPA ss. 2(2), 3(2)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "my-pdpa"
 value = "Processing of personal data in commercial transactions; federal and state governments excluded"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Any person who processes, or controls or authorises the processing of, personal data in respect of commercial transactions. The Federal and State Governments are excluded. Read in the official reprint as at 1 July 2023, on a third-party host, together with Amendment Act A1727."
+cite = "PDPA ss. 2(1), 3(1)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -66,18 +70,22 @@ axis = "A1"
 field = "authority"
 instrument = "my-pdpa"
 value = "Personal Data Protection Commissioner"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "The Personal Data Protection Commissioner, appointed by the Minister, enforces the Act and monitors compliance."
+cite = "PDPA ss. 47-48"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "my-pdpa"
 value = "RM 1,000,000 and 3 years imprisonment for breach of the Data Protection Principles"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Contravening the Personal Data Protection Principles: fine of up to RM 1,000,000, imprisonment of up to three years, or both, raised from RM 300,000 and two years by the 2024 amendment and extended to data processors for the Security Principle. Failing to notify a breach: up to RM 250,000 or two years."
+cite = "PDPA ss. 5(2), 12B (as amended by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -93,9 +101,11 @@ axis = "A2"
 field = "basis_model"
 instrument = "my-pdpa"
 value = "consent-centric"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Personal data other than sensitive data may not be processed without consent, subject to listed exceptions such as contract performance and legal obligation."
+cite = "PDPA s. 6(1)-(2)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -111,9 +121,11 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "my-pdpa"
 value = "opt-in-explicit"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Sensitive personal data may be processed only with explicit consent or under a listed exception such as employment law, vital interests, medical purposes or legal proceedings."
+cite = "PDPA s. 40"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -130,9 +142,11 @@ axis = "A3"
 field = "test_type"
 instrument = "my-pdpa"
 value = "necessity"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Processing must be for a lawful purpose directly related to an activity of the controller, and the data must be adequate but not excessive in relation to that purpose."
+cite = "PDPA s. 6(3)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -150,9 +164,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "my-pdpa"
 value = "Notice and Choice fixes the purpose set; no disclosure for another purpose without consent"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Written notice sets out the purposes and classes of third parties; without consent, data may not be disclosed for another purpose or to parties outside those classes."
+cite = "PDPA ss. 7, 8"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -170,18 +186,21 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "my-pdpa"
 value = "prohibitive-list"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+cite = "PDPA ss. 4, 40"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "categories"
 instrument = "my-pdpa"
 value = ["health", "political-opinions", "religious-beliefs", "criminal-data", "biometric"]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Physical or mental health or condition; political opinions; religious beliefs or other beliefs of a similar nature; the commission or alleged commission of an offence; biometric data, added by the 2024 amendment; and any other category the Minister prescribes."
+cite = "PDPA s. 4 'sensitive personal data' (as amended by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -197,22 +216,23 @@ checked = 2026-07-17
 axis = "A6"
 field = "rights"
 instrument = "my-pdpa"
-value = ["access", "rectification", "portability"]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = ["access", "rectification", "portability", "objection"]
+text = "Access and a copy (ss. 30-31); correction (ss. 34-35); withdrawal of consent (s. 38); to stop processing likely to cause unwarranted substantial damage or distress (s. 42) and to stop direct marketing (s. 43), recorded together as objection; transmission of one's data to another controller where technically feasible (s. 43A, added in 2024)."
+cite = "PDPA ss. 30-35, 38, 42, 43, 43A"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "my-pdpa"
 value = 21
-text = "Comply with a data access request within 21 days of receipt; if unable, say so in writing before the period ends and comply as far as possible. A correction request must be complied with in full no later than 14 days after that period."
+text = "Access and correction requests: not later than twenty-one days from receipt; where that is not possible, notice before the deadline and full compliance within fourteen further days."
 cite = "PDPA ss. 31, 35"
-evidence = "secondary"
-source = "https://database.cyberpolicyportal.org/en/entity/xxt1d21fjs?page=32"
-checked = 2026-11-12
-doubt = "Read from a reproduction of the Act, not the gazetted text; whether the 2024 amendment changed these periods was not checked."
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -229,9 +249,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "my-pdpa"
 value = "self-executing"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Personal data may not be kept longer than necessary for its purpose, and the controller must take all reasonable steps to destroy or permanently delete it once no longer required."
+cite = "PDPA s. 10"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -278,21 +300,22 @@ axis = "A9"
 field = "age_source"
 instrument = "my-pdpa"
 value = "statutory"
-text = "For a data subject under 18, consent comes from a parent or guardian."
-evidence = "secondary"
-source = "https://www.dlapiperdataprotection.com/?c=MY"
-checked = 2026-11-12
-doubt = "The provision number was not on the page read."
+text = "The Act's definition of 'relevant person' sets the age at which a parent or guardian acts for a data subject."
+cite = "PDPA s. 4 'relevant person'"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "my-pdpa"
 value = 18
-text = "Under 18: parental or guardian consent."
-evidence = "secondary"
-source = "https://www.dlapiperdataprotection.com/?c=MY"
-checked = 2026-11-12
+text = "For a data subject below eighteen, the relevant person is the parent, guardian or person with parental responsibility."
+cite = "PDPA s. 4 'relevant person'"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -327,9 +350,11 @@ axis = "A11"
 field = "standard"
 instrument = "my-pdpa"
 value = "principles"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Practical steps to protect personal data from loss, misuse, modification and unauthorised access or disclosure. Since the 2024 amendment the Security Principle binds data processors directly."
+cite = "PDPA ss. 5(1A), 9"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -369,3 +394,23 @@ text = "Since 2026-04-30 there is a Commissioner's **DPIA Guideline** (with a te
 evidence = "secondary"
 source = "https://hlc.com/en/publications/malaysia-issues-three-data-protection-risk-management-guides"
 checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "my-pdpa"
+text = "The Act requires a controller to notify the Commissioner of a personal data breach as soon as practicable, and affected data subjects without unnecessary delay where significant harm is likely. It states no number of hours; the 72-hour figure comes from the Commissioner's guideline, which was not read."
+cite = "PDPA s. 12B (inserted by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "my-pdpa"
+text = "Controllers and processors must appoint one or more data protection officers and notify the Commissioner of the appointment."
+cite = "PDPA s. 12A (inserted by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14

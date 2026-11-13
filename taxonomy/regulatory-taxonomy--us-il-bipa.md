@@ -32,14 +32,14 @@
 
 ## S1 - Enforcement
 
-- `authority:` **No regulator: enforced by private action**  
-  <sub>from 2008-10-03 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `private_right_of_action:` **yes** - The defining feature: no proof of actual harm required; fees and costs; 5-year limitation period. Size controls against class-action exposure, not regulator fines. (740 ILCS 14/20)  
-  <sub>from 2008-10-03 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `authority:` **No regulator: enforced by private action** - The Act names no regulator; it is enforced through the private right of action in state circuit court or as a supplemental federal claim. Read in the Illinois Compiled Statutes on the General Assembly's site. (740 ILCS 14/20(a))  
+  <sub>from 2008-10-03 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
+- `private_right_of_action:` **yes** - Any person aggrieved by a violation may sue, and may recover liquidated or actual damages, attorneys' fees and costs including expert fees, and injunctive relief. (740 ILCS 14/20(a))  
+  <sub>from 2008-10-03 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
 - `penalty_ceiling:` **USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation, accruing per collection with no aggregate cap** - The per-scan accrual rule of *Cothron v. White Castle* (Ill. 2023). (740 ILCS 14/20)  
   <sub>from 2008-10-03 until 2024-08-02 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `penalty_ceiling:` **USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation - at most one recovery per person for repeated collection of the same identifier by the same method** - Whether this reaches cases filed before 2024-08-02 is unsettled in state court (see watch). (740 ILCS 14/20 (as amended))  
-  <sub>from 2024-08-02 · [secondary](https://www.afslaw.com/perspectives/privacy-counsel/damages-limiting-amendment-bipa-applies-retroactively), 2026-11-12</sub>
+- `penalty_ceiling:` **USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation - at most one recovery per person for repeated collection of the same identifier by the same method** - USD 1,000 or actual damages for a negligent violation; USD 5,000 or actual damages for an intentional or reckless one. Since 2024-08-02, repeated collection of the same identifier from the same person by the same method, or repeated disclosure to the same recipient, is a single violation with at most one recovery. (740 ILCS 14/20(a)-(c) (P.A. 103-769))  
+  <sub>from 2024-08-02 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 
@@ -54,14 +54,16 @@
 
 ## S3 - Overlay map (values imposed when S0 fires)
 
-- **A2** `sensitive_consent:` **opt-in-explicit** - Written release only; no implied or deemed path, no opt-out alternative. (740 ILCS 14/15(b))  
-  <sub>from 2008-10-03 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A5** `categories:` **biometric** - Biometrics are CRITICAL with a written-release trigger - a stricter consent form than any omnibus regime.  
-  <sub>from 2008-10-03 · P1 · `ARCH-DISSOLVES` when matching is on-device and no template leaves it · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A7** `deletion_duty:` **self-executing** - A statutory TTL: a mandatory public retention schedule, required before collection. (740 ILCS 14/15(a))  
-  <sub>from 2008-10-03 · P4 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A11** `standard:` **principles** - Comparative standard: store and transmit at least as carefully as other confidential data, to the industry standard of care. (740 ILCS 14/15(e))  
-  <sub>from 2008-10-03 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A2** `sensitive_consent:` **opt-in-explicit** - Before collecting a biometric identifier or biometric information, a private entity must tell the subject in writing that it is being collected or stored, state the specific purpose and length of term, and obtain a written release, which may be an electronic signature. (740 ILCS 14/10, 14/15(b))  
+  <sub>from 2008-10-03 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
+- **A4** A private entity may not sell, lease, trade or otherwise profit from biometric data, and may disclose it only with consent, to complete a financial transaction the subject requested, or where law, a warrant or a subpoena requires. The Act does not apply to GLBA financial institutions or to government contractors acting for a public body. (740 ILCS 14/15(c)-(d), 14/25)  
+  <sub>from 2008-10-03 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
+- **A5** `categories:` **biometric** - Biometric identifiers and information derived from them and used to identify an individual. (740 ILCS 14/10)  
+  <sub>from 2008-10-03 · P1 · `ARCH-DISSOLVES` when matching is on-device and no template leaves it · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
+- **A7** `deletion_duty:` **self-executing** - A public written policy must set a retention schedule and require permanent destruction once the initial purpose is satisfied or within 3 years of the individual's last interaction, whichever comes first. (740 ILCS 14/15(a))  
+  <sub>from 2008-10-03 · P4 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
+- **A11** `standard:` **principles** - Biometric data must be stored, transmitted and protected using the reasonable standard of care in the entity's industry, and at least as protectively as its other confidential and sensitive information. (740 ILCS 14/15(e))  
+  <sub>from 2008-10-03 · `ARCH-SATISFIES` · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>
 
 ## S4 - Interactions
 
@@ -69,5 +71,5 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **retina-or-iris-scan, fingerprint, voiceprint, hand-geometry-scan, face-geometry-scan** (740 ILCS 14/10)  
-  <sub>from 2008-10-03 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `identifiers:` **retina-or-iris-scan, fingerprint, voiceprint, hand-geometry-scan, face-geometry-scan** - Retina or iris scan, fingerprint, voiceprint, and scan of hand or face geometry. Excluded: writing samples, signatures, photographs, demographic data, physical descriptions, biological samples for scientific testing, and information captured in a health care setting or under HIPAA. (740 ILCS 14/10)  
+  <sub>from 2008-10-03 · [primary](https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004), 2026-11-14</sub>

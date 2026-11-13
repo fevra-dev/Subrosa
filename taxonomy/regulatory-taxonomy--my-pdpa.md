@@ -24,10 +24,10 @@
 
 ## A0 - Scope & applicability
 
-- `extraterritorial:` **no**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `scope:` **Processing of personal data in commercial transactions; federal and state governments excluded**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `extraterritorial:` **yes** - Besides persons established in Malaysia, the Act applies to a person not established there who uses equipment in Malaysia to process personal data otherwise than for transit. Data processed wholly outside Malaysia is excluded unless intended for further processing in Malaysia. Recorded as true on the equipment limb; previously false. (PDPA ss. 2(2), 3(2))  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
+- `scope:` **Processing of personal data in commercial transactions; federal and state governments excluded** - Any person who processes, or controls or authorises the processing of, personal data in respect of commercial transactions. The Federal and State Governments are excluded. Read in the official reprint as at 1 July 2023, on a third-party host, together with Amendment Act A1727. (PDPA ss. 2(1), 3(1))  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - Processing of personal data in respect of **commercial transactions**; Federal/State Governments excluded. 2024 Amendment renames "data user" → **"data controller"** and extends direct obligations to **data processors** (security). Extraterritorial reach: limited (established-in-Malaysia or equipment-in-Malaysia model).  
   <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
@@ -35,60 +35,60 @@
 
 - `private_right_of_action:` **no** - No express private right of action under the PDPA; a 2020 consultation paper proposed one.  
   <sub>from 2025-06-01 · [secondary](https://www.dlapiperdataprotection.com/?c=MY), 2026-11-12</sub>
-- `authority:` **Personal Data Protection Commissioner**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `penalty_ceiling:` **RM 1,000,000 and 3 years imprisonment for breach of the Data Protection Principles**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `authority:` **Personal Data Protection Commissioner** - The Personal Data Protection Commissioner, appointed by the Minister, enforces the Act and monitors compliance. (PDPA ss. 47-48)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
+- `penalty_ceiling:` **RM 1,000,000 and 3 years imprisonment for breach of the Data Protection Principles** - Contravening the Personal Data Protection Principles: fine of up to RM 1,000,000, imprisonment of up to three years, or both, raised from RM 300,000 and two years by the 2024 amendment and extended to data processors for the Security Principle. Failing to notify a breach: up to RM 250,000 or two years. (PDPA ss. 5(2), 12B (as amended by Act A1727))  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - Personal Data Protection Commissioner (JPDP/PDPD). Penalties (web-verified): Data Protection Principles breaches raised **RM300,000 → RM1,000,000** and imprisonment **2 → 3 years** (A1727). Private right of action: *not located*.  
   <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **consent-centric**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `basis_model:` **consent-centric** - Personal data other than sensitive data may not be processed without consent, subject to listed exceptions such as contract performance and legal obligation. (PDPA s. 6(1)-(2))  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `default_posture:` **opt-in**  
   <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `sensitive_consent:` **opt-in-explicit**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `sensitive_consent:` **opt-in-explicit** - Sensitive personal data may be processed only with explicit consent or under a listed exception such as employment law, vital interests, medical purposes or legal proceedings. (PDPA s. 40)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `basis_model:` consent-centric — General Principle requires consent unless a listed necessity ground applies (contract, legal obligation, vital interests, justice, public functions). Seven Personal Data Protection Principles structure the Act (General; Notice & Choice; Disclosure; Security; Retention; Data Integrity; Access). Sensitive personal data: explicit consent. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A3 - Collection limitation
 
-- `test_type:` **necessity**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `test_type:` **necessity** - Processing must be for a lawful purpose directly related to an activity of the controller, and the data must be adequate but not excessive in relation to that purpose. (PDPA s. 6(3))  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `test_type:` necessity — personal data must not be excessive in relation to purpose. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`.  
   <sub>from 2025-06-01 · P1 · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A4 - Purpose limitation
 
-- `purpose_binding:` **Notice and Choice fixes the purpose set; no disclosure for another purpose without consent**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `purpose_binding:` **Notice and Choice fixes the purpose set; no disclosure for another purpose without consent** - Written notice sets out the purposes and classes of third parties; without consent, data may not be disclosed for another purpose or to parties outside those classes. (PDPA ss. 7, 8)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - Notice & Choice fixes the purpose set; Disclosure Principle bars other-purpose disclosure without consent. P2. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · P2 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **prohibitive-list**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `categories:` **health, political-opinions, religious-beliefs, criminal-data, biometric**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `sensitive_model:` **prohibitive-list** (PDPA ss. 4, 40)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
+- `categories:` **health, political-opinions, religious-beliefs, criminal-data, biometric** - Physical or mental health or condition; political opinions; religious beliefs or other beliefs of a similar nature; the commission or alleged commission of an offence; biometric data, added by the 2024 amendment; and any other category the Minister prescribes. (PDPA s. 4 'sensitive personal data' (as amended by Act A1727))  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - `sensitive_model:` prohibitive-list (consent-escalation form): physical/mental health; political opinions; religious or similar beliefs; commission/alleged commission of an offence; **+ biometric data (added by A1727, web-verified — "personal data resulting from technical processing of physical, physiological or behavioural characteristics")**. Explicit consent required. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, portability**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- `response_days:` **21** - Comply with a data access request within 21 days of receipt; if unable, say so in writing before the period ends and comply as far as possible. A correction request must be complied with in full no later than 14 days after that period. (PDPA ss. 31, 35) `[VERIFY - Read from a reproduction of the Act, not the gazetted text; whether the 2024 amendment changed these periods was not checked.]`  
-  <sub>from 2025-06-01 · [secondary](https://database.cyberpolicyportal.org/en/entity/xxt1d21fjs?page=32), 2026-11-12</sub>
+- `rights:` **access, rectification, portability, objection** - Access and a copy (ss. 30-31); correction (ss. 34-35); withdrawal of consent (s. 38); to stop processing likely to cause unwarranted substantial damage or distress (s. 42) and to stop direct marketing (s. 43), recorded together as objection; transmission of one's data to another controller where technically feasible (s. 43A, added in 2024). (PDPA ss. 30-35, 38, 42, 43, 43A)  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
+- `response_days:` **21** - Access and correction requests: not later than twenty-one days from receipt; where that is not possible, notice before the deadline and full compliance within fourteen further days. (PDPA ss. 31, 35)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Response clocks: *not located*. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **self-executing**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `deletion_duty:` **self-executing** - Personal data may not be kept longer than necessary for its purpose, and the controller must take all reasonable steps to destroy or permanently delete it once no longer required. (PDPA s. 10)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - Retention Principle: no longer than necessary; reasonable steps to destroy or permanently delete thereafter. P4. Tag: `ARCH-SATISFIES`.  
   <sub>from 2025-06-01 · P4 · `ARCH-SATISFIES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
@@ -100,13 +100,15 @@
   <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - `clock_model:` **fixed-clock (web-verified, from June 1 2025):** notify the Commissioner as soon as practicable and **no later than 72 hours** from becoming aware of the breach; notify affected individuals **without unnecessary delay where significant harm is likely** (Commissioner's Guidelines, 2025). Pre-2024 the Act had no breach duty. Tag: duty `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- The Act requires a controller to notify the Commissioner of a personal data breach as soon as practicable, and affected data subjects without unnecessary delay where significant harm is likely. It states no number of hours; the 72-hour figure comes from the Commissioner's guideline, which was not read. (PDPA s. 12B (inserted by Act A1727))  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 
-- `age_source:` **statutory** - For a data subject under 18, consent comes from a parent or guardian. `[VERIFY - The provision number was not on the page read.]`  
-  <sub>from 2025-06-01 · [secondary](https://www.dlapiperdataprotection.com/?c=MY), 2026-11-12</sub>
-- `child_age:` **18** - Under 18: parental or guardian consent.  
-  <sub>from 2025-06-01 · [secondary](https://www.dlapiperdataprotection.com/?c=MY), 2026-11-12</sub>
+- `age_source:` **statutory** - The Act's definition of 'relevant person' sets the age at which a parent or guardian acts for a data subject. (PDPA s. 4 'relevant person')  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
+- `child_age:` **18** - For a data subject below eighteen, the relevant person is the parent, guardian or person with parental responsibility. (PDPA s. 4 'relevant person')  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - No statutory age threshold or child-consent regime — *not located*. Tag: —.  
   <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
@@ -119,8 +121,8 @@
 
 ## A11 - Security safeguards
 
-- `standard:` **principles**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `standard:` **principles** - Practical steps to protect personal data from loss, misuse, modification and unauthorised access or disclosure. Since the 2024 amendment the Security Principle binds data processors directly. (PDPA ss. 5(1A), 9)  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - Security Principle: practical protective steps; A1727 extends security obligations **directly to data processors** (web-verified). **P7**. Tag: `ARCH-SATISFIES`.  
   <sub>from 2025-06-01 · P7 · `ARCH-SATISFIES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
@@ -132,3 +134,5 @@
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - Since 2026-04-30 there is a Commissioner's **DPIA Guideline** (with a template; review after significant change or at least every two years), alongside guidelines on Data Protection by Design (voluntary) and Automated Decision-Making and Profiling. The Act itself still mandates no DPIA; whether the DPIA Guideline binds was not confirmed.  
   <sub>from 2025-06-01 · [secondary](https://hlc.com/en/publications/malaysia-issues-three-data-protection-risk-management-guides), 2026-11-12</sub>
+- Controllers and processors must appoint one or more data protection officers and notify the Commissioner of the appointment. (PDPA s. 12A (inserted by Act A1727))  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>

@@ -169,13 +169,13 @@ axis = "A11"
 field = "standard"
 instrument = "hipaa"
 value = "prescriptive"
-text = "Encryption in transit (§ 164.312(e)(1)); audit controls; unique user IDs."
-cite = "§ 164.312"
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Named administrative, physical and technical standards with implementation specifications marked required or addressable. Unique user identification, audit controls and authentication are required; encryption at rest and in transit is addressable, meaning it must be assessed and either implemented or replaced by a documented equivalent. Documentation is kept six years. Read in the eCFR as of 2026-06-04."
+cite = "45 CFR §§ 164.306, 164.312, 164.316"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -191,12 +191,12 @@ axis = "A12"
 field = "dpia_model"
 instrument = "hipaa"
 value = "risk-analysis-equivalent"
-text = "Risk analysis is effectively mandatory - the most-cited violation; must be ongoing and documented."
-cite = "§ 164.308(a)(1)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/privacy-impact-assessment/references/dpia-triggers.md"
-checked = 2026-07-05
+text = "An accurate and thorough assessment of risks to electronic PHI is a required specification, followed by measures that reduce those risks to a reasonable and appropriate level, with periodic evaluation."
+cite = "45 CFR § 164.308(a)(1)(ii)(A)-(B), (a)(8)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "exempts"

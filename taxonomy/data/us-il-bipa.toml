@@ -45,20 +45,22 @@ axis = "A1"
 field = "authority"
 instrument = "bipa"
 value = "No regulator: enforced by private action"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "The Act names no regulator; it is enforced through the private right of action in state circuit court or as a supplemental federal claim. Read in the Illinois Compiled Statutes on the General Assembly's site."
+cite = "740 ILCS 14/20(a)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "private_right_of_action"
 instrument = "bipa"
 value = true
-text = "The defining feature: no proof of actual harm required; fees and costs; 5-year limitation period. Size controls against class-action exposure, not regulator fines."
-cite = "740 ILCS 14/20"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Any person aggrieved by a violation may sue, and may recover liquidated or actual damages, attorneys' fees and costs including expert fees, and injunctive relief."
+cite = "740 ILCS 14/20(a)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -78,11 +80,11 @@ field = "penalty_ceiling"
 instrument = "sb-2979"
 from = 2024-08-02
 value = "USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation - at most one recovery per person for repeated collection of the same identifier by the same method"
-text = "Whether this reaches cases filed before 2024-08-02 is unsettled in state court (see watch)."
-cite = "740 ILCS 14/20 (as amended)"
-evidence = "secondary"
-source = "https://www.afslaw.com/perspectives/privacy-counsel/damages-limiting-amendment-bipa-applies-retroactively"
-checked = 2026-11-12
+text = "USD 1,000 or actual damages for a negligent violation; USD 5,000 or actual damages for an intentional or reckless one. Since 2024-08-02, repeated collection of the same identifier from the same person by the same method, or repeated disclosure to the same recipient, is a single violation with at most one recovery."
+cite = "740 ILCS 14/20(a)-(c) (P.A. 103-769)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
@@ -133,47 +135,48 @@ axis = "A2"
 field = "sensitive_consent"
 instrument = "bipa"
 value = "opt-in-explicit"
-text = "Written release only; no implied or deemed path, no opt-out alternative."
-cite = "740 ILCS 14/15(b)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Before collecting a biometric identifier or biometric information, a private entity must tell the subject in writing that it is being collected or stored, state the specific purpose and length of term, and obtain a written release, which may be an electronic signature."
+cite = "740 ILCS 14/10, 14/15(b)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "categories"
 instrument = "bipa"
 value = ["biometric"]
-text = "Biometrics are CRITICAL with a written-release trigger - a stricter consent form than any omnibus regime."
 tags = [{mode = "ARCH-DISSOLVES", when = "matching is on-device and no template leaves it"}]
 p = ["P1"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Biometric identifiers and information derived from them and used to identify an individual."
+cite = "740 ILCS 14/10"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "bipa"
 value = "self-executing"
-text = "A statutory TTL: a mandatory public retention schedule, required before collection."
-cite = "740 ILCS 14/15(a)"
 p = ["P4"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "A public written policy must set a retention schedule and require permanent destruction once the initial purpose is satisfied or within 3 years of the individual's last interaction, whichever comes first."
+cite = "740 ILCS 14/15(a)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
 field = "standard"
 instrument = "bipa"
 value = "principles"
-text = "Comparative standard: store and transmit at least as carefully as other confidential data, to the industry standard of care."
-cite = "740 ILCS 14/15(e)"
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Biometric data must be stored, transmitted and protected using the reasonable standard of care in the entity's industry, and at least as protectively as its other confidential and sensitive information."
+cite = "740 ILCS 14/15(e)"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "hardens"
@@ -188,7 +191,18 @@ axis = "S5"
 field = "identifiers"
 instrument = "bipa"
 value = ["retina-or-iris-scan", "fingerprint", "voiceprint", "hand-geometry-scan", "face-geometry-scan"]
+text = "Retina or iris scan, fingerprint, voiceprint, and scan of hand or face geometry. Excluded: writing samples, signatures, photographs, demographic data, physical descriptions, biological samples for scientific testing, and information captured in a health care setting or under HIPAA."
 cite = "740 ILCS 14/10"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "bipa"
+text = "A private entity may not sell, lease, trade or otherwise profit from biometric data, and may disclose it only with consent, to complete a financial transaction the subject requested, or where law, a warrant or a subpoena requires. The Act does not apply to GLBA financial institutions or to government contractors acting for a public body."
+cite = "740 ILCS 14/15(c)-(d), 14/25"
+evidence = "primary"
+source = "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004"
+checked = 2026-11-14

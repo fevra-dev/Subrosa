@@ -30,18 +30,22 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "in-dpdpa"
 value = true
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Applies to processing outside India in connection with offering goods or services to Data Principals in India."
+cite = "DPDP Act s. 3(b)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "scope"
 instrument = "in-dpdpa"
 value = "Data Fiduciaries processing digital personal data"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing of digital personal data in India, including data collected on paper and later digitised. Personal or domestic use, and data the Data Principal or a legal duty has made public, are excluded. Read in the India Code text as on 2025-11-19."
+cite = "DPDP Act s. 3"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -57,31 +61,33 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "in-dpdpa"
 value = false
-text = "No statutory right to compensation and no direct private action against a Data Fiduciary; penalties go to the Consolidated Fund of India. IT Act s. 43A, which gave compensation, is repealed when the Act comes fully into force on 2027-05-13."
-cite = "DPDP Act ss. 34, 44(2)"
-evidence = "secondary"
-source = "https://elplaw.in/wp-content/uploads/2026/06/The-DPDPAs-Enforcement-Gap-Limited-Remedies-for-Data-Principles-and-Independence-of-the-DPB.pdf"
-checked = 2026-11-12
+text = "The Act gives Data Principals no right to compensation; grievances go to the fiduciary and then the Board, civil courts have no jurisdiction over matters the Board may decide, and penalties are paid to the Consolidated Fund of India."
+cite = "DPDP Act ss. 13, 34, 39"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "authority"
 instrument = "in-dpdpa"
 value = "Data Protection Board of India"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Data Protection Board of India, a body corporate established by notification, receives breach intimations and complaints, issues directions and imposes penalties."
+cite = "DPDP Act ss. 18-19, 27"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "in-dpdpa"
-value = "INR 250 crore (security safeguards); INR 200 crore (breach notification, children's data); INR 50 crore otherwise"
-text = "Enforceable from 2027-05-13."
-cite = "DPDP Act s. 33 and Schedule"
-evidence = "secondary"
-source = "https://amlegals.com/digital-personal-data-protection-rules-2025/"
-checked = 2026-11-12
+value = "INR 250 crore (security safeguards); INR 200 crore (breach notification, children's data); INR 150 crore (Significant Data Fiduciary duties); INR 50 crore otherwise"
+text = "Amounts are ceilings set in the Schedule, imposed by the Board after a hearing. After two or more penalties the Central Government may order a fiduciary's services blocked."
+cite = "DPDP Act ss. 33, 37 and Schedule"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -97,24 +103,33 @@ axis = "A2"
 field = "basis_model"
 instrument = "phase3"
 value = "enumerated-bases"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing needs either consent or one of nine listed legitimate uses, and must serve a lawful purpose."
+cite = "DPDP Act ss. 4, 7"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "phase3"
 value = "opt-in"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Consent must be free, specific, informed, unconditional and unambiguous, given by clear affirmative action after notice, and as easy to withdraw as to give; the fiduciary must be able to prove it."
+cite = "DPDP Act ss. 5, 6"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "phase3"
 value = "none"
+text = "The Act defines no sensitive category, so no stricter consent rule applies to any class of data."
+cite = "DPDP Act s. 2"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -131,9 +146,11 @@ axis = "A3"
 field = "test_type"
 instrument = "phase3"
 value = "necessity"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Consent covers only such personal data as is necessary for the specified purpose."
+cite = "DPDP Act s. 6(1)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -151,10 +168,11 @@ axis = "A4"
 field = "purpose_binding"
 instrument = "phase3"
 value = "Personal data processed only for the purposes for which it was collected"
-cite = "s. 6"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Notice states the purpose; consent is limited to that specified purpose, and data is erased once the purpose is no longer served."
+cite = "DPDP Act ss. 5, 6(1), 8(7)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -172,6 +190,11 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "phase3"
 value = "contextual"
+text = "No sensitive-data category. Heightened duties attach instead to children's data and to Significant Data Fiduciaries, which the Government designates by factors including the sensitivity of data processed."
+cite = "DPDP Act ss. 9, 10"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -187,9 +210,11 @@ axis = "A6"
 field = "rights"
 instrument = "phase3"
 value = ["access", "rectification", "erasure"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "A summary of the data processed and the recipients (s. 11); correction, completion, updating and erasure (s. 12); grievance redressal, to be exhausted before going to the Board (s. 13); nomination of a person to act on death or incapacity (s. 14). No portability or objection right."
+cite = "DPDP Act ss. 11-14"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -218,9 +243,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "phase3"
 value = "self-executing"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "A fiduciary must erase personal data when consent is withdrawn or as soon as it is reasonable to assume the purpose is no longer served, unless law requires retention."
+cite = "DPDP Act s. 8(7)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -270,18 +297,22 @@ axis = "A9"
 field = "age_source"
 instrument = "phase3"
 value = "statutory"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act defines a child."
+cite = "DPDP Act s. 2(f)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "phase3"
 value = 18
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "A child is an individual who has not completed eighteen years. Processing needs verifiable consent of a parent or guardian; tracking, behavioural monitoring and advertising targeted at children are prohibited, subject to prescribed exemptions."
+cite = "DPDP Act ss. 2(f), 9"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -298,9 +329,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "phase3"
 value = "none"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Transfers abroad are allowed unless the Central Government restricts transfer to a notified country or territory."
+cite = "DPDP Act s. 16"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -316,9 +349,11 @@ axis = "A11"
 field = "standard"
 instrument = "phase3"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Appropriate technical and organisational measures, and reasonable security safeguards to prevent personal data breaches."
+cite = "DPDP Act s. 8(4)-(5)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -336,9 +371,11 @@ axis = "A12"
 field = "dpia_model"
 instrument = "phase3"
 value = "mandatory-triggered"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Only Significant Data Fiduciaries must carry out periodic Data Protection Impact Assessments and audits, and appoint an India-based data protection officer and an independent data auditor."
+cite = "DPDP Act s. 10(2)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -349,3 +386,13 @@ tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = "skills/data-minimization/references/regulatory-reference.md"
 checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "phase3"
+text = "The Act requires intimation of a personal data breach to the Board and to each affected Data Principal in the prescribed form and manner; it states no number of hours. The 72-hour figure is in the DPDP Rules 2025, which were not read."
+cite = "DPDP Act s. 8(6)"
+evidence = "primary"
+source = "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+checked = 2026-11-14

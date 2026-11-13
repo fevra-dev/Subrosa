@@ -88,7 +88,7 @@ name = "Oklahoma Consumer Data Privacy Act (SB 546)"
 enacted = 2026-03-20
 in_force = 2027-01-01
 checked = 2026-11-13
-source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
 
 [[instrument]]
 id = "al-2026"
@@ -117,7 +117,7 @@ source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145
 [[watch]]
 id = "new-states"
 question = "Content of the four laws enacted in 2026 (OK, LA, AL, VT), and of Kentucky and Rhode Island"
-finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). Louisiana and Vermont were then read on the legislatures' sites and Alabama from a scanned enrolled copy; Oklahoma's official text could not be fetched. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites."
+finding = "Signing dates, effective dates, thresholds, cure periods and penalty ceilings recorded from secondary sources as variants ok, la, al, vt (pending until in force). Louisiana and Vermont were then read on the legislatures' sites and Alabama from a scanned enrolled copy; Oklahoma was then read from the adopted House amendment supplied by the operator. Kentucky and Rhode Island are now variants ky and ri, partly read on the official sites."
 checked = 2026-11-13
 source = "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
 
@@ -265,11 +265,11 @@ field = "scope"
 scope = "ok"
 instrument = "ok-2026"
 value = "100,000 consumers, or 25,000 plus over 50% of revenue from data sales"
-text = "100,000 Oklahoma consumers in a calendar year, or 25,000 plus over 50% of revenue from selling personal data."
-evidence = "secondary"
-source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+text = "A controller or processor that conducts business in Oklahoma or targets its residents and, in a calendar year, controls or processes the personal data of at least 100,000 consumers, or of at least 25,000 while deriving over 50% of gross revenue from selling personal data. Read in the House amendment the Senate adopted on 2026-03-16, from a copy the operator supplied."
+cite = "SB 546 (2026), § 15(A) (75A O.S. § 314)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
 checked = 2026-11-13
-doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A0"
@@ -374,7 +374,7 @@ cite = "Conn. Gen. Stat. § 42-525"
 evidence = "primary"
 source = "https://prdext2.cga.ct.gov/current/pub/chap_743jj.htm"
 checked = 2026-11-13
-doubt = "Read in the version before the 2026-07-01 amendments; the amended § 42-525 was not reached."
+doubt = "§ 42-525 is not among the sections the 2026 Supplement amends, so the version read stands as of 2026-01-01; acts of the 2026 session were not checked."
 
 [[cell]]
 axis = "A1"
@@ -426,11 +426,11 @@ field = "penalty_ceiling"
 scope = "ok"
 instrument = "ok-2026"
 value = "USD 7,500 per violation"
-text = "A permanent 30-day cure period precedes any penalty."
-evidence = "secondary"
-source = "https://www.pactlio.com/blog/state-privacy-laws-2026-guide"
+text = "Attorney General only. Written notice at least 30 days before an action; no action if the violation is cured and a written statement given. After that, up to USD 7,500 per violation, plus fees. The cure step has no end date. No private right of action."
+cite = "SB 546 (2026), §§ 13-14 (75A O.S. §§ 312-313)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
 checked = 2026-11-13
-doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A1"
@@ -665,6 +665,17 @@ source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145
 checked = 2026-11-13
 
 [[cell]]
+axis = "A2"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "Sensitive data needs the consumer's consent; a known child's sensitive data follows COPPA. 'Sale' covers exchange for monetary consideration only."
+cite = "SB 546 (2026), §§ 1(28), 7(B)(4)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A3"
 field = "test_type"
 instrument = "va-model"
@@ -704,6 +715,19 @@ checked = 2026-11-13
 [[cell]]
 axis = "A3"
 field = "test_type"
+scope = "ri"
+instrument = "va-model"
+absent = true
+text = "No general data-minimisation duty in the sections read; necessity limits apply only to processing under § 6-48.1-7's permitted purposes."
+cite = "R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
+checked = 2026-11-13
+doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
+
+[[cell]]
+axis = "A3"
+field = "test_type"
 scope = "ia"
 instrument = "va-model"
 absent = true
@@ -718,12 +742,11 @@ axis = "A3"
 field = "note"
 scope = "ri"
 instrument = "va-model"
-text = "The processing section sets security and sensitive-data consent duties but contains no data-minimisation or purpose-limitation wording."
-cite = "R.I. Gen. Laws § 6-48.1-4"
+text = "Sections 6-48.1-4 to 6-48.1-8 were read. None sets a general data-minimisation or purpose-limitation duty. The only necessity and proportionality wording, § 6-48.1-7(s), covers data processed under that section's permitted purposes."
+cite = "R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8"
 evidence = "primary"
-source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-4.htm"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
 checked = 2026-11-13
-doubt = "Sections 6-48.1-5 to 6-48.1-7 were not read; a minimisation duty could sit there. The variant therefore still inherits the base's necessity test, which may overstate Rhode Island."
 
 [[cell]]
 axis = "A3"
@@ -761,6 +784,17 @@ checked = 2026-11-13
 doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
+axis = "A3"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. Matches the base."
+cite = "SB 546 (2026), § 7(A)(1) (75A O.S. § 306)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A4"
 field = "purpose_binding"
 instrument = "va-model"
@@ -770,6 +804,19 @@ cite = "Va. Code § 59.1-578(A)(2)"
 evidence = "primary"
 source = "https://law.lis.virginia.gov/vacode/59.1-578"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+scope = "ri"
+instrument = "va-model"
+absent = true
+text = "No general purpose-limitation duty in the sections read."
+cite = "R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
+checked = 2026-11-13
+doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
 
 [[cell]]
 axis = "A4"
@@ -849,6 +896,17 @@ text = "Also covers sex life, citizenship or immigration status, consumer health
 cite = "9 V.S.A. § 2415a(b)(47)"
 evidence = "primary"
 source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A5"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "Sensitive data: racial or ethnic origin, religious beliefs, mental or physical health diagnosis, sexual orientation, citizenship or immigration status, genetic or biometric data used to identify, a known child's data, precise geolocation. Matches the base list apart from the two categories the vocabulary has no slug for."
+cite = "SB 546 (2026), § 1(29)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
 checked = 2026-11-13
 
 [[cell]]
@@ -969,11 +1027,11 @@ axis = "A6"
 field = "note"
 scope = "ok"
 instrument = "ok-2026"
-text = "No duty to honour a universal opt-out preference signal. The Attorney General may request data protection assessments."
-evidence = "secondary"
-source = "https://www.osano.com/articles/data-privacy-laws"
+text = "Base rights. Response within 45 days, one 45-day extension, appeals answered within 60 days. The text contains no opt-out preference signal duty and no right to withdraw consent. Assessments must be made available to the Attorney General on request."
+cite = "SB 546 (2026), §§ 2-4, 10"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
 checked = 2026-11-13
-doubt = "The enrolled act on oklegislature.gov could not be fetched; several law-firm summaries agree on this point."
 
 [[cell]]
 axis = "A6"
@@ -1007,6 +1065,17 @@ text = "Rights: confirm and access, correct, delete, portable copy, opt out of t
 cite = "La. R.S. 51:1780.3"
 evidence = "primary"
 source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "ri"
+instrument = "va-model"
+text = "Rights match the base: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and solely automated significant-decision profiling. Response within 45 days, one 45-day extension, appeals answered within 60 days, free once every 12 months. No opt-out preference signal duty appears."
+cite = "R.I. Gen. Laws §§ 6-48.1-5(e), 6-48.1-6(b)"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-6.htm"
 checked = 2026-11-13
 
 [[cell]]
@@ -1083,12 +1152,11 @@ field = "child_age"
 scope = "ct"
 instrument = "va-model"
 value = 18
-text = "A minor is a consumer under 18. Controllers that know or wilfully disregard that a user is a minor may not process the minor's data for targeted advertising, sale or certain automated decisions, and owe a duty of reasonable care. From 2026-07-01 the consent rule for targeted advertising and sale also runs to under 18 (was under 16)."
-cite = "Conn. Gen. Stat. §§ 42-529(7), 42-529a, 42-520(a)(7)"
+text = "A minor is a consumer under 18. A controller that knows or wilfully disregards that a consumer is a minor may not process the minor's data for targeted advertising or sale, must keep processing and retention to what is reasonably necessary for the service, and may collect precise geolocation only where strictly necessary. Read in the version effective 2026-07-01."
+cite = "Conn. Gen. Stat. §§ 42-529, 42-529a(b) (as amended effective 2026-07-01)"
 evidence = "primary"
 source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
 checked = 2026-11-13
-doubt = "§ 42-529a was read in its pre-July-2026 version; the amended text was beyond the part of the supplement fetched."
 
 [[cell]]
 axis = "A9"
@@ -1194,6 +1262,17 @@ checked = 2026-11-13
 doubt = "Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy."
 
 [[cell]]
+axis = "A9"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "A child is under 13; a parent or guardian exercises a known child's rights. No rule for older minors."
+cite = "SB 546 (2026), §§ 1(5), 2(A)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A10"
 field = "transfer_model"
 instrument = "va-model"
@@ -1295,5 +1374,38 @@ text = "Assessments for targeted advertising, sale, risky profiling and sensitiv
 cite = "9 V.S.A. § 2415g"
 evidence = "primary"
 source = "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "ok"
+instrument = "ok-2026"
+text = "Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities starting on or after 2027-01-01. Matches the base model."
+cite = "SB 546 (2026), § 10 (75A O.S. § 309)"
+evidence = "primary"
+source = "https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "ri"
+instrument = "va-model"
+text = "Assessments for targeted advertising, sale, risky profiling and sensitive data, for activities created after 2026-01-01. Matches the base model."
+cite = "R.I. Gen. Laws § 6-48.1-7(e), (i)"
+evidence = "primary"
+source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A12"
+field = "note"
+scope = "ct"
+instrument = "va-model"
+text = "Amended § 42-522 read: assessments for targeted advertising, sale, risky profiling and sensitive data, plus impact assessments for profiling behind decisions with legal or similarly significant effect, for processing created on or after 2026-08-01."
+cite = "Conn. Gen. Stat. § 42-522 (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
 checked = 2026-11-13
 

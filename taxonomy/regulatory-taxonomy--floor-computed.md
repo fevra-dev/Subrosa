@@ -17,8 +17,8 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 | A1.private_right_of_action | any | yes | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +13 more | primary | 32/33 | same | ca-on-phipa, us-il-bipa |
 | A2.default_posture | rank | opt-in | ae-pdpl, br-lgpd, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +5 more | primary | 32/33 | same | eu-eprivacy, us-coppa, us-ferpa |
 | A2.sensitive_consent | rank | opt-in-explicit | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl +17 more | primary | 30/33 | same | us-il-bipa |
-| A3.test_type | rank | proportionality+necessity | ch-nfadp, us-ca-ccpa | primary | 32/33 | same | ca-on-phipa |
-| A5.categories | union | biometric, communications-contents, creed, crime-victim-status, criminal-data, disability, financial-account-credentials, gender-identity, genetic, government-id-numbers, health, health-examination-results, medical-history, political-opinions, precise-geolocation, racial-ethnic-origin, religious-beliefs, sexual-orientation, social-status, trade-union-membership | ae-pdpl, au-apps, br-lgpd, ch-nfadp, cn-pipl, eu-gdpr-uk +20 more | suite (weakest: government-id-numbers) | 26/33 | same | ca-on-phipa, eu-ai-act, uk-osa, us-hipaa, us-il-bipa |
+| A3.test_type | rank | proportionality+necessity | ch-nfadp, us-ca-ccpa, us-states/ct, us-states/md | primary | 32/33 | same | ca-on-phipa |
+| A5.categories | union | biometric, communications-contents, creed, crime-victim-status, criminal-data, disability, financial-account-credentials, gender-identity, genetic, government-id-numbers, health, health-examination-results, medical-history, political-opinions, precise-geolocation, racial-ethnic-origin, religious-beliefs, sexual-orientation, social-status, trade-union-membership | ae-pdpl, au-apps, br-lgpd, ch-nfadp, cn-pipl, eu-gdpr-uk +20 more | suite (weakest: communications-contents) | 26/33 | same | ca-on-phipa, eu-ai-act, uk-osa, us-hipaa, us-il-bipa |
 | A6.rights | union | access, adm, de-indexing, erasure, limit-sensitive, objection, opt-out-of-sale, portability, rectification, restriction | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +26 more | suite (weakest: limit-sensitive) | 32/33 | same | ca-on-phipa, us-ferpa |
 | A6.response_days | min | 10 | kr-pipa, vn-pdpl | primary | 28/33 | same | - |
 | A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +12 more | primary | 32/33 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
@@ -35,8 +35,8 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 
 | Axis | ARCH-DISSOLVES | ARCH-SATISFIES | ARCH-MANDATES | PROCEDURAL | Tagged cells |
 |---|---|---|---|---|---|
-| A2 Lawful basis & consent model | 0 | 4 | 1 | 20 | 24 |
-| A3 Collection limitation | 20 | 0 | 0 | 0 | 20 |
+| A2 Lawful basis & consent model | 0 | 4 | 0 | 20 | 23 |
+| A3 Collection limitation | 19 | 0 | 0 | 0 | 19 |
 | A4 Purpose limitation | 0 | 13 | 0 | 17 | 18 |
 | A5 Sensitive categories | 13 | 4 | 1 | 12 | 18 |
 | A6 Data-subject rights | 1 | 0 | 0 | 24 | 24 |
@@ -47,7 +47,7 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 | A11 Security safeguards | 0 | 24 | 0 | 0 | 24 |
 | A12 DPIA / PIA | 0 | 0 | 0 | 13 | 13 |
 | S2 Obligation spine | 7 | 8 | 4 | 18 | 26 |
-| **All** | 57 (19%) | 78 (27%) | 6 (2%) | 153 (52%) | 237 |
+| **All** | 56 (19%) | 78 (27%) | 5 (2%) | 153 (52%) | 235 |
 
 ## Reference code
 

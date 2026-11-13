@@ -31,6 +31,10 @@
 27. Two "none" cells (breach clock, transfer rule) rest on the chapter's section list plus the duties read, not on a full read of every section. Sections 579, 581, 582 and 583 were not read.
 28. Virginia's sensitive data also covers citizenship or immigration status and a known child's data. Neither has a vocabulary slug; adding them is a controlled-vocabulary change and was not made.
 29. The ten state variants are still on the secondary table. Virginia § 59.1-577.1 (social media and minors, 2026) is not folded.
+30. State variants, statute pass. **Texas** (official chapter PDF): no consumer-count or revenue threshold, SBA small businesses out (§ 541.002) - the base scope did not say this; all other typed fields match the base. **Connecticut** (2026 supplement on the General Assembly site): from 2026-07-01 scope is 35,000 consumers, or any sensitive data, or offering data for sale; minimisation is "reasonably necessary and proportionate"; sensitive data gains disability, nonbinary or transgender status, crime-victim status, financial account credentials, government ID numbers and neural data; two new rights. **Maryland** (official section PDFs): § 14-4707.
+31. **Correction - Maryland.** The record had `minimum-necessary` as Maryland's test, from a secondary table. The statute's general rule is "reasonably necessary and proportionate" (§ 14-4707(b)(1)(i)); "strictly necessary" governs sensitive data only (§ 14-4707(a)(1)). Recorded as `proportionality+necessity`, with the sensitive-data rule in the cell text.
+32. Connecticut limits: §§ 42-522, 42-525 and 42-529a were read in their pre-amendment versions (the supplement fetch stopped at 100,000 characters); the amended sensitive-data consent wording was not resolved. Both carry `doubt`.
+33. Colorado was read from a reproduction of the 2023 code and is graded `secondary`. Utah, Iowa, Florida, Minnesota, New Jersey and Oregon are untouched and still rest on the secondary table.
 
 ## 2026-11-12 — structured-cell migration (ADR-0004): thirty records, thirty-one entries
 

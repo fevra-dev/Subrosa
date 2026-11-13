@@ -101,6 +101,53 @@ source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-57
 checked = 2026-11-13
 
 [[cell]]
+axis = "A0"
+field = "scope"
+scope = "tx"
+instrument = "va-model"
+value = "Any business serving Texas residents that is not an SBA small business; no numeric threshold"
+text = "No consumer-count or revenue threshold. Applies to a person that conducts business in Texas or produces a product or service consumed by Texas residents, processes or sells personal data, and is not a small business as defined by the US Small Business Administration."
+cite = "Tex. Bus. & Com. Code § 541.002"
+evidence = "primary"
+source = "https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "tx"
+instrument = "va-model"
+text = "Read against the official chapter text. Matches the base on every other typed field: Attorney General exclusive (§ 541.151), 30-day cure (§ 541.154), up to USD 7,500 per violation (§ 541.155), no private right of action (§ 541.156); 45 days plus one 45-day extension (§ 541.052); minimisation, security, sensitive-data consent and COPPA for a known child (§ 541.101); five assessment triggers (§ 541.105); child under 13 (§ 541.001)."
+cite = "Tex. Bus. & Com. Code ch. 541"
+evidence = "primary"
+source = "https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "ct"
+instrument = "va-model"
+value = "35,000 consumers, or any processing of sensitive data, or offering personal data for sale"
+text = "Thresholds lowered on 2026-07-01: 35,000 consumers (payment-only data excluded) replaces 100,000, and the 25,000-plus-revenue limb is gone. Two groups are covered regardless of volume: persons that control or process sensitive data, and persons that offer personal data for sale."
+cite = "Conn. Gen. Stat. § 42-516 (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "co"
+instrument = "va-model"
+text = "Controller duties read against a reproduction of the 2023 code: purpose specification (2), minimisation to what is adequate, relevant and reasonably necessary (3), no secondary use without consent (4), duty of care (5), consent for sensitive data and a parent's consent for a known child (7). Matches the base on those fields."
+cite = "C.R.S. § 6-1-1308"
+evidence = "secondary"
+source = "https://colorado.public.law/statutes/crs_6-1-1308"
+checked = 2026-11-13
+doubt = "Not the official publication and not the current year's code; the minors' amendments in force since 2025 were not on the page."
+
+[[cell]]
 axis = "A1"
 field = "authority"
 instrument = "va-model"
@@ -132,6 +179,18 @@ cite = "Va. Code § 59.1-584(E)"
 evidence = "primary"
 source = "https://law.lis.virginia.gov/vacode/59.1-584/"
 checked = 2026-11-13
+
+[[cell]]
+axis = "A1"
+field = "note"
+scope = "ct"
+instrument = "va-model"
+text = "Attorney General only. A violation is an unfair trade practice under the state consumer-protection statute. The mandatory 60-day cure ended 2024-12-31; since then the Attorney General decides whether to offer one. No private right of action."
+cite = "Conn. Gen. Stat. § 42-525"
+evidence = "primary"
+source = "https://prdext2.cga.ct.gov/current/pub/chap_743jj.htm"
+checked = 2026-11-13
+doubt = "Read in the version before the 2026-07-01 amendments; the amended § 42-525 was not reached."
 
 [[cell]]
 axis = "A2"
@@ -193,21 +252,34 @@ axis = "A2"
 field = "note"
 scope = "md"
 instrument = "va-model"
-text = "Selling sensitive data is banned even with consent. Geofencing near health facilities is banned."
-tags = [{mode = "ARCH-MANDATES"}]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Sensitive data may be collected, processed or shared only where strictly necessary for the requested product or service; consent does not widen that. Selling sensitive data is prohibited with no exception. Consent must be as easy to revoke as to give, and processing stops within 30 days of revocation."
+cite = "Md. Code, Com. Law § 14-4707(a)(1)-(2), (b)(1)(iii), (b)(2)"
+evidence = "primary"
+source = "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A2"
 field = "note"
 scope = "tx"
 instrument = "va-model"
-text = "Consent to sell sensitive data is required even of otherwise-exempt small businesses."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "A small business exempt from the chapter still may not sell sensitive personal data without the consumer's prior consent; the chapter's civil penalty applies. A controller that sells sensitive or biometric data must post a specific notice saying so."
+cite = "Tex. Bus. & Com. Code §§ 541.107, 541.102(b)-(c)"
+evidence = "primary"
+source = "https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A2"
+field = "note"
+scope = "ct"
+instrument = "va-model"
+text = "Selling sensitive data without consent is prohibited from 2026-07-01. Privacy notices must disclose use of personal data to train large language models."
+cite = "Conn. Gen. Stat. § 42-520 (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
+doubt = "The amended wording on processing sensitive data ties it to reasonable necessity as well as consent; the exact consent rule was not resolved from the text read."
 
 [[cell]]
 axis = "A3"
@@ -227,13 +299,24 @@ axis = "A3"
 field = "test_type"
 scope = "md"
 instrument = "va-model"
-value = "minimum-necessary"
-text = "The strictest state test: collection limited to what is strictly necessary for the specific product or service requested."
-p = ["P1"]
-tags = [{mode = "ARCH-DISSOLVES"}]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+value = "proportionality+necessity"
+text = "Collection limited to what is reasonably necessary and proportionate to provide or maintain a specific product or service the consumer requested. Sensitive data has the stricter rule: only where strictly necessary for that product or service."
+cite = "Md. Code, Com. Law § 14-4707(b)(1)(i), (a)(1)"
+evidence = "primary"
+source = "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+scope = "ct"
+instrument = "va-model"
+value = "proportionality+necessity"
+text = "The standard changed on 2026-07-01 from 'adequate, relevant and reasonably necessary' to 'reasonably necessary and proportionate'."
+cite = "Conn. Gen. Stat. § 42-520(a)(1) (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A4"
@@ -277,6 +360,18 @@ text = "Financial information is sensitive data."
 evidence = "secondary"
 source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
 checked = 2026-11-12
+
+[[cell]]
+axis = "A5"
+field = "categories"
+scope = "ct"
+instrument = "va-model"
+value = ["racial-ethnic-origin", "religious-beliefs", "health", "disability", "sexual-orientation", "gender-identity", "genetic", "biometric", "precise-geolocation", "crime-victim-status", "financial-account-credentials", "government-id-numbers"]
+text = "Amended list. Also covers sex life, citizenship or immigration status, consumer health data, a known child's data, and neural data; none has a vocabulary slug."
+cite = "Conn. Gen. Stat. § 42-515 (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A6"
@@ -343,6 +438,39 @@ source = "https://law.lis.virginia.gov/vacode/59.1-577"
 checked = 2026-11-13
 
 [[cell]]
+axis = "A6"
+field = "note"
+scope = "tx"
+instrument = "va-model"
+text = "A consumer may opt out of targeted advertising and sale through an authorised agent, including a browser setting, extension or global device setting, which the controller must honour if it can verify identity and authority."
+cite = "Tex. Bus. & Com. Code § 541.055(e)"
+evidence = "primary"
+source = "https://tcss.legis.texas.gov/resources/BC/pdf/BC.541.pdf"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "ct"
+instrument = "va-model"
+text = "Two rights added on 2026-07-01: to question the result of profiling and learn the reasons (with correction and re-evaluation for housing decisions), and to obtain the list of third parties to which the controller sold personal data. An opt-out preference signal must be honoured since 2025-01-01."
+cite = "Conn. Gen. Stat. §§ 42-518, 42-520(e) (as amended effective 2026-07-01)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A6"
+field = "note"
+scope = "md"
+instrument = "va-model"
+text = "Adds a right to the categories of third parties that received the consumer's data. Response within 45 days, one 45-day extension; appeals answered within 60 days. Same as the base otherwise."
+cite = "Md. Code, Com. Law § 14-4705(b), (e), (f)"
+evidence = "primary"
+source = "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4705.pdf"
+checked = 2026-11-13
+
+[[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "va-model"
@@ -392,10 +520,11 @@ field = "child_age"
 scope = "md"
 instrument = "va-model"
 value = 18
-text = "No targeted advertising to, or sale of data of, under-18s."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "No targeted advertising to, and no sale of the data of, a consumer the controller knew or should have known is under 18."
+cite = "Md. Code, Com. Law § 14-4707(a)(4)-(5)"
+evidence = "primary"
+source = "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf"
+checked = 2026-11-13
 
 [[cell]]
 axis = "A9"
@@ -403,10 +532,12 @@ field = "child_age"
 scope = "ct"
 instrument = "va-model"
 value = 18
-text = "Bans targeted advertising and sales for known 13-17-year-olds; consent to sell sensitive data. Thresholds lowered and scope widened by the 2026-07-01 amendments."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "A minor is a consumer under 18. Controllers that know or wilfully disregard that a user is a minor may not process the minor's data for targeted advertising, sale or certain automated decisions, and owe a duty of reasonable care. From 2026-07-01 the consent rule for targeted advertising and sale also runs to under 18 (was under 16)."
+cite = "Conn. Gen. Stat. §§ 42-529(7), 42-529a, 42-520(a)(7)"
+evidence = "primary"
+source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
+checked = 2026-11-13
+doubt = "§ 42-529a was read in its pre-July-2026 version; the amended text was beyond the part of the supplement fetched."
 
 [[cell]]
 axis = "A9"

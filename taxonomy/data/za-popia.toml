@@ -1,21 +1,30 @@
 schema = "2.0"
 id = "za-popia"
 title = "South Africa - POPIA"
-summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. On 2026-11-14 the Act was read in the Government Gazette text and every axis note rewritten from it; the migrated prose and its `[UNVERIFIED]` markers are in git history."
 
 [[instrument]]
 id = "za-popia"
-name = "Protection of Personal Information Act, Act 4 of 2013; enforcement operative July 1 2021"
+name = "Protection of Personal Information Act, Act 4 of 2013 (Government Gazette No. 37067, 26 November 2013); enforcement operative July 1 2021"
 in_force = 2021-07-01
-checked = 2026-11-12
-source = "https://nhimg.org/global-privacy-regulatory-map"
+checked = 2026-11-14
+note = "Read in the Gazette text on gov.za; earlier readings in the Laws.Africa copy of the Act as enacted, which lists no amending Act."
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+
+[[instrument]]
+id = "za-regs-2018"
+name = "Regulations relating to the Protection of Personal Information, 2018 (GN R. 1383, Government Gazette No. 42110, 14 December 2018)"
+in_force = 2021-05-01
+checked = 2026-11-14
+note = "Regulation 4 in force 1 May 2021 and the rest 1 July 2021 by the Regulator's commencement notice, read in a law-firm summary; the notice itself was not read. Text read in the Gazette copy hosted by National Treasury."
+source = "https://archive.treasury.gov.za/POPIA/Final_Regulations_2018.pdf"
 
 [[watch]]
 id = "amendments"
 question = "POPIA amendments and Information Regulator rules"
-finding = "None reported in two October 2026 surveys (weak check)"
-checked = 2026-11-12
-source = "https://nhimg.org/global-privacy-regulatory-map"
+finding = "The Regulator's POPIA page lists no amendment to the 2018 Regulations; its direct-marketing guidance note is dated 2024-12-03."
+checked = 2026-11-14
+source = "https://inforegulator.org.za/popia/"
 
 [[cell]]
 axis = "A0"
@@ -43,10 +52,11 @@ checked = 2026-11-14
 axis = "A0"
 field = "note"
 instrument = "za-popia"
-text = "Responsible parties processing PI. Extraterritorial reach: *not located*. Thresholds/exemptions: *not located*."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Applies to a responsible party domiciled in South Africa, and to one domiciled elsewhere that uses automated or non-automated means in the Republic for more than forwarding information through it."
+cite = "POPIA s. 3(1)"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -75,9 +85,11 @@ axis = "A1"
 field = "authority"
 instrument = "za-popia"
 value = "Information Regulator"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Established as an independent juristic person with jurisdiction throughout the Republic, accountable to the National Assembly."
+cite = "POPIA s. 39"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -94,10 +106,11 @@ checked = 2026-11-14
 axis = "A1"
 field = "note"
 instrument = "za-popia"
-text = "**Information Regulator (IR)** (naming corrected — one suite table had \"IOPA\"). Penalties: up to ZAR 10M or imprisonment up to 10 years. Private right of action: *not located*."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Regulator handles complaints (s. 74) and may serve infringement notices with administrative fines up to ZAR 10 million (s. 109(2)(c)); offences carry imprisonment up to 10 years or 12 months depending on the offence (s. 107); data subjects may sue for damages (s. 99)."
+cite = "POPIA ss. 74, 99, 107, 109(2)(c)"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -115,9 +128,11 @@ axis = "A2"
 field = "default_posture"
 instrument = "za-popia"
 value = "opt-in"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing needs one of the s. 11(1) grounds. Direct marketing by electronic communication needs consent, unless the person is an existing customer whose details came from a sale and the marketing is for the party's own similar products, with a chance to object."
+cite = "POPIA ss. 11(1), 69(1)-(3)"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -134,11 +149,12 @@ checked = 2026-11-14
 axis = "A2"
 field = "note"
 instrument = "za-popia"
-text = "`basis_model:` justification-grounds — **s. 11**: consent, contract, legal obligation, protection of legitimate interest, public-law duty, legitimate interests of responsible/third party (web-confirmed placement; enumeration `[UNVERIFIED — confirm the full s. 11(1) list against the Act text]`). Sensitive escalation: § 26 prohibition except § 27 grounds. Direct marketing by electronic communication: prior consent (§ 69). Tag: `PROCEDURAL`."
+text = "A data subject may object at any time, on reasonable grounds about their situation, to processing on the s. 11(1)(d)-(f) grounds unless legislation provides for it, and to direct marketing; after an objection the party may no longer process the information."
+cite = "POPIA s. 11(3)-(4)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -155,12 +171,13 @@ checked = 2026-11-14
 axis = "A3"
 field = "note"
 instrument = "za-popia"
-text = "`test_type:` necessity (non-excessiveness). **s. 10 — minimality:** PI must be adequate, relevant, and **not excessive** (mirrors GDPR Art. 5(1)(c)); within the processing-limitation condition ss. 9–12. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+text = "Minimality: personal information may be processed only if, given its purpose, it is adequate, relevant and not excessive."
+cite = "POPIA s. 10"
 p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -177,21 +194,24 @@ checked = 2026-11-14
 axis = "A4"
 field = "note"
 instrument = "za-popia"
-text = "**s. 13** purpose specification (specific, explicitly defined, lawful purpose) + **s. 15** further-processing compatibility. P2. Tag: `PROCEDURAL` + `ARCH-SATISFIES` via separation."
+text = "Collection for a specific, explicitly defined and lawful purpose; further processing must be compatible with it."
+cite = "POPIA ss. 13, 15"
 p = ["P2"]
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "sensitive_model"
 instrument = "za-popia"
 value = "prohibitive-list"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Processing special personal information is prohibited unless a s. 27 authorisation, such as consent, applies."
+cite = "POPIA ss. 26-27"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -208,11 +228,12 @@ checked = 2026-11-14
 axis = "A5"
 field = "note"
 instrument = "za-popia"
-text = "`sensitive_model:` prohibitive-list. § 26 special information: religious/philosophical beliefs; race/ethnic origin; trade union membership; political persuasion; health/sex life; biometric information; criminal behaviour. Processing prohibited except on § 27 grounds. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`."
+text = "Some processing also needs the Regulator's prior authorisation: unique identifiers linked across responsible parties, criminal-behaviour information processed for third parties, credit reporting, and certain transfers of special or children's information abroad."
+cite = "POPIA s. 57(1)"
 tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -229,23 +250,24 @@ checked = 2026-11-14
 axis = "A6"
 field = "response_days"
 instrument = "za-popia"
-value = 30
-text = "Access requests run on the PAIA procedure: decision within 30 days, extendable once by 30."
-cite = "PAIA (applied to POPIA s. 23 requests)"
-evidence = "secondary"
-source = "https://www.clearcomply.co.za/blog/paia-popia-compliance-south-africa-2025"
-checked = 2026-11-12
-doubt = "The source states the PAIA clock; that POPIA s. 25 routes s. 23 access requests through PAIA is my reading and was not confirmed in a source this pass."
+absent = true
+text = "No fixed period: the responsible party must provide the record or a description of it within a reasonable time. Requests are made on the PAIA forms, which s. 25 applies; it does not apply PAIA's time limits. Previously recorded as 30 days from a secondary source."
+cite = "POPIA ss. 23(1), 25"
+doubt = "Some guidance applies PAIA's 30-day clock to POPIA access requests; s. 25 names only PAIA ss. 18 and 53. This reading is mine."
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "note"
 instrument = "za-popia"
-text = "Data-subject participation **ss. 23–25**: access (s. 23), correction/deletion request (s. 24), manner of request (s. 25). Objection: s. 11(3) `[UNVERIFIED — confirm]`. Portability: none in the Act. Response clock: *not located*. Tag: `PROCEDURAL`."
+text = "Access: confirmation free of charge, then the record within a reasonable time, with a written fee estimate where a fee applies (s. 23). Correction or deletion (s. 24). Requests on the PAIA forms (s. 25)."
+cite = "POPIA ss. 23-25"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -262,12 +284,13 @@ checked = 2026-11-14
 axis = "A7"
 field = "note"
 instrument = "za-popia"
-text = "**s. 14:** retention only as long as necessary for the purpose; destruction/deletion/de-identification thereafter (within the purpose-specification condition). P4. Tag: `ARCH-SATISFIES` (TTL)."
+text = "Records may not be kept longer than the purpose needs, and are destroyed, deleted or de-identified as soon as reasonably practicable once retention is no longer authorised."
+cite = "POPIA s. 14"
 p = ["P4"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -284,11 +307,12 @@ checked = 2026-11-14
 axis = "A8"
 field = "note"
 instrument = "za-popia"
-text = "`clock_model:` promptness-standard. **s. 22:** notify the Information Regulator and affected data subjects **as soon as reasonably possible** after reasonable grounds to believe PI was accessed/acquired unlawfully (anchor web-confirmed; previously [UNVERIFIED]). Tag: duty `PROCEDURAL`; trigger shrinks with minimized holdings."
+text = "Notify the Regulator and the data subject as soon as reasonably possible after discovering that personal information has been accessed or acquired by an unauthorised person."
+cite = "POPIA s. 22"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -316,11 +340,12 @@ checked = 2026-11-14
 axis = "A9"
 field = "note"
 instrument = "za-popia"
-text = "**Under 18**; parental/guardian consent — § 35 (per children's-consent age table). Tag: `PROCEDURAL`."
+text = "A child is under 18. Processing a child's personal information is prohibited unless a competent person consents in advance or another s. 35 authorisation applies; some transfers of children's information abroad need the Regulator's prior authorisation."
+cite = "POPIA ss. 1, 34-35, 57(1)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -337,10 +362,11 @@ checked = 2026-11-14
 axis = "A10"
 field = "note"
 instrument = "za-popia"
-text = "**s. 72(1)** (web-verified 2026-07-17) — grounds: recipient bound by law / BCRs / binding agreement providing substantially-similar protection (incl. onward-transfer rules) · consent · contract performance with or in the interest of the data subject · transfer for the data subject's benefit where consent is impracticable but likely. `transfer_model:` adequacy+mechanisms."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Transfer abroad needs a recipient bound by law, binding corporate rules or an agreement giving adequate protection, or consent, contract necessity or the data subject's benefit. Certain transfers of special or children's information need prior authorisation."
+cite = "POPIA ss. 57(1), 72"
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -357,24 +383,31 @@ checked = 2026-11-14
 axis = "A11"
 field = "note"
 instrument = "za-popia"
-text = "**ss. 19–22:** appropriate, reasonable technical and organisational measures against loss, damage, unauthorised destruction, and unlawful access/processing (s. 19); operator duties (ss. 20–21); breach notification (s. 22). **P7**. Tag: `ARCH-SATISFIES`."
+text = "Appropriate, reasonable technical and organisational measures, with risks identified and safeguards maintained, verified and updated."
+cite = "POPIA s. 19"
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+evidence = "primary"
+source = "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
 field = "dpia_model"
-instrument = "za-popia"
-value = "none"
+instrument = "za-regs-2018"
+value = "risk-analysis-equivalent"
+text = "The information officer must ensure a personal information impact assessment is done, so that adequate measures and standards exist to comply with the conditions for lawful processing. It is a standing duty, not tied to a risky project. Previously recorded as none."
+cite = "POPIA Regulations 2018 reg. 4(1)(b)"
+evidence = "primary"
+source = "https://archive.treasury.gov.za/POPIA/Final_Regulations_2018.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
 field = "note"
-instrument = "za-popia"
-text = "`dpia_model:` none documented — *not located* (a PIA appears in the Regulator's s. 55 prior-authorisation/compliance-framework context `[UNVERIFIED]`)."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+instrument = "za-regs-2018"
+text = "Regulation 4 also requires a compliance framework, a PAIA manual, systems for access requests and internal awareness sessions. Separately, s. 57 requires the Regulator's prior authorisation before listed high-risk processing."
+cite = "POPIA Regulations 2018 reg. 4(1); POPIA s. 57"
+evidence = "primary"
+source = "https://archive.treasury.gov.za/POPIA/Final_Regulations_2018.pdf"
+checked = 2026-11-14

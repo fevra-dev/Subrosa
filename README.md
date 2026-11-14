@@ -129,6 +129,15 @@ Each answer also has a map: every place shaded by its answer in one indigo ramp,
 
 An **Original text** switch at the top (off by default; English stays the reading) adds, under each reading that has one, an excerpt of the provision in the language it was enacted in, with the article in that language's numbering and a link to the full official text. Japan, Thailand, Switzerland (German), Quebec (French), Brazil (Portuguese), China, the UAE (Arabic, set right to left) and Vietnam carry excerpts so far. In the records this is a cell's optional `native` table (`lang`, `text`, `cite`, `source`); `check` holds it to a known language, an http(s) source and the operative words only (at most 400 characters).
 
+Reader tools, all inside the page and offline:
+
+- **Search** (press `/`): a country, a state, a question or a term. "Japan breach" opens the breach answer with Japan's row open.
+- **Brief**: one page per country (`#b-<id>`), every answer with its article and evidence, what changes next and the sources. Print it or save it as a PDF from the print dialog, or download it as Markdown, standalone HTML or CSV.
+- **Compare** (`#vs`): two countries side by side, the answers that differ marked.
+- **CSV**: each answer, each brief, or every reading at once. Cells that would start a spreadsheet formula are prefixed with an apostrophe.
+- **Glossary** (`#glossary`): twenty terms in plain words.
+- **Keyboard map**: Tab onto a map, arrow keys move between places, Enter opens one; a live region names the place and its answer.
+
 The questions live in `taxonomy/questions.toml`. Each points at one field, and `check` refuses a summary that states a number no in-force law holds, so the plain sentence cannot drift from the data. A question's `deeper` list orders its answers for the map, least demanding first, and `check` refuses an answer in the data that the list does not place. `taxonomy/places.toml` says where each law applies. The outlines in `taxonomy/geo/map.json` come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), projected at build time by `tools/mapdata.py`: Equal Earth for the world, so areas stay true, and Albers for the lower 48 and for Canada. They are committed, so building the site needs no network. Both pages work offline, carry their own data, and forbid network requests in their content security policy: no fonts, analytics or CDNs. The pages are built, not committed; release builds attach both.
 
 ## What changes, and when?

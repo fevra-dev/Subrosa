@@ -760,6 +760,27 @@ class Site(unittest.TestCase):
     def test_pages_are_deterministic(self):
         self.assertEqual(self.pages(), self.pages())
 
+    def test_reader_tools_are_wired(self):
+        page = self.pages()["index.html"]
+        for needle in ('id="find"', 'role="combobox"', 'href="#vs"', 'href="#glossary"', 'id="csvall"',
+                       'h.startsWith("b-")', 'h.startsWith("vs-")', 'h.startsWith("qa-")', "@media print",
+                       'tabindex="0" role="group" data-layer', 'class="sr mapsay" aria-live="polite"'):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, page)
+
+    def test_csv_cells_cannot_become_formulas(self):
+        import shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        src = (Path(subrosa.__file__).parent / "site.html").read_text(encoding="utf-8")
+        start = src.index("const csvCell = v => {")
+        fn = src[start:src.index("};", start) + 2]
+        cases = ["=1+1", "+SUM(A1)", "-2", "@cmd", "\tx", "plain", 'say "hi", ok', ["a", "b"], None]
+        out = subprocess.run([node, "-e", fn + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(csvCell)))"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), ["'=1+1", "'+SUM(A1)", "'-2", "'@cmd", "'\tx", "plain", '"say ""hi"", ok"', "a; b", ""])
+
 
 class Native(unittest.TestCase):
     """Original-language excerpts: the operative words, in a known language, with an official source."""

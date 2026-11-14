@@ -232,3 +232,5 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Six US states recorded** (Delaware, New Hampshire, Nebraska, Tennessee, Indiana, Montana); all 19 Virginia-model states now on file. Delaware's 2027 amendment recorded as pending.
 - **2026-11-14 — Thailand and Nigeria flags closed.** Nigeria's child age read in the Child's Rights Act (s. 277); Thailand's 2026 access-request notification recorded (secondary).
 - **2026-11-14 — Original-language excerpts.** 36 readings (Japan, Thailand, Switzerland, Quebec) quote their provision in the enacted language; the site's Original text switch shows them.
+- **2026-11-14 — Original text extended.** 68 readings in eight languages: Brazil, China, the UAE (Arabic, right to left) and Vietnam's decree added.
+- **2026-11-14 — Reader tools.** Search, a printable one-page brief per country (Markdown, HTML, CSV), compare two countries, CSV downloads, a glossary and a keyboard-operable map.

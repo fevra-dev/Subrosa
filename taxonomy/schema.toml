@@ -22,6 +22,11 @@ tag_modes = ["ARCH-DISSOLVES", "ARCH-SATISFIES", "ARCH-MANDATES", "PROCEDURAL"]
 principles = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
 evidence = ["primary", "secondary", "suite", "none"]
 stale_days = 92
+# A cell carrying `condition` binds only above a size threshold recorded on the same axis
+# (`threshold_kind` with the same value, same instrument and scope). The floor folds such
+# cells into a separate conditional tier, so a rule for the largest incidents cannot pose
+# as the baseline for every incident.
+conditions = ["scale"]
 
 # ---- Sectoral Overlay Profile (S0-S5) ----
 # A sectoral record (kind = "sectoral") is a modifier on the omnibus baseline:
@@ -164,6 +169,17 @@ type = "int"
 join = "min"
 [axis.A8.field.threshold]
 type = "text"
+join = "none"
+# What the threshold turns on (approved by the operator 2026-11-14):
+#   any            - every breach is notifiable
+#   risk           - a harm or risk test only
+#   risk-or-scale  - a harm test with a headcount limb among alternatives
+#   scale          - a headcount or volume test only (e.g. 1 million people)
+# A clock whose threshold is `scale` must carry `condition = "scale"`: it binds only above
+# that size, so it is folded into the floor's conditional tier, never the baseline.
+[axis.A8.field.threshold_kind]
+type = "enum"
+values = ["any", "risk", "risk-or-scale", "scale"]
 join = "none"
 
 [axis.A9]

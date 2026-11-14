@@ -166,6 +166,18 @@ source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164
 checked = 2026-11-14
 
 [[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "hipaa"
+value = "risk"
+text = "The notifiability test is risk-based (a four-factor assessment). The 500-person line changes timing only: below it the report to the Secretary is made annually."
+cite = "45 CFR § 164.402"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-11-14
+doubt = "The 60-day clock recorded here is the one for breaches of 500 or more; it is kept in the baseline because the notifiability test is risk-based."
+
+[[cell]]
 axis = "A11"
 field = "standard"
 instrument = "hipaa"

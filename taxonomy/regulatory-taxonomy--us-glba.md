@@ -47,8 +47,10 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
 - **A8** `clock_model:` **fixed-clock** - The FTC must be notified as soon as possible and no later than 30 days after discovery of a notification event involving at least 500 consumers. (16 CFR § 314.4(j))  
   <sub>from 2024-05-13 · `PROCEDURAL` · `ARCH-SATISFIES` when customer information is encrypted and the key is not exposed · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A8** `authority_deadline_hours:` **720** - 30 days after discovery, recorded as 720 hours. (16 CFR § 314.4(j)(1))  
-  <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+  <sub>from 2024-05-13 · binds only above a scale threshold - conditional tier, not the baseline floor · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A8** `threshold:` **Notification event: unencrypted customer information of 500 or more consumers acquired without authorization** - A notification event is the acquisition of unencrypted customer information without the authorisation of the individual it pertains to. (16 CFR §§ 314.2, 314.4(j))  
+  <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A8** `threshold_kind:` **scale** - A size test only: 500 or more consumers. The clock is recorded as conditional. (16 CFR §§ 314.2, 314.4(j))  
   <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A11** `standard:` **prescriptive** - Named controls: access limits, data and system inventory, encryption in transit and at rest, secure development, multi-factor authentication, disposal, change management, and monitoring and logging, under a qualified individual. (16 CFR § 314.4(a), (c)(1)-(8))  
   <sub>from 2023-06-09 · P7 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>

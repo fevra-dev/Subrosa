@@ -414,6 +414,7 @@ checked = 2026-11-14
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
+condition = "scale"
 instrument = "cn-incident-2025"
 from = 2025-11-01
 value = 4
@@ -434,6 +435,18 @@ cite = "Measures Art. 4; Annex (grading guide)"
 evidence = "primary"
 source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "cn-incident-2025"
+value = "scale"
+text = "The stated typical criteria are counts of people (1 million or more) and amounts of loss (RMB 5 million or more), so the 4-hour clock binds only for the largest incidents and is recorded as conditional."
+cite = "Measures Art. 4; Annex (grading guide)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+doubt = "The grading guide also lists qualitative criteria that could bring smaller incidents in; recorded as scale on its stated typical tests."
 
 [[cell]]
 axis = "A2"

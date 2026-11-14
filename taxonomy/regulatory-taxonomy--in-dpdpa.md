@@ -110,6 +110,8 @@
   <sub>from 2027-05-13 · [primary](https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf), 2026-11-14</sub>
 - `threshold:` **Any personal data breach** - Every personal data breach is reported to the Board and to each affected Data Principal; there is no harm threshold. (DPDP Act s. 8(6); DPDP Rules 2025 r. 7)  
   <sub>from 2027-05-13 · [primary](https://egazette.gov.in/WriteReadData/2025/267650.pdf), 2026-11-14</sub>
+- `threshold_kind:` **any** - Every breach is notifiable; there is no harm or size test. (DPDP Act s. 8(6); DPDP Rules 2025 r. 7)  
+  <sub>from 2027-05-13 · [primary](https://egazette.gov.in/WriteReadData/2025/267650.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 

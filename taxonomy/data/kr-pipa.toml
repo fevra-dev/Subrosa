@@ -459,3 +459,15 @@ cite = "Enforcement Decree Art. 40(1); PIPA Art. 34"
 evidence = "primary"
 source = "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073"
 checked = 2026-11-14
+
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "kr-pipa"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "Enforcement Decree Art. 40(1); PIPA Art. 34"
+evidence = "primary"
+source = "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073"
+checked = 2026-11-14

@@ -119,9 +119,13 @@
   <sub>from 2001-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized or commitment-only (the threshold is a function of what was held) · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - `threshold:` **Real risk of significant harm (RROSH); factors: sensitivity of the information and probability of misuse** - Significant harm includes bodily harm, humiliation, damage to reputation or relationships, financial loss, identity theft and damage to property. The Act names two factors, sensitivity and probability of misuse, plus any prescribed factor; the earlier wording of this cell listed factors that are not in the Act. (PIPEDA s. 10.1(1), (7), (8))  
   <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- `threshold_kind:` **risk** - The test is harm or risk; no headcount limb decides whether a breach is notifiable. (PIPEDA s. 10.1(1), (7), (8))  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `clock_model:` **promptness-standard** - On cause to believe an incident occurred, take reasonable measures to reduce the risk of injury and prevent recurrence. Where there is a risk of serious injury, notify the CAI and each affected person promptly; the CAI may order notice. Notice to individuals may be deferred while it could hamper an investigation. (PPIPS s. 3.5)  
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - [qc] `threshold:` **Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold** - Assessed on the sensitivity of the information, the anticipated consequences of its use and the likelihood of injurious use, after consulting the person in charge of protection. Every incident goes in the register, which the CAI may request. (PPIPS ss. 3.5, 3.7, 3.8)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- [qc] `threshold_kind:` **risk** - The test is harm or risk; no headcount limb decides whether a breach is notifiable. (PPIPS ss. 3.5, 3.7, 3.8)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 
 ## A9 - Children

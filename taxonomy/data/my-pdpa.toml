@@ -429,3 +429,15 @@ cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
 evidence = "primary"
 source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
 checked = 2026-11-14
+
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "my-pdpa"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14

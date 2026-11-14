@@ -225,6 +225,17 @@ source = "https://www.ontario.ca/laws/regulation/040329"
 checked = 2026-11-14
 
 [[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "phipa"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "s. 12(2)-(3); O. Reg. 329/04 s. 6.3(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
 axis = "A11"
 field = "standard"
 instrument = "phipa"

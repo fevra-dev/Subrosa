@@ -104,6 +104,8 @@
   <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - `threshold:` **Significant harm (five listed tests, including more than 1,000 data subjects); individuals on the same tests without the scale limb** - Commissioner: breaches that cause or are likely to cause significant harm, meaning the data could cause physical harm, financial loss, credit damage or loss of property; be misused for illegal purposes; is sensitive personal data; could enable identity fraud with other information; or affects more than 1,000 data subjects. Individuals: the same tests without the scale limb; encrypted, unintelligible data needs no individual notice. Keep a register of every breach, notified or not, for at least two years. (DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1)  
   <sub>from 2025-06-01 · [primary](https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf), 2026-11-14</sub>
+- `threshold_kind:` **risk-or-scale** - A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size. (DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1)  
+  <sub>from 2025-06-01 · [primary](https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 

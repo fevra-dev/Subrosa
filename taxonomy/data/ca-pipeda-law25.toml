@@ -450,6 +450,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "threshold_kind"
+instrument = "pipeda"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "PIPEDA s. 10.1(1), (7), (8)"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "clock_model"
 scope = "qc"
 instrument = "law25"
@@ -468,6 +479,18 @@ scope = "qc"
 instrument = "law25"
 value = "Risk of serious injury; a confidentiality-incident register is kept for all incidents regardless of threshold"
 text = "Assessed on the sensitivity of the information, the anticipated consequences of its use and the likelihood of injurious use, after consulting the person in charge of protection. Every incident goes in the register, which the CAI may request."
+cite = "PPIPS ss. 3.5, 3.7, 3.8"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "qc"
+instrument = "law25"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
 cite = "PPIPS ss. 3.5, 3.7, 3.8"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"

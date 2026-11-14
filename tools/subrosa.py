@@ -142,8 +142,12 @@ def regime_id(rec: dict, scope: str) -> str:
     return rec["id"] + (f"/{scope}" if scope else "")
 
 
-def view(rec: dict, scope: str, today: dt.date, state: str = "in-force") -> dict:
-    """field key -> cell, for one regime (base overlaid by `scope`) in `state`."""
+def view(rec: dict, scope: str, today: dt.date, state: str = "in-force", conditional: bool = False) -> dict:
+    """field key -> cell, for one regime (base overlaid by `scope`) in `state`.
+
+    A cell carrying `condition` (schema `conditions`) binds only above a size threshold. It is
+    left out of the ordinary view, so it never sets the baseline floor; `conditional=True`
+    returns those cells alone, for the conditional tier."""
     insts = {i["id"]: i for i in rec.get("instrument", [])}
     out = {}
     if state == "in-force" and not variant_live(rec, scope, today):
@@ -151,6 +155,8 @@ def view(rec: dict, scope: str, today: dt.date, state: str = "in-force") -> dict
     for layer in ([""] if not scope else ["", scope]):
         for c in rec.get("cell", []):
             if c.get("scope", "") != layer or c["field"] == NOTE:
+                continue
+            if bool(c.get("condition")) != conditional:
                 continue
             if "value" not in c:
                 # A variant that says the rule is absent must not inherit the base's value.
@@ -328,6 +334,27 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
         elif c.get("evidence", "none") != "none":
             errs.append(f"{where}: no value (not located) cannot carry evidence")
         errs += _evidence_errors(where, c, schema, root, today)
+        if c.get("condition") is not None:
+            kind_key = f'{c["axis"]}.threshold_kind'
+            if c["condition"] not in schema["conditions"]:
+                errs.append(f"{where}: condition {c['condition']!r} not in {schema['conditions']}")
+            elif "value" not in c or c["field"] == NOTE:
+                errs.append(f"{where}: only a cell with a value can carry a condition")
+            elif kind_key not in schema["fields"]:
+                errs.append(f"{where}: axis {c['axis']} has no threshold_kind field, so a condition cannot be tied to a threshold")
+            elif not any(o.get("axis") == c["axis"] and o.get("field") == "threshold_kind" and o.get("value") == c["condition"]
+                         and o.get("instrument") == c["instrument"] and o.get("scope", "") == c.get("scope", "")
+                         for o in rec.get("cell", [])):
+                errs.append(f"{where}: condition {c['condition']!r} needs a threshold_kind = {c['condition']!r} cell "
+                            "for the same instrument and scope")
+        if c["field"] == "threshold_kind" and c.get("value") in schema["conditions"]:
+            for m, o in enumerate(rec.get("cell", [])):
+                if (o.get("axis") == c["axis"] and o.get("instrument") == c["instrument"]
+                        and o.get("scope", "") == c.get("scope", "") and "value" in o
+                        and schema["fields"].get(f'{o["axis"]}.{o["field"]}', {}).get("join") == "min"
+                        and o.get("condition") != c["value"]):
+                    errs.append(f"{where}: threshold is {c['value']!r}, so cell #{m} {o['axis']}.{o['field']} "
+                                f"must carry condition = {c['value']!r} - otherwise it sets the baseline floor")
         for t in c.get("tags", []):
             if t.get("mode") not in schema["tag_modes"]:
                 errs.append(f"{where}: tag mode {t.get('mode')!r} unknown")
@@ -349,7 +376,7 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
             if start is not None or ist == "in-force":
                 lo = start or dt.date.min
                 hi = c.get("until") or dt.date.max
-                slot = intervals.setdefault((c.get("scope", ""), key), [])
+                slot = intervals.setdefault((c.get("scope", ""), key, c.get("condition")), [])
                 for (a, b, m) in slot:
                     if lo < b and a < hi:
                         errs.append(f"{where}: in-force interval overlaps cell #{m} - close the earlier one with `until`")
@@ -420,7 +447,7 @@ def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays
 def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | None = None,
           data: set[str] | None = None, overlays: set[str] | None = None,
           places: set[str] | None = None) -> dict:
-    views = {}
+    views, where = {}, {}
     for rec in recs:
         if is_sectoral(rec):
             continue
@@ -428,11 +455,14 @@ def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | No
             rg = regime_id(rec, s)
             if (regimes is None or rg in regimes) and variant_live(rec, s, today):
                 views[rg] = view(rec, s, today)
+                where[rg] = (rec, s)
     countries = frozenset(schema["place"][p]["country"] for p in (places or ()) if p in schema.get("place", {}))
     fired = fired_overlays(recs, set(views), data or set(), overlays or set(), places, countries)
     by_id = {r["id"]: r for r in recs}
     for f in fired:
         views[f["id"]] = view(by_id[f["id"]], "", today)
+        where[f["id"]] = (by_id[f["id"]], "")
+    cond = {rg: view(rec, s, today, conditional=True) for rg, (rec, s) in where.items()}
     out = {}
     for key, spec in schema["fields"].items():
         items = [(rg, v[key]["value"]) for rg, v in views.items() if key in v]
@@ -443,7 +473,30 @@ def floor(recs: list[dict], schema: dict, today: dt.date, regimes: set[str] | No
             unverified = flagged if len(flagged) == len(setters) else []
             out[key] = {"floor": value, "set_by": setters, "join": spec["join"],
                         "regimes_with_value": len(items), "setter_not_verified": unverified}
+            extra = [(rg, v[key]["value"]) for rg, v in cond.items() if key in v]
+            tier, tier_by = join(spec, items + extra)
+            if extra and tier != value:
+                out[key]["conditional"] = {
+                    "floor": tier, "set_by": tier_by,
+                    "when": {rg: _threshold_text(*where[rg], cond[rg][key], schema) for rg in tier_by if key in cond[rg]}}
     return {"as_of": today.isoformat(), "regimes": sorted(views), "overlays": fired, "fields": out}
+
+
+def _threshold_text(rec: dict, scope: str, c: dict, schema: dict) -> str:
+    """The threshold a conditional cell is tied to: the same record, scope and instrument's
+    `threshold` cell on that axis."""
+    for o in rec.get("cell", []):
+        if (o.get("axis") == c["axis"] and o.get("field") == "threshold" and o.get("instrument") == c["instrument"]
+                and o.get("scope", "") == scope and "value" in o):
+            return o["value"]
+    return f"above a {c['condition']} threshold"
+
+
+def _tier_note(f: dict) -> str:
+    t = f.get("conditional")
+    if not t:
+        return ""
+    return f"; {_fmt_value(t['floor'])} above a size threshold ({', '.join(t['set_by'])})"
 
 
 # ---------- rendering (deterministic: no dependence on today's date) ----------
@@ -495,6 +548,8 @@ def _cell_line(c: dict, insts: dict, show_axis: bool = False) -> str:
         bits.append(f"({c['cite']})")
     line = " ".join(bits) + _flag(c)
     meta = [_when(c, insts)]
+    if c.get("condition"):
+        meta.append(f"binds only above a {c['condition']} threshold - conditional tier, not the baseline floor")
     if c.get("p"):
         meta.append("/".join(c["p"]))
     for t in c.get("tags", []):
@@ -833,7 +888,7 @@ def scope_text(rep: dict, md: bool = False) -> str:
         who = ", ".join(f["set_by"][:4]) + (f" +{len(f['set_by']) - 4}" if len(f["set_by"]) > 4 else "")
         ev = p["best"] + (f" (weakest: {p['weakest_element']})" if "weakest_element" in p else "")
         anchor = f"{top['regime']} {top['cite']}".strip()
-        val = _fmt_value(f["floor"])
+        val = _fmt_value(f["floor"]) + _tier_note(f)
         L.append(f"| {key} | {val} | {who} | {ev} | {anchor} |" if md
                  else f"  {key:<28} {val}\n      set by {who}; evidence {ev}; anchor {anchor}")
     if rep["unanswered"]:
@@ -856,7 +911,7 @@ def scope_text(rep: dict, md: bool = False) -> str:
     return "\n".join(L) + "\n"
 
 
-EXPORT_FORMAT = "1.1"  # 1.1 adds `conflicts`, `code` and `places`
+EXPORT_FORMAT = "1.2"  # 1.1 adds `conflicts`, `code` and `places`; 1.2 adds the floor's `conditional` tier
 
 
 def _plain(v):
@@ -1197,16 +1252,18 @@ def floor_page(recs: list[dict], schema: dict, as_of: dt.date) -> str:
          "## Floor", "",
          "`?` marks a floor whose every setter is unverified or flagged. \"Evidence\" is the strongest grade behind "
          "the value; for a union it is the grade of the least-sourced member. \"Overlays on\" folds every sectoral record "
-         "in; it applies only where that overlay's trigger is met.", "",
+         "in; it applies only where that overlay's trigger is met. A value after `;` is the conditional tier: "
+         "a stricter value that binds only above a size threshold (a headcount or volume), shown with its setter "
+         "instead of setting the baseline.", "",
          "| Field | Join | Floor (omnibus) | Set by | Evidence | Coverage | With overlays on | Overlay setters |",
          "|---|---|---|---|---|---|---|---|"]
     for key, f in base["fields"].items():
         g = every["fields"][key]
         changed = g["floor"] != f["floor"]
         extra = [x for x in g["set_by"] if x not in f["set_by"]]
-        L.append(f"| {key} | {f['join']} | {cell(f['floor'])}{' ?' if f['setter_not_verified'] else ''} | {who(f)} | "
+        L.append(f"| {key} | {f['join']} | {cell(f['floor'])}{' ?' if f['setter_not_verified'] else ''}{cell(_tier_note(f))} | {who(f)} | "
                  f"{prov[key]['best']}{' (weakest: ' + prov[key]['weakest_element'] + ')' if 'weakest_element' in prov[key] else ''} | "
-                 f"{f['regimes_with_value']}/{n_omni} | {cell(g['floor']) if changed else 'same'} | "
+                 f"{f['regimes_with_value']}/{n_omni} | {cell(g['floor']) + cell(_tier_note(g)) if changed else 'same'} | "
                  f"{', '.join(extra) if extra else '-'} |")
     for key, g in every["fields"].items():
         if key not in base["fields"]:
@@ -1401,6 +1458,10 @@ def main(argv: list[str] | None = None) -> int:
                 flag = f"  [flagged: {', '.join(v['setter_not_verified'])}]" if v["setter_not_verified"] else ""
                 print(f"  {k:<28} {_fmt_value(v['floor'])}   <- {', '.join(v['set_by'])} "
                       f"({v['regimes_with_value']}/{len(res['regimes'])} regimes have a value){flag}")
+                if v.get("conditional"):
+                    t = v["conditional"]
+                    for rg, w in t["when"].items():
+                        print(f"      conditional: {_fmt_value(t['floor'])} <- {rg}, only above: {w[:160]}")
                 if prov:
                     top = prov[k]["setters"][0]
                     weak = f"; weakest member {prov[k]['weakest_element']}" if "weakest_element" in prov[k] else ""

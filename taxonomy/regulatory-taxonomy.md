@@ -218,3 +218,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Thailand read** (unofficial English translation, flagged). Deletion duty corrected to self-executing.
 - **2026-11-14 — Singapore read** (archived copy of the official 2020 Revised Edition). Values confirmed; breach-threshold cell added; Schedules and Regulations still unread.
 - **2026-11-14 — UAE read** (official English text). Basis model, sensitive consent and categories, deletion duty and transfer model corrected; ae-pdpl leaves conflict C3; Executive Regulations still unissued.
+- **2026-11-14 — Breach floor split into two tiers** (operator-approved). Thresholds typed as any / risk / risk-or-scale / scale on 16 cells; size-limited clocks (China 4 h, GLBA) carry `condition = "scale"` and fold into a conditional tier. A8 baseline 72 hours; 4 hours above a size threshold. Export format 1.2.

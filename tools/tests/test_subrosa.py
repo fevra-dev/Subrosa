@@ -157,6 +157,36 @@ class Floor(unittest.TestCase):
 
     test_deny_proposed_and_pending_cells_in_floor = deny_proposed_and_pending_cells_in_floor
 
+    @staticmethod
+    def big_incident_regime():
+        r = record(id="yy-big")
+        r["cell"] = [cell("A8", "authority_deadline_hours", 4, condition="scale"),
+                     cell("A8", "threshold", "1 million or more people"),
+                     cell("A8", "threshold_kind", "scale")]
+        return r
+
+    def deny_size_limited_clock_as_baseline(self):
+        # A clock that binds only above 1 million people must not become everyone's floor;
+        # it is reported as a conditional tier with the threshold that limits it.
+        base = record()
+        base["cell"] = [cell("A8", "authority_deadline_hours", 72), cell("A8", "threshold_kind", "risk")]
+        big = self.big_incident_regime()
+        self.assertEqual(errors(big), [])
+        f = subrosa.floor([base, big], SCHEMA, TODAY)["fields"]["A8.authority_deadline_hours"]
+        self.assertEqual((f["floor"], f["set_by"]), (72, ["xx-test"]))
+        self.assertEqual(f["conditional"], {"floor": 4, "set_by": ["yy-big"],
+                                            "when": {"yy-big": "1 million or more people"}})
+        self.assertIn("| 72 ?; 4 above a size threshold (yy-big) |", subrosa.floor_page([base, big], SCHEMA, TODAY))
+
+    test_deny_size_limited_clock_as_baseline = deny_size_limited_clock_as_baseline
+
+    def test_no_tier_when_the_conditional_value_is_not_stricter(self):
+        base = record()
+        base["cell"] = [cell("A8", "authority_deadline_hours", 2)]
+        f = subrosa.floor([base, self.big_incident_regime()], SCHEMA, TODAY)["fields"]["A8.authority_deadline_hours"]
+        self.assertEqual(f["floor"], 2)
+        self.assertNotIn("conditional", f)
+
 
 def overlay(**over):
     r = record(id="xx-sector", kind="sectoral",
@@ -256,6 +286,18 @@ class Deny(unittest.TestCase):
     def assertRejected(self, rec, fragment, today=TODAY):
         errs = errors(rec, today)
         self.assertTrue(any(fragment in e for e in errs), f"expected {fragment!r} in {errs}")
+
+    def test_deny_scale_threshold_with_unconditioned_clock(self):
+        r = Floor.big_incident_regime()
+        del r["cell"][0]["condition"]
+        self.assertRejected(r, "must carry condition = 'scale'")
+
+    def test_deny_condition_without_its_threshold(self):
+        r = Floor.big_incident_regime()
+        r["cell"][2]["value"] = "risk"
+        self.assertRejected(r, "needs a threshold_kind = 'scale' cell")
+        r["cell"][0]["condition"] = "size"
+        self.assertRejected(r, "condition 'size' not in")
 
     def test_deny_currency_without_evidence(self):
         # The day-one test: a "current as of" claim with no source behind it.

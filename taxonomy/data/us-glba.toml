@@ -107,6 +107,7 @@ checked = 2026-11-14
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
+condition = "scale"
 instrument = "safeguards-2023"
 value = 720
 text = "30 days after discovery, recorded as 720 hours."
@@ -121,6 +122,17 @@ field = "threshold"
 instrument = "safeguards-2023"
 value = "Notification event: unencrypted customer information of 500 or more consumers acquired without authorization"
 text = "A notification event is the acquisition of unencrypted customer information without the authorisation of the individual it pertains to."
+cite = "16 CFR §§ 314.2, 314.4(j)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "safeguards-2023"
+value = "scale"
+text = "A size test only: 500 or more consumers. The clock is recorded as conditional."
 cite = "16 CFR §§ 314.2, 314.4(j)"
 evidence = "primary"
 source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"

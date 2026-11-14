@@ -94,6 +94,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
   <sub>from 2004-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` when holdings are minimized (the harm threshold is a function of what was held) · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - [ab] `threshold:` **A reasonable person would consider there to be a real risk of significant harm** - Loss of, or unauthorised access to or disclosure of, personal information under the organisation's control. (AB s. 34.1(1))  
   <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
+- [ab] `threshold_kind:` **risk** - The test is harm or risk; no headcount limb decides whether a breach is notifiable. (AB s. 34.1(1))  
+  <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - [bc] `clock_model:` **none** - No statutory breach notification duty; the Act requires reasonable security arrangements only. Run one breach playbook to the Alberta standard. (BC s. 34)  
   <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 

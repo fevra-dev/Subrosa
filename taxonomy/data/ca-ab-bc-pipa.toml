@@ -273,6 +273,18 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "threshold_kind"
+scope = "ab"
+instrument = "ab-pipa"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "AB s. 34.1(1)"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "clock_model"
 scope = "bc"
 instrument = "bc-pipa"

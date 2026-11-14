@@ -333,6 +333,17 @@ checked = 2026-07-17
 
 [[cell]]
 axis = "A8"
+field = "threshold_kind"
+instrument = "appi"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "Art. 26"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "act-56-2026"
 from_by = 2028-07-17

@@ -135,6 +135,18 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "threshold_kind"
+instrument = "nis2"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "Art. 23(3)"
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "nis2-amendments"
 text = "Would route notifications through a single EU reporting channel operated by ENISA, which forwards them to the competent authority."

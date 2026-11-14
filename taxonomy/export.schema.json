@@ -130,7 +130,17 @@
               "set_by": {"type": "array", "items": {"type": "string"}},
               "join": {"type": "string"},
               "regimes_with_value": {"type": "integer"},
-              "setter_not_verified": {"type": "array", "items": {"type": "string"}}
+              "setter_not_verified": {"type": "array", "items": {"type": "string"}},
+              "conditional": {
+                "type": "object",
+                "required": ["floor", "set_by", "when"],
+                "additionalProperties": false,
+                "properties": {
+                  "floor": {"type": ["boolean", "integer", "string", "array"]},
+                  "set_by": {"type": "array", "items": {"type": "string"}},
+                  "when": {"type": "object", "additionalProperties": {"type": "string"}}
+                }
+              }
             }
           }
         }

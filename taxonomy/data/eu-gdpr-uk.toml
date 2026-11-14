@@ -369,6 +369,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "threshold_kind"
+instrument = "gdpr"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "Art. 33(1)"
+evidence = "primary"
+source = "https://bip.uodo.gov.pl/en/file/750"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "authority_deadline_hours"
 instrument = "digital-omnibus"
 value = 96

@@ -101,6 +101,18 @@ source = "https://www.osborneclarke.com/system/files/documents/25/11/26/DORA-EU-
 checked = 2026-11-14
 
 [[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "dora"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "Art. 18(1), (3)"
+evidence = "primary"
+source = "https://www.osborneclarke.com/system/files/documents/25/11/26/DORA-EU-2022_2054_EN_Omnibus.pdf"
+checked = 2026-11-14
+doubt = "Read in a law firm's reproduction of the Regulation that also highlights Digital Omnibus proposals; the extracted text did not preserve which passages are proposals, so wording that could be proposed (for example a single entry point in Art. 19(1)) is left out."
+
+[[cell]]
 axis = "A10"
 field = "note"
 instrument = "dora"

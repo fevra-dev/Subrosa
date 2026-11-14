@@ -105,6 +105,8 @@
   <sub>from 2022-01-02 · [secondary](https://www.businessdubai.ae/blogs/uae-pdpl-data-protection), 2026-11-12</sub>
 - `threshold:` **Breach that would prejudice privacy, confidentiality and security of data (Office and data subject)** - Office: a breach that would prejudice the privacy, confidentiality and security of personal data. Data subject: where the breach would prejudice the privacy and confidentiality of their data. Processors tell the controller of any breach. (Art. 9(1)-(3))  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
+- `threshold_kind:` **risk** - The test is harm or risk; no headcount limb decides whether a breach is notifiable. (Art. 9(1)-(3))  
+  <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
 
 ## A9 - Children
 

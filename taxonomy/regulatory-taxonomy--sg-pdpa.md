@@ -106,6 +106,8 @@
   <sub>from 2021-02-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - `threshold:` **Authority: significant harm likely, or significant scale (number set by regulation); individuals: significant harm likely** - Notify the Commission where the breach causes or is likely to cause significant harm to an affected individual, or is of a significant scale (a number of individuals prescribed by regulation); notify affected individuals where significant harm is likely, unless an exception applies. (PDPA ss. 26B, 26D) `[VERIFY - The prescribed number (500 per secondary sources) is in the Breach Notification Regulations 2021, not read.]`  
   <sub>from 2021-02-01 · [primary](https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html), 2026-11-14</sub>
+- `threshold_kind:` **risk-or-scale** - A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size. (PDPA ss. 26B, 26D) `[VERIFY - The prescribed number (500 per secondary sources) is in the Breach Notification Regulations 2021, not read.]`  
+  <sub>from 2021-02-01 · [primary](https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html), 2026-11-14</sub>
 
 ## A9 - Children
 

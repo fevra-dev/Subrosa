@@ -408,6 +408,17 @@ source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
 checked = 2026-11-14
 
 [[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "phase3"
+value = "any"
+text = "Every breach is notifiable; there is no harm or size test."
+cite = "DPDP Act s. 8(6); DPDP Rules 2025 r. 7"
+evidence = "primary"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
+checked = 2026-11-14
+
+[[cell]]
 axis = "A7"
 field = "note"
 instrument = "phase3"

@@ -107,6 +107,8 @@
   <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 - `threshold:` **Authority: 1,000+ data subjects, sensitive or unique identifiers, or external unlawful access; individuals: every leak** - Authority report where 1,000 or more data subjects are affected, sensitive or unique identifying information leaked, or the leak came from unlawful external access to systems or staff devices. Individual notice: every leak. From 2026-09-11 forgery, alteration and damage (for example ransomware encryption) are covered too. (Enforcement Decree Art. 40(1); PIPA Art. 34)  
   <sub>from 2011-09-30 · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
+- `threshold_kind:` **risk-or-scale** - A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size. (Enforcement Decree Art. 40(1); PIPA Art. 34)  
+  <sub>from 2011-09-30 · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
 
 ## A9 - Children
 

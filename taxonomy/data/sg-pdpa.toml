@@ -434,3 +434,16 @@ evidence = "primary"
 source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
 checked = 2026-11-14
 doubt = "The prescribed number (500 per secondary sources) is in the Breach Notification Regulations 2021, not read."
+
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "sg-pdpa"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "PDPA ss. 26B, 26D"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
+doubt = "The prescribed number (500 per secondary sources) is in the Breach Notification Regulations 2021, not read."

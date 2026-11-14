@@ -103,6 +103,8 @@
   <sub>from 2022-04-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - `threshold:` **Four classes: sensitive-data breaches; risk of property/financial harm; likely improper purpose (e.g. cyberattack); 1,000+ data subjects** (Art. 26)  
   <sub>from 2022-04-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `threshold_kind:` **risk-or-scale** - A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size. (Art. 26)  
+  <sub>from 2005-04-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - Possible exemption from direct individual notification where PPC rules designate the breach low-risk and alternative protective measures are taken. Article number not given in the source read.  
   <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
 

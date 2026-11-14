@@ -446,7 +446,6 @@ cite = "Measures Art. 4; Annex (grading guide)"
 evidence = "primary"
 source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
 checked = 2026-11-14
-doubt = "The grading guide also lists qualitative criteria that could bring smaller incidents in; recorded as scale on its stated typical tests."
 
 [[cell]]
 axis = "A2"
@@ -526,4 +525,15 @@ text = "Amended Cybersecurity Law: network operators processing personal informa
 cite = "CSL Arts. 20, 42(2), 61, 71, 73 (as amended)"
 evidence = "primary"
 source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_assessment"
+instrument = "cn-pipl"
+value = true
+text = "A personal information protection impact assessment is required before providing personal information abroad, alongside the transfer mechanism itself."
+cite = "PIPL Arts. 38, 55(4)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
 checked = 2026-11-14

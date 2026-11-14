@@ -621,3 +621,26 @@ cite = "PPIPS ss. 3.3, 17"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_assessment"
+scope = "qc"
+instrument = "law25"
+value = true
+text = "A privacy impact assessment before communicating or entrusting personal information outside Quebec; communication only if it shows adequate protection, under a written agreement."
+cite = "PPIPS s. 17"
+evidence = "primary"
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_assessment"
+instrument = "pipeda"
+value = false
+text = "No statutory assessment before transfer: the organisation stays accountable and uses contractual or other means for comparable protection."
+cite = "PIPEDA Sch. 1, cl. 4.1.3"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
+checked = 2026-11-14

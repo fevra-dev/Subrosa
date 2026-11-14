@@ -114,7 +114,7 @@
   <sub>from 2025-11-01 · binds only above a scale threshold - conditional tier, not the baseline floor · [primary](https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm), 2026-11-14</sub>
 - `threshold:` **Relatively major or above under the grading guide: typically personal information of 1 million or more people leaked or stolen, or direct loss of RMB 5 million or more (major: 10 million people or RMB 20 million; particularly major: 100 million people or RMB 100 million)** - Thresholds are indicative ('typically'); qualitative criteria also apply. Incidents below them are 'general' and outside the reporting procedure. (Measures Art. 4; Annex (grading guide))  
   <sub>from 2025-11-01 · [primary](https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm), 2026-11-14</sub>
-- `threshold_kind:` **scale** - The stated typical criteria are counts of people (1 million or more) and amounts of loss (RMB 5 million or more), so the 4-hour clock binds only for the largest incidents and is recorded as conditional. (Measures Art. 4; Annex (grading guide)) `[VERIFY - The grading guide also lists qualitative criteria that could bring smaller incidents in; recorded as scale on its stated typical tests.]`  
+- `threshold_kind:` **scale** - The stated typical criteria are counts of people (1 million or more) and amounts of loss (RMB 5 million or more), so the 4-hour clock binds only for the largest incidents and is recorded as conditional. (Measures Art. 4; Annex (grading guide))  
   <sub>from 2025-11-01 · [primary](https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm), 2026-11-14</sub>
 - Keep an incident response plan and activate it immediately; report to the competent authorities as required; notify affected persons promptly where their rights are harmed (phone, SMS, messaging, e-mail or public notice); report suspected crimes. No fixed clock here: the hour clocks come from the 2025 incident-reporting measures. (NDSMR Art. 11)  
   <sub>from 2025-01-01 · [primary](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm), 2026-11-14</sub>
@@ -136,6 +136,8 @@
   <sub>from 2021-11-01 · `PROCEDURAL` · `ARCH-DISSOLVES` · [primary](https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm), 2026-11-14</sub>
 - Personal information may go abroad on any of eight grounds: CAC security assessment, certification, the standard contract, necessity for a contract with the individual, cross-border HR, legal duties, emergencies, or other conditions set by law or the CAC; important data always needs an assessment, but data not notified or published as important need not be declared; transfers stay within the approved scope. (NDSMR Arts. 35-38)  
   <sub>from 2025-01-01 · [primary](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm), 2026-11-14</sub>
+- `transfer_assessment:` **yes** - A personal information protection impact assessment is required before providing personal information abroad, alongside the transfer mechanism itself. (PIPL Arts. 38, 55(4))  
+  <sub>from 2021-11-01 · [primary](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 

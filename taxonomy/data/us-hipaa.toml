@@ -175,7 +175,6 @@ cite = "45 CFR § 164.402"
 evidence = "primary"
 source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
 checked = 2026-11-14
-doubt = "The 60-day clock recorded here is the one for breaches of 500 or more; it is kept in the baseline because the notifiability test is risk-based."
 
 [[cell]]
 axis = "A11"

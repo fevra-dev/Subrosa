@@ -371,3 +371,14 @@ tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = ".fable/reconciliation-log.md"
 checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_assessment"
+instrument = "vn-pdpl"
+value = true
+text = "A cross-border transfer impact assessment dossier, filed with the agency in charge within 60 days of the first transfer and kept up to date."
+cite = "Law 91/2025/QH15 Art. 20"
+evidence = "primary"
+source = "https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf"
+checked = 2026-11-14

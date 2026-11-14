@@ -124,7 +124,9 @@ required = true
 name = "Sensitive categories"
 [axis.A5.field.sensitive_model]
 type = "enum"
-values = ["contextual", "rights-based-list", "prohibitive-list"]
+# governance-trigger-list (operator-approved 2026-11-14): a defined list that adds no processing
+# prohibition or right, only governance duties such as a DPO or an impact assessment (UAE PDPL).
+values = ["contextual", "rights-based-list", "prohibitive-list", "governance-trigger-list"]
 join = "none"
 required = true
 [axis.A5.field.categories]
@@ -204,6 +206,11 @@ values = ["none", "accountability", "filing", "adequacy+mechanisms", "approval-b
 join = "none"
 required = true
 
+# Operator-approved 2026-11-14: a statutory assessment the exporter must run (or file) before data
+# leaves the jurisdiction. Lets conflict C4 match every such regime, not only Quebec.
+[axis.A10.field.transfer_assessment]
+type = "bool"
+join = "any"
 [axis.A11]
 name = "Security safeguards"
 [axis.A11.field.standard]

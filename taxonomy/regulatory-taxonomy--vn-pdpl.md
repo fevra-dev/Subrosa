@@ -113,6 +113,8 @@
   <sub>from 2026-01-01 · [primary](https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf), 2026-11-14</sub>
 - `transfer_model:` assessment-dossier (filing, not approval): **Data Processing Impact Assessment + Transfer Impact Assessment dossiers to A05**; 6-month update cycle on change; immediate update on restructuring/new provider/new business line. **No data-localization requirement appears in the PDPL text reviewed** — the Decree-13-era localization claim did not carry over `[UNVERIFIED — Vietnam's separate Cybersecurity Law 2018 / Decree 53/2022 localization regime may still apply to in-scope services; confirm before relying on the absence]`. Enforcement teeth: 5%-of-revenue penalty tier attaches here. Tag: `PROCEDURAL` (dossiers) + `ARCH-DISSOLVES` for non-personal-before-export.  
   <sub>from 2026-01-01 · `PROCEDURAL` · `ARCH-DISSOLVES` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `transfer_assessment:` **yes** - A cross-border transfer impact assessment dossier, filed with the agency in charge within 60 days of the first transfer and kept up to date. (Law 91/2025/QH15 Art. 20)  
+  <sub>from 2026-01-01 · [primary](https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 

@@ -44,7 +44,7 @@
 **Resolution:** flow inventory + per-provider assessment + contractual safeguards + minimization of what flows; regional hosting where feasible.
 **Residual risk:** the assessment standard is judgment-based; CAI expectations are still forming.
 **Arch reading:** `ARCH-DISSOLVES` for data that never leaves or is non-personal before it does.
-**Parties in the data — Outbound assessment:** ca-pipeda-law25/qc
+**Parties in the data — Outbound assessment:** ca-pipeda-law25/qc, cn-pipl, vn-pdpl
 **Parties in the data — Cloud defaults:** none modelled · design condition: default SaaS and cloud topologies that replicate freely
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 

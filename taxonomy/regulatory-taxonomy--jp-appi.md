@@ -53,7 +53,7 @@
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **consent-centric** - Acquisition needs no consent except for sensitive data (Art. 20(2)); use is bound to the specified purpose, and use beyond it (Art. 18(1)) or provision to a third party (Art. 27(1)) needs prior consent, subject to listed exceptions. (APPI Arts. 18, 20, 27) `[VERIFY - Japan gates use and disclosure, not collection, by consent; recorded as consent-centric on those gates. The operator may prefer another value.]`  
+- `basis_model:` **consent-centric** - Acquisition needs no consent except for sensitive data (Art. 20(2)); use is bound to the specified purpose, and use beyond it (Art. 18(1)) or provision to a third party (Art. 27(1)) needs prior consent, subject to listed exceptions. (APPI Arts. 18, 20, 27)  
   <sub>from 2005-04-01 · `PROCEDURAL` · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
 - `default_posture:` **mixed** - Third-party provision needs prior consent, but a business may instead provide on an opt-out basis after advance notice and a filing with the Commission; sensitive data, wrongfully acquired data and data itself received by opt-out are excluded. (APPI Art. 27(1)-(2))  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>

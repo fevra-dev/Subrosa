@@ -130,6 +130,7 @@ crates = ["subrosa-tokenize"]
 
 [[conflict.side]]
 label = "Outbound assessment"
+match = [{field = "A10.transfer_assessment", eq = true}]
 named = [{regime = "ca-pipeda-law25/qc", cite = "Art. 17 PPIPS"}]
 
 [[conflict.side]]

@@ -149,7 +149,6 @@ value = "consent-centric"
 tags = [{mode = "PROCEDURAL"}]
 text = "Acquisition needs no consent except for sensitive data (Art. 20(2)); use is bound to the specified purpose, and use beyond it (Art. 18(1)) or provision to a third party (Art. 27(1)) needs prior consent, subject to listed exceptions."
 cite = "APPI Arts. 18, 20, 27"
-doubt = "Japan gates use and disclosure, not collection, by consent; recorded as consent-centric on those gates. The operator may prefer another value."
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
 checked = 2026-11-14

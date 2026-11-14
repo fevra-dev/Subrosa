@@ -72,7 +72,7 @@
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **prohibitive-list** - The Decree-Law defines sensitive personal data but adds no processing prohibition beyond the general consent rule; sensitivity triggers DPO appointment (Art. 10) and impact assessment (Art. 21). (Arts. 1, 10, 21) `[VERIFY - None of the three enum values fits a list that only triggers governance duties; value kept pending the operator's call.]`  
+- `sensitive_model:` **governance-trigger-list** - The Decree-Law defines sensitive personal data but adds no processing prohibition beyond the general consent rule; sensitivity triggers DPO appointment (Art. 10) and impact assessment (Art. 21). (Arts. 1, 10, 21)  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
 - `categories:` **racial-ethnic-origin, political-opinions, religious-beliefs, criminal-data, biometric, health, genetic** - Data revealing family, ethnic origin, political or philosophical opinions, religious beliefs, criminal record, biometric data, or health (physical, psychological, mental, genetic or sexual condition, including information on health services received). 'Family' has no vocabulary term. Financial data and children's data are not in the definition. (Art. 1)  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>

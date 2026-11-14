@@ -147,6 +147,10 @@
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain.  
   <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
+- [qc] `transfer_assessment:` **yes** - A privacy impact assessment before communicating or entrusting personal information outside Quebec; communication only if it shows adequate protection, under a written agreement. (PPIPS s. 17)  
+  <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- `transfer_assessment:` **no** - No statutory assessment before transfer: the organisation stays accountable and uses contractual or other means for comparable protection. (PIPEDA Sch. 1, cl. 4.1.3)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 

@@ -26,6 +26,7 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 | A8.authority_deadline_hours | min | 72; 4 above a size threshold (cn-pipl) | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa +3 more | primary | 10/35 | 4 | eu-dora |
 | A9.age_source | rank | statutory | br-lgpd, ca-pipeda-law25/qc, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +19 more | primary | 34/35 | same | uk-osa, us-coppa |
 | A9.child_age | max | 20 | th-pdpa | primary | 27/35 | same | - |
+| A10.transfer_assessment | any | yes | ca-pipeda-law25/qc, cn-pipl, vn-pdpl | primary | 4/35 | same | - |
 | A11.standard | rank | principles | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +28 more | primary | 34/35 | prescriptive | eu-dora, eu-nis2, us-glba, us-hipaa |
 | A12.dpia_model | rank | mandatory-triggered | ae-pdpl, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk +13 more | primary | 34/35 | same | ca-on-phipa, eu-ai-act, uk-osa |
 

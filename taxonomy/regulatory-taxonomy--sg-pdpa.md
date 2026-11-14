@@ -84,8 +84,8 @@
 
 - `rights:` **access, rectification** - Access to the data and to how it was used or disclosed in the past year (s. 21); correction, with corrections passed on to organisations that received the data in the past year (s. 22); preservation of a copy after refusing access (s. 22A). The data portability Part (ss. 26F-26J) was not in the text read. (PDPA ss. 21, 22, 22A) `[VERIFY - Portability (Part 5A) not read; secondary sources say it has not commenced.]`  
   <sub>from 2021-02-01 · [primary](https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html), 2026-11-14</sub>
-- `response_days:` **30** - Respond as soon as reasonably possible; if that cannot be within 30 days, tell the individual in writing within 30 days when the response will come. (PDP Regulations reg. 5) `[VERIFY - 30 days is the deadline to respond or to give a date, not a hard completion deadline.]`  
-  <sub>from 2021-02-01 · [primary](https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/part-iii---reviews.pdf?la=en), 2026-11-12</sub>
+- `response_days:` **30** - Respond as soon as reasonably possible; if that cannot be within 30 days, tell the individual in writing within 30 days when the response will come. (PDP Regulations 2021, reg. 5) `[VERIFY - 30 days is the deadline to respond or to give a date, not a hard completion deadline.]`  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/SL/PDPA2012-S63-2021), 2026-11-14</sub>
 - Access **s. 21** (data + past-year use/disclosure; Fifth Schedule exceptions) · correction **s. 22** (with onward correction to prior recipient organisations; Sixth Schedule exceptions) · **s. 22A** preservation duty after refusing access (≥30 days) — web-verified 2026-07-17. Accuracy: s. 23. **Portability: Part VIA** (2020 amendment) — designated organisations must port data in machine-readable format on request; phased, currently banks and telecommunications. Do Not Call Registry: Part IX (marketing to SG numbers; up to SGD 10,000 per message). Response clock: *not located*. Tag: `PROCEDURAL`.  
   <sub>from 2021-02-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
@@ -120,8 +120,8 @@
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **adequacy+mechanisms** - No transfer outside Singapore except under requirements prescribed under the Act to ensure the recipient gives a comparable standard of protection; the prescribed mechanisms are in the PDP Regulations 2021. (PDPA s. 26) `[VERIFY - The Regulations (regs. 9-12, amended 2026-03-02 for recognised certifications) were not read.]`  
-  <sub>from 2021-02-01 · [primary](https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html), 2026-11-14</sub>
+- `transfer_model:` **adequacy+mechanisms** - Before transferring, the exporter must take appropriate steps to ensure the recipient is bound by legally enforceable obligations giving at least comparable protection: law, a contract naming the destination countries, binding corporate rules for related recipients, another binding instrument, or a specified certification (APEC CBPR, and for processors APEC PRP, plus since 2026-03-02 the Global CBPR and Global PRP). Deemed satisfied where the individual consents after a written summary of the protection (consent cannot be forced or misled), where consent is deemed for contract chains, where the transfer is needed for a First Schedule purpose, for data in transit, or for data publicly available in Singapore. (PDPA s. 26; PDP Regulations 2021, regs. 9-12)  
+  <sub>from 2021-02-01 · [primary](https://sso.agc.gov.sg/SL/PDPA2012-S63-2021), 2026-11-14</sub>
 - `transfer_model:` adequacy+mechanisms (comparable-protection standard). **s. 26**: transfer only where the recipient jurisdiction/organisation provides protection comparable to the PDPA. P6. Tag: `PROCEDURAL` + `ARCH-DISSOLVES` for non-personal-before-export designs.  
   <sub>from 2021-02-01 · P6 · `PROCEDURAL` · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 

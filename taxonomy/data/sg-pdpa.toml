@@ -226,11 +226,11 @@ field = "response_days"
 instrument = "sg-pdpa"
 value = 30
 text = "Respond as soon as reasonably possible; if that cannot be within 30 days, tell the individual in writing within 30 days when the response will come."
-cite = "PDP Regulations reg. 5"
-evidence = "primary"
-source = "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/part-iii---reviews.pdf?la=en"
-checked = 2026-11-12
+cite = "PDP Regulations 2021, reg. 5"
 doubt = "30 days is the deadline to respond or to give a date, not a hard completion deadline."
+evidence = "primary"
+source = "https://sso.agc.gov.sg/SL/PDPA2012-S63-2021"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -332,11 +332,10 @@ axis = "A10"
 field = "transfer_model"
 instrument = "sg-pdpa"
 value = "adequacy+mechanisms"
-text = "No transfer outside Singapore except under requirements prescribed under the Act to ensure the recipient gives a comparable standard of protection; the prescribed mechanisms are in the PDP Regulations 2021."
-cite = "PDPA s. 26"
-doubt = "The Regulations (regs. 9-12, amended 2026-03-02 for recognised certifications) were not read."
+cite = "PDPA s. 26; PDP Regulations 2021, regs. 9-12"
+text = "Before transferring, the exporter must take appropriate steps to ensure the recipient is bound by legally enforceable obligations giving at least comparable protection: law, a contract naming the destination countries, binding corporate rules for related recipients, another binding instrument, or a specified certification (APEC CBPR, and for processors APEC PRP, plus since 2026-03-02 the Global CBPR and Global PRP). Deemed satisfied where the individual consents after a written summary of the protection (consent cannot be forced or misled), where consent is deemed for contract chains, where the transfer is needed for a First Schedule purpose, for data in transit, or for data publicly available in Singapore."
 evidence = "primary"
-source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+source = "https://sso.agc.gov.sg/SL/PDPA2012-S63-2021"
 checked = 2026-11-14
 
 [[cell]]

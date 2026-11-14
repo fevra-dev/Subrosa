@@ -122,7 +122,7 @@ text = "`ARCH-DISSOLVES` under local-only/edge processing; PSI/MPC/HE let global
 
 [[conflict]]
 id = "C4"
-title = "Quebec outbound-communication assessment vs cloud defaults"
+title = "Outbound transfer assessments (Quebec, China, Vietnam) vs cloud defaults"
 kind = "tension"
 modes = ["ARCH-DISSOLVES"]
 principles = ["P6"]
@@ -131,7 +131,7 @@ crates = ["subrosa-tokenize"]
 [[conflict.side]]
 label = "Outbound assessment"
 match = [{field = "A10.transfer_assessment", eq = true}]
-named = [{regime = "ca-pipeda-law25/qc", cite = "Art. 17 PPIPS"}]
+named = [{regime = "ca-pipeda-law25/qc", cite = "Art. 17 PPIPS"}, {regime = "cn-pipl", cite = "PIPL Arts. 38, 55"}, {regime = "vn-pdpl", cite = "Law 91/2025/QH15 Art. 20"}]
 
 [[conflict.side]]
 label = "Cloud defaults"
@@ -139,19 +139,19 @@ design = "default SaaS and cloud topologies that replicate freely"
 
 [[conflict.part]]
 label = "**Collides:**"
-text = "Law 25 Art. 17 PPIPS (adequate-protection assessment before PI leaves Quebec) ↔ default SaaS/cloud topologies that replicate freely."
+text = "a statutory assessment tied to each outbound flow ↔ default SaaS/cloud topologies that replicate freely. Quebec: Law 25 Art. 17 PPIPS, a privacy impact assessment before personal information is communicated or entrusted outside Quebec, and communication only if it shows adequate protection, under a written agreement. China: PIPL Art. 55, a personal information protection impact assessment before providing personal information abroad, on top of the Art. 38 mechanism (C3). Vietnam: Law 91/2025 Art. 20, a cross-border transfer impact assessment dossier filed with the agency in charge within 60 days of the first transfer and kept up to date. Any regime whose `A10.transfer_assessment` is true joins this side automatically."
 
 [[conflict.part]]
 label = "**Resolution:**"
-text = "flow inventory + per-provider assessment + contractual safeguards + minimization of what flows; regional hosting where feasible."
+text = "flow inventory + one assessment per destination and provider, kept current as sub-processors change + contractual safeguards + minimization of what flows; regional hosting where feasible. Build the inventory once and derive each regime's assessment from it: the three differ in timing (before the flow in Quebec and China, filed within 60 days in Vietnam) and in who sees the result (kept on file in Quebec and China, filed with the authority in Vietnam)."
 
 [[conflict.part]]
 label = "**Residual risk:**"
-text = "the assessment standard is judgment-based; CAI expectations are still forming."
+text = "the assessment standards are judgment-based: CAI expectations are still forming in Quebec, the CAC can add requirements in China, and the Vietnamese authority reviews filed dossiers and can require updates. A silent change of cloud region or sub-processor can invalidate an assessment in all three."
 
 [[conflict.part]]
 label = "**Arch reading:**"
-text = "`ARCH-DISSOLVES` for data that never leaves or is non-personal before it does."
+text = "`ARCH-DISSOLVES` for data that never leaves or is non-personal before it does (tokenize or aggregate before export): there is then no outbound flow for any of the three assessments to cover."
 
 [[conflict]]
 id = "C5"

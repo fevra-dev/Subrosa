@@ -206,8 +206,9 @@ values = ["none", "accountability", "filing", "adequacy+mechanisms", "approval-b
 join = "none"
 required = true
 
-# Operator-approved 2026-11-14: a statutory assessment the exporter must run (or file) before data
-# leaves the jurisdiction. Lets conflict C4 match every such regime, not only Quebec.
+# Operator-approved 2026-11-14: a statutory assessment the exporter must run for an outbound
+# transfer, whether before the flow (Quebec, China) or filed soon after it (Vietnam, within 60
+# days). Lets conflict C4 match every such regime, not only Quebec.
 [axis.A10.field.transfer_assessment]
 type = "bool"
 join = "any"

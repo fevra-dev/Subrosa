@@ -153,8 +153,8 @@ checked = 2026-07-05
 axis = "S2"
 field = "note"
 instrument = "eprivacy"
-text = "Direct marketing by automated calling systems, fax or e-mail needs the subscriber's or user's prior consent. Exception: a business that obtained contact details in the context of a sale may market its own similar products to that customer, if a free, simple opt-out was offered at collection and is offered in every message. Member States choose opt-in or opt-out for other means. Disguising or concealing the sender's identity is prohibited."
-cite = "Art. 13(1)-(4)"
+text = "Direct marketing by automated calling systems, fax or e-mail needs the subscriber's or user's prior consent. Exception: a business that obtained contact details in the context of a sale may market its own similar products to that customer, if a free, simple opt-out was offered at collection and is offered in every message. Member States choose opt-in or opt-out for other means. Disguising or concealing the sender's identity, or giving no valid opt-out address, is prohibited. Paragraphs 1 and 3 protect natural-person subscribers; anyone adversely affected, including a provider protecting its business interests, may bring legal proceedings."
+cite = "Art. 13(1)-(6)"
 tags = [{mode = "PROCEDURAL"}]
 evidence = "primary"
 source = "https://www.soumu.go.jp/main_content/000196314.pdf"

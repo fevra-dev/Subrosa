@@ -39,11 +39,11 @@
 **Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/fl, us-states/ia, us-states/ky, us-states/md, us-states/mn, us-states/nj, us-states/or, us-states/ri, us-states/tx, us-states/ut, vn-pdpl · design condition: global processing topologies
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 
-## C4 — Quebec outbound-communication assessment vs cloud defaults
-**Collides:** Law 25 Art. 17 PPIPS (adequate-protection assessment before PI leaves Quebec) ↔ default SaaS/cloud topologies that replicate freely.
-**Resolution:** flow inventory + per-provider assessment + contractual safeguards + minimization of what flows; regional hosting where feasible.
-**Residual risk:** the assessment standard is judgment-based; CAI expectations are still forming.
-**Arch reading:** `ARCH-DISSOLVES` for data that never leaves or is non-personal before it does.
+## C4 — Outbound transfer assessments (Quebec, China, Vietnam) vs cloud defaults
+**Collides:** a statutory assessment tied to each outbound flow ↔ default SaaS/cloud topologies that replicate freely. Quebec: Law 25 Art. 17 PPIPS, a privacy impact assessment before personal information is communicated or entrusted outside Quebec, and communication only if it shows adequate protection, under a written agreement. China: PIPL Art. 55, a personal information protection impact assessment before providing personal information abroad, on top of the Art. 38 mechanism (C3). Vietnam: Law 91/2025 Art. 20, a cross-border transfer impact assessment dossier filed with the agency in charge within 60 days of the first transfer and kept up to date. Any regime whose `A10.transfer_assessment` is true joins this side automatically.
+**Resolution:** flow inventory + one assessment per destination and provider, kept current as sub-processors change + contractual safeguards + minimization of what flows; regional hosting where feasible. Build the inventory once and derive each regime's assessment from it: the three differ in timing (before the flow in Quebec and China, filed within 60 days in Vietnam) and in who sees the result (kept on file in Quebec and China, filed with the authority in Vietnam).
+**Residual risk:** the assessment standards are judgment-based: CAI expectations are still forming in Quebec, the CAC can add requirements in China, and the Vietnamese authority reviews filed dossiers and can require updates. A silent change of cloud region or sub-processor can invalidate an assessment in all three.
+**Arch reading:** `ARCH-DISSOLVES` for data that never leaves or is non-personal before it does (tokenize or aggregate before export): there is then no outbound flow for any of the three assessments to cover.
 **Parties in the data — Outbound assessment:** ca-pipeda-law25/qc, cn-pipl, vn-pdpl
 **Parties in the data — Cloud defaults:** none modelled · design condition: default SaaS and cloud topologies that replicate freely
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)

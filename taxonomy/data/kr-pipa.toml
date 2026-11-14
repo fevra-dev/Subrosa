@@ -10,12 +10,21 @@ in_force = 2011-09-30
 checked = 2026-11-14
 source = "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740"
 
+[[instrument]]
+id = "kr-act-21910"
+name = "PIPA amendment, Act No. 21910 (AI-development special provisions, Arts. 28-12 to 28-14)"
+enacted = 2026-09-08
+in_force = 2027-03-08
+checked = 2026-11-14
+source = "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2220246/detailRP"
+note = "Promulgation date and number from the Ministry of Government Legislation bill record (plenary 2026-08-20, unamended). Commencement six months after promulgation per a law-firm briefing; the date is derived, not read in the text."
+
 [[watch]]
 id = "amendment-2026"
-question = "PIPA amendment mostly effective 2026-09-11"
-finding = "NOT FOLDED: reported to raise the surcharge cap to 10% of total revenue for serious or repeated breaches; the amendment text was not read"
-checked = 2026-11-12
-source = "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740"
+question = "PIPA amendments of 2026: Act No. 21445 (surcharges, in force 2026-09-11) and Act No. 21910 (AI-development special provisions)"
+finding = "Act No. 21445 folded into A1.penalty_ceiling (10% tier, flagged pending the official text). Act No. 21910, promulgated 2026-09-08, added as instrument kr-act-21910 with an A2 note. Further bills pending in November 2026 (investigation obstruction; a victims' fund) are not law. law.go.kr was under maintenance 2026-11-13 21:00 to 11-14 21:00 KST; retry for the official text of both Acts."
+checked = 2026-11-14
+source = "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2220246/detailRP"
 
 [[cell]]
 axis = "A0"
@@ -470,4 +479,14 @@ text = "A harm or risk test with a headcount limb among the alternatives, so the
 cite = "Enforcement Decree Art. 40(1); PIPA Art. 34"
 evidence = "primary"
 source = "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "kr-act-21910"
+text = "From 2027-03-08: lawfully collected personal information may be used beyond its original purpose to develop AI where anonymisation or pseudonymisation cannot do the job, safeguards meet the Presidential Decree standard, the purpose serves public, data-subject, third-party or social interests, the risk of undue harm is remarkably low, and the PIPC has deliberated and approved, possibly with conditions. A risk-factor assessment may be required first for cases involving sensitive data or unique identifiers; the PIPC publishes approvals and assessment summaries; the use must appear in the privacy policy. The PIPC supervises periodically and may restrict all processing where approval was obtained by fraud or conditions are breached."
+cite = "PIPA Arts. 28-12 to 28-14 (Act No. 21910)"
+evidence = "secondary"
+source = "https://www.lawtimes.co.kr/news/articleView.html?idxno=225424"
 checked = 2026-11-14

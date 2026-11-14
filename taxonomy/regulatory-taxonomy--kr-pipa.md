@@ -5,19 +5,20 @@
 | | |
 |---|---|
 | **Record** | `kr-pipa` · **Schema:** v2.0 (structured cells, ADR-0004) |
-| **Current as of** | 2026-11-12 (derived: oldest instrument/watch check) |
+| **Current as of** | 2026-11-14 (derived: oldest instrument/watch check) |
 
 ## Instruments
 
 | id | instrument | dates | checked |
 |---|---|---|---|
 | `kr-pipa` | Personal Information Protection Act (개인정보 보호법), Act No. 11990 (2011); substantially amended 2023 (Act No. 19234) | in force 2011-09-30 | 2026-11-14 ([source](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740)) |
+| `kr-act-21910` | PIPA amendment, Act No. 21910 (AI-development special provisions, Arts. 28-12 to 28-14) - Promulgation date and number from the Ministry of Government Legislation bill record (plenary 2026-08-20, unamended). Commencement six months after promulgation per a law-firm briefing; the date is derived, not read in the text. | enacted 2026-09-08 · in force 2027-03-08 | 2026-11-14 ([source](https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2220246/detailRP)) |
 
 ## Standing watches
 
 | watch | finding | checked |
 |---|---|---|
-| PIPA amendment mostly effective 2026-09-11 | NOT FOLDED: reported to raise the surcharge cap to 10% of total revenue for serious or repeated breaches; the amendment text was not read | 2026-11-12 ([source](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740)) |
+| PIPA amendments of 2026: Act No. 21445 (surcharges, in force 2026-09-11) and Act No. 21910 (AI-development special provisions) | Act No. 21445 folded into A1.penalty_ceiling (10% tier, flagged pending the official text). Act No. 21910, promulgated 2026-09-08, added as instrument kr-act-21910 with an A2 note. Further bills pending in November 2026 (investigation obstruction; a victims' fund) are not law. law.go.kr was under maintenance 2026-11-13 21:00 to 11-14 21:00 KST; retry for the official text of both Acts. | 2026-11-14 ([source](https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2220246/detailRP)) |
 
 **Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand.
 
@@ -53,6 +54,8 @@
   <sub>from 2011-09-30 · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
 - Enumerated bases including legitimate interests that clearly outweigh the data subject's rights (Art. 15(1)(6)); compatible further use without consent within a reasonably related scope (Arts. 15(3), 17(4)); separate consent for sensitive data (Art. 23). (Arts. 15, 17, 23)  
   <sub>from 2011-09-30 · P6 · `PROCEDURAL` · `ARCH-SATISFIES` · [primary](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740), 2026-11-14</sub>
+- From 2027-03-08: lawfully collected personal information may be used beyond its original purpose to develop AI where anonymisation or pseudonymisation cannot do the job, safeguards meet the Presidential Decree standard, the purpose serves public, data-subject, third-party or social interests, the risk of undue harm is remarkably low, and the PIPC has deliberated and approved, possibly with conditions. A risk-factor assessment may be required first for cases involving sensitive data or unique identifiers; the PIPC publishes approvals and assessment summaries; the use must appear in the privacy policy. The PIPC supervises periodically and may restrict all processing where approval was obtained by fraud or conditions are breached. (PIPA Arts. 28-12 to 28-14 (Act No. 21910))  
+  <sub>from 2027-03-08 · [secondary](https://www.lawtimes.co.kr/news/articleView.html?idxno=225424), 2026-11-14</sub>
 
 ## A3 - Collection limitation
 

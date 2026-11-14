@@ -656,33 +656,67 @@ if __name__ == "__main__":
 
 
 class Site(unittest.TestCase):
-    """The browsing site is one self-contained page: no network loads, script-safe data, stable output."""
+    """The browsing site: self-contained pages, no network loads, script-safe data, stable output."""
 
-    def page(self, recs=None):
+    def pages(self, recs=None):
         recs = recs if recs is not None else subrosa.load_records()
-        return subrosa.site_page(recs, SCHEMA, TODAY)
+        return subrosa.site_pages(recs, SCHEMA, TODAY)
 
-    def test_page_is_self_contained(self):
-        page = self.page()
-        self.assertTrue(page.startswith("<!DOCTYPE html>"))
-        self.assertNotIn(subrosa.SITE_SLOT, page)
-        self.assertNotIn("__AS_OF__", page)
-        self.assertIn("connect-src 'none'", page)
-        # Nothing is fetched: no external scripts, styles, fonts, frames or images.
-        for bad in ("<script src", "<link", "<iframe", "<img", "@import", "url(http"):
-            self.assertNotIn(bad, page)
+    def test_pages_are_self_contained(self):
+        pages = self.pages()
+        self.assertEqual(set(pages), {"index.html", "reference.html"})
+        for name, page in pages.items():
+            with self.subTest(page=name):
+                self.assertTrue(page.startswith("<!DOCTYPE html>"))
+                self.assertNotIn(subrosa.SITE_SLOT, page)
+                self.assertNotIn("__AS_OF__", page)
+                self.assertIn("connect-src 'none'", page)
+                for bad in ("<script src", "<link", "<iframe", "<img", "@import", "url(http"):
+                    self.assertNotIn(bad, page)
 
     def test_data_round_trips_and_cannot_close_the_script(self):
         recs = subrosa.load_records()
         cell = next(c for r in recs for c in r.get("cell", []) if c.get("text"))
         cell["text"] = "breaks out </script><script>alert(1)</script> <!-- here"
-        page = self.page(recs)
-        self.assertEqual(page.count("</script>"), 2)  # the data block and the app script, nothing else
-        start = page.index('<script type="application/json" id="data">') + len('<script type="application/json" id="data">')
-        doc = json.loads(page[start:page.index("</script>", start)])
-        self.assertIn(cell["text"], [c.get("text") for r in doc["records"] for c in r["cells"]])
-        self.assertEqual(set(doc["axes"]), set(SCHEMA["axis"]))
-        self.assertIsInstance(doc["horizon"], list)
+        for name, page in self.pages(recs).items():
+            with self.subTest(page=name):
+                self.assertEqual(page.count("</script>"), 2)  # the data block and the app script, nothing else
+                tag = '<script type="application/json" id="data">'
+                start = page.index(tag) + len(tag)
+                doc = json.loads(page[start:page.index("</script>", start)])
+                self.assertIn(cell["text"], [c.get("text") for r in doc["records"] for c in r["cells"]])
+                self.assertEqual(set(doc["axes"]), set(SCHEMA["axis"]))
+                self.assertTrue(doc["questions"]["question"])
 
-    def test_page_is_deterministic(self):
-        self.assertEqual(self.page(), self.page())
+    def test_pages_are_deterministic(self):
+        self.assertEqual(self.pages(), self.pages())
+
+
+class Questions(unittest.TestCase):
+    """Plain questions: their fields exist, and a summary cannot state a number the readings lack."""
+
+    def test_shipped_questions_pass(self):
+        self.assertEqual(subrosa.validate_questions(subrosa.load_questions(), subrosa.load_records(), SCHEMA, TODAY), [])
+
+    def deny_summary_number_not_in_the_data(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        q = next(x for x in doc["question"] if x["field"] == "A8.authority_deadline_hours")
+        q["summary"] = "Usually within 48 hours."
+        errs = subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY)
+        self.assertTrue(any("'48 hours'" in e for e in errs), errs)
+
+    test_deny_summary_number_not_in_the_data = deny_summary_number_not_in_the_data
+
+    def test_hours_may_be_written_as_days(self):
+        self.assertEqual(subrosa.summary_numbers_ok("full report within 30 days", [720], "A8.authority_deadline_hours"), [])
+        self.assertEqual(subrosa.summary_numbers_ok("10% of sales", ["up to 10% (KRW 5bn)"], "A1.penalty_ceiling"), [])
+
+    def test_deny_unknown_field_label_and_regime(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        doc["question"][0]["field"] = "A8.nope"
+        doc["question"][1]["labels"] = {"maybe": "perhaps"}
+        doc["names"]["xx-nowhere"] = "Nowhere"
+        errs = " | ".join(subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY))
+        self.assertIn("'A8.nope' not in schema", errs)
+        self.assertIn("label for 'maybe'", errs)
+        self.assertIn("unknown regime 'xx-nowhere'", errs)

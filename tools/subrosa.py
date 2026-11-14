@@ -731,6 +731,7 @@ def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
         crates = load_crates()
         errs += validate_crates(crates, schema)
         errs += validate_conflicts(load_conflicts(), recs, schema, crates)
+        errs += validate_questions(load_questions(), recs, schema, today)
     return errs, warns, recs, schema
 
 
@@ -945,6 +946,7 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
              "depth": label, "required_answered": got, "required_total": need,
              "current_as_of": _plain(currency(rec, today)),
              "regimes": [regime_id(rec, s) for s in scopes(rec)],
+             "live_regimes": [regime_id(rec, s) for s in scopes(rec) if variant_live(rec, s, today)],
              "instruments": [{**_plain(i), "state": instrument_state(i, today)} for i in rec.get("instrument", [])],
              "watches": _plain(rec.get("watch", [])), "cells": cells}
         if is_sectoral(rec):
@@ -979,24 +981,108 @@ def horizon_rows(recs: list[dict], today: dt.date) -> list[dict]:
     return rows
 
 
-SITE_TEMPLATE = ROOT / "tools" / "site.html"
+QUESTIONS_PATH = ROOT / "taxonomy" / "questions.toml"
+
+
+def load_questions(path: Path = QUESTIONS_PATH) -> dict:
+    return tomllib.loads(path.read_text()) if path.exists() else {"group": [], "question": [], "names": {}}
+
+
+def _field_values(recs: list[dict], key: str, today: dt.date) -> list:
+    """Every value the general laws hold in force for `key`, conditional tiers included."""
+    vals = []
+    for rec in recs:
+        if is_sectoral(rec):
+            continue
+        for sc in scopes(rec):
+            for cond in (False, True):
+                c = view(rec, sc, today, conditional=cond).get(key)
+                if c is not None:
+                    vals.append(c["value"])
+    return vals
+
+
+_NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?:\s*(%|hours?|days?|h\b))?")
+
+
+def summary_numbers_ok(summary: str, values: list, key: str) -> list[str]:
+    """Numbers in a hand-written summary that the readings do not hold. A number counts as held
+    if it equals a value, appears as a number inside a text value, or - for an hours field
+    written in days - equals a value divided by 24."""
+    bad = []
+    nums = [v for v in values if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    texts = [v for v in values if isinstance(v, str)]
+    for m in _NUM.finditer(summary):
+        n, unit = float(m.group(1)), (m.group(2) or "")
+        held = n in nums or any(re.search(rf"(?<![\d.]){re.escape(m.group(1))}(?![\d])", t) for t in texts)
+        if not held and key.endswith("_hours") and unit.startswith("day"):
+            held = n * 24 in nums
+        if not held:
+            bad.append(m.group(0).strip())
+    return bad
+
+
+def validate_questions(doc: dict, recs: list[dict], schema: dict, today: dt.date) -> list[str]:
+    errs, w = [], "taxonomy/questions.toml"
+    groups = {g["id"] for g in doc.get("group", [])}
+    regimes = {regime_id(r, sc) for r in recs for sc in scopes(r)}
+    seen = set()
+    for q in doc.get("question", []):
+        where = f"{w} question {q.get('id', '?')}"
+        for k in ("id", "group", "text", "field", "summary"):
+            if not q.get(k):
+                errs.append(f"{where}: missing `{k}`")
+        if q.get("id") in seen:
+            errs.append(f"{where}: duplicate id")
+        seen.add(q.get("id"))
+        if q.get("group") not in groups:
+            errs.append(f"{where}: group {q.get('group')!r} not declared")
+        for fk in ("field", "fallback"):
+            key = q.get(fk)
+            if key and key not in schema["fields"]:
+                errs.append(f"{where}: {fk} {key!r} not in schema")
+        keys = [q[k] for k in ("field", "fallback") if q.get(k) in schema["fields"]]
+        allowed = {"absent"}
+        for key in keys:
+            sp = schema["fields"][key]
+            if sp["type"] == "bool":
+                allowed |= {"true", "false"}
+            allowed |= set(sp.get("values", []))
+        for lab in q.get("labels", {}):
+            if lab not in allowed:
+                errs.append(f"{where}: label for {lab!r}, which no field here can hold")
+        if q.get("field") in schema["fields"] and q.get("summary"):
+            for n in summary_numbers_ok(q["summary"], _field_values(recs, q["field"], today), q["field"]):
+                errs.append(f"{where}: summary says {n!r}, but no reading of {q['field']} in force holds it")
+    for rg in doc.get("names", {}):
+        if rg not in regimes:
+            errs.append(f"{w}: name given for unknown regime {rg!r}")
+    return errs
+
+
+SITE_PAGES = {"index.html": ROOT / "tools" / "site.html", "reference.html": ROOT / "tools" / "site-reference.html"}
 SITE_SLOT = "/*__SUBROSA_DATA__*/"
 
 
-def site_page(recs: list[dict], schema: dict, today: dt.date) -> str:
-    """The browsing site: one self-contained HTML page (tools/site.html) carrying the export,
-    axis names and the horizon. A pure function of the data and `today`. The page loads
-    nothing from the network; its CSP forbids it."""
+def site_pages(recs: list[dict], schema: dict, today: dt.date) -> dict[str, str]:
+    """The browsing site: index.html (plain questions and countries) and reference.html (every
+    reading, matrix, fields, compare, conflicts, timeline). Each page is self-contained and
+    carries the same data: the export plus axis names, the horizon and the questions. A pure
+    function of the data and `today`. The pages load nothing from the network; their CSP forbids it."""
     doc = export_doc(recs, schema, today)
     doc["axes"] = {k: v["name"] for k, v in schema["axis"].items()}
     doc["horizon"] = horizon_rows(recs, today)
+    doc["questions"] = _plain(load_questions())
     data = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     # Inside <script>, "</" could close the element early; "<!--" could open a comment state.
     data = data.replace("</", "<\\/").replace("<!--", "<\\u0021--")
-    page = SITE_TEMPLATE.read_text()
-    if page.count(SITE_SLOT) != 1:
-        raise ValueError(f"{SITE_TEMPLATE} must contain {SITE_SLOT} exactly once")
-    return page.replace(SITE_SLOT, data).replace("__AS_OF__", today.isoformat())
+    out = {}
+    for name, template in SITE_PAGES.items():
+        page = template.read_text()
+        if page.count(SITE_SLOT) != 1:
+            raise ValueError(f"{template} must contain {SITE_SLOT} exactly once")
+        out[name] = page.replace(SITE_SLOT, data).replace("__AS_OF__", today.isoformat())
+    return out
 
 
 ID_RE = re.compile(r"^[a-z]{2}(-[a-z0-9]+)+$")
@@ -1414,8 +1500,8 @@ def main(argv: list[str] | None = None) -> int:
     q = sub.add_parser("query", parents=[common])
     q.add_argument("field", help="AXIS.FIELD, e.g. A9.child_age")
     sub.add_parser("horizon", parents=[common])
-    st = sub.add_parser("site", parents=[common], help="build the browsing site: one self-contained HTML page")
-    st.add_argument("--out", default=str(ROOT / "site" / "index.html"))
+    st = sub.add_parser("site", parents=[common], help="build the browsing site: self-contained HTML pages")
+    st.add_argument("--out", default=str(ROOT / "site"), help="directory to write index.html and reference.html into")
     sw = sub.add_parser("sweep", parents=[common], help="the currency-sweep agenda: what is overdue, what to re-check")
     sw.add_argument("--md", action="store_true", help="markdown, for an issue body")
     sw.add_argument("--within", type=int, default=120, help="look-ahead window in days for commencements")
@@ -1592,10 +1678,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "site":
         out = Path(args.out)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        text = site_page(recs, schema, today)
-        out.write_text(text)
-        print(f"wrote {out} ({len(text)} bytes)")
+        out.mkdir(parents=True, exist_ok=True)
+        for name, text in site_pages(recs, schema, today).items():
+            (out / name).write_text(text)
+            print(f"wrote {out / name} ({len(text)} bytes)")
         return 0
     if args.cmd == "export":
         text = json.dumps(export_doc(recs, schema, today), indent=1, ensure_ascii=False, sort_keys=True) + "\n"

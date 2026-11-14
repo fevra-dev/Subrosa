@@ -69,6 +69,7 @@
         "required_total": {"type": "integer"},
         "current_as_of": {"type": ["string", "null"]},
         "regimes": {"type": "array", "items": {"type": "string"}},
+        "live_regimes": {"type": "array", "items": {"type": "string"}},
         "instruments": {"type": "array", "items": {"$ref": "#/$defs/instrument"}},
         "watches": {"type": "array", "items": {"type": "object"}},
         "cells": {"type": "array", "items": {"$ref": "#/$defs/cell"}},

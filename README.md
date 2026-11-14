@@ -120,10 +120,12 @@ One JSON document with every record, every cell's derived state and verification
 ## Browse it
 
 ```
-python3 tools/subrosa.py site            # writes site/index.html
+python3 tools/subrosa.py site            # writes site/index.html and site/reference.html
 ```
 
-One self-contained HTML page built from the export: an atlas with the strictest combination and what comes into force next, a matrix of every record against every axis shaded by evidence grade, each record read field by field with its article, source and flags, every field across all regimes, a side-by-side compare of up to three regimes, the conflict register and a timeline. It works offline from a file, carries its own data, and its content security policy forbids network requests: no fonts, analytics or CDNs. Views are addressable (`#matrix`, `#r-jp-appi`, `#f-a8-authority-deadline-hours`). The page is built, not committed; release builds attach it.
+Two self-contained HTML pages built from the export. `index.html` asks plain questions (does the law reach me, how fast must I report a breach, from what age can a child consent) and answers each in a sentence, then shows every country's rule, folded where they agree, with a thin ruler for numeric answers. Tap a country for its article, source, evidence grade and the date it was checked, or open the country to read all of its rules and what changes next. Pick your countries once and they come first. `reference.html` is the full reference: the matrix of every record against every axis, each field across all regimes, compare, conflicts and a timeline.
+
+The questions live in `taxonomy/questions.toml`. Each points at one field, and `check` refuses a summary that states a number no in-force law holds, so the plain sentence cannot drift from the data. Both pages work offline, carry their own data, and forbid network requests in their content security policy: no fonts, analytics or CDNs. The pages are built, not committed; release builds attach both.
 
 ## What changes, and when?
 

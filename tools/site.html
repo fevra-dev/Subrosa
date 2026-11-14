@@ -641,7 +641,13 @@ function countriesMap() {
 
 /* ---------- downloads: CSV, Markdown, HTML ----------
    Built in the page and handed to the browser as a file; nothing is sent anywhere. */
-function download(name, type, text) {
+// Inside a host that mediates downloads (an embedded viewer that forbids plain download links),
+// hand the file to the host, which asks the reader first; on a plain page, a blob link.
+let hostSaver;
+async function download(name, type, text) {
+  if (hostSaver === undefined) hostSaver = window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads").catch(() => null) : null;
+  const saver = hostSaver && await hostSaver;
+  if (saver) { try { await saver.save({ filename: name, data: text }); } catch (e) { /* declined or unavailable */ } return; }
   try {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type }));

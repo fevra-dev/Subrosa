@@ -216,3 +216,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — China's 2025 Regulations and amended Cybersecurity Law read.** Notes added; no floor change.
 - **2026-11-14 — Korea read.** KLRI translation and law.go.kr Decree; basis model corrected to enumerated bases; breach threshold and possible-leak notice added.
 - **2026-11-14 — Thailand read** (unofficial English translation, flagged). Deletion duty corrected to self-executing.
+- **2026-11-14 — Singapore read** (archived copy of the official 2020 Revised Edition). Values confirmed; breach-threshold cell added; Schedules and Regulations still unread.

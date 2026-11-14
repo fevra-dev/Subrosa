@@ -7,15 +7,16 @@ summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Eac
 id = "sg-pdpa"
 name = "Personal Data Protection Act 2012 (No. 26 of 2012), substantially amended by PDP (Amendment) Act 2020 (No. 40 of 2020), eff. Feb 1 2021"
 in_force = 2021-02-01
-checked = 2026-11-12
-source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+checked = 2026-11-14
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+note = "Read in an archived copy of the Singapore Statutes Online 2020 Revised Edition."
 
 [[watch]]
 id = "amendments"
 question = "PDPA amendments and commencement of the data-portability Part"
-finding = "None reported in two October 2026 surveys (weak check)"
-checked = 2026-11-12
-source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+finding = "Text read is the 2020 Revised Edition (amendments to 2021). Since then: PDP (Amendment) Regulations 2026 (in force 2026-03-02) widen the recognised certifications for transfers (reg. 12(2)); the Public Sector (Governance) (Amendment) Act, passed 2026-01-12, makes related PDPA changes for public-sector data sharing. A PDPC page dated 10 Dec 2025 with the title 'Amendments to the PDPA and Spam Control Act Passed' did not load; its title matches the 2 Nov 2020 release and it is probably a re-publication. Not confirmed."
+checked = 2026-11-14
+source = "https://digitalpolicyalert.org/change/18570-cross-border-data-transfer-regulations-in-personal-data-protection-amendment-regulations-2026"
 
 [[watch]]
 id = "portability"
@@ -29,9 +30,11 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "sg-pdpa"
 value = true
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "'Organisation' covers any body whether or not formed or recognised under Singapore law and whether or not resident, or with an office or place of business, in Singapore. The Act has no separate reach clause; reach follows from this definition."
+cite = "PDPA s. 2(1)"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -69,9 +72,11 @@ axis = "A1"
 field = "authority"
 instrument = "sg-pdpa"
 value = "Personal Data Protection Commission (PDPC)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Info-communications Media Development Authority is designated as the Personal Data Protection Commission."
+cite = "PDPA s. 5"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -98,24 +103,34 @@ axis = "A2"
 field = "basis_model"
 instrument = "sg-pdpa"
 value = "consent-centric"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "No collection, use or disclosure without consent unless the Act requires or authorises it; consent may be actual, deemed (by conduct, contract or notification) or replaced by a First or Second Schedule exception."
+cite = "PDPA ss. 13-15A, 17"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "sg-pdpa"
 value = "mixed"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Opt-in consent is the rule, but deemed consent by notification lets an organisation proceed after notice and a reasonable opt-out period, once it has assessed that the purpose is unlikely to have an adverse effect on the individual."
+cite = "PDPA ss. 13, 15A"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "sg-pdpa"
 value = "none"
+text = "The Act sets no heightened consent rule for any category of data."
+cite = "PDPA ss. 13-17"
+doubt = "The First and Second Schedules (consent exceptions) were not read."
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -153,11 +168,12 @@ checked = 2026-07-17
 axis = "A4"
 field = "purpose_binding"
 instrument = "sg-pdpa"
-value = "Collect, use or disclose only for purposes notified and consented to"
-cite = "s. 18"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = "Only for purposes a reasonable person would consider appropriate in the circumstances and, where applicable, that were notified"
+text = "Collect, use or disclose only for purposes a reasonable person would consider appropriate in the circumstances and, where applicable, that were notified to the individual under s. 20."
+cite = "PDPA ss. 18, 20"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -175,6 +191,12 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "sg-pdpa"
 value = "contextual"
+text = "The Act enumerates no special categories of personal data; sensitivity enters through the reasonableness standard and the protection obligation."
+cite = "PDPA ss. 18, 24"
+doubt = "The Schedules were not read; PDPC guidance (not read) treats some data as higher-risk."
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -191,9 +213,12 @@ axis = "A6"
 field = "rights"
 instrument = "sg-pdpa"
 value = ["access", "rectification"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Access to the data and to how it was used or disclosed in the past year (s. 21); correction, with corrections passed on to organisations that received the data in the past year (s. 22); preservation of a copy after refusing access (s. 22A). The data portability Part (ss. 26F-26J) was not in the text read."
+cite = "PDPA ss. 21, 22, 22A"
+doubt = "Portability (Part 5A) not read; secondary sources say it has not commenced."
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -222,9 +247,11 @@ axis = "A7"
 field = "deletion_duty"
 instrument = "sg-pdpa"
 value = "self-executing"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Cease to retain documents containing personal data, or remove the means of association with individuals, as soon as it is reasonable to assume the purpose is no longer served and retention is not needed for legal or business purposes."
+cite = "PDPA s. 25"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -305,9 +332,12 @@ axis = "A10"
 field = "transfer_model"
 instrument = "sg-pdpa"
 value = "adequacy+mechanisms"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "No transfer outside Singapore except under requirements prescribed under the Act to ensure the recipient gives a comparable standard of protection; the prescribed mechanisms are in the PDP Regulations 2021."
+cite = "PDPA s. 26"
+doubt = "The Regulations (regs. 9-12, amended 2026-03-02 for recognised certifications) were not read."
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -325,9 +355,11 @@ axis = "A11"
 field = "standard"
 instrument = "sg-pdpa"
 value = "principles"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Protect personal data in the organisation's possession or control by making reasonable security arrangements against unauthorised access, collection, use, disclosure, copying, modification, disposal and similar risks, and against loss of storage media."
+cite = "PDPA s. 24"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -345,9 +377,12 @@ axis = "A12"
 field = "dpia_model"
 instrument = "sg-pdpa"
 value = "none"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "The Act requires no general impact assessment. Before relying on deemed consent by notification an organisation must assess adverse effects on the individual; that narrow, basis-specific assessment is not recorded as a DPIA duty."
+cite = "PDPA s. 15A(4)"
+doubt = "Judgment call: the s. 15A and legitimate-interests assessments are basis-specific, not processing-wide."
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -362,7 +397,40 @@ checked = 2026-07-17
 axis = "A1"
 field = "note"
 instrument = "sg-pdpa"
-text = "The 10%-of-annual-turnover ceiling applies to organisations with turnover above SGD 10M; otherwise SGD 1M."
-evidence = "secondary"
-source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
-checked = 2026-11-12
+text = "The 10%-of-annual-Singapore-turnover ceiling applies where turnover in Singapore exceeds SGD 10M; otherwise the ceiling is SGD 1M."
+cite = "PDPA s. 48J(3)"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "sg-pdpa"
+text = "Offences for individuals who knowingly or recklessly disclose, misuse or re-identify personal data held by an organisation: fine up to SGD 5,000, imprisonment up to 2 years, or both. Financial penalties are imposed by the Commission; a private action lies only once the Commission's decision is final."
+cite = "PDPA ss. 48D-48F, 48J, 48O"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "sg-pdpa"
+text = "Deemed consent: by volunteering data for a purpose (s. 15(1)), by contractual necessity onward to other organisations (s. 15(3)-(8)), and by notification with an opt-out period after an adverse-effect assessment (s. 15A). Consent may be withdrawn on reasonable notice and the organisation must then stop, and tell its intermediaries to stop (s. 16). Consent cannot be a condition of supplying a product beyond what is reasonable, nor obtained by false or misleading practices (s. 14(2))."
+cite = "PDPA ss. 14-16"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "sg-pdpa"
+value = "Authority: significant harm likely, or significant scale (number set by regulation); individuals: significant harm likely"
+text = "Notify the Commission where the breach causes or is likely to cause significant harm to an affected individual, or is of a significant scale (a number of individuals prescribed by regulation); notify affected individuals where significant harm is likely, unless an exception applies."
+cite = "PDPA ss. 26B, 26D"
+evidence = "primary"
+source = "https://littdb.sfo2.cdn.digitaloceanspaces.com/litt/SG/SSOStatutes/acts/PDPA2012.html"
+checked = 2026-11-14
+doubt = "The prescribed number (500 per secondary sources) is in the Breach Notification Regulations 2021, not read."

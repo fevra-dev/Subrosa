@@ -213,6 +213,40 @@ def _type_ok(spec: dict, value) -> str | None:
     return f"unknown schema type {t}"
 
 
+# Languages a cell may quote its provision in, with the script direction the site needs.
+NATIVE_LANGS = {"ja": "ltr", "ko": "ltr", "th": "ltr", "zh": "ltr", "vi": "ltr", "fr": "ltr", "de": "ltr",
+                "it": "ltr", "pt": "ltr", "es": "ltr", "ar": "rtl"}
+NATIVE_MAX = 400
+
+
+def native_errors(where: str, c: dict) -> list[str]:
+    """`native` quotes the cited provision in the language it was enacted in: an excerpt of the
+    operative words, never the whole article, with the article in that language and an official
+    source. The English `text` stays the reading; `native` is what it is a reading of."""
+    n = c.get("native")
+    if n is None:
+        return []
+    if not isinstance(n, dict):
+        return [f"{where}: native must be a table with lang, text, cite and source"]
+    errs = []
+    if n.get("lang") not in NATIVE_LANGS:
+        errs.append(f"{where}: native.lang {n.get('lang')!r} not in {sorted(NATIVE_LANGS)}")
+    text = n.get("text")
+    if not isinstance(text, str) or not text.strip():
+        errs.append(f"{where}: native.text is empty")
+    elif len(text) > NATIVE_MAX:
+        errs.append(f"{where}: native.text is {len(text)} characters; quote the operative words only (at most {NATIVE_MAX})")
+    if not isinstance(n.get("cite"), str) or not n["cite"].strip():
+        errs.append(f"{where}: native.cite is empty")
+    if not re.match(r"https?://", str(n.get("source", ""))):
+        errs.append(f"{where}: native.source must be an http(s) URL")
+    if set(n) - {"lang", "text", "cite", "source"}:
+        errs.append(f"{where}: native has unknown keys {sorted(set(n) - {'lang', 'text', 'cite', 'source'})}")
+    if "value" not in c and not c.get("absent") and c.get("field") != NOTE:
+        errs.append(f"{where}: native quotes a provision, so the cell must hold a reading (a value, or the rule's absence)")
+    return errs
+
+
 def _evidence_errors(where: str, obj: dict, schema: dict, root: Path, today: dt.date,
                      need_url: bool = False) -> list[str]:
     errs = []
@@ -334,6 +368,7 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
         elif c.get("evidence", "none") != "none":
             errs.append(f"{where}: no value (not located) cannot carry evidence")
         errs += _evidence_errors(where, c, schema, root, today)
+        errs += native_errors(where, c)
         if c.get("condition") is not None:
             kind_key = f'{c["axis"]}.threshold_kind'
             if c["condition"] not in schema["conditions"]:
@@ -939,7 +974,7 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
                    "state": cell_state(c, insts, today), "verification": verification(c),
                    "instrument": c["instrument"]}
             for k in ("value", "absent", "text", "cite", "evidence", "source", "checked", "doubt",
-                      "tags", "p", "from", "from_by", "until", "condition"):
+                      "tags", "p", "from", "from_by", "until", "condition", "native"):
                 if k in c:
                     row[k] = _plain(c[k])
             cells.append(row)

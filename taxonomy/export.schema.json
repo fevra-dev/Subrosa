@@ -110,7 +110,9 @@
         "from": {"type": "string"},
         "from_by": {"type": "string"},
         "until": {"type": "string"},
-        "condition": {"type": "string"}
+        "condition": {"type": "string"},
+        "native": {"type": "object", "required": ["lang", "text", "cite", "source"], "additionalProperties": false,
+                   "properties": {"lang": {"type": "string"}, "text": {"type": "string"}, "cite": {"type": "string"}, "source": {"type": "string"}}}
       }
     },
     "floor": {

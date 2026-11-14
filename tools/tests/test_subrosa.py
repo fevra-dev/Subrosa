@@ -761,6 +761,32 @@ class Site(unittest.TestCase):
         self.assertEqual(self.pages(), self.pages())
 
 
+class Native(unittest.TestCase):
+    """Original-language excerpts: the operative words, in a known language, with an official source."""
+
+    def test_shipped_excerpts_pass_and_reach_the_export(self):
+        recs = subrosa.load_records()
+        errs = [e for r in recs for i, c in enumerate(r.get("cell", [])) for e in subrosa.native_errors(f"{r['id']} #{i}", c)]
+        self.assertEqual(errs, [])
+        doc = subrosa.export_doc(recs, SCHEMA, TODAY)
+        langs = {c["native"]["lang"] for r in doc["records"] for c in r["cells"] if "native" in c}
+        self.assertTrue({"ja", "th", "de", "fr"} <= langs, langs)
+
+    def test_deny_bad_excerpts(self):
+        base = {"axis": "A8", "field": "clock_model", "value": "fixed-clock"}
+        ok = {"lang": "ja", "text": "報告しなければならない。", "cite": "第二十六条第一項", "source": "https://example.go.jp/x"}
+        self.assertEqual(subrosa.native_errors("w", {**base, "native": ok}), [])
+        self.assertEqual(subrosa.native_errors("w", {"axis": "A6", "field": "response_days", "absent": True, "native": ok}), [])
+        bad = " | ".join(subrosa.native_errors("w", {**base, "native": {**ok, "lang": "xx", "source": "file:///x", "extra": 1}}))
+        self.assertIn("native.lang 'xx'", bad)
+        self.assertIn("http(s) URL", bad)
+        self.assertIn("unknown keys", bad)
+        long = subrosa.native_errors("w", {**base, "native": {**ok, "text": "あ" * 500}})
+        self.assertTrue(any("operative words only" in e for e in long), long)
+        none = subrosa.native_errors("w", {"axis": "A8", "field": "clock_model", "native": ok})
+        self.assertTrue(any("must hold a reading" in e for e in none), none)
+
+
 class Questions(unittest.TestCase):
     """Plain questions: their fields exist, and a summary cannot state a number the readings lack."""
 

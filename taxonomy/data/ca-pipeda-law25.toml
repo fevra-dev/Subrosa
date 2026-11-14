@@ -176,6 +176,7 @@ text = "Two tiers: administrative penalties under ss. 90.1-90.12, penal fines un
 cite = "PPIPS ss. 90.12, 91, 92.1"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+native = { lang = "fr", text = "… de 15 000 $ à 25 000 000 $ ou du montant correspondant à 4 % du chiffre d’affaires mondial …", cite = "P-39.1, art. 91", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-14
 
 [[cell]]
@@ -199,6 +200,7 @@ text = "Statutory punitive damages of at least CAD 1,000 where an infringement o
 cite = "PPIPS s. 93.1"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+native = { lang = "fr", text = "… le tribunal accorde des dommages-intérêts punitifs d’au moins 1 000 $ …", cite = "P-39.1, art. 93.1", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-14
 
 [[cell]]
@@ -281,6 +283,7 @@ text = "Consent to use sensitive information for a secondary purpose must be exp
 cite = "PPIPS s. 12"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+native = { lang = "fr", text = "… doit être manifesté de façon expresse …", cite = "P-39.1, art. 12", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-14
 
 [[cell]]
@@ -470,6 +473,7 @@ text = "On cause to believe an incident occurred, take reasonable measures to re
 cite = "PPIPS s. 3.5"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+native = { lang = "fr", text = "… avec diligence, aviser la Commission d’accès à l’information …", cite = "P-39.1, art. 3.5", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-14
 
 [[cell]]
@@ -543,6 +547,7 @@ text = "For a minor under 14, consent is given by the person having parental aut
 cite = "ss. 4.1, 14"
 evidence = "primary"
 source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2202-A.pdf"
+native = { lang = "fr", text = "… sans le consentement du titulaire de l’autorité parentale ou du tuteur …", cite = "P-39.1, art. 4.1", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-12
 
 # ---------------- A10 ----------------
@@ -620,6 +625,7 @@ text = "Mandatory for any project to acquire, develop or overhaul an information
 cite = "PPIPS ss. 3.3, 17"
 evidence = "primary"
 source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
+native = { lang = "fr", text = "Toute personne qui exploite une entreprise doit procéder à une évaluation des facteurs relatifs à la vie privée …", cite = "P-39.1, art. 3.3", source = "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2021/2021C25F.PDF" }
 checked = 2026-11-14
 
 [[cell]]

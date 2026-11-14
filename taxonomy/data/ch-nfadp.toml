@@ -26,6 +26,7 @@ text = "Applies to circumstances that have effects in Switzerland, even if they 
 cite = "FADP Art. 3"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "… Sachverhalte, die sich in der Schweiz auswirken …", cite = "Art. 3 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -57,6 +58,7 @@ text = "A data subject may bring civil claims for breach of personality rights: 
 cite = "FADP Arts. 30-32"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Klagen zum Schutz der Persönlichkeit richten sich nach den Artikeln 28, 28a sowie …", cite = "Art. 32 Abs. 2 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -79,6 +81,7 @@ text = "Criminal fines of up to CHF 250,000 for listed offences, mostly on compl
 cite = "FADP Arts. 60-64"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Mit Busse bis zu 250 000 Franken werden private Personen auf Antrag bestraft: …", cite = "Art. 60 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -99,6 +102,7 @@ text = "No list of legal bases for private persons: processing must follow the A
 cite = "FADP Arts. 6, 30-31"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Personendaten müssen rechtmässig bearbeitet werden.", cite = "Art. 6 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -121,6 +125,7 @@ text = "Where consent is relied on, it must be explicit for sensitive personal d
 cite = "FADP Art. 6(7)"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Die Einwilligung muss ausdrücklich erfolgen für: a. die Bearbeitung von besonders schützenswerten Personendaten …", cite = "Art. 6 Abs. 7 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -228,6 +233,7 @@ text = "Information must in general be provided within 30 days, free of charge."
 cite = "FADP Art. 25(6)-(7)"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Die Auskunft wird in der Regel innerhalb von 30 Tagen erteilt.", cite = "Art. 25 Abs. 7 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -249,6 +255,7 @@ text = "Personal data must be destroyed or anonymised as soon as it is no longer
 cite = "FADP Art. 6(4)"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Sie werden vernichtet oder anonymisiert, sobald sie zum Zweck der Bearbeitung nicht mehr erforderlich sind.", cite = "Art. 6 Abs. 4 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -271,6 +278,7 @@ text = "The controller must notify the Commissioner 'as quickly as possible' of 
 cite = "FADP Art. 24"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "Der Verantwortliche meldet dem EDÖB so rasch als möglich eine Verletzung der Datensicherheit …", cite = "Art. 24 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -312,6 +320,7 @@ text = "Disclosure abroad is allowed where the Federal Council has found adequat
 cite = "FADP Arts. 16-17"
 evidence = "primary"
 source = "https://bfadmin.cdbf.ch/Serveur/documents/7465"
+native = { lang = "de", text = "… wenn der Bundesrat festgestellt hat, dass die Gesetzgebung des betreffenden Staates …", cite = "Art. 16 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-14
 
 [[cell]]
@@ -354,6 +363,7 @@ value = "mandatory-triggered"
 cite = "FADP Art. 22(1)"
 evidence = "primary"
 source = "https://www.edoeb.admin.ch/en/data-protection-impact-assessment"
+native = { lang = "de", text = "Der Verantwortliche erstellt vorgängig eine Datenschutz-Folgenabschätzung, wenn …", cite = "Art. 22 Abs. 1 DSG", source = "https://bfadmin.cdbf.ch/Serveur/documents/7464" }
 checked = 2026-11-13
 
 [[cell]]

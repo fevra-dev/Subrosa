@@ -45,6 +45,20 @@ header.top { display: flex; justify-content: space-between; align-items: center;
 nav { display: flex; gap: 32px; font-size: 14px; }
 nav a { text-decoration: none; color: var(--ink-2); padding-bottom: 2px; border-bottom: 1px solid transparent; }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tools { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.origt { all: unset; cursor: pointer; font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+.origt:hover { color: var(--ink); }
+.origt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.origt .sw { width: 26px; height: 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--well); position: relative; }
+.origt .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.origt[aria-pressed="true"] .sw { border-color: var(--ink-2); }
+.origt[aria-pressed="true"] .sw::after { left: 14px; background: var(--ink); }
+.orig { margin: 4px 0 2px; padding: 2px 0 2px 16px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.orig blockquote { margin: 0; font-size: 15px; line-height: 1.8; }
+.orig figcaption { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.orig figcaption .cite { font-family: var(--mono); }
+.orig[dir="rtl"] { border-left: 0; border-right: 2px solid var(--line); padding: 2px 16px 2px 0; }
+.origcount { font-size: 13px; color: var(--ink-2); }
 
 main { display: flex; flex-direction: column; gap: 48px; }
 .intro { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
@@ -179,11 +193,14 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 <div class="wrap">
   <header class="top">
     <a class="mark" href="#"><span class="hanko" aria-hidden="true"></span><span class="word">SUBROSA</span></a>
+    <div class="tools">
+    <button type="button" class="origt" id="origt" aria-pressed="false" title="Show each reading's provision in the language it was enacted in, where we hold it"><span class="sw" aria-hidden="true"></span>Original text</button>
     <nav aria-label="Main" id="nav">
       <a href="#" data-view="questions">Questions</a>
       <a href="#countries" data-view="countries">Countries</a>
       <a href="reference.html">Full reference</a>
     </nav>
+    </div>
   </header>
   <main id="main" tabindex="-1"></main>
   <footer>
@@ -244,6 +261,23 @@ function plain(q, c, key) {
   return s.length > 64 ? s.slice(0, 62).replace(/\s\S*$/, "") + "…" : s;
 }
 const isNum = q => ["int", "float"].includes((D.fields[q.field] || {}).type);
+
+/* ---------- original-language excerpts ----------
+   A cell may quote its provision in the language it was enacted in (cell.native). English stays
+   the reading and the default; the switch adds the excerpt beneath it, marked with its language
+   so screen readers pronounce it, and set right to left where the script needs it. */
+const LANGS = { ja: "Japanese", ko: "Korean", th: "Thai", zh: "Chinese", vi: "Vietnamese", fr: "French", de: "German",
+  it: "Italian", pt: "Portuguese", es: "Spanish", ar: "Arabic" };
+const RTL = new Set(["ar"]);
+let original = false;
+try { original = localStorage.getItem("subrosa.original") === "1"; } catch (e) { original = false; }
+const saveOriginal = () => { try { localStorage.setItem("subrosa.original", original ? "1" : "0"); } catch (e) { /* storage unavailable */ } };
+function orig(c) {
+  const n = c && c.native;
+  if (!original || !n || !LANGS[n.lang]) return "";
+  return `<figure class="orig"${RTL.has(n.lang) ? ' dir="rtl"' : ""}><blockquote lang="${esc(n.lang)}">${esc(n.text)}</blockquote>
+    <figcaption dir="ltr"><span>${esc(LANGS[n.lang])}, excerpt of the enacted text</span><span class="cite" lang="${esc(n.lang)}">${esc(n.cite)}</span>${isURL(n.source) ? `<a href="${esc(n.source)}" rel="noopener noreferrer" target="_blank">Full text, ${esc(host(n.source))}</a>` : ""}</figcaption></figure>`;
+}
 
 /* ---------- my countries (kept in this browser only) ---------- */
 let mine = [];
@@ -317,6 +351,7 @@ function row(x) {
       <span class="val">${esc(x.text)}</span></button>
     ${open ? `<div class="detail">
       ${c.text ? `<p>${esc(c.text)}</p>` : ""}
+      ${orig(c)}
       ${c.doubt ? `<p class="small quiet">Being checked: ${esc(c.doubt)}</p>` : ""}
       <div class="meta">${c.cite ? `<span class="cite">${esc(c.cite)}</span>` : ""}<span>${esc(GRADE[c.verification] || c.verification)}</span>${c.checked ? `<span>checked ${esc(c.checked)}</span>` : ""}${isURL(c.source) ? `<a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(host(c.source))}</a>` : ""}</div>
       ${same.length ? `<p class="small quiet">The same in ${esc(same.join(", "))}.</p>` : ""}
@@ -404,7 +439,7 @@ function viewCountry(rg, placeHead) {
       if (!c) return "";
       covered.add(key);
       const val = plain(q, c, key) + (c.condition ? ", above a size threshold" : "");
-      return `<div class="read"><span class="k">${esc(q.text)}</span><div class="v"><span class="val">${esc(val)}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${meta(c)}</div></div>`;
+      return `<div class="read"><span class="k">${esc(q.text)}</span><div class="v"><span class="val">${esc(val)}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${orig(c)}${meta(c)}</div></div>`;
     }).join("");
     return items ? `<section><span class="sec-label">${esc(g.title)}</span>${items}</section>` : "";
   }).join("");
@@ -416,9 +451,11 @@ function viewCountry(rg, placeHead) {
     ${placeHead ? placeHead + `<h2 class="lawh">${esc(nameOf(rg))}, question by question</h2>` : `<header class="head"><p class="small quiet"><a href="#countries">Countries</a></p><h1>${esc(nameOf(rg))}</h1>
       <p class="quiet">${esc(instLine(rg))}</p></header>`}
     ${ahead.length ? `<div class="coming"><h3>Changes coming</h3>${ahead.map(x => `<p><span class="when">${esc(whenLabel(x))}</span>${esc(aheadText(x))}</p>`).join("")}</div>` : ""}
+    ${(() => { const all = Object.values(e.cells).concat(Object.values(e.cond)); const n = all.filter(c => c.native).length;
+       return n ? `<p class="origcount">${original ? `Showing the enacted ${esc(LANGS[all.find(c => c.native).native.lang] || "")} text for ${n} of ${all.length} readings.` : `${n} readings can show the enacted ${esc(LANGS[all.find(c => c.native).native.lang] || "")} text. Turn on Original text at the top.`}</p>` : ""; })()}
     <div class="reads">${groups}</div>
     ${others.length ? `<details><summary>Every other reading (${others.length})</summary>${others.map(([k, c]) =>
-      `<div class="read"><span class="k">${esc(D.axes[k.split(".")[0]])} · ${esc(human(k.split(".")[1]))}</span><div class="v"><span class="val">${esc(plain({}, c, k))}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${meta(c)}</div></div>`).join("")}</details>` : ""}
+      `<div class="read"><span class="k">${esc(D.axes[k.split(".")[0]])} · ${esc(human(k.split(".")[1]))}</span><div class="v"><span class="val">${esc(plain({}, c, k))}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${orig(c)}${meta(c)}</div></div>`).join("")}</details>` : ""}
     <p class="small"><a href="reference.html#r-${slug(r.id)}">Open ${esc(nameOf(rg))} in the full reference</a></p>
   </article>`;
 }
@@ -550,15 +587,16 @@ function countriesMap() {
    DONE             questions   chooser closed                none
    MINE rg on|off   questions   mine changed                  none: values change in place
    CLEAR            questions   mine emptied                  none
+   ORIGINAL         any         excerpts shown or hidden      original: the excerpts just shown
    PANEL p          questions,  closer map: us or ca          panel: that map only
                     countries   (unset: follows the reader's countries)
    any other event on any other view is ignored.
 */
 const QIDS = new Set(QD.question.map(q => q.id));
-const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest", panel: ".map .panel" };
+const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest", panel: ".map .panel", original: ".orig" };
 function route(hash, prev) {
   const h = decodeURIComponent(hash.replace(/^#/, ""));
-  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine, panel: prev.panel };
+  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine, panel: prev.panel, original: prev.original };
   if (h === "countries") return { ...base, view: "countries" };
   if (h.startsWith("p-") && PCODE[h.slice(2)]) return { ...base, view: "place", code: PCODE[h.slice(2)] };
   if (h.startsWith("c-")) { const rg = RSLUG[h.slice(2)]; return rg ? { ...base, view: "country", rg } : { ...base, view: "missing" }; }
@@ -567,6 +605,7 @@ function route(hash, prev) {
 function step(s, ev) {
   const none = { s, motion: null };
   if (ev.type === "ROUTE") return { s: route(ev.hash, s), motion: "page", top: !!ev.top };
+  if (ev.type === "ORIGINAL") return { s: { ...s, original: !s.original }, motion: s.original ? null : "original", saveOrig: true };
   if (ev.type === "PANEL")
     return PANELS[ev.p] && MAPD[ev.p] && ev.p !== panelOf(s) && (s.view === "questions" || s.view === "countries")
       ? { s: { ...s, panel: ev.p }, motion: "panel" } : none;
@@ -595,9 +634,11 @@ function step(s, ev) {
 }
 
 const main = document.getElementById("main");
-let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine, panel: null };
+let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine, panel: null, original };
 function draw() {
   mine = state.mine;
+  original = state.original;
+  document.getElementById("origt").setAttribute("aria-pressed", String(original));
   main.innerHTML = state.view === "countries" ? viewCountries()
     : state.view === "country" ? viewCountry(state.rg)
     : state.view === "place" ? viewPlace(state.code)
@@ -613,6 +654,7 @@ function commit(r) {
   const changed = r.s !== state;
   state = r.s;
   if (r.save) { mine = state.mine; saveMine(); }
+  if (r.saveOrig) { original = state.original; saveOriginal(); }
   if (r.url) history.replaceState(null, "", r.url);
   if (changed) draw();
   if (r.motion) {
@@ -645,6 +687,7 @@ main.addEventListener("change", ev => {
   const t = ev.target;
   if (t.dataset.mine) send({ type: "MINE", rg: t.dataset.mine, on: t.checked });
 });
+document.getElementById("origt").addEventListener("click", () => send({ type: "ORIGINAL" }));
 window.addEventListener("hashchange", () => send({ type: "ROUTE", hash: location.hash, top: true }));
 send({ type: "ROUTE", hash: location.hash });
 </script>

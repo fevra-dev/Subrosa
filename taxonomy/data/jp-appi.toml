@@ -68,6 +68,7 @@ text = "The Act applies where a business handles, in a foreign country, the pers
 cite = "APPI Art. 171"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "この法律は、個人情報取扱事業者、仮名加工情報取扱事業者、匿名加工情報取扱事業者又は個人関連情報取扱事業者が、国内にある者に対する物品又は役務の提供に関連して、国内にある者を本人とする個人情報、…", cite = "第百七十一条", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-14
 
 # ---------------- A1 enforcement ----------------
@@ -93,6 +94,7 @@ cite = "APPI Arts. 178-179, 182, 184"
 doubt = "Read in the translation current to Act No. 37 of 2021; the later penal-code alignment (imprisonment terms renamed) was not checked."
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "…一億円以下の罰金刑…", cite = "第百八十四条第一項第一号", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-14
 
 [[cell]]
@@ -138,6 +140,7 @@ text = "The disclosure, correction and cessation claims are judicially enforceab
 cite = "Art. 39(1)"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "本人は、第三十三条第一項、第三十四条第一項又は第三十五条第一項、第三項若しくは第五項の規定による請求に係る訴えを提起しようとするときは、…", cite = "第三十九条第一項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-12
 
 # ---------------- A2 consent ----------------
@@ -152,6 +155,7 @@ text = "Acquisition needs no consent except for sensitive data (Art. 20(2)); use
 cite = "APPI Arts. 18, 20, 27"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "個人情報取扱事業者は、あらかじめ本人の同意を得ないで、前条の規定により特定された利用目的の達成に必要な範囲を超えて、個人情報を取り扱ってはならない。", cite = "第十八条第一項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-14
 
 [[cell]]
@@ -174,6 +178,7 @@ text = "Prior consent to acquire special care-required personal information; the
 cite = "Art. 20(2)"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "個人情報取扱事業者は、次に掲げる場合を除くほか、あらかじめ本人の同意を得ないで、要配慮個人情報を取得してはならない。", cite = "第二十条第二項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-12
 
 [[cell]]
@@ -275,6 +280,7 @@ text = "No fixed period: the operator must respond 'without delay'. The only fix
 cite = "Art. 33(2)"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "…遅滞なく、当該保有個人データを開示しなければならない。", cite = "第三十三条第二項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-12
 
 # ---------------- A7 retention ----------------
@@ -290,6 +296,7 @@ p = ["P4"]
 tags = [{mode = "ARCH-SATISFIES"}]
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+native = { lang = "ja", text = "…遅滞なく消去するよう努めなければならない。", cite = "第二十二条", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-12
 
 [[cell]]
@@ -318,6 +325,7 @@ text = "Report leaks, losses or damage in the four prescribed classes to the Com
 cite = "APPI Art. 26; Enforcement Rules Arts. 7, 8, 10"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+native = { lang = "ja", text = "…個人情報保護委員会規則で定めるものが生じたときは、個人情報保護委員会規則で定めるところにより、当該事態が生じた旨を個人情報保護委員会に報告しなければならない。", cite = "第二十六条第一項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-14
 
 [[cell]]
@@ -416,6 +424,7 @@ text = "Transfer abroad needs consent with prescribed information, a recipient i
 cite = "APPI Art. 28; Enforcement Rules Arts. 16, 18"
 evidence = "primary"
 source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+native = { lang = "ja", text = "個人情報取扱事業者は、外国（本邦の域外にある国又は地域をいう。以下この条及び第三十一条第一項第二号において同じ。）…あらかじめ外国にある第三者への提供を認める旨の本人の同意を得なければならない。", cite = "第二十八条第一項", source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/ja" }
 checked = 2026-11-14
 
 # ---------------- A11 security ----------------

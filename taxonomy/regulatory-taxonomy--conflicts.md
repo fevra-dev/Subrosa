@@ -27,7 +27,7 @@
 **Residual risk:** TTL choices are judgment calls a regulator can second-guess; the exception record is the defense.
 **Arch reading:** `ARCH-SATISFIES` — the conflict is dissolved at field granularity, not log granularity.
 **Parties in the data — Mandated logging:** eu-ai-act, eu-dora, eu-nis2, us-glba
-**Parties in the data — Storage limitation:** au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
+**Parties in the data — Storage limitation:** au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
 
 ## C3 — Localization regimes vs global service architecture and portability
 **Collides:** PIPL Arts. 38–43 (CAC assessment/contract/certification; Art. 43 reciprocity) + **VN PDPL 91/2025 (DPIA + Transfer Impact Assessment dossiers filed with A05; 5%-of-revenue penalty tier — note: the PDPL text reviewed carries no localization mandate; Vietnam's separate Cybersecurity Law/Decree 53 regime may still, `[UNVERIFIED]`)** ↔ GDPR Art. 20 portability, global processing topologies, Law 25 Art. 17 outbound assessments.

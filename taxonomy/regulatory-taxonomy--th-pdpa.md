@@ -11,7 +11,7 @@
 
 | id | instrument | dates | checked |
 |---|---|---|---|
-| `th-pdpa` | Personal Data Protection Act B.E. 2562 (2019); full force June 1 2022 | in force 2022-06-01 | 2026-11-12 ([source](https://www.complyjet.com/blog/data-privacy-laws-by-country)) |
+| `th-pdpa` | Personal Data Protection Act B.E. 2562 (2019); full force June 1 2022 | in force 2022-06-01 | 2026-11-14 ([source](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf)) |
 
 ## Standing watches
 
@@ -23,86 +23,86 @@
 
 ## A0 - Scope & applicability
 
-- `extraterritorial:` **yes** - Applies to controllers and processors outside Thailand that offer goods or services to, or monitor the behaviour of, data subjects in Thailand. (PDPA s. 5)  
-  <sub>from 2022-06-01 · [secondary](https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/thailand), 2026-11-12</sub>
-- `scope:` **Processing of personal data of individuals in Thailand**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- Processing of personal data of individuals in Thailand. Extraterritorial reach `[UNVERIFIED — s. 5 extends to overseas controllers offering goods/services to or monitoring data subjects in Thailand; not in suite sources]`.  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `extraterritorial:` **yes** - Covers controllers and processors in Thailand wherever processing occurs, and those abroad that offer goods or services to people in Thailand (payment or not) or monitor their behaviour in Thailand; such overseas controllers appoint a representative in Thailand. (ss. 5, 37(5)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `scope:` **Processing of personal data of individuals in Thailand** (s. 5) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Territorial and extraterritorial scope at s. 5; overseas controllers caught by s. 5(2) appoint a Thai representative (s. 37(5)), subject to s. 38 exemptions. (ss. 5, 37(5), 38) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A1 - Enforcement
 
-- `private_right_of_action:` **yes** - Injured data subjects can sue for actual damages; the court may add punitive damages up to twice the actual damages. Class actions are available.  
-  <sub>from 2022-06-01 · [secondary](https://law.asia/thailand-data-protection-laws/), 2026-11-12</sub>
-- `authority:` **Personal Data Protection Committee (PDPC)**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `penalty_ceiling:` **Administrative fines up to THB 5M; criminal up to THB 1M and 1 year imprisonment**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- Personal Data Protection Committee (**PDPC**). Penalties (sourced): up to THB 5M civil; up to THB 1M + 1 year imprisonment criminal. Administrative-fine tier `[UNVERIFIED — the Act also carries administrative penalties; suite lists only civil/criminal]`. Private right of action: *not located*.  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `private_right_of_action:` **yes** - Controllers and processors compensate damage from non-compliance, intentional or negligent, with limited defences; courts may add punitive damages up to twice actual compensation; claims within three years of knowledge or ten years of the act. (ss. 77-78) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `authority:` **Personal Data Protection Committee (PDPC)** (ss. 8, 16) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `penalty_ceiling:` **Administrative fines up to THB 5M (sensitive-data violations), 3M (principles, bases, transfers, security, breach) or 1M (notice, records, DPO); criminal up to 1 year and THB 1M; punitive damages up to twice actual** - Tiered administrative fines (ss. 82-90); criminal penalties for unlawful sensitive-data processing causing harm (s. 79) and disclosure by officials (s. 80), with directors liable where they instructed or failed to prevent (s. 81). (ss. 79-90) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Committee (s. 8) and expert committees enforce; tiered administrative fines (ss. 82-90), criminal penalties (ss. 79-81) and civil damages with punitive multiple (ss. 77-78). See the typed A1 cells. (ss. 8, 71-90) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 - Administrative fines run up to THB 5M, and the Committee has begun using them: eight fines in five cases in August 2025 (about THB 21.5M). This confirms the administrative tier the prose record flagged as unverified.  
   <sub>from 2022-06-01 · [secondary](https://www.complyjet.com/blog/data-privacy-laws-by-country), 2026-11-12</sub>
-- `admin_penalties:` **yes**  
-  <sub>from 2022-06-01 · [secondary](https://www.complyjet.com/blog/data-privacy-laws-by-country), 2026-11-12</sub>
+- `admin_penalties:` **yes** - Expert committees impose administrative fines in three tiers up to THB 1M, 3M and 5M, for controllers, processors and representatives. (ss. 82-90) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **enumerated-bases**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `default_posture:` **opt-in**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `sensitive_consent:` **opt-in-explicit**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `basis_model:` enumerated-bases — **six lawful bases including consent and legitimate interests** (sourced). Statutory anchor `[UNVERIFIED — s. 24; suite states the count, not the section]`. Sensitive escalation: explicit consent or specific exemption (sourced). Tag: `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `basis_model:` **enumerated-bases** - Consent or a listed basis: research or statistics with safeguards; danger to life, body or health; contract; public task; legitimate interests not overridden by the data subject's rights; legal compliance. (ss. 19, 24) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `default_posture:` **opt-in** - Consent before or at collection, explicit, in writing or electronically where feasible, separate from other matters, not tied to unnecessary data; withdrawal as easy as giving it. (s. 19) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `sensitive_consent:` **opt-in-explicit** (s. 26) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Six non-consent bases including legitimate interests (s. 24); consent standard at s. 19; explicit consent for sensitive data unless an s. 26 exception applies. (ss. 19, 24, 26) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A3 - Collection limitation
 
-- `test_type:` **necessity**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `test_type:` necessity (GDPR-modeled, sourced). Minimization hook: **Sec. 22** per the suite quick-select row — collection limited to what is necessary for the informed purpose. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`.  
-  <sub>from 2022-06-01 · P1 · `ARCH-DISSOLVES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `test_type:` **necessity** - Collection limited to what is necessary for the controller's lawful purpose. (s. 22) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Necessity limit on collection (s. 22), backed by a 3M administrative fine (s. 83). (ss. 22, 83) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · P1 · `ARCH-DISSOLVES` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A4 - Purpose limitation
 
-- `purpose_binding:` **GDPR-modelled purpose binding**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- GDPR-modeled purpose binding (sourced characterization). Statutory anchor `[UNVERIFIED — s. 21; not in suite sources]`. P2. Tag: `PROCEDURAL`.  
-  <sub>from 2022-06-01 · P2 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `purpose_binding:` **Use only for notified purposes; a new purpose needs prior notice and consent unless the Act or another law permits** (s. 21) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Purpose binding at s. 21, with notice at collection including retention period (s. 23). (ss. 21, 23) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · P2 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **prohibitive-list**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `categories:` **health, racial-ethnic-origin, religious-beliefs, political-opinions, criminal-data, biometric, genetic, sexual-orientation, disability**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `sensitive_model:` prohibitive-list. Sourced list: health, racial origin, religion, political opinion, criminal records, biometrics, genetic data, sexual orientation, **disability** (a category most regimes omit). Trigger: explicit consent or specific exemption. Statutory anchor `[UNVERIFIED — s. 26; suite gives the list, not the section]`. Tag: `ARCH-DISSOLVES` where provable-not-disclosable; else `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `ARCH-DISSOLVES` · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `sensitive_model:` **prohibitive-list** (s. 26) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `categories:` **health, racial-ethnic-origin, religious-beliefs, political-opinions, criminal-data, biometric, genetic, sexual-orientation, disability, trade-union-membership** - Racial or ethnic origin, political opinions, religious or philosophical beliefs (no slug for philosophical), sexual behaviour, criminal records, health, disability, trade union information, genetic and biometric data, and data the Committee designates. Adds trade union membership to the earlier list. (s. 26) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Prohibited without explicit consent unless an s. 26 exception applies (vital interests, not-for-profit members, manifestly public, legal claims, specified legal obligations with safeguards). (s. 26) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `ARCH-DISSOLVES` · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
-- `rights:` **access, rectification, erasure, restriction, portability, objection**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `response_days:` **30** - A PDPC notification on the s. 30 right of access was gazetted 2026-07-16: fulfil a verified request within 30 days, extendable by 30 for large or complex requests with notice. (PDPA s. 30; PDPC notification gazetted 2026-07-16) `[VERIFY - The notification's effective date was not located; it covers access, not the other rights.]`  
-  <sub>from 2022-06-01 · [secondary](https://www.tilleke.com/insights/law-over-borders-data-protection-thailand/2/), 2026-11-12</sub>
-- Sourced vector: access · rectification · deletion · restriction · portability · objection — the full GDPR-shaped set (the only Tier-2 regime sourced with *restriction*). Section anchors and response clocks `[UNVERIFIED — ss. 30–36 range, 30-day clock commonly cited; none in suite sources]`. ADM: *not located*. Tag: `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `rights:` **access, rectification, erasure, restriction, portability, objection** (ss. 30-34) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `response_days:` **30** - Access requests fulfilled without delay and within 30 days of receipt (s. 30). The 2026 PDPC notification on access allows a 30-day extension for large or complex requests (not read). (s. 30; PDPC notification gazetted 2026-07-16) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Access and copy, including the source of data obtained without consent (s. 30); portability where technically feasible (s. 31); objection with a compelling-grounds test (s. 32); erasure, destruction or anonymisation on listed grounds (s. 33); restriction (s. 34). (ss. 30-34) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
-- `deletion_duty:` **on-request** - Erasure is a data-subject right. `[VERIFY - Whether the controller also has a self-executing duty to erase at the end of the retention period was not checked.]`  
-  <sub>from 2022-06-01 · [secondary](https://ksandk.com/privacy-review/map/thailand/), 2026-11-12</sub>
-- Deletion right sourced (see A6). Storage-limitation provision: *not located* `[UNVERIFIED — retention notice duty under s. 23; confirm]`. P4. Tag: `ARCH-SATISFIES`.  
-  <sub>from 2022-06-01 · P4 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `deletion_duty:` **self-executing** - Controllers must run a system that erases data when the retention period ends, the data is no longer relevant, consent is withdrawn or the data subject asks (s. 37(3)); erasure is also a right (s. 33). Corrects 'on-request'. (ss. 33, 37(3)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Self-executing erasure system (s. 37(3)); retention period disclosed at collection (s. 23). (ss. 23, 37(3)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · P4 · `ARCH-SATISFIES` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A8 - Breach notification
 
-- `clock_model:` **fixed-clock**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `authority_deadline_hours:` **72**  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
-- `clock_model:` fixed-clock. **72-hour notification to PDPC** (sourced). Individual-notification duty and high-risk threshold `[UNVERIFIED — s. 37(4): individuals notified without delay where high risk; not in suite sources]`. Tag: duty `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `clock_model:` **fixed-clock** - Notify the Office within 72 hours of becoming aware, where feasible, unless the breach is unlikely to risk rights and freedoms; notify data subjects without delay where the risk is high. (s. 37(4)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- `authority_deadline_hours:` **72** (s. 37(4)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- 72-hour report to the Office unless risk is unlikely; individuals without delay where high risk (s. 37(4)); processors notify controllers (s. 40). (ss. 37(4), 40) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A9 - Children
 
@@ -110,26 +110,26 @@
   <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-13</sub>
 - `child_age:` **20** - Section 20 turns on minority, not a stated number: a minor who is not sui juris needs the consent of the holder of parental responsibility as well, unless the act is one a minor may do alone under ss. 22-24 of the Civil and Commercial Code; below 10, consent comes from that person only. Minority ends on completing 20 years (Civil and Commercial Code s. 19) or earlier by marriage (s. 20). Both texts were read in English translations; Thailand publishes no official English version. A 2026 law-journal article confirms the threshold is still 20. (PDPA s. 20; Civil and Commercial Code ss. 19-20)  
   <sub>from 2022-06-01 · [primary](https://pdpathailand.com/pdpa/content_eng/article20_eng.php), 2026-11-14</sub>
-- *Not located in suite sources* `[UNVERIFIED — the Act ties child consent to the Civil and Commercial Code's capacity rules (guardian consent below specified ages, incl. under-10 rule); confirm before use — do not assume a single GDPR-style age]`. Tag: `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- Consent for a minor not sui juris comes from the holder of parental responsibility for acts the minor cannot do alone, and always for children under 10 (s. 20); majority is 20 under the Civil and Commercial Code. (s. 20) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **adequacy+mechanisms** - Transfers need an adequate destination or a mechanism; contractual clauses (including the ASEAN model clauses) are recognised.  
-  <sub>from 2022-06-01 · [secondary](https://legal.pwc.de/content/im-fokus/thailand-global-data-protection-law-overview.pdf), 2026-11-12</sub>
-- *Not located in suite sources* `[UNVERIFIED — ss. 28–29: adequate-protection destination or safeguards (BCR-like, consent, contract necessity); confirm]`. `transfer_model:` adequacy+mechanisms pending confirmation. Tag: `PROCEDURAL`.  
-  <sub>from 2022-06-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `transfer_model:` **adequacy+mechanisms** - Adequate destination per Committee standards, or an exception (legal compliance, informed explicit consent, contract, vital interests, public interest) (s. 28); certified intra-group policies (s. 29(1)) or suitable safeguards with enforceable rights and remedies (s. 29(3)). (ss. 28-29) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- See the typed A10 cell; Committee notifications set the adequacy and safeguard standards. (ss. 28-29) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 
-- `standard:` **principles** `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2022-06-01</sub>
-- GDPR-modeled security duty `[UNVERIFIED — s. 37(1) appropriate security measures per PDPC minimum standards; not in suite sources]`. **P7**. Tag: `ARCH-SATISFIES`.  
-  <sub>from 2022-06-01 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `standard:` **principles** (s. 37(1)) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- Appropriate security measures reviewed as needed, meeting Committee minimum standards (s. 37(1)); processors bound likewise under written agreement (s. 40). (ss. 37(1), 40) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · P7 · `ARCH-SATISFIES` · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **none** `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2022-06-01</sub>
-- `dpia_model:` *not located* — no Thai DPIA regime in suite sources `[UNVERIFIED — the Act itself mandates no general DPIA; PDPC sub-regulations address risk assessment for some contexts; confirm]`.  
-  <sub>from 2022-06-01 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
+- `dpia_model:` **none** - The Act mandates no impact assessment; it requires records of processing (s. 39) and a DPO for public authorities, large-scale monitoring and core sensitive-data processing (s. 41). (ss. 39, 41) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>
+- No statutory DPIA; records (s. 39) and DPO (ss. 41-42). (ss. 39, 41-42) `[VERIFY - Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared.]`  
+  <sub>from 2022-06-01 · [primary](https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf), 2026-11-14</sub>

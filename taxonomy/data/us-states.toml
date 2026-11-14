@@ -49,6 +49,30 @@ id = "ri"
 name = "Rhode Island Data Transparency and Privacy Protection Act (2026-01-01)"
 
 [[variant]]
+id = "de"
+name = "Delaware Personal Data Privacy Act (2025-01-01)"
+
+[[variant]]
+id = "nh"
+name = "New Hampshire Expectation of Privacy Act, RSA 507-H (2025-01-01)"
+
+[[variant]]
+id = "ne"
+name = "Nebraska Data Privacy Act (2025-01-01)"
+
+[[variant]]
+id = "tn"
+name = "Tennessee Information Protection Act (2025-07-01)"
+
+[[variant]]
+id = "in"
+name = "Indiana Consumer Data Protection Act (2026-01-01)"
+
+[[variant]]
+id = "mt"
+name = "Montana Consumer Data Privacy Act (2024-10-01; amended 2025-10-01)"
+
+[[variant]]
 id = "ok"
 name = "Oklahoma Consumer Data Privacy Act (2027-01-01)"
 instrument = "ok-2026"
@@ -74,6 +98,13 @@ name = "Virginia Consumer Data Protection Act and the state laws modelled on it 
 in_force = 2023-01-01
 checked = 2026-11-13
 source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
+
+[[instrument]]
+id = "de-2027"
+name = "Delaware 85 Del. Laws c. 463 (amends 6 Del. C. ch. 12D)"
+in_force = 2027-01-01
+checked = 2026-11-14
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
 
 [[instrument]]
 id = "ky-acr-2026"
@@ -1560,3 +1591,254 @@ source = "https://laws.flrules.org/2023/201"
 checked = 2026-11-14
 doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
 
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "de"
+instrument = "va-model"
+value = "35,000 consumers, or 10,000 plus over 20% of revenue from data sales; nonprofits covered"
+text = "Persons doing business in Delaware or targeting its residents that in the preceding year handled the personal data of 35,000 consumers (payment-only data excluded), or of 10,000 while deriving over 20% of gross revenue from selling personal data. There is no general nonprofit exemption; only nonprofits dedicated to preventing insurance crime are excluded."
+cite = "6 Del. C. § 12D-103"
+until = 2027-01-01
+evidence = "primary"
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "de"
+instrument = "va-model"
+value = "USD 10,000 per wilful violation"
+text = "The Department of Justice enforces alone. A violation is an unlawful practice under the Consumer Fraud Act (§ 2513), carrying a civil penalty of up to USD 10,000 for each wilful violation (§ 2522(b)). The mandatory 60-day cure ran through 2025-12-31; since then the Department decides whether to offer one. No private right of action."
+cite = "6 Del. C. §§ 12D-111, 2522(b)"
+evidence = "primary"
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "de"
+instrument = "va-model"
+text = "Read on the official Delaware Code site. Matches the base on rights (plus a list of the categories of third parties data went to), 45 days plus 45, appeals in 60 days, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent, and assessments for heightened-risk processing (for controllers of 100,000 consumers, from 2025-07-01). Sensitive data adds pregnancy, sex life, transgender or nonbinary status and citizenship or immigration status. Consent is needed to sell, or target ads with, the data of a consumer known to be 13 to 17. An opt-out preference signal must be honoured from 2026-01-01. In force since 2025-01-01."
+cite = "6 Del. C. §§ 12D-102 to 12D-108"
+evidence = "primary"
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "de"
+instrument = "de-2027"
+value = "10,000 consumers, or 5,000 plus over 20% of revenue from data sales; also third parties that acquire personal data from a controller"
+text = "From 2027-01-01 the thresholds drop to 10,000 consumers, or 5,000 with over 20% of revenue from selling personal data, and a third limb covers third parties that acquire personal data from a controller. Further exemptions are added for insurers, banks and some registered securities professionals."
+cite = "6 Del. C. § 12D-103 (effective 2027-01-01)"
+evidence = "primary"
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "de"
+instrument = "de-2027"
+text = "From 2027-01-01: sensitive data adds neural data, financial account and log-in credentials, government ID numbers and inferences revealing a sensitive category; minimisation becomes 'reasonably necessary and proportional'; consumers may ask for the specific third parties data went to; assessments apply from 50,000 consumers and cover profiling for significant automated decisions."
+cite = "6 Del. C. §§ 12D-102, 12D-104, 12D-106, 12D-108 (effective 2027-01-01)"
+evidence = "primary"
+source = "https://delcode.delaware.gov/title6/c012d/index.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "nh"
+instrument = "va-model"
+value = "35,000 consumers, or 10,000 plus over 25% of revenue from data sales"
+text = "Persons conducting business in New Hampshire or targeting its residents that in a one-year period controlled or processed the personal data of 35,000 unique consumers (payment-only data excluded), or of 10,000 while deriving over 25% of gross revenue from selling personal data."
+cite = "RSA 507-H:2"
+evidence = "primary"
+source = "https://gc.nh.gov/rsa/html/LII/507-H/507-H-mrg.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "nh"
+instrument = "va-model"
+value = "USD 10,000 per violation"
+text = "The Attorney General enforces alone. A violation is an unfair or deceptive act under RSA 358-A:2, for which a court may award the state up to USD 10,000 per violation (RSA 358-A:4, III(b)). The mandatory 60-day cure ran through 2025-12-31; from 2026 the Attorney General decides whether to offer one, weighing listed factors. No private right of action."
+cite = "RSA 507-H:11; RSA 358-A:4, III(b)"
+evidence = "primary"
+source = "https://gc.nh.gov/rsa/html/LII/507-H/507-H-mrg.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "nh"
+instrument = "va-model"
+text = "Read on the General Court's site. Matches the base on rights, 45 days plus 45, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent and COPPA for a known child, and assessments for heightened-risk processing (activities after 2024-07-01). An opt-out preference signal must be honoured from 2025-01-01. In force since 2025-01-01."
+cite = "RSA 507-H:1, :4, :6, :8"
+evidence = "primary"
+source = "https://gc.nh.gov/rsa/html/LII/507-H/507-H-mrg.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "ne"
+instrument = "va-model"
+value = "Any business serving Nebraska residents that is not a small business under the federal Small Business Act; no numeric threshold"
+text = "Applies to a person that conducts business in Nebraska or produces products or services consumed by its residents, processes or sells personal data, and is not a small business as defined under the federal Small Business Act. A small business must still get prior consent before selling sensitive data."
+cite = "Neb. Rev. Stat. §§ 87-1103, 87-1118 (LB 1074 §§ 3, 18)"
+evidence = "primary"
+source = "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1074.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "ne"
+instrument = "va-model"
+value = "USD 7,500 per violation"
+text = "The Attorney General enforces alone. Written notice at least 30 days before an action; no action if the violation is cured and a written statement given. After that, up to USD 7,500 per violation, plus fees. No private right of action."
+cite = "Neb. Rev. Stat. §§ 87-1119, 87-1122, 87-1124, 87-1125"
+evidence = "primary"
+source = "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1074.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "ne"
+instrument = "va-model"
+text = "Read in the slip law (LB 1074, 2024). Matches the base on rights, 45 days plus one 45-day extension, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent and COPPA for a known child, and assessments for heightened-risk processing. A child is under 13. In force since 2025-01-01."
+cite = "Neb. Rev. Stat. §§ 87-1102, 87-1107, 87-1108, 87-1112, 87-1116"
+evidence = "primary"
+source = "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1074.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "tn"
+instrument = "va-model"
+value = "Revenue over USD 25M and either 175,000 consumers, or 25,000 plus over 50% of revenue from data sales"
+text = "Persons doing business in Tennessee or targeting its residents that exceed USD 25 million in revenue and, in a calendar year, control or process the personal information of 175,000 consumers, or of 25,000 while deriving over 50% of gross revenue from selling personal information."
+cite = "Tenn. Code Ann. § 47-18-3202"
+doubt = "Read in a scanned copy of the signed Public Chapter 408 on LegiScan; the Secretary of State's copy could not be fetched and the codified Tennessee Code was not compared."
+evidence = "primary"
+source = "https://legiscan.com/TN/text/SB0073/id/2817209/Tennessee-2023-SB0073-Chaptered.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "tn"
+instrument = "va-model"
+value = "USD 7,500 per violation, trebled for wilful or knowing violations"
+text = "The Attorney General and Reporter enforces alone. Sixty days' written notice; no action if the violation is cured and an express written statement given; no end date is stated. After that, up to USD 7,500 per violation, and the court may award treble damages for a wilful or knowing violation. A written privacy program reasonably conforming to the NIST Privacy Framework is an affirmative defence. No private right of action, including class actions."
+cite = "Tenn. Code Ann. §§ 47-18-3212, 47-18-3213"
+doubt = "Read in a scanned copy of the signed Public Chapter 408 on LegiScan; the Secretary of State's copy could not be fetched and the codified Tennessee Code was not compared."
+evidence = "primary"
+source = "https://legiscan.com/TN/text/SB0073/id/2817209/Tennessee-2023-SB0073-Chaptered.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "tn"
+instrument = "va-model"
+text = "Matches the base on rights (free twice a year), 45 days plus 45, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent and COPPA for a known child, and assessments for heightened-risk processing (activities from 2024-07-01). A child is under 13. In force since 2025-07-01."
+cite = "Tenn. Code Ann. §§ 47-18-3201, 47-18-3203, 47-18-3204, 47-18-3206"
+doubt = "Read in a scanned copy of the signed Public Chapter 408 on LegiScan; the Secretary of State's copy could not be fetched and the codified Tennessee Code was not compared."
+evidence = "primary"
+source = "https://legiscan.com/TN/text/SB0073/id/2817209/Tennessee-2023-SB0073-Chaptered.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "in"
+instrument = "va-model"
+value = "100,000 consumers, or 25,000 plus over 50% of revenue from data sales"
+text = "Persons doing business in Indiana or targeting its residents that in a calendar year control or process the personal data of 100,000 Indiana consumers, or of 25,000 while deriving over 50% of gross revenue from selling personal data. Nonprofits are exempt. Same as the base."
+cite = "IC 24-15-1-1"
+doubt = "Read in the Senate Enrolled Act as hosted by a law firm; the Indiana General Assembly's copy could not be fetched and the codified text was not compared."
+evidence = "primary"
+source = "https://www.troutman.com/images/content/3/3/337710/Indiana-SB-5-2023.05.01.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "in"
+instrument = "va-model"
+value = "USD 7,500 per violation"
+text = "The Attorney General enforces alone. Thirty days' written notice; no action if the violation is cured and a written statement given; no end date is stated. After that, up to USD 7,500 per violation, plus an injunction and fees. No private right of action."
+cite = "IC 24-15-10"
+doubt = "Read in the Senate Enrolled Act as hosted by a law firm; the Indiana General Assembly's copy could not be fetched and the codified text was not compared."
+evidence = "primary"
+source = "https://www.troutman.com/images/content/3/3/337710/Indiana-SB-5-2023.05.01.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "in"
+instrument = "va-model"
+text = "Matches the base on 45 days plus 45, appeals in 60 days, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent and COPPA for a known child, and assessments for heightened-risk processing (activities after 2025-12-31). One difference: the controller may meet an access request with a copy or a representative summary, at most once in 12 months. A child is under 13. In force since 2026-01-01."
+cite = "IC 24-15-2, 24-15-3, 24-15-4-1, 24-15-6"
+doubt = "Read in the Senate Enrolled Act as hosted by a law firm; the Indiana General Assembly's copy could not be fetched and the codified text was not compared."
+evidence = "primary"
+source = "https://www.troutman.com/images/content/3/3/337710/Indiana-SB-5-2023.05.01.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+scope = "mt"
+instrument = "va-model"
+value = "25,000 consumers, or 15,000 plus over 25% of revenue from data sales; minors' rules apply regardless"
+text = "Persons conducting business in Montana or targeting its residents that control or process the personal data of 25,000 consumers (payment-only data excluded), or of 15,000 while deriving over 25% of gross revenue from selling personal data. The rules for minors apply to any such person regardless of the thresholds. There is no general nonprofit exemption. Thresholds as amended from 2025-10-01 (formerly 50,000 and 25,000)."
+cite = "Mont. Code Ann. § 30-14-2803, as amended by 2025 Mont. Laws ch. 567 (SB 297)"
+evidence = "primary"
+source = "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0567.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+scope = "mt"
+instrument = "va-model"
+value = "USD 7,500 per violation"
+text = "The Attorney General enforces alone. Up to USD 7,500 per violation, plus fees and investigative costs. No private right of action."
+cite = "Mont. Code Ann. § 30-14-2817, as amended by 2025 Mont. Laws ch. 567 (SB 297)"
+doubt = "Whether SB 297 ended the 60-day cure on 2025-10-01 (as law-firm summaries report) or kept it (the Act also repeals the 2023 sunset of the cure) could not be settled from the enrolled text as extracted, which loses strikethrough."
+evidence = "primary"
+source = "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0567.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+scope = "mt"
+instrument = "va-model"
+text = "A controller that knows, or wilfully disregards, that a consumer is under 18 must use reasonable care to avoid a heightened risk of harm, and without consent may not use the minor's data for targeted advertising, sale or significant profiling, use design features meant to extend use, or collect precise geolocation outside set conditions; a parent consents for a child under 13. Consent is also needed to sell, or target ads with, the data of a consumer known to be 13 to 15. Services posing a heightened risk to minors need assessments from 2025-10-01."
+cite = "Mont. Code Ann. §§ 30-14-2812(2)(d), 30-14-2818, 30-14-2819, as enacted by 2025 Mont. Laws ch. 567 (SB 297)"
+evidence = "primary"
+source = "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0567.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "mt"
+instrument = "va-model"
+text = "Read in the enrolled SB 297 (2025 Mont. Laws ch. 567). Matches the base on rights (free once a year), 45 days plus 45, appeals in 60 days, minimisation to what is adequate, relevant and reasonably necessary, sensitive-data consent and COPPA for a known child. In force since 2024-10-01; amended from 2025-10-01."
+cite = "Mont. Code Ann. §§ 30-14-2808, 30-14-2812"
+evidence = "primary"
+source = "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0567.pdf"
+checked = 2026-11-14

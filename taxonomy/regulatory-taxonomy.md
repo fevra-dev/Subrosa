@@ -229,3 +229,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Place pages.** Tapping any place on a map opens every law in force there; sectoral laws placed via `[also]` in `taxonomy/places.toml`.
 - **2026-11-14 — Thailand read in Thai** (Royal Gazette text). 35 of 37 readings primary; lawful basis corrected to consent-centric (s. 24); amending bill watched.
 - **2026-11-14 — Nigeria read in the Official Gazette.** 35 of 37 readings primary; sensitive-data consent and portability wording corrected; migrated notes rewritten.
+- **2026-11-14 — Six US states recorded** (Delaware, New Hampshire, Nebraska, Tennessee, Indiana, Montana); all 19 Virginia-model states now on file. Delaware's 2027 amendment recorded as pending.

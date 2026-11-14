@@ -8,7 +8,15 @@ id = "th-pdpa"
 name = "Personal Data Protection Act B.E. 2562 (2019); full force June 1 2022"
 in_force = 2022-06-01
 checked = 2026-11-14
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+note = "Read in Thai, the only authentic text: Royal Gazette vol. 136, part 69 Kor, 27 May 2019, pp. 52 ff., from a copy of the Gazette PDF (T_0052) hosted by Mahidol University; ratchakitcha.soc.go.th could not be reached. No English translation is official. Not amended as of 2026-11-14."
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+
+[[watch]]
+id = "amendment-bill"
+question = "Bill to amend the PDPA"
+finding = "A draft amending bill went to public consultation from 2026-07-16 to 2026-08-15. It would restructure s. 24 so consent becomes one of seven equal lawful bases, and widen exemptions for anticorruption bodies. Not enacted; takes effect the day after Gazette publication if passed."
+checked = 2026-11-14
+source = "https://www.mondaq.com/data-protection/1826470/thailand-proposes-significant-amendments-to-the-personal-data-protection-act"
 
 [[watch]]
 id = "enforcement"
@@ -24,9 +32,8 @@ instrument = "th-pdpa"
 value = true
 text = "Covers controllers and processors in Thailand wherever processing occurs, and those abroad that offer goods or services to people in Thailand (payment or not) or monitor their behaviour in Thailand; such overseas controllers appoint a representative in Thailand."
 cite = "ss. 5, 37(5)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -35,9 +42,8 @@ field = "scope"
 instrument = "th-pdpa"
 value = "Processing of personal data of individuals in Thailand"
 cite = "s. 5"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -46,9 +52,8 @@ field = "note"
 instrument = "th-pdpa"
 text = "Territorial and extraterritorial scope at s. 5; overseas controllers caught by s. 5(2) appoint a Thai representative (s. 37(5)), subject to s. 38 exemptions."
 cite = "ss. 5, 37(5), 38"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -58,9 +63,8 @@ instrument = "th-pdpa"
 value = true
 text = "Controllers and processors compensate damage from non-compliance, intentional or negligent, with limited defences; courts may add punitive damages up to twice actual compensation; claims within three years of knowledge or ten years of the act."
 cite = "ss. 77-78"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -69,9 +73,8 @@ field = "authority"
 instrument = "th-pdpa"
 value = "Personal Data Protection Committee (PDPC)"
 cite = "ss. 8, 16"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -81,9 +84,8 @@ instrument = "th-pdpa"
 value = "Administrative fines up to THB 5M (sensitive-data violations), 3M (principles, bases, transfers, security, breach) or 1M (notice, records, DPO); criminal up to 1 year and THB 1M; punitive damages up to twice actual"
 text = "Tiered administrative fines (ss. 82-90); criminal penalties for unlawful sensitive-data processing causing harm (s. 79) and disclosure by officials (s. 80), with directors liable where they instructed or failed to prevent (s. 81)."
 cite = "ss. 79-90"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -92,21 +94,19 @@ field = "note"
 instrument = "th-pdpa"
 text = "Committee (s. 8) and expert committees enforce; tiered administrative fines (ss. 82-90), criminal penalties (ss. 79-81) and civil damages with punitive multiple (ss. 77-78). See the typed A1 cells."
 cite = "ss. 8, 71-90"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "basis_model"
 instrument = "th-pdpa"
-value = "enumerated-bases"
-text = "Consent or a listed basis: research or statistics with safeguards; danger to life, body or health; contract; public task; legitimate interests not overridden by the data subject's rights; legal compliance."
+value = "consent-centric"
+text = "Collection without consent is prohibited unless one of six exceptions applies: research or statistics with safeguards; danger to life, body or health; contract; public task; legitimate interests not overridden by the data subject's rights; legal compliance (s. 24). Consent is the rule and the bases are exceptions to it. A bill put to consultation in 2026 would make consent one of seven equal bases; not enacted."
 cite = "ss. 19, 24"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -116,9 +116,8 @@ instrument = "th-pdpa"
 value = "opt-in"
 text = "Consent before or at collection, explicit, in writing or electronically where feasible, separate from other matters, not tied to unnecessary data; withdrawal as easy as giving it."
 cite = "s. 19"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -127,9 +126,8 @@ field = "sensitive_consent"
 instrument = "th-pdpa"
 value = "opt-in-explicit"
 cite = "s. 26"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -139,9 +137,8 @@ instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]
 text = "Six non-consent bases including legitimate interests (s. 24); consent standard at s. 19; explicit consent for sensitive data unless an s. 26 exception applies."
 cite = "ss. 19, 24, 26"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -151,9 +148,8 @@ instrument = "th-pdpa"
 value = "necessity"
 text = "Collection limited to what is necessary for the controller's lawful purpose."
 cite = "s. 22"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -164,9 +160,8 @@ p = ["P1"]
 tags = [{mode = "ARCH-DISSOLVES"}]
 text = "Necessity limit on collection (s. 22), backed by a 3M administrative fine (s. 83)."
 cite = "ss. 22, 83"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -175,9 +170,8 @@ field = "purpose_binding"
 instrument = "th-pdpa"
 value = "Use only for notified purposes; a new purpose needs prior notice and consent unless the Act or another law permits"
 cite = "s. 21"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -188,9 +182,8 @@ p = ["P2"]
 tags = [{mode = "PROCEDURAL"}]
 text = "Purpose binding at s. 21, with notice at collection including retention period (s. 23)."
 cite = "ss. 21, 23"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -199,9 +192,8 @@ field = "sensitive_model"
 instrument = "th-pdpa"
 value = "prohibitive-list"
 cite = "s. 26"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -211,9 +203,8 @@ instrument = "th-pdpa"
 text = "Racial or ethnic origin, political opinions, religious or philosophical beliefs (no slug for philosophical), sexual behaviour, criminal records, health, disability, trade union information, genetic and biometric data, and data the Committee designates. Adds trade union membership to the earlier list."
 cite = "s. 26"
 value = ["health", "racial-ethnic-origin", "religious-beliefs", "political-opinions", "criminal-data", "biometric", "genetic", "sexual-orientation", "disability", "trade-union-membership"]
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -223,9 +214,8 @@ instrument = "th-pdpa"
 tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
 text = "Prohibited without explicit consent unless an s. 26 exception applies (vital interests, not-for-profit members, manifestly public, legal claims, specified legal obligations with safeguards)."
 cite = "s. 26"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -234,9 +224,8 @@ field = "rights"
 instrument = "th-pdpa"
 value = ["access", "rectification", "erasure", "restriction", "portability", "objection"]
 cite = "ss. 30-34"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -246,9 +235,9 @@ instrument = "th-pdpa"
 value = 30
 text = "Access requests fulfilled without delay and within 30 days of receipt (s. 30). The 2026 PDPC notification on access allows a 30-day extension for large or complex requests (not read)."
 cite = "s. 30; PDPC notification gazetted 2026-07-16"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
+doubt = "Section 30 read in the Thai Gazette text. The 2026 PDPC notification allowing an extension was not read."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -258,9 +247,8 @@ instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]
 text = "Access and copy, including the source of data obtained without consent (s. 30); portability where technically feasible (s. 31); objection with a compelling-grounds test (s. 32); erasure, destruction or anonymisation on listed grounds (s. 33); restriction (s. 34)."
 cite = "ss. 30-34"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -270,9 +258,8 @@ instrument = "th-pdpa"
 value = "self-executing"
 text = "Controllers must run a system that erases data when the retention period ends, the data is no longer relevant, consent is withdrawn or the data subject asks (s. 37(3)); erasure is also a right (s. 33). Corrects 'on-request'."
 cite = "ss. 33, 37(3)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -283,9 +270,8 @@ p = ["P4"]
 tags = [{mode = "ARCH-SATISFIES"}]
 text = "Self-executing erasure system (s. 37(3)); retention period disclosed at collection (s. 23)."
 cite = "ss. 23, 37(3)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -295,9 +281,8 @@ instrument = "th-pdpa"
 value = "fixed-clock"
 text = "Notify the Office within 72 hours of becoming aware, where feasible, unless the breach is unlikely to risk rights and freedoms; notify data subjects without delay where the risk is high."
 cite = "s. 37(4)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -306,9 +291,8 @@ field = "authority_deadline_hours"
 instrument = "th-pdpa"
 value = 72
 cite = "s. 37(4)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -318,9 +302,8 @@ instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]
 text = "72-hour report to the Office unless risk is unlikely; individuals without delay where high risk (s. 37(4)); processors notify controllers (s. 40)."
 cite = "ss. 37(4), 40"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -352,9 +335,8 @@ instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]
 text = "Consent for a minor not sui juris comes from the holder of parental responsibility for acts the minor cannot do alone, and always for children under 10 (s. 20); majority is 20 under the Civil and Commercial Code."
 cite = "s. 20"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -364,9 +346,8 @@ instrument = "th-pdpa"
 value = "adequacy+mechanisms"
 text = "Adequate destination per Committee standards, or an exception (legal compliance, informed explicit consent, contract, vital interests, public interest) (s. 28); certified intra-group policies (s. 29(1)) or suitable safeguards with enforceable rights and remedies (s. 29(3))."
 cite = "ss. 28-29"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -376,9 +357,8 @@ instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]
 text = "See the typed A10 cell; Committee notifications set the adequacy and safeguard standards."
 cite = "ss. 28-29"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -387,9 +367,8 @@ field = "standard"
 instrument = "th-pdpa"
 value = "principles"
 cite = "s. 37(1)"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -400,9 +379,8 @@ p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
 text = "Appropriate security measures reviewed as needed, meeting Committee minimum standards (s. 37(1)); processors bound likewise under written agreement (s. 40)."
 cite = "ss. 37(1), 40"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -412,9 +390,8 @@ instrument = "th-pdpa"
 value = "none"
 text = "The Act mandates no impact assessment; it requires records of processing (s. 39) and a DPO for public authorities, large-scale monitoring and core sensitive-data processing (s. 41)."
 cite = "ss. 39, 41"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -423,9 +400,8 @@ field = "note"
 instrument = "th-pdpa"
 text = "No statutory DPIA; records (s. 39) and DPO (ss. 41-42)."
 cite = "ss. 39, 41-42"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
 
 [[cell]]
@@ -444,7 +420,6 @@ instrument = "th-pdpa"
 value = true
 text = "Expert committees impose administrative fines in three tiers up to THB 1M, 3M and 5M, for controllers, processors and representatives."
 cite = "ss. 82-90"
-doubt = "Read in the widely circulated unofficial English translation (gazette text of 27 May 2019); the Thai text is authoritative and was not compared."
 evidence = "primary"
-source = "https://pdpa.msu.ac.th/wp-content/uploads/2022/05/EN-PDPA-2019.pdf"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14

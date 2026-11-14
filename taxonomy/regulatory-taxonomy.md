@@ -227,3 +227,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Browsing site rebuilt around plain questions.** `index.html` answers eleven questions from `taxonomy/questions.toml` (summaries checked against the data); `reference.html` keeps the full atlas.
 - **2026-11-14 — Map added to the browsing site.** Answers shaded by place in one indigo ramp, ordered by each question's `deeper` list (checked); `taxonomy/places.toml` and Natural Earth outlines in `taxonomy/geo/map.json`.
 - **2026-11-14 — Place pages.** Tapping any place on a map opens every law in force there; sectoral laws placed via `[also]` in `taxonomy/places.toml`.
+- **2026-11-14 — Thailand read in Thai** (Royal Gazette text). 35 of 37 readings primary; lawful basis corrected to consent-centric (s. 24); amending bill watched.

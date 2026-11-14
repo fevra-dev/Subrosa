@@ -52,7 +52,7 @@ text = "Do I need consent, or another legal basis?"
 field = "A2.basis_model"
 deeper = ["notice-and-optout", "principles-based", "enumerated-bases", "consent-centric"]
 labels = { "enumerated-bases" = "one of several legal bases", "consent-centric" = "consent first, with exceptions", "notice-and-optout" = "notice, with a right to opt out", "principles-based" = "general principles; consent in set cases" }
-summary = "Three models. The EU, Brazil, China, South Korea and others list legal bases, and consent is only one of them. Japan, Singapore, Canada and the UAE start from consent. The US state laws ask for notice and let people opt out."
+summary = "Three models. The EU, Brazil, China, South Korea and others list legal bases, and consent is only one of them. Japan, Singapore, Thailand, Canada and the UAE start from consent. The US state laws ask for notice and let people opt out."
 foot = "A legal basis is the reason the law accepts for using personal data."
 
 [[question]]

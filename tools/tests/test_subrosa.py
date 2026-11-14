@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tools/tests
 `deny_*` tests assert a specific rejection, per ADR-0002 rule 3.
 """
 import copy
+import json
 import datetime as dt
 import sys
 import unittest
@@ -652,3 +653,36 @@ class Contributor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Site(unittest.TestCase):
+    """The browsing site is one self-contained page: no network loads, script-safe data, stable output."""
+
+    def page(self, recs=None):
+        recs = recs if recs is not None else subrosa.load_records()
+        return subrosa.site_page(recs, SCHEMA, TODAY)
+
+    def test_page_is_self_contained(self):
+        page = self.page()
+        self.assertTrue(page.startswith("<!DOCTYPE html>"))
+        self.assertNotIn(subrosa.SITE_SLOT, page)
+        self.assertNotIn("__AS_OF__", page)
+        self.assertIn("connect-src 'none'", page)
+        # Nothing is fetched: no external scripts, styles, fonts, frames or images.
+        for bad in ("<script src", "<link", "<iframe", "<img", "@import", "url(http"):
+            self.assertNotIn(bad, page)
+
+    def test_data_round_trips_and_cannot_close_the_script(self):
+        recs = subrosa.load_records()
+        cell = next(c for r in recs for c in r.get("cell", []) if c.get("text"))
+        cell["text"] = "breaks out </script><script>alert(1)</script> <!-- here"
+        page = self.page(recs)
+        self.assertEqual(page.count("</script>"), 2)  # the data block and the app script, nothing else
+        start = page.index('<script type="application/json" id="data">') + len('<script type="application/json" id="data">')
+        doc = json.loads(page[start:page.index("</script>", start)])
+        self.assertIn(cell["text"], [c.get("text") for r in doc["records"] for c in r["cells"]])
+        self.assertEqual(set(doc["axes"]), set(SCHEMA["axis"]))
+        self.assertIsInstance(doc["horizon"], list)
+
+    def test_page_is_deterministic(self):
+        self.assertEqual(self.page(), self.page())

@@ -937,7 +937,7 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
                    "state": cell_state(c, insts, today), "verification": verification(c),
                    "instrument": c["instrument"]}
             for k in ("value", "absent", "text", "cite", "evidence", "source", "checked", "doubt",
-                      "tags", "p", "from", "from_by", "until"):
+                      "tags", "p", "from", "from_by", "until", "condition"):
                 if k in c:
                     row[k] = _plain(c[k])
             cells.append(row)
@@ -962,6 +962,41 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
             "code": [{"crate": n, **_plain(m)} for n, m in load_crates().items()],
             "floor": {"omnibus": _plain(base), "all_overlays": _plain(every),
                       "provenance": provenance(recs, schema, today, base)}}
+
+
+def horizon_rows(recs: list[dict], today: dt.date) -> list[dict]:
+    """Every pending or proposed cell: what changes ahead, and when."""
+    rows = []
+    for rec in recs:
+        insts = {i["id"]: i for i in rec["instrument"]}
+        for c in rec.get("cell", []):
+            st = cell_state(c, insts, today)
+            if st in ("pending", "proposed"):
+                rows.append({"regime": regime_id(rec, c.get("scope", "")), "state": st,
+                             "cell": f'{c["axis"]}.{c["field"]}', "value": _plain(c.get("value")),
+                             "when": _when(c, insts).replace("**", ""), "text": c.get("text", "")})
+    rows.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
+    return rows
+
+
+SITE_TEMPLATE = ROOT / "tools" / "site.html"
+SITE_SLOT = "/*__SUBROSA_DATA__*/"
+
+
+def site_page(recs: list[dict], schema: dict, today: dt.date) -> str:
+    """The browsing site: one self-contained HTML page (tools/site.html) carrying the export,
+    axis names and the horizon. A pure function of the data and `today`. The page loads
+    nothing from the network; its CSP forbids it."""
+    doc = export_doc(recs, schema, today)
+    doc["axes"] = {k: v["name"] for k, v in schema["axis"].items()}
+    doc["horizon"] = horizon_rows(recs, today)
+    data = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    # Inside <script>, "</" could close the element early; "<!--" could open a comment state.
+    data = data.replace("</", "<\\/").replace("<!--", "<\\u0021--")
+    page = SITE_TEMPLATE.read_text()
+    if page.count(SITE_SLOT) != 1:
+        raise ValueError(f"{SITE_TEMPLATE} must contain {SITE_SLOT} exactly once")
+    return page.replace(SITE_SLOT, data).replace("__AS_OF__", today.isoformat())
 
 
 ID_RE = re.compile(r"^[a-z]{2}(-[a-z0-9]+)+$")
@@ -1379,6 +1414,8 @@ def main(argv: list[str] | None = None) -> int:
     q = sub.add_parser("query", parents=[common])
     q.add_argument("field", help="AXIS.FIELD, e.g. A9.child_age")
     sub.add_parser("horizon", parents=[common])
+    st = sub.add_parser("site", parents=[common], help="build the browsing site: one self-contained HTML page")
+    st.add_argument("--out", default=str(ROOT / "site" / "index.html"))
     sw = sub.add_parser("sweep", parents=[common], help="the currency-sweep agenda: what is overdue, what to re-check")
     sw.add_argument("--md", action="store_true", help="markdown, for an issue body")
     sw.add_argument("--within", type=int, default=120, help="look-ahead window in days for commencements")
@@ -1553,6 +1590,13 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"    {sd['label']}: {', '.join(sd['parties']) or '-'}" + (f"  (design: {sd['design']})" if sd["design"] else ""))
         return 0
 
+    if args.cmd == "site":
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        text = site_page(recs, schema, today)
+        out.write_text(text)
+        print(f"wrote {out} ({len(text)} bytes)")
+        return 0
     if args.cmd == "export":
         text = json.dumps(export_doc(recs, schema, today), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
         if args.out:
@@ -1563,17 +1607,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "horizon":
-        rows = []
-        for rec in recs:
-            insts = {i["id"]: i for i in rec["instrument"]}
-            for c in rec.get("cell", []):
-                st = cell_state(c, insts, today)
-                if st in ("pending", "proposed"):
-                    rows.append({"regime": regime_id(rec, c.get("scope", "")), "state": st,
-                                 "cell": f'{c["axis"]}.{c["field"]}', "value": c.get("value"),
-                                 "when": _when(c, insts).replace("**", ""),
-                                 "text": c.get("text", "")})
-        rows.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
+        rows = horizon_rows(recs, today)
         if args.json:
             print(json.dumps(rows, indent=2, default=str))
         else:

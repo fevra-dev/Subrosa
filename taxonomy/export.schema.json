@@ -108,7 +108,8 @@
         "p": {"type": "array", "items": {"type": "string"}},
         "from": {"type": "string"},
         "from_by": {"type": "string"},
-        "until": {"type": "string"}
+        "until": {"type": "string"},
+        "condition": {"type": "string"}
       }
     },
     "floor": {

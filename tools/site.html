@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Subrosa Statutory Atlas</title>
+<style>
+/* Layout: one quiet reading column, a hairline rail of views, wide tables scroll on their own.
+   Ma: space carries the structure; rules are hairlines; one accent (shu, vermilion) marks
+   only what needs the eye: the current view, flagged readings, keyboard focus. */
+:root {
+  --paper: #f4f2ee;   /* washi */
+  --wash: #ebe8e2;    /* a shade under the paper, for rows and wells */
+  --ink: #1c1c1a;     /* sumi */
+  --ink-2: #5e5c57;   /* secondary text */
+  --line: #d9d5cd;    /* hairlines */
+  --shu: #b3432b;     /* the one accent */
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131312; --wash: #1b1b19; --ink: #e7e4dd; --ink-2: #9b978e; --line: #2c2b28; --shu: #d5674a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131312; --wash: #1b1b19; --ink: #e7e4dd; --ink-2: #9b978e; --line: #2c2b28; --shu: #d5674a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
+h1, h2, h3 { font-weight: 500; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: 28px; line-height: 1.25; }
+h2 { font-size: 20px; line-height: 1.3; }
+h3 { font-size: 15px; }
+p { margin: 0; max-width: 65ch; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.quiet { color: var(--ink-2); }
+.small { font-size: 13px; }
+
+.shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s6); max-width: 1240px; margin: 0 auto; padding: var(--s6) var(--s4); }
+.rail { position: sticky; top: var(--s6); align-self: start; display: grid; gap: var(--s4); }
+.mark { display: flex; align-items: baseline; gap: var(--s1); }
+.hanko { width: 10px; height: 10px; background: var(--shu); display: inline-block; flex: none; transform: translateY(-1px); }
+.word { font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
+.sub { font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; }
+.sub .mono { white-space: nowrap; font-size: 12px; }
+nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: block; padding: 6px 0 6px 12px; text-decoration: none; color: var(--ink-2); border-left: 1px solid var(--line); }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-left: 2px solid var(--shu); padding-left: 11px; }
+.search label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+.search input { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0; border-radius: 0; }
+.search input:focus { outline: none; border-bottom-color: var(--shu); }
+
+main { min-width: 0; display: grid; gap: var(--s8); padding-bottom: var(--s8); }
+section { display: grid; gap: var(--s3); }
+.lede { display: grid; gap: var(--s2); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: 13px; color: var(--ink-2); }
+.facts b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* grade glyphs: form carries the meaning; tone only reinforces it */
+.g { display: inline-block; width: 8px; height: 8px; flex: none; vertical-align: middle; }
+.g-primary { background: var(--ink); }
+.g-secondary { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); box-shadow: inset 0 0 0 1px var(--ink); }
+.g-suite { box-shadow: inset 0 0 0 1px var(--ink-2); }
+.g-VERIFY { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--shu); }
+.g-UNVERIFIED, .g-not-located { box-shadow: inset 0 0 0 1px var(--line); background: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 3px); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bar { display: flex; height: 4px; width: 100%; max-width: 240px; background: var(--wash); }
+.bar i { display: block; height: 100%; }
+.bar .b-primary { background: var(--ink); }
+.bar .b-secondary { background: var(--ink-2); }
+.bar .b-VERIFY { background: var(--shu); }
+.bar .b-suite { background: var(--line); }
+
+/* lists and tables */
+.rows { display: grid; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: var(--s2); padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.row:hover { background: var(--wash); }
+.row .t { min-width: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 400; font-size: 12px; color: var(--ink-2); letter-spacing: 0.03em; white-space: nowrap; }
+td.num, th.num { font-variant-numeric: tabular-nums; }
+.floor col.c1 { width: 34%; } .floor col.c2 { width: 26%; }
+tbody tr:hover { background: var(--wash); }
+.axishead td { padding-top: var(--s3); border-bottom: 1px solid var(--ink-2); font-size: 12px; color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.matrix td, .matrix th { padding: 8px 6px 8px 0; }
+.matrix th[scope="row"] { font-weight: 400; font-size: 13px; color: var(--ink); white-space: normal; min-width: 160px; max-width: 220px; }
+.matrix th.ax { text-align: center; min-width: 36px; }
+.matrix td.cellg { text-align: center; white-space: nowrap; }
+.matrix td.cellg button { all: unset; cursor: pointer; display: inline-flex; flex-wrap: wrap; gap: 3px; justify-content: center; max-width: 60px; padding: 4px; }
+.matrix td.cellg button:focus-visible { outline: 2px solid var(--shu); }
+.matrix tr.grp td { border-bottom: 0; padding-top: var(--s3); font-size: 12px; color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.chip { display: inline-block; font-size: 11px; letter-spacing: 0.04em; padding: 1px 6px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.chip.live { border-color: var(--ink-2); color: var(--ink); }
+.chip.flag { border-color: var(--shu); color: var(--shu); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips a { text-decoration: none; }
+
+/* a reading: one field of one regime */
+.axis { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.axis > header { display: flex; gap: var(--s2); align-items: baseline; }
+.axis > header .code { font-family: var(--mono); font-size: 12px; color: var(--ink-2); width: 32px; flex: none; }
+.reading { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s1) var(--s3); padding: var(--s1) 0; }
+.reading .k { font-size: 13px; color: var(--ink-2); padding-top: 2px; }
+.reading .v { display: grid; gap: 6px; min-width: 0; }
+.val { display: flex; gap: var(--s1); align-items: baseline; flex-wrap: wrap; }
+.val .x { font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.val .absent { font-family: var(--mono); font-size: 14px; color: var(--ink-2); }
+.meta { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px var(--s2); }
+.meta .cite { font-family: var(--mono); }
+.doubt { font-size: 13px; border-left: 2px solid var(--shu); padding-left: var(--s1); color: var(--ink-2); max-width: 65ch; }
+details { border-top: 1px solid var(--line); padding-top: var(--s1); }
+details summary { cursor: pointer; font-size: 13px; color: var(--ink-2); list-style: none; }
+details summary::before { content: "+ "; font-family: var(--mono); }
+details[open] summary::before { content: "\2212  "; }
+details .note { padding: var(--s1) 0; display: grid; gap: 4px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; }
+.controls label { display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); }
+select { font: inherit; font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 6px 8px; border-radius: 0; min-width: 200px; max-width: 100%; }
+.check { display: flex !important; grid-auto-flow: column; align-items: center; gap: 6px !important; font-size: 13px !important; color: var(--ink) !important; padding-bottom: 8px; }
+.timeline { display: grid; gap: var(--s4); }
+.month { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s3); }
+.month > h3 { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--ink-2); padding-top: 12px; }
+.empty { color: var(--ink-2); font-size: 14px; }
+footer { font-size: 12px; color: var(--ink-2); display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: var(--s2); }
+
+@media (max-width: 880px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s3) var(--s2); }
+  .rail { position: static; gap: var(--s2); }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s2); }
+  nav a { border-left: 0; padding: 4px 0; border-bottom: 1px solid transparent; }
+  nav a[aria-current="page"] { border-left: 0; padding-left: 0; border-bottom: 2px solid var(--shu); }
+  main { gap: var(--s6); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .reading { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .month { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > * { animation: settle 240ms ease-out both; }
+  @keyframes settle { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="mark"><span class="hanko" aria-hidden="true"></span><span class="word">Subrosa</span></div>
+    <div class="sub">Statutory atlas · as of <span class="mono" id="asof">__AS_OF__</span></div>
+    <nav aria-label="Views"><ul id="nav"></ul></nav>
+    <div class="search">
+      <label for="q">Search readings</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="breach, children, Art. 26">
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script type="application/json" id="data">/*__SUBROSA_DATA__*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+
+/* ---------- small helpers (no innerHTML: every string goes in as text) ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const isURL = s => typeof s === "string" && /^https?:\/\//.test(s);
+const host = s => { try { return new URL(s).hostname.replace(/^www\./, ""); } catch (e) { return s; } };
+const human = f => f.replace(/_/g, " ");
+
+/* ---------- indexes ---------- */
+const GRADES = ["primary", "secondary", "VERIFY", "suite", "UNVERIFIED", "not-located"];
+const GRADE_LABEL = { "primary": "Official text", "secondary": "Secondary source", "VERIFY": "Flagged",
+  "suite": "Suite reading", "UNVERIFIED": "Unverified", "not-located": "Not located" };
+const AXES = Object.keys(D.axes).sort((a, b) => (a[0] === b[0] ? 0 : a[0] === "A" ? -1 : 1) || parseInt(a.slice(1)) - parseInt(b.slice(1)));
+const RECS = D.records.slice().sort((a, b) => a.id.localeCompare(b.id));
+const REC = Object.fromEntries(RECS.map(r => [r.id, r]));
+const REGIMES = RECS.flatMap(r => r.regimes);
+const RSLUG = Object.fromEntries(RECS.map(r => [slug(r.id), r.id]));
+const FIELDKEYS = Object.keys(D.fields).sort((a, b) => AXES.indexOf(a.split(".")[0]) - AXES.indexOf(b.split(".")[0]) || a.localeCompare(b));
+const FSLUG = Object.fromEntries(FIELDKEYS.map(k => [slug(k), k]));
+const live = c => c.state === "in-force" && c.field !== "note";
+const recOf = rg => REC[rg.split("/")[0]];
+const regimeLabel = rg => { const r = recOf(rg); const sc = rg.split("/")[1]; return sc ? r.title + " · " + sc.toUpperCase() : r.title; };
+
+function effective(rg) {
+  // The regime's in-force view: base cells overlaid by its scope; conditional cells kept apart.
+  const r = recOf(rg), base = r.id, out = {}, cond = {};
+  for (const layer of rg === base ? [base] : [base, rg])
+    for (const c of r.cells)
+      if (c.regime === layer && live(c)) (c.condition ? cond : out)[c.axis + "." + c.field] = c;
+  return { cells: out, cond };
+}
+function gradeCounts(cells) {
+  const n = Object.fromEntries(GRADES.map(g => [g, 0]));
+  for (const c of cells) n[c.verification] = (n[c.verification] || 0) + 1;
+  return n;
+}
+
+/* ---------- atoms ---------- */
+const glyph = g => h("span", { class: "g g-" + g, title: GRADE_LABEL[g] || g, "aria-label": GRADE_LABEL[g] || g, role: "img" });
+function fmt(c, field) {
+  if (c.absent) return h("span", { class: "absent" }, "none in this law");
+  const v = c.value;
+  if (v === undefined || v === null) return h("span", { class: "absent" }, "no value");
+  let s;
+  if (typeof v === "boolean") s = v ? "yes" : "no";
+  else if (Array.isArray(v)) s = v.length ? v.join(", ") : "(none)";
+  else s = String(v);
+  const f = field || c.field;
+  if (typeof v === "number") s += f.endsWith("_hours") ? " h" : f.endsWith("_days") ? " days" : "";
+  return h("span", { class: "x" }, s);
+}
+function bar(n) {
+  const total = GRADES.reduce((a, g) => a + (n[g] || 0), 0) || 1;
+  return h("span", { class: "bar", title: GRADES.filter(g => n[g]).map(g => n[g] + " " + GRADE_LABEL[g].toLowerCase()).join(", ") },
+    ["primary", "secondary", "VERIFY", "suite"].map(g => n[g] ? h("i", { class: "b-" + g, style: null, "data-w": n[g] / total }) : null));
+}
+function sizeBars(root) { for (const i of root.querySelectorAll(".bar i")) i.style.width = (parseFloat(i.dataset.w) * 100) + "%"; }
+const regimeLink = rg => h("a", { href: "#r-" + slug(rg.split("/")[0]), class: "chip" }, rg);
+function source(c) {
+  return isURL(c.source) ? h("a", { href: c.source, rel: "noopener noreferrer", target: "_blank" }, host(c.source))
+                         : (c.source ? h("span", { class: "mono" }, c.source) : null);
+}
+function legend() {
+  return h("div", { class: "legend", "aria-label": "Evidence grades" },
+    GRADES.slice(0, 5).map(g => h("span", {}, glyph(g), GRADE_LABEL[g])));
+}
+function stateChip(c) {
+  if (c.state === "in-force") return null;
+  const when = c.from ? "from " + c.from : c.from_by ? "by " + c.from_by : c.until ? "until " + c.until : "";
+  return h("span", { class: "chip" + (c.state === "pending" ? " live" : "") }, c.state + (when ? " " + when : ""));
+}
+
+/* ---------- views ---------- */
+const VIEWS = [["atlas", "Atlas"], ["matrix", "Matrix"], ["fields", "Fields"], ["compare", "Compare"], ["conflicts", "Conflicts"], ["timeline", "Timeline"]];
+const main = document.getElementById("main");
+
+function viewAtlas() {
+  const all = RECS.flatMap(r => r.cells.filter(live));
+  const n = gradeCounts(all), pct = Math.round(100 * n.primary / all.length);
+  const omni = RECS.filter(r => r.kind === "omnibus"), sect = RECS.filter(r => r.kind === "sectoral");
+  const fl = D.floor.omnibus.fields;
+  const flKeys = FIELDKEYS.filter(k => fl[k]);
+  const next = upcoming().slice(0, 6);
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Privacy law, read article by article"),
+      h("p", { class: "quiet" }, "Each reading below is one typed answer from one law: its value, the article it rests on, where it was read and how sure the reading is. Nothing here is legal advice."),
+      h("div", { class: "facts" },
+        h("span", {}, h("b", {}, REGIMES.length), " regimes in ", h("b", {}, RECS.length), " records"),
+        h("span", {}, h("b", {}, all.length), " readings in force"),
+        h("span", {}, h("b", {}, pct + "%"), " read in official text")),
+      legend()),
+    h("section", {},
+      h("h2", {}, "The strictest combination"),
+      h("p", { class: "quiet small" }, "Across the general laws, the most demanding value of each field and who sets it. A value after the semicolon applies only above a size threshold."),
+      h("div", { class: "scroll" }, h("table", { class: "floor" },
+        h("colgroup", {}, h("col", { class: "c1" }), h("col", { class: "c2" }), h("col", {})),
+        h("thead", {}, h("tr", {}, h("th", {}, "Field"), h("th", {}, "Strictest"), h("th", {}, "Set by"))),
+        h("tbody", {}, flKeys.map(k => {
+          const f = fl[k], t = f.conditional;
+          return h("tr", {},
+            h("td", {}, h("a", { href: "#f-" + slug(k) }, D.axes[k.split(".")[0]] + " · " + human(k.split(".")[1]))),
+            h("td", { class: "mono" }, fmt({ value: f.floor }, k.split(".")[1]), t ? h("span", { class: "quiet" }, "; ", fmt({ value: t.floor }, k.split(".")[1]), " above a size threshold") : null),
+            h("td", {}, h("div", { class: "chips" }, f.set_by.slice(0, 4).map(regimeLink), f.set_by.length > 4 ? h("a", { href: "#f-" + slug(k), class: "quiet small" }, "+" + (f.set_by.length - 4) + " more") : null)));
+        }))))),
+    h("section", {},
+      h("h2", {}, "Coming into force"),
+      next.length ? h("div", { class: "rows" }, next.map(timelineRow)) : h("p", { class: "empty" }, "Nothing scheduled."),
+      h("p", { class: "small" }, h("a", { href: "#timeline" }, "All scheduled changes"))),
+    h("section", {},
+      h("h2", {}, "Records"),
+      recordList("General laws", omni), recordList("Sectoral overlays", sect)),
+  ];
+}
+function recordList(title, recs) {
+  return h("div", { class: "rows", "aria-label": title },
+    h("div", { class: "row quiet small" }, h("span", {}, title), h("span", {}), h("span", {})),
+    recs.map(r => {
+      const n = gradeCounts(r.cells.filter(live));
+      return h("div", { class: "row" },
+        h("a", { href: "#r-" + slug(r.id) }, r.title),
+        h("span", { class: "t" }, bar(n)),
+        h("span", { class: "mono quiet small" }, r.id));
+    }));
+}
+
+function viewMatrix() {
+  const cols = AXES;
+  const group = (title, recs) => [h("tr", { class: "grp" }, h("td", { colspan: cols.length + 1 }, title)), recs.map(r => h("tr", {},
+    h("th", { scope: "row" }, h("a", { href: "#r-" + slug(r.id) }, r.title)),
+    cols.map(ax => {
+      const cs = r.cells.filter(c => live(c) && c.axis === ax).sort((a, b) => GRADES.indexOf(a.verification) - GRADES.indexOf(b.verification));
+      if (!cs.length) return h("td", { class: "cellg" }, "");
+      return h("td", { class: "cellg" }, h("button", { type: "button", "aria-label": r.title + ", " + D.axes[ax] + ": " + cs.length + " readings",
+        onclick: () => { pendingAnchor = "ax-" + ax; location.hash = "r-" + slug(r.id); } }, cs.map(c => glyph(c.verification))));
+    })))];
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Matrix"),
+      h("p", { class: "quiet" }, "Every record against every axis. One mark per reading in force; select a group of marks to open that part of the record."),
+      legend()),
+    h("div", { class: "scroll" }, h("table", { class: "matrix" },
+      h("thead", {}, h("tr", {}, h("th", {}, "Record"), cols.map(ax => h("th", { class: "ax", title: D.axes[ax], scope: "col" }, ax)))),
+      h("tbody", {}, group("General laws", RECS.filter(r => r.kind === "omnibus")), group("Sectoral overlays", RECS.filter(r => r.kind === "sectoral"))))),
+    h("div", { class: "facts" }, cols.map(ax => h("span", {}, h("b", {}, ax), " ", D.axes[ax]))),
+  ];
+}
+
+function viewRecord(id) {
+  const r = REC[id];
+  if (!r) return notFound();
+  const byAxis = {};
+  for (const c of r.cells) (byAxis[c.axis] = byAxis[c.axis] || []).push(c);
+  const n = gradeCounts(r.cells.filter(live));
+  return [
+    h("section", { class: "lede" },
+      h("p", { class: "mono quiet small" }, r.id + " · " + r.kind + " · " + r.depth.toLowerCase() + " · current as of " + r.current_as_of),
+      h("h1", {}, r.title),
+      h("div", { class: "facts" }, bar(n), GRADES.filter(g => n[g]).map(g => h("span", {}, glyph(g), " ", h("b", {}, n[g]), " ", GRADE_LABEL[g].toLowerCase()))),
+      r.regimes.length > 1 ? h("div", { class: "chips" }, h("span", { class: "quiet small" }, "Scopes:"), r.regimes.map(rg => h("span", { class: "chip" }, rg))) : null),
+    h("section", {},
+      h("h2", {}, "Instruments"),
+      h("div", { class: "rows" }, r.instruments.map(i => h("div", { class: "row" },
+        h("span", {}, i.name),
+        h("span", { class: "meta" }, h("span", { class: "chip" + (i.state === "in-force" ? " live" : "") }, i.state),
+          i.in_force ? h("span", {}, "in force " + i.in_force) : i.in_force_by ? h("span", {}, "in force by " + i.in_force_by) : i.enacted ? h("span", {}, "enacted " + i.enacted) : null,
+          h("span", {}, "checked " + i.checked), source(i)),
+        h("span", { class: "mono quiet small" }, i.id))))),
+    AXES.filter(ax => byAxis[ax]).map(ax => axisBlock(r, ax, byAxis[ax])),
+    r.watches && r.watches.length ? h("section", {},
+      h("h2", {}, "Watching"),
+      h("div", { class: "rows" }, r.watches.map(w => h("div", { class: "row" },
+        h("span", {}, w.question), h("span", { class: "quiet small" }, w.finding), h("span", { class: "meta" }, "checked " + w.checked, source(w)))))) : null,
+  ];
+}
+function axisBlock(r, ax, cells) {
+  const readings = cells.filter(c => c.field !== "note");
+  const notes = cells.filter(c => c.field === "note");
+  return h("div", { class: "axis", id: "ax-" + ax },
+    h("header", {}, h("span", { class: "code" }, ax), h("h2", {}, D.axes[ax])),
+    readings.map(c => reading(r, c)),
+    notes.length ? h("details", {}, h("summary", {}, notes.length + (notes.length === 1 ? " note" : " notes")),
+      notes.map(c => h("div", { class: "note" }, h("p", { class: "small" }, c.text || ""), metaLine(r, c), c.doubt ? h("p", { class: "doubt" }, c.doubt) : null))) : null);
+}
+function metaLine(r, c) {
+  return h("div", { class: "meta" },
+    h("span", {}, glyph(c.verification), " ", GRADE_LABEL[c.verification] || c.verification),
+    c.cite ? h("span", { class: "cite" }, c.cite) : null,
+    c.checked ? h("span", {}, "checked " + c.checked) : null,
+    source(c),
+    c.regime !== r.id ? h("span", { class: "chip" }, c.regime.split("/")[1].toUpperCase()) : null,
+    c.condition ? h("span", { class: "chip" }, "above a " + c.condition + " threshold") : null,
+    stateChip(c));
+}
+function reading(r, c) {
+  return h("div", { class: "reading" },
+    h("div", { class: "k" }, h("a", { href: "#f-" + slug(c.axis + "." + c.field) }, human(c.field))),
+    h("div", { class: "v" },
+      h("div", { class: "val" }, fmt(c)),
+      c.text ? h("p", { class: "small" }, c.text) : null,
+      metaLine(r, c),
+      c.doubt ? h("p", { class: "doubt" }, c.doubt) : null));
+}
+
+function viewFields() {
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Fields"),
+      h("p", { class: "quiet" }, "One question asked of every law. Open a field to see each regime's answer side by side.")),
+    AXES.filter(ax => FIELDKEYS.some(k => k.startsWith(ax + "."))).map(ax => h("section", {},
+      h("h2", {}, h("span", { class: "mono quiet small" }, ax + "  "), D.axes[ax]),
+      h("div", { class: "rows" }, FIELDKEYS.filter(k => k.startsWith(ax + ".")).map(k => {
+        const have = REGIMES.filter(rg => effective(rg).cells[k]).length;
+        return h("div", { class: "row" },
+          h("a", { href: "#f-" + slug(k) }, human(k.split(".")[1])),
+          h("span", { class: "quiet small" }, D.fields[k].type + (D.fields[k].join !== "none" ? " · strictest by " + D.fields[k].join : "")),
+          h("span", { class: "mono quiet small" }, have + "/" + REGIMES.length));
+      }))))];
+}
+function viewField(k) {
+  if (!D.fields[k]) return notFound();
+  const [ax, f] = k.split(".");
+  const rows = REGIMES.map(rg => ({ rg, e: effective(rg) })).filter(x => x.e.cells[k] || x.e.cond[k]);
+  const fo = D.floor.omnibus.fields[k], fa = D.floor.all_overlays.fields[k];
+  return [
+    h("section", { class: "lede" },
+      h("p", { class: "mono quiet small" }, k + " · " + D.fields[k].type + (D.fields[k].values ? " · " + D.fields[k].values.join(" / ") : "")),
+      h("h1", {}, D.axes[ax] + ": " + human(f)),
+      fo ? h("div", { class: "facts" },
+        h("span", {}, "Strictest across general laws ", h("b", {}, fmt({ value: fo.floor }, f)), " set by ", fo.set_by.join(", ")),
+        fo.conditional ? h("span", {}, "Above a size threshold ", h("b", {}, fmt({ value: fo.conditional.floor }, f)), " set by ", fo.conditional.set_by.join(", ")) : null,
+        fa && JSON.stringify(fa.floor) !== JSON.stringify(fo.floor) ? h("span", {}, "With every overlay ", h("b", {}, fmt({ value: fa.floor }, f))) : null) : null),
+    h("div", { class: "scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Regime"), h("th", {}, "Reading"), h("th", {}, "Article"), h("th", {}, "Evidence"))),
+      h("tbody", {}, rows.flatMap(({ rg, e }) => [e.cells[k], e.cond[k]].filter(Boolean).map(c => h("tr", {},
+        h("td", {}, h("a", { href: "#r-" + slug(rg.split("/")[0]) }, regimeLabel(rg))),
+        h("td", {}, h("div", { class: "val" }, fmt(c)), c.condition ? h("span", { class: "chip" }, "above a size threshold") : null, c.text ? h("p", { class: "small quiet" }, c.text) : null),
+        h("td", { class: "mono small" }, c.cite || ""),
+        h("td", { class: "small" }, glyph(c.verification), " ", GRADE_LABEL[c.verification]))))))),
+    rows.length ? null : h("p", { class: "empty" }, "No regime answers this field yet."),
+  ];
+}
+
+let compareSel = ["eu-gdpr-uk", "cn-pipl", "jp-appi"], diffOnly = false;
+function viewCompare() {
+  const sel = (i) => h("label", { for: "cmp" + i }, "Regime " + (i + 1),
+    h("select", { id: "cmp" + i, onchange: ev => { compareSel[i] = ev.target.value; render(); } },
+      h("option", { value: "" }, "None"),
+      REGIMES.map(rg => h("option", { value: rg, selected: compareSel[i] === rg }, regimeLabel(rg)))));
+  const chosen = compareSel.filter(Boolean);
+  const views = chosen.map(effective);
+  const keys = FIELDKEYS.filter(k => views.some(v => v.cells[k]));
+  const same = k => { const vals = views.map(v => v.cells[k] ? JSON.stringify(v.cells[k].absent ? "absent" : v.cells[k].value) : "-"); return vals.every(x => x === vals[0]); };
+  const shown = keys.filter(k => !diffOnly || !same(k));
+  let lastAx = null;
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Compare"),
+      h("p", { class: "quiet" }, "Up to three regimes, field by field, as in force today.")),
+    h("div", { class: "controls" }, [0, 1, 2].map(sel),
+      h("label", { class: "check", for: "diff" }, h("input", { id: "diff", type: "checkbox", checked: diffOnly, onchange: ev => { diffOnly = ev.target.checked; render(); } }), "Only fields that differ")),
+    chosen.length ? h("div", { class: "scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Field"), chosen.map(rg => h("th", {}, h("a", { href: "#r-" + slug(rg.split("/")[0]) }, rg))))),
+      h("tbody", {}, shown.flatMap(k => {
+        const ax = k.split(".")[0], out = [];
+        if (ax !== lastAx) { lastAx = ax; out.push(h("tr", { class: "axishead" }, h("td", { colspan: chosen.length + 1 }, ax + "  " + D.axes[ax]))); }
+        out.push(h("tr", {},
+          h("td", {}, h("a", { href: "#f-" + slug(k) }, human(k.split(".")[1]))),
+          views.map(v => { const c = v.cells[k]; return h("td", {}, c ? [h("div", { class: "val" }, glyph(c.verification), fmt(c)), c.cite ? h("div", { class: "mono small quiet" }, c.cite) : null] : h("span", { class: "quiet" }, "–")); })));
+        return out;
+      })))) : h("p", { class: "empty" }, "Choose a regime to begin."),
+  ];
+}
+
+function viewConflicts() {
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Conflicts"),
+      h("p", { class: "quiet" }, "Where two duties pull against each other. Parties are derived from the readings, so a new law joins a conflict without anyone editing this list.")),
+    h("div", { class: "rows" }, D.conflicts.map(c => h("div", { class: "row" },
+      h("span", {}, h("span", { class: "mono quiet small" }, c.id + "  "), c.title),
+      h("div", { class: "t" }, c.sides.map(sd => h("div", { class: "small" },
+        h("span", { class: "quiet" }, sd.label + ": "),
+        sd.parties.length ? h("span", { class: "chips" }, sd.parties.map(regimeLink)) : null,
+        sd.design ? h("span", { class: "quiet" }, (sd.parties.length ? " · " : "") + sd.design) : null))),
+      h("span", { class: "chip" + (c.kind === "incompatible" ? " flag" : "") }, c.kind)))),
+  ];
+}
+
+function whenDate(x) { const m = /(\d{4}-\d{2}-\d{2})/.exec(x.when); return m ? m[1] : null; }
+function upcoming() {
+  return D.horizon.filter(x => x.state === "pending" && whenDate(x)).sort((a, b) => whenDate(a).localeCompare(whenDate(b)) || a.regime.localeCompare(b.regime));
+}
+function timelineRow(x) {
+  const [ax, f] = x.cell.split(".");
+  const val = x.value !== null && x.value !== undefined ? fmt({ value: x.value }, f) : null;
+  return h("div", { class: "row" },
+    h("span", {}, h("a", { href: "#r-" + slug(x.regime.split("/")[0]) }, regimeLabel(x.regime)), h("span", { class: "quiet small" }, "  " + D.axes[ax] + (f !== "note" ? " · " + human(f) : ""))),
+    h("span", { class: "small" }, val ? h("div", { class: "val" }, val) : null, h("span", { class: "quiet" }, (x.text || "").slice(0, 220) + ((x.text || "").length > 220 ? "…" : ""))),
+    h("span", { class: "mono quiet small" }, whenDate(x) || x.when));
+}
+function viewTimeline() {
+  const dated = upcoming(), months = {};
+  for (const x of dated) (months[whenDate(x).slice(0, 7)] = months[whenDate(x).slice(0, 7)] || []).push(x);
+  const undated = D.horizon.filter(x => x.state === "pending" && !whenDate(x));
+  const proposed = D.horizon.filter(x => x.state === "proposed");
+  return [
+    h("section", { class: "lede" },
+      h("h1", {}, "Timeline"),
+      h("p", { class: "quiet" }, "Readings that are enacted but not yet in force, by the month they start, then those with no fixed date, then bills.")),
+    h("div", { class: "timeline" }, Object.keys(months).sort().map(m => h("div", { class: "month" }, h("h3", {}, m), h("div", { class: "rows" }, months[m].map(timelineRow))))),
+    undated.length ? h("section", {}, h("h2", {}, "Enacted, date not fixed"), h("div", { class: "rows" }, undated.map(timelineRow))) : null,
+    proposed.length ? h("section", {}, h("h2", {}, "Proposed"), h("div", { class: "rows" }, proposed.map(timelineRow))) : null,
+  ];
+}
+
+function viewSearch(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = [];
+  for (const r of RECS) for (const c of r.cells) {
+    const hay = [r.title, r.id, c.field, c.cite, c.text, c.doubt, JSON.stringify(c.value)].join(" ").toLowerCase();
+    if (terms.every(t => hay.includes(t))) hits.push([r, c]);
+  }
+  return [
+    h("section", { class: "lede" }, h("h1", {}, "Search"), h("p", { class: "quiet" }, hits.length + " readings match " + JSON.stringify(q) + (hits.length > 80 ? "; showing the first 80" : "") + ".")),
+    h("div", { class: "rows" }, hits.slice(0, 80).map(([r, c]) => h("div", { class: "row" },
+      h("span", {}, h("a", { href: "#r-" + slug(r.id), onclick: () => { pendingAnchor = "ax-" + c.axis; } }, r.title), h("span", { class: "quiet small" }, "  " + D.axes[c.axis] + (c.field !== "note" ? " · " + human(c.field) : " · note"))),
+      h("span", { class: "small" }, c.field !== "note" ? h("div", { class: "val" }, fmt(c)) : null, h("span", { class: "quiet" }, (c.text || "").slice(0, 240))),
+      h("span", {}, glyph(c.verification))))),
+  ];
+}
+function notFound() { return [h("section", { class: "lede" }, h("h1", {}, "Nothing here"), h("p", { class: "quiet" }, "That view does not exist. "), h("p", {}, h("a", { href: "#atlas" }, "Back to the atlas")))]; }
+
+/* ---------- router ---------- */
+let pendingAnchor = null;
+function route() {
+  const q = document.getElementById("q").value.trim();
+  if (q.length >= 2) return ["search", viewSearch(q)];
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (!hash || hash === "atlas") return ["atlas", viewAtlas()];
+  if (hash.startsWith("r-")) return ["atlas", viewRecord(RSLUG[hash.slice(2)])];
+  if (hash.startsWith("f-")) return ["fields", viewField(FSLUG[hash.slice(2)])];
+  const v = { matrix: viewMatrix, fields: viewFields, compare: viewCompare, conflicts: viewConflicts, timeline: viewTimeline }[hash];
+  return [hash, v ? v() : notFound()];
+}
+function render() {
+  const [active, nodes] = route();
+  main.replaceChildren(...nodes.flat(Infinity).filter(Boolean),
+    h("footer", {},
+      h("span", {}, D.notice),
+      h("span", {}, "Data as of " + D.as_of + " · export format " + D.format_version + " · this page makes no network requests")));
+  sizeBars(main);
+  for (const a of document.querySelectorAll("#nav a")) {
+    if (a.dataset.view === active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (pendingAnchor) { const t = document.getElementById(pendingAnchor); pendingAnchor = null; if (t) t.scrollIntoView(); }
+  else window.scrollTo(0, 0);
+}
+document.getElementById("nav").replaceChildren(...VIEWS.map(([id, label]) => h("li", {}, h("a", { href: "#" + id, "data-view": id }, label))));
+document.getElementById("q").addEventListener("input", render);
+window.addEventListener("hashchange", () => { document.getElementById("q").value = ""; render(); });
+render();
+</script>
+</body>
+</html>

@@ -39,7 +39,8 @@ taxonomy/                        The normalized regulatory layer
   schema.toml                    The axes as a typed schema: enums + a strictness join per field
   data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
                                  matching record page is generated from these
-tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export · new (--json)
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export · site · new (--json)
+tools/site.html                  template for the browsing site (one self-contained page)
                                  e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
@@ -115,6 +116,14 @@ python3 tools/subrosa.py export --out subrosa-taxonomy.json
 ```
 
 One JSON document with every record, every cell's derived state and verification grade, the floor with and without overlays, and its provenance. Shape: `taxonomy/export.schema.json`. Tagged releases attach the file. Standard library only.
+
+## Browse it
+
+```
+python3 tools/subrosa.py site            # writes site/index.html
+```
+
+One self-contained HTML page built from the export: an atlas with the strictest combination and what comes into force next, a matrix of every record against every axis shaded by evidence grade, each record read field by field with its article, source and flags, every field across all regimes, a side-by-side compare of up to three regimes, the conflict register and a timeline. It works offline from a file, carries its own data, and its content security policy forbids network requests: no fonts, analytics or CDNs. Views are addressable (`#matrix`, `#r-jp-appi`, `#f-a8-authority-deadline-hours`). The page is built, not committed; release builds attach it.
 
 ## What changes, and when?
 

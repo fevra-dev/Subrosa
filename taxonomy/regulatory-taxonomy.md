@@ -213,3 +213,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — GDPR and UK read.** GDPR record 30 cells primary; UK regulator now the Information Commission; DUAA transfers, ADM, complaints and storage-and-access read on legislation.gov.uk.
 - **2026-11-14 — AI Act, NIS2, DORA and ePrivacy read.** AI Act fully primary from the EUR-Lex consolidation of 2026-07-27; the other three from reproductions of the official texts, flagged.
 - **2026-11-14 — China read.** PIPL and three CAC instruments on cac.gov.cn; transfer bands updated to 2024; the 2025 incident measures' 4-hour clock moves the A8 hours floor from 72 to 4.
+- **2026-11-14 — China's 2025 Regulations and amended Cybersecurity Law read.** Notes added; no floor change.

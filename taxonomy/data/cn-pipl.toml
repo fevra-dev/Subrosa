@@ -17,12 +17,28 @@ in_force = 2025-11-01
 checked = 2026-11-14
 source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
 
+[[instrument]]
+id = "cn-ndsmr"
+name = "Network Data Security Management Regulations (State Council Order No. 790)"
+enacted = 2024-09-24
+in_force = 2025-01-01
+checked = 2026-11-14
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+
+[[instrument]]
+id = "cn-csl-2025"
+name = "NPCSC Decision amending the Cybersecurity Law (2025-10-28)"
+enacted = 2025-10-28
+in_force = 2026-01-01
+checked = 2026-11-14
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
+
 [[watch]]
 id = "csl-amendment"
 question = "Adjacent law: amended Cybersecurity Law"
-finding = "In force 2026-01-01; interplay with PIPL obligations not assessed"
-checked = 2026-11-12
-source = "https://cdslegal.com/?p=242473"
+finding = "In force 2026-01-01; read 2026-11-14. Personal-information duties stay with the PIPL (new Art. 42(2)); PI violations are penalised under the relevant laws (Art. 71); security-duty fines raised (Art. 61). See the cn-csl-2025 cells"
+checked = 2026-11-14
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
 
 [[cell]]
 axis = "A0"
@@ -236,8 +252,8 @@ axis = "A6"
 field = "response_days"
 instrument = "cn-pipl"
 absent = true
-text = "No fixed period in the Law: processors keep a convenient mechanism for requests and give reasons for any refusal; a refused individual may sue. The 15-working-day figure in practice comes from a recommended national standard, not the Law."
-cite = "Art. 50"
+text = "No fixed period in the Law: processors keep a convenient mechanism for requests and give reasons for any refusal; a refused individual may sue (PIPL Art. 50). The 2025 Regulations add only 'promptly', with no unreasonable conditions (Art. 23). The 15-working-day figure in practice comes from a recommended national standard, not law."
+cite = "PIPL Art. 50; NDSMR Art. 23"
 evidence = "primary"
 source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
 checked = 2026-11-14
@@ -417,4 +433,84 @@ text = "Thresholds are indicative ('typically'); qualitative criteria also apply
 cite = "Measures Art. 4; Annex (grading guide)"
 evidence = "primary"
 source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Consent-based processing: collect only what the product or service needs; no consent obtained by misleading, fraud or coercion; separate consent for sensitive information; guardian consent under 14; no repeated consent requests after an explicit refusal; fresh consent on change. Processing rules must be published in one place, prominently and clearly, including retention periods and how to exercise each right, with separate rules for under-14s."
+cite = "NDSMR Arts. 21-22"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Processors must accept requests to access, copy, correct, supplement, delete or restrict, to cancel accounts and to withdraw consent, through convenient channels, promptly. Portability: give a designated processor access where identity is verified, the data was provided by consent or under a contract, transfer is technically feasible and does not harm others; necessary fees only for excessive requests. Large platforms using automated push must offer an easy off switch for personalised recommendation and let users delete tags."
+cite = "NDSMR Arts. 23, 25, 42"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Delete or anonymise data collected beyond necessity (including by automated collection), collected without lawful consent, or tied to a cancelled account; where a legal retention period runs or deletion is infeasible, stop all processing except storage and security. Records of providing or entrusting personal information kept at least three years."
+cite = "NDSMR Arts. 12, 24"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Keep an incident response plan and activate it immediately; report to the competent authorities as required; notify affected persons promptly where their rights are harmed (phone, SMS, messaging, e-mail or public notice); report suspected crimes. No fixed clock here: the hour clocks come from the 2025 incident-reporting measures."
+cite = "NDSMR Art. 11"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Personal information may go abroad on any of eight grounds: CAC security assessment, certification, the standard contract, necessity for a contract with the individual, cross-border HR, legal duties, emergencies, or other conditions set by law or the CAC; important data always needs an assessment, but data not notified or published as important need not be declared; transfers stay within the approved scope."
+cite = "NDSMR Arts. 35-38"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Processors of more than 10 million people's personal information take on the important-data duties: a network data security responsible person from management and a security management body that sets policies and incident plans and runs risk monitoring, assessments, drills and training. Large platforms (50 million registered or 10 million monthly active users) publish an annual personal-information social responsibility report."
+cite = "NDSMR Arts. 28, 30, 32, 44, 62(8)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Regulation fines: for listed violations (including Arts. 12 and 22 and platform duties) up to RMB 1M with suspension or licence revocation, and RMB 10,000-100,000 for responsible individuals; personal-information violations not listed fall back to the PIPL's Art. 66."
+cite = "NDSMR Arts. 55, 58"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "cn-csl-2025"
+text = "Amended Cybersecurity Law: network operators processing personal information must comply with the Civil Code and the PIPL (Art. 42(2)); personal-information violations are penalised under the relevant laws, not the CSL (Art. 71). Security-duty fines rise: RMB 10,000-50,000 base for general operators, up to RMB 500,000 on refusal or harm; RMB 500,000-2M for serious harm such as large-scale data leaks; RMB 2-10M for especially serious harm, with personal fines up to RMB 1M (Art. 61). New AI clause (Art. 20) and mitigation under the Administrative Penalty Law (Art. 73)."
+cite = "CSL Arts. 20, 42(2), 61, 71, 73 (as amended)"
+evidence = "primary"
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
 checked = 2026-11-14

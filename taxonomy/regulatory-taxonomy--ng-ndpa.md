@@ -104,8 +104,8 @@
 
 - `age_source:` **statutory** - A parent's or legal guardian's consent for a child or a person lacking legal capacity, checked by age and consent verification (a government-approved ID is appropriate), with exceptions for vital interests, care by a bound professional and court proceedings. The Commission is to regulate children aged 13 and above using services at their own request. (NDPA s. 31)  
   <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
-- `child_age:` **18** - 'Child' takes its meaning from the Child's Rights Act 2003, which sets the age at 18; s. 31(5) contemplates regulations for children 13 and over. (NDPA ss. 31, 65) `[VERIFY - Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online. The age itself was taken from the Child's Rights Act, which was not read.]`  
-  <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
+- `child_age:` **18** - 'Child' takes its meaning from the Child's Rights Act 2003 (NDPA s. 65), which defines a child as a person under the age of eighteen years and the age of majority as eighteen (CRA s. 277); the CRA prevails over inconsistent enactments on children (s. 274). States apply it through their own Child's Rights Laws, and a few set a different age; the NDPA's reference is to the federal Act. NDPA s. 31(5) contemplates regulations for children 13 and over. (NDPA ss. 31, 65; Child's Rights Act 2003 (Act No. 26) ss. 274, 277)  
+  <sub>from 2023-06-13 · [primary](https://www.refworld.org/sites/default/files/attachments/556820554.pdf), 2026-11-14</sub>
 - A parent's or legal guardian's consent, with appropriate age and consent verification; government-approved identification is an appropriate mechanism (s. 31(1)-(3)). The Commission is to make regulations for children 13 and over using electronic services at their own request (s. 31(5)). 'Child' takes its meaning from the Child's Rights Act 2003 (s. 65). (NDPA ss. 31, 65)  
   <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
 

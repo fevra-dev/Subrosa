@@ -11,6 +11,14 @@ checked = 2026-11-14
 note = "Read in Thai, the only authentic text: Royal Gazette vol. 136, part 69 Kor, 27 May 2019, pp. 52 ff., from a copy of the Gazette PDF (T_0052) hosted by Mahidol University; ratchakitcha.soc.go.th could not be reached. No English translation is official. Not amended as of 2026-11-14."
 source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 
+[[instrument]]
+id = "th-dsar-2026"
+name = "PDPC Notification on rules for access requests B.E. 2569 (2026)"
+in_force = 2026-09-14
+checked = 2026-11-14
+source = "https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests"
+note = "Published in the Government Gazette on 2026-07-16, in force 60 days later. Read in law-firm summaries; the Thai Gazette text was not read."
+
 [[watch]]
 id = "amendment-bill"
 question = "Bill to amend the PDPA"
@@ -233,9 +241,8 @@ axis = "A6"
 field = "response_days"
 instrument = "th-pdpa"
 value = 30
-text = "Access requests fulfilled without delay and within 30 days of receipt (s. 30). The 2026 PDPC notification on access allows a 30-day extension for large or complex requests (not read)."
-cite = "s. 30; PDPC notification gazetted 2026-07-16"
-doubt = "Section 30 read in the Thai Gazette text. The 2026 PDPC notification allowing an extension was not read."
+text = "Access requests are fulfilled without delay and within 30 days of receipt; the Committee may set rules for extending the period (s. 30). The 2026 notification made under that power is recorded separately."
+cite = "s. 30"
 evidence = "primary"
 source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
 checked = 2026-11-14
@@ -422,4 +429,14 @@ text = "Expert committees impose administrative fines in three tiers up to THB 1
 cite = "ss. 82-90"
 evidence = "primary"
 source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "th-dsar-2026"
+text = "From 2026-09-14 the PDPC's access-request notification sets the procedure under s. 30: the controller verifies a request within 15 days, gives at least 15 days to fix an incomplete one, complies within 30 days of a complete and valid request, and may extend once by up to 30 more days with notice and reasons, for example for large volumes. It also covers who may request (the data subject, a parent, custodian, curator or authorised representative), access methods, fees and record retention."
+cite = "PDPC Notification on access requests B.E. 2569 (2026)"
+evidence = "secondary"
+source = "https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests"
 checked = 2026-11-14

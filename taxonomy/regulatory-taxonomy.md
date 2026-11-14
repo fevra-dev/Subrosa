@@ -230,3 +230,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Thailand read in Thai** (Royal Gazette text). 35 of 37 readings primary; lawful basis corrected to consent-centric (s. 24); amending bill watched.
 - **2026-11-14 — Nigeria read in the Official Gazette.** 35 of 37 readings primary; sensitive-data consent and portability wording corrected; migrated notes rewritten.
 - **2026-11-14 — Six US states recorded** (Delaware, New Hampshire, Nebraska, Tennessee, Indiana, Montana); all 19 Virginia-model states now on file. Delaware's 2027 amendment recorded as pending.
+- **2026-11-14 — Thailand and Nigeria flags closed.** Nigeria's child age read in the Child's Rights Act (s. 277); Thailand's 2026 access-request notification recorded (secondary).

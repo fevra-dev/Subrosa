@@ -310,11 +310,10 @@ axis = "A9"
 field = "child_age"
 instrument = "ng-ndpa"
 value = 18
-text = "'Child' takes its meaning from the Child's Rights Act 2003, which sets the age at 18; s. 31(5) contemplates regulations for children 13 and over."
-cite = "NDPA ss. 31, 65"
-doubt = "Read from a reproduction of the Act on KPMG's site; the Official Gazette copy was not located online. The age itself was taken from the Child's Rights Act, which was not read."
+text = "'Child' takes its meaning from the Child's Rights Act 2003 (NDPA s. 65), which defines a child as a person under the age of eighteen years and the age of majority as eighteen (CRA s. 277); the CRA prevails over inconsistent enactments on children (s. 274). States apply it through their own Child's Rights Laws, and a few set a different age; the NDPA's reference is to the federal Act. NDPA s. 31(5) contemplates regulations for children 13 and over."
+cite = "NDPA ss. 31, 65; Child's Rights Act 2003 (Act No. 26) ss. 274, 277"
 evidence = "primary"
-source = "https://ncc.gov.ng/media/801/view"
+source = "https://www.refworld.org/sites/default/files/attachments/556820554.pdf"
 checked = 2026-11-14
 
 [[cell]]

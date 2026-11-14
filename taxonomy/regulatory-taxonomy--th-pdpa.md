@@ -12,6 +12,7 @@
 | id | instrument | dates | checked |
 |---|---|---|---|
 | `th-pdpa` | Personal Data Protection Act B.E. 2562 (2019); full force June 1 2022 - Read in Thai, the only authentic text: Royal Gazette vol. 136, part 69 Kor, 27 May 2019, pp. 52 ff., from a copy of the Gazette PDF (T_0052) hosted by Mahidol University; ratchakitcha.soc.go.th could not be reached. No English translation is official. Not amended as of 2026-11-14. | in force 2022-06-01 | 2026-11-14 ([source](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf)) |
+| `th-dsar-2026` | PDPC Notification on rules for access requests B.E. 2569 (2026) - Published in the Government Gazette on 2026-07-16, in force 60 days later. Read in law-firm summaries; the Thai Gazette text was not read. | in force 2026-09-14 | 2026-11-14 ([source](https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests)) |
 
 ## Standing watches
 
@@ -84,10 +85,12 @@
 
 - `rights:` **access, rectification, erasure, restriction, portability, objection** (ss. 30-34)  
   <sub>from 2022-06-01 · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
-- `response_days:` **30** - Access requests fulfilled without delay and within 30 days of receipt (s. 30). The 2026 PDPC notification on access allows a 30-day extension for large or complex requests (not read). (s. 30; PDPC notification gazetted 2026-07-16) `[VERIFY - Section 30 read in the Thai Gazette text. The 2026 PDPC notification allowing an extension was not read.]`  
+- `response_days:` **30** - Access requests are fulfilled without delay and within 30 days of receipt; the Committee may set rules for extending the period (s. 30). The 2026 notification made under that power is recorded separately. (s. 30)  
   <sub>from 2022-06-01 · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
 - Access and copy, including the source of data obtained without consent (s. 30); portability where technically feasible (s. 31); objection with a compelling-grounds test (s. 32); erasure, destruction or anonymisation on listed grounds (s. 33); restriction (s. 34). (ss. 30-34)  
   <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
+- From 2026-09-14 the PDPC's access-request notification sets the procedure under s. 30: the controller verifies a request within 15 days, gives at least 15 days to fix an incomplete one, complies within 30 days of a complete and valid request, and may extend once by up to 30 more days with notice and reasons, for example for large volumes. It also covers who may request (the data subject, a parent, custodian, curator or authorised representative), access methods, fees and record retention. (PDPC Notification on access requests B.E. 2569 (2026))  
+  <sub>from 2026-09-14 · [secondary](https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 

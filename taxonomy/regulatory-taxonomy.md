@@ -211,3 +211,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Alberta PIPA, India's e-Gazette Rules and Malaysia's Malay guideline read from operator copies.** Canada now fully read; India's and Malaysia's copy flags removed.
 - **2026-11-14 — Canada finalised.** Globe24h read for PIPEDA's reach; Bill C-36 read at first reading; Bill C-15 enacted but not in force; AB/BC PIPA now marked extraterritorial on the Clearview decisions.
 - **2026-11-14 — GDPR and UK read.** GDPR record 30 cells primary; UK regulator now the Information Commission; DUAA transfers, ADM, complaints and storage-and-access read on legislation.gov.uk.
+- **2026-11-14 — AI Act, NIS2, DORA and ePrivacy read.** AI Act fully primary from the EUR-Lex consolidation of 2026-07-27; the other three from reproductions of the official texts, flagged.

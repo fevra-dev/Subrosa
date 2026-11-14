@@ -44,41 +44,47 @@ axis = "A1"
 field = "authority"
 instrument = "nis2"
 value = "National competent authorities and CSIRTs"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "National competent authorities supervise: essential entities ex ante (on-site inspections, off-site supervision, regular and targeted audits), important entities only ex post, on evidence of non-compliance. CSIRTs receive incident notifications. Management bodies approve and oversee the Art. 21 measures and can be held liable for infringements (Art. 20(1))."
+cite = "Arts. 20(1), 23(1), 32-33"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "nis2"
 value = "Essential entities: EUR 10M or 2% of global turnover; important entities: EUR 7M or 1.4%"
-text = "Art. 20: management bodies are personally liable; cybersecurity accountability cannot be delegated."
-cite = "Arts. 20, 34"
-doubt = "Art. 34 as the penalty anchor is not in suite sources"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Maxima Member States must provide of at least: EUR 10M or 2% of worldwide annual turnover (essential entities) and EUR 7M or 1.4% (important entities), whichever is higher, for breaches of Arts. 21 or 23. National laws may go higher."
+cite = "Art. 34(4)-(5)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "nis2"
 value = true
-evidence = "secondary"
-source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
-checked = 2026-11-12
+cite = "Art. 34"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
 field = "note"
 instrument = "nis2"
-text = "**Art. 21 minimum measures:** risk analysis, incident handling, business continuity, supply-chain security, secure development, effectiveness assessment, hygiene and training, cryptography and encryption policies, HR security / access control / asset management, and MFA (Art. 21(2)(j))."
-cite = "Art. 21"
 tags = [{mode = "ARCH-SATISFIES"}, {mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "**Art. 21 minimum measures (all-hazards):** risk analysis and security policies; incident handling; business continuity, backup, disaster recovery and crisis management; supply-chain security; security in acquisition, development and maintenance, including vulnerability handling and disclosure; assessing effectiveness; cyber hygiene and training; cryptography and, where appropriate, encryption; HR security, access control and asset management; MFA or continuous authentication and secured communications where appropriate (Art. 21(2)(j))."
+cite = "Art. 21(2)(a)-(j)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -95,33 +101,37 @@ axis = "A8"
 field = "clock_model"
 instrument = "nis2"
 value = "fixed-clock"
-text = "Incident clocks run in parallel with GDPR's personal-data-breach clock: one event can trip both on different triggers."
-cite = "Art. 23"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Notify the CSIRT or competent authority without undue delay of significant incidents; notifying does not itself increase liability. Incident clocks run in parallel with GDPR's personal-data-breach clock: one event can trip both on different triggers."
+cite = "Art. 23(1), (4)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "authority_deadline_hours"
 instrument = "nis2"
 value = 24
-text = "Early warning within 24 hours; incident notification within 72 hours; final report within one month."
-cite = "Art. 23"
-evidence = "secondary"
-source = "https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html"
-checked = 2026-11-12
+text = "Early warning within 24 hours of becoming aware; incident notification within 72 hours; intermediate report on request; final report within one month of the incident notification (or progress report then, and final report a month after handling, for ongoing incidents)."
+cite = "Art. 23(4)(a)-(e)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold"
 instrument = "nis2"
 value = "Significant incident"
-cite = "Art. 23"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Significant: has caused or can cause severe operational disruption or financial loss to the entity, or has affected or can affect others by causing considerable material or non-material damage."
+cite = "Art. 23(3)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -137,13 +147,14 @@ axis = "A11"
 field = "standard"
 instrument = "nis2"
 value = "prescriptive"
-text = "MFA, cryptography policies and supply-chain security are mandated."
-cite = "Art. 21"
 p = ["P7"]
 tags = [{mode = "ARCH-SATISFIES"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "The Art. 21(2) list is a mandated minimum, including MFA where appropriate, cryptography policies and supply-chain security; Implementing Regulation (EU) 2024/2690 specifies technical requirements for digital-infrastructure and digital-provider entities (not read)."
+cite = "Art. 21(2)"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "conflicts"
@@ -162,7 +173,9 @@ axis = "S5"
 field = "identifiers"
 instrument = "nis2"
 value = ["energy", "transport", "banking", "financial-market-infrastructure", "health", "water", "digital-infrastructure", "ict-service-management", "public-administration", "space", "postal", "waste", "chemicals", "food", "manufacturing", "digital-providers", "research"]
-text = "Essential then important sectors."
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Annex I (high criticality): energy; transport; banking; financial market infrastructures; health; drinking water; waste water; digital infrastructure; ICT service management (B2B); public administration; space. Annex II (other critical): postal and courier; waste management; chemicals; food; manufacturing; digital providers; research. Medium-sized and larger entities by default (Art. 2(1)); essential versus important by Art. 3."
+cite = "Arts. 2(1), 3; Annexes I-II"
+doubt = "Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf"
+checked = 2026-11-14

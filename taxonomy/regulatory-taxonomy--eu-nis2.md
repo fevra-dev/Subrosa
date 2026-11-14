@@ -32,32 +32,32 @@
 
 ## S1 - Enforcement
 
-- `authority:` **National competent authorities and CSIRTs**  
-  <sub>from 2024-10-18 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `penalty_ceiling:` **Essential entities: EUR 10M or 2% of global turnover; important entities: EUR 7M or 1.4%** - Art. 20: management bodies are personally liable; cybersecurity accountability cannot be delegated. (Arts. 20, 34) `[VERIFY - Art. 34 as the penalty anchor is not in suite sources]`  
-  <sub>from 2024-10-18 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `admin_penalties:` **yes**  
-  <sub>from 2024-10-18 · [secondary](https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html), 2026-11-12</sub>
+- `authority:` **National competent authorities and CSIRTs** - National competent authorities supervise: essential entities ex ante (on-site inspections, off-site supervision, regular and targeted audits), important entities only ex post, on evidence of non-compliance. CSIRTs receive incident notifications. Management bodies approve and oversee the Art. 21 measures and can be held liable for infringements (Art. 20(1)). (Arts. 20(1), 23(1), 32-33) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
+- `penalty_ceiling:` **Essential entities: EUR 10M or 2% of global turnover; important entities: EUR 7M or 1.4%** - Maxima Member States must provide of at least: EUR 10M or 2% of worldwide annual turnover (essential entities) and EUR 7M or 1.4% (important entities), whichever is higher, for breaches of Arts. 21 or 23. National laws may go higher. (Art. 34(4)-(5)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
+- `admin_penalties:` **yes** (Art. 34) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 
-- **Art. 21 minimum measures:** risk analysis, incident handling, business continuity, supply-chain security, secure development, effectiveness assessment, hygiene and training, cryptography and encryption policies, HR security / access control / asset management, and MFA (Art. 21(2)(j)). (Art. 21)  
-  <sub>from 2024-10-18 · `ARCH-SATISFIES` · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **Art. 21 minimum measures (all-hazards):** risk analysis and security policies; incident handling; business continuity, backup, disaster recovery and crisis management; supply-chain security; security in acquisition, development and maintenance, including vulnerability handling and disclosure; assessing effectiveness; cyber hygiene and training; cryptography and, where appropriate, encryption; HR security, access control and asset management; MFA or continuous authentication and secured communications where appropriate (Art. 21(2)(j)). (Art. 21(2)(a)-(j)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · `ARCH-SATISFIES` · `PROCEDURAL` · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
 
 ## S3 - Overlay map (values imposed when S0 fires)
 
 - **A7** Security-log retention mandates make NIS2 a party to conflict C2. Minimizing PI in security telemetry keeps the mandated logs out of GDPR trouble.  
   <sub>from 2024-10-18 · `ARCH-SATISFIES` when log fields are minimized and TTLs are tiered by sensitivity · suite: `taxonomy/regulatory-taxonomy--conflicts.md`, 2026-07-05</sub>
-- **A8** `clock_model:` **fixed-clock** - Incident clocks run in parallel with GDPR's personal-data-breach clock: one event can trip both on different triggers. (Art. 23)  
-  <sub>from 2024-10-18 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- **A8** `authority_deadline_hours:` **24** - Early warning within 24 hours; incident notification within 72 hours; final report within one month. (Art. 23)  
-  <sub>from 2024-10-18 · [secondary](https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html), 2026-11-12</sub>
-- **A8** `threshold:` **Significant incident** (Art. 23)  
-  <sub>from 2024-10-18 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A8** `clock_model:` **fixed-clock** - Notify the CSIRT or competent authority without undue delay of significant incidents; notifying does not itself increase liability. Incident clocks run in parallel with GDPR's personal-data-breach clock: one event can trip both on different triggers. (Art. 23(1), (4)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · `PROCEDURAL` · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
+- **A8** `authority_deadline_hours:` **24** - Early warning within 24 hours of becoming aware; incident notification within 72 hours; intermediate report on request; final report within one month of the incident notification (or progress report then, and final report a month after handling, for ongoing incidents). (Art. 23(4)(a)-(e)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
+- **A8** `threshold:` **Significant incident** - Significant: has caused or can cause severe operational disruption or financial loss to the entity, or has affected or can affect others by causing considerable material or non-material damage. (Art. 23(3)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
 - **A8** Would route notifications through a single EU reporting channel operated by ENISA, which forwards them to the competent authority.  
   <sub>**proposed** (nis2-amendments, not law) · [secondary](https://www.reedsmith.com/our-insights/blogs/viewpoints/102mmrn/proposed-amendments-to-nis2-recently-implemented-and-already-subject-to-change/), 2026-11-12</sub>
-- **A11** `standard:` **prescriptive** - MFA, cryptography policies and supply-chain security are mandated. (Art. 21)  
-  <sub>from 2024-10-18 · P7 · `ARCH-SATISFIES` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A11** `standard:` **prescriptive** - The Art. 21(2) list is a mandated minimum, including MFA where appropriate, cryptography policies and supply-chain security; Implementing Regulation (EU) 2024/2690 specifies technical requirements for digital-infrastructure and digital-provider entities (not read). (Art. 21(2)) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · P7 · `ARCH-SATISFIES` · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>
 
 ## S4 - Interactions
 
@@ -66,5 +66,5 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **energy, transport, banking, financial-market-infrastructure, health, water, digital-infrastructure, ict-service-management, public-administration, space, postal, waste, chemicals, food, manufacturing, digital-providers, research** - Essential then important sectors.  
-  <sub>from 2024-10-18 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `identifiers:` **energy, transport, banking, financial-market-infrastructure, health, water, digital-infrastructure, ict-service-management, public-administration, space, postal, waste, chemicals, food, manufacturing, digital-providers, research** - Annex I (high criticality): energy; transport; banking; financial market infrastructures; health; drinking water; waste water; digital infrastructure; ICT service management (B2B); public administration; space. Annex II (other critical): postal and courier; waste management; chemicals; food; manufacturing; digital providers; research. Medium-sized and larger entities by default (Art. 2(1)); essential versus important by Art. 3. (Arts. 2(1), 3; Annexes I-II) `[VERIFY - Read in a reproduction of the EUR-Lex consolidated text (02022L2555, 27.12.2022) hosted by a third party; EUR-Lex pages do not render for fetch.]`  
+  <sub>from 2024-10-18 · [primary](https://ila-americanbranch.org/wp-content/uploads/2024/10/EU-Directive-on-Cybersecurity.pdf), 2026-11-14</sub>

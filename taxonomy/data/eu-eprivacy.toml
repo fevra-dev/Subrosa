@@ -53,23 +53,25 @@ checked = 2026-11-12
 axis = "S2"
 field = "note"
 instrument = "eprivacy"
-text = "**Art. 5(3):** prior, informed, GDPR-quality consent before any terminal-equipment storage or access. Exempt: strictly necessary only (session auth, load balancing, cart, consent storage). Analytics, ads, A/B testing and social plugins are not exempt, even first-party."
-cite = "Art. 5(3)"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "analytics are truly anonymous (Recital 26 grade) and nothing is stored on or read from the device"}]
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-05
+text = "**Art. 5(3):** storing or accessing information in a user's terminal equipment only with consent, given after clear and comprehensive information including the purposes. Two exemptions: storage or access solely to transmit a communication, and storage or access strictly necessary for a service the user explicitly requested. Analytics, ads, A/B testing and social plugins are not exempt, even first-party (regulator guidance, not the article). **Art. 4:** providers of public communications services notify personal data breaches to the authority without undue delay and to individuals where adversely affected, unless the data was rendered unintelligible."
+cite = "Arts. 4(3), 5(3)"
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/SECURITY-AND-CONFIDENTIALITY.md"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
 field = "note"
 instrument = "eprivacy"
-text = "**Art. 6 traffic data:** only for transmission, billing, interconnection, fraud detection and network management; erase or anonymize afterwards. Not usable for analytics or advertising without consent. **Art. 9 location data:** consent per value-added service, withdrawable per session. **Art. 13:** prior consent for email/SMS/automated marketing, with a soft opt-in for existing customers."
-cite = "Arts. 6, 9, 13"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "**Art. 6 traffic data:** erase or anonymise once no longer needed for transmission; billing and interconnection only until the bill can no longer be challenged; marketing and value-added services only with prior, withdrawable consent and after saying which data and for how long; processing limited to staff handling billing, traffic management, enquiries, fraud detection, marketing or value-added services. **Art. 9 location data:** only anonymised or with consent, to the extent a value-added service needs, after information on type, purpose, duration and third parties; consent withdrawable, and refusable temporarily per connection or transmission, free of charge. **Art. 13** (prior consent for e-mail and SMS marketing, soft opt-in for existing customers) was not read."
+cite = "Arts. 6, 9"
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/TRAFFIC-AND-LOCATION-DATA.md"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
@@ -85,45 +87,49 @@ axis = "A2"
 field = "default_posture"
 instrument = "eprivacy"
 value = "opt-in"
-text = "Consent before the tag fires replaces every other basis for terminal access. GPC is valid for withdrawal (EDPB Opinion 8/2024), not for initial consent."
-cite = "Art. 5(3)"
 tags = [{mode = "ARCH-SATISFIES", when = "consent state gates script loading technically"}]
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-05
+text = "Consent before the tag fires replaces every other basis for terminal access. GPC is valid for withdrawal (EDPB Opinion 8/2024, not read), not for initial consent."
+cite = "Art. 5(3)"
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/SECURITY-AND-CONFIDENTIALITY.md"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
 field = "test_type"
 instrument = "eprivacy"
 value = "necessity"
-text = "The strictly-necessary exemption is a necessity test applied per cookie."
+text = "The 'strictly necessary for a service explicitly requested' exemption is a necessity test applied per storage or access operation."
 cite = "Art. 5(3)"
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-05
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/SECURITY-AND-CONFIDENTIALITY.md"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
 field = "purpose_binding"
 instrument = "eprivacy"
 value = "Closed statutory purpose list for traffic data"
-cite = "Art. 6"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+cite = "Art. 6(2)-(5)"
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/TRAFFIC-AND-LOCATION-DATA.md"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
 field = "deletion_duty"
 instrument = "eprivacy"
 value = "self-executing"
-text = "Traffic data must be erased or anonymized when no longer needed for transmission."
-cite = "Art. 6"
 p = ["P4"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Traffic data must be erased or made anonymous when no longer needed for transmission, subject to the billing, marketing-with-consent and Art. 15(1) exceptions."
+cite = "Art. 6(1)"
+doubt = "Read in a third-party reproduction of the EUR-Lex consolidated text (02002L0058-20091219), stated to be extracted mechanically and verified verbatim; EUR-Lex pages do not render for fetch."
+evidence = "primary"
+source = "https://edlaw.eduverse.com/docs/jurisdiction/int/eu/eprivacy/TRAFFIC-AND-LOCATION-DATA.md"
+checked = 2026-11-14
 
 [[interaction]]
 kind = "layers"

@@ -1152,7 +1152,7 @@ def _map_payload() -> dict:
     geo, places = load_map(), load_places()
     layer = lambda k: {"box": geo[k]["box"], "shapes": geo[k]["shapes"], "names": geo[k]["names"]}
     dots = {rg: mapdata.project_point(geo["world"], mapdata.equal_earth, *pt) for rg, pt in places.get("dots", {}).items()}
-    return {"world": layer("world"), "us": layer("us"), "regions": places.get("regions", {}), "dots": dots}
+    return {"world": layer("world"), "us": layer("us"), "ca": layer("ca"), "regions": places.get("regions", {}), "dots": dots}
 
 
 SITE_PAGES = {"index.html": ROOT / "tools" / "site.html", "reference.html": ROOT / "tools" / "site-reference.html"}

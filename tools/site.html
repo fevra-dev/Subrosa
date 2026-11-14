@@ -103,9 +103,14 @@ main { display: flex; flex-direction: column; gap: 48px; }
 .map path { fill: var(--line-2); stroke: var(--paper); stroke-width: 0.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .map path[data-to], .map path[data-go], .map circle { cursor: pointer; }
 .map path[data-to]:hover, .map path[data-go]:hover { stroke: var(--ink); stroke-width: 1.2; }
-.map .ring { fill: none; stroke: var(--accent); stroke-width: 1.1; pointer-events: none; }
+.map .ring path { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.map .ring, .map .over { pointer-events: none; }
+.map .tabs { display: flex; gap: 20px; font-size: 12px; }
+.map .tabs button { all: unset; cursor: pointer; color: var(--ink-3); padding: 4px 0; border-bottom: 1px solid transparent; }
+.map .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink-2); }
+.map .tabs button:hover { color: var(--accent); }
 .map circle { stroke: var(--paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.map circle.ring { fill: none; stroke: var(--accent); }
+.map circle.dotring { fill: none; stroke: var(--accent); pointer-events: none; }
 .map .t0 { fill: var(--t0); } .sw.t0 { background: var(--t0); }
 .map .t1 { fill: var(--t1); } .sw.t1 { background: var(--t1); }
 .map .t2 { fill: var(--t2); } .sw.t2 { background: var(--t2); }
@@ -405,7 +410,7 @@ function owners(rgs) {
   for (const rg of PAINT) if (rgs.has(rg)) for (const code of MAPD.regions[rg] || []) o[code] = rg;
   return o;
 }
-const placeName = (code, rg) => { const n = MAPD.world.names[code] || MAPD.us.names[code] || code; return n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
+const placeName = (code, rg) => { const n = MAPD.world.names[code] || code; return n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
 function toneSteps(n) {
   // Seven steps of indigo. Fewer answers spread across the inner five, so no answer sits on an extreme by accident.
   if (n >= 7) return [...Array(n).keys()].map(i => Math.round(i * 6 / (n - 1)));
@@ -413,24 +418,41 @@ function toneSteps(n) {
   return [...Array(n).keys()].map(i => Math.round(1 + i * 4 / (n - 1)));
 }
 function drawLayer(k, own, mark, withDots) {
-  const L = MAPD[k], rings = [];
+  // Chosen places get one outline around the whole group, not a line on every inner border:
+  // a wide vermilion stroke is drawn under a second, filled copy of the same shapes, which
+  // hides the half of the stroke that falls inside. Only the outer edge stays visible.
+  const L = MAPD[k], under = [], over = [];
   const paths = Object.keys(L.shapes).map(code => {
     const rg = own[code], m = rg && mark(rg, code);
     if (!m) return `<path d="${esc(L.shapes[code])}"/>`;
-    if (mine.includes(rg)) rings.push(`<path class="ring" d="${esc(L.shapes[code])}"/>`);
+    if (mine.includes(rg)) {
+      under.push(`<path d="${esc(L.shapes[code])}"/>`);
+      over.push(`<path d="${esc(L.shapes[code])}" class="${m.cls}"/>`);
+    }
     return `<path d="${esc(L.shapes[code])}" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></path>`;
   });
+  const rings = under.length ? [`<g class="ring">${under.join("")}</g><g class="over">${over.join("")}</g>`] : [];
   const dots = withDots ? Object.keys(MAPD.dots).filter(rg => PAINT.includes(rg)).map(rg => {
     const m = mark(rg, null), [x, y] = MAPD.dots[rg];
     if (!m) return `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--line)"/>`;
     return `<circle cx="${x}" cy="${y}" r="4" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></circle>` +
-      (mine.includes(rg) ? `<circle class="ring" cx="${x}" cy="${y}" r="6.5"/>` : "");
+      (mine.includes(rg) ? `<circle class="dotring" cx="${x}" cy="${y}" r="6.5"/>` : "");
   }).join("") : "";
   return `<svg viewBox="${L.box.join(" ")}" focusable="false">${paths.join("")}${rings.join("")}${dots}</svg>`;
 }
+const PANELS = { us: { name: "United States", caption: "United States, lower 48", prefix: "us-" }, ca: { name: "Canada", caption: "Canada, by province", prefix: "ca-" } };
+function autoPanel() {
+  // The closer view follows the reader's countries: Canada if they chose Canadian laws and no US ones.
+  const has = p => mine.some(rg => rg.startsWith(PANELS[p].prefix));
+  return has("ca") && !has("us") ? "ca" : "us";
+}
+const panelOf = s => s.panel || autoPanel();
 function figure(mark, own, side) {
+  const panel = panelOf(state);
+  const tabs = Object.keys(PANELS).filter(k => MAPD[k]).map(k =>
+    `<button type="button" tabindex="-1" data-panel="${k}" aria-pressed="${k === panel}">${esc(PANELS[k].name)}</button>`).join("");
   return `<figure class="map" aria-hidden="true">${drawLayer("world", own, mark, true)}
-    <div class="lower"><div class="us">${drawLayer("us", own, mark, false)}<span>United States, lower 48</span></div>${side}</div></figure>`;
+    <div class="lower"><div class="us"><div class="tabs">${tabs}</div><div class="panel">${drawLayer(panel, own, mark, false)}</div><span>${esc(PANELS[panel].caption)}</span></div>${side}</div></figure>`;
 }
 const tokenOf = x => x.c.absent || !("value" in x.c) ? "absent" : String(x.c.value);
 function answerMap(q, all, rowOf) {
@@ -479,13 +501,15 @@ function countriesMap() {
    MINE rg on|off   questions   mine changed                  none: values change in place
    CLEAR            questions   mine emptied                  none
    MAP rg           questions   rg's row opened, shown        row (unless already open); scrolls to the row
+   PANEL p          questions,  closer map: us or ca          panel: that map only
+                    countries   (unset: follows the reader's countries)
    any other event on any other view is ignored.
 */
 const QIDS = new Set(QD.question.map(q => q.id));
-const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest" };
+const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest", panel: ".map .panel" };
 function route(hash, prev) {
   const h = decodeURIComponent(hash.replace(/^#/, ""));
-  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine };
+  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine, panel: prev.panel };
   if (h === "countries") return { ...base, view: "countries" };
   if (h.startsWith("c-")) { const rg = RSLUG[h.slice(2)]; return rg ? { ...base, view: "country", rg } : { ...base, view: "missing" }; }
   return { ...base, view: "questions", q: h.startsWith("q-") && QIDS.has(h.slice(2)) ? h.slice(2) : prev.q };
@@ -493,6 +517,9 @@ function route(hash, prev) {
 function step(s, ev) {
   const none = { s, motion: null };
   if (ev.type === "ROUTE") return { s: route(ev.hash, s), motion: "page", top: !!ev.top };
+  if (ev.type === "PANEL")
+    return PANELS[ev.p] && MAPD[ev.p] && ev.p !== panelOf(s) && (s.view === "questions" || s.view === "countries")
+      ? { s: { ...s, panel: ev.p }, motion: "panel" } : none;
   if (s.view !== "questions") return none;
   switch (ev.type) {
     case "PICK":
@@ -524,7 +551,7 @@ function step(s, ev) {
 }
 
 const main = document.getElementById("main");
-let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine };
+let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine, panel: null };
 function draw() {
   mine = state.mine;
   main.innerHTML = state.view === "countries" ? viewCountries()
@@ -571,6 +598,7 @@ main.addEventListener("click", ev => {
   if (!t) return;
   if (t.dataset.q) send({ type: "PICK", q: t.dataset.q });
   else if (t.dataset.row) send({ type: "ROW", rg: t.dataset.row });
+  else if (t.dataset.panel) send({ type: "PANEL", p: t.dataset.panel });
   else if (t.dataset.act === "showall") send({ type: "SHOW_ALL" });
   else if (t.dataset.act === "choose") send({ type: "CHOOSE" });
   else if (t.dataset.act === "done") send({ type: "DONE" });

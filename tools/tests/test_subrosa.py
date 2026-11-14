@@ -693,6 +693,7 @@ class Map(unittest.TestCase):
         self.assertIn("map", idx)
         self.assertNotIn("map", ref)
         self.assertIn("US-TX", idx["map"]["us"]["shapes"])
+        self.assertIn("CA-QC", idx["map"]["ca"]["shapes"])
         self.assertIn("sg-pdpa", idx["map"]["dots"])
 
     def test_projection(self):

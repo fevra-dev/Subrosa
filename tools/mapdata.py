@@ -16,6 +16,8 @@ Outlines and borders are Natural Earth's own (its de facto boundaries). Two laye
          differ by state and province. Antarctica is left out.
   us     The lower 48 states in an Albers equal-area conic (USGS parallels 29.5 and 45.5),
          large enough to tap a small state.
+  ca     Canada's provinces and territories in Statistics Canada's Albers equal-area conic
+         (parallels 49 and 77, central meridian 91°52'W).
 
 Each outline is projected, simplified (Douglas-Peucker) and written as an SVG path in the
 layer's own units, rounded to 0.1. Standard library only (ADR-0001).
@@ -69,6 +71,7 @@ def _albers(lon0: float, lat0: float, p1: float, p2: float):
 
 
 albers_us = _albers(-96.0, 37.5, 29.5, 45.5)
+albers_ca = _albers(-91.866667, 63.390675, 49.0, 77.0)
 
 
 # ---------- geometry ----------
@@ -172,6 +175,7 @@ def build(ne: pathlib.Path) -> dict:
     w = build_layer(world + states + provinces, equal_earth, WORLD_WIDTH)
     lower48 = [s for s in states if s[0] not in ("US-AK", "US-HI")]
     us = build_layer(lower48, albers_us, US_WIDTH)
+    ca = build_layer(provinces, albers_ca, US_WIDTH)
     sums = {f: hashlib.sha256((ne / f).read_bytes()).hexdigest() for f in FILES.values()}
     return {
         "version": "1",
@@ -179,6 +183,7 @@ def build(ne: pathlib.Path) -> dict:
         "sha256": dict(sorted(sums.items())),
         "world": {**w, "projection": "equal-earth"},
         "us": {**us, "projection": "albers-usgs"},
+        "ca": {**ca, "projection": "albers-statcan"},
     }
 
 
@@ -190,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     doc = build(a.ne)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"wrote {a.out} ({a.out.stat().st_size} bytes; world {len(doc['world']['shapes'])} shapes, us {len(doc['us']['shapes'])})")
+    print(f"wrote {a.out} ({a.out.stat().st_size} bytes; world {len(doc['world']['shapes'])} shapes, us {len(doc['us']['shapes'])}, ca {len(doc['ca']['shapes'])})")
     return 0
 
 

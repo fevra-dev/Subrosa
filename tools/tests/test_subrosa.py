@@ -651,6 +651,61 @@ class Contributor(unittest.TestCase):
             subrosa.scaffold(SCHEMA, "nz-x", "t", "i", "a book", TODAY)
 
 
+class Map(unittest.TestCase):
+    """The map: every general law has a place, every place is drawn, every answer is ordered."""
+
+    def test_shipped_places_and_order_pass(self):
+        self.assertEqual(subrosa.validate_places(subrosa.load_places(), subrosa.load_map(), subrosa.load_records()), [])
+        self.assertEqual(subrosa.validate_questions(subrosa.load_questions(), subrosa.load_records(), SCHEMA, TODAY), [])
+
+    def test_deny_undrawn_code_missing_place_and_sectoral_law(self):
+        places = copy.deepcopy(subrosa.load_places())
+        places["regions"]["jp-appi"] = ["XXX"]
+        del places["regions"]["ng-ndpa"]
+        places["regions"]["us-hipaa"] = ["USA"]
+        errs = " | ".join(subrosa.validate_places(places, subrosa.load_map(), subrosa.load_records()))
+        self.assertIn("'XXX', which taxonomy/geo/map.json does not draw", errs)
+        self.assertIn("ng-ndpa has no place on the map", errs)
+        self.assertIn("'us-hipaa', which is not a general law", errs)
+
+    def test_deny_answer_the_order_does_not_place(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        child = next(q for q in doc["question"] if q["id"] == "child")
+        child["deeper"].remove("16")
+        doc["question"][0]["deeper"] = ["false", "true", "maybe"]
+        errs = " | ".join(subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY))
+        self.assertIn("eu-gdpr-uk answers '16', which `deeper` does not place", errs)
+        self.assertIn("`deeper` lists 'maybe'", errs)
+
+    def test_tokens_follow_the_page(self):
+        q = {"field": "A8.authority_deadline_hours", "fallback": "A8.clock_model"}
+        toks = subrosa.answer_tokens(subrosa.load_records(), q, TODAY)
+        self.assertEqual(toks["eu-gdpr-uk"], "72")
+        self.assertEqual(subrosa._token(True), "true")
+        self.assertEqual(subrosa._token(72.0), "72")
+
+    def test_only_the_questions_page_carries_the_map(self):
+        pages = subrosa.site_pages(subrosa.load_records(), SCHEMA, TODAY)
+        def data(page):
+            raw = page.split('<script type="application/json" id="data">', 1)[1].split("</script>", 1)[0]
+            return json.loads(raw)
+        idx, ref = data(pages["index.html"]), data(pages["reference.html"])
+        self.assertIn("map", idx)
+        self.assertNotIn("map", ref)
+        self.assertIn("US-TX", idx["map"]["us"]["shapes"])
+        self.assertIn("sg-pdpa", idx["map"]["dots"])
+
+    def test_projection(self):
+        import mapdata
+        self.assertEqual(mapdata.equal_earth(0, 0), (0.0, -0.0))
+        x1, y1 = mapdata.equal_earth(100, 40)
+        x2, y2 = mapdata.equal_earth(-100, -40)
+        self.assertAlmostEqual(x1, -x2)
+        self.assertAlmostEqual(y1, -y2)
+        line = [(0, 0), (1, 0.01), (2, 0), (3, 5), (4, 0)]
+        self.assertEqual(mapdata._simplify(line, 0.5), [(0, 0), (2, 0), (3, 5), (4, 0)])
+
+
 if __name__ == "__main__":
     unittest.main()
 

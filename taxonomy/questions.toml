@@ -6,6 +6,10 @@
 # fails if it holds a number the field's readings in force do not contain (hours may be written
 # as days). Rows, rulers and country pages are derived from the readings, never written here.
 version = "1"
+# `deeper`, on a question, orders its answers from least to most demanding. The map shades
+# each place by that order, deeper indigo meaning the law asks more; `check` refuses an answer
+# in the data that the list does not place. Values are the field's own (enum values, true or
+# false, numbers, or "absent"). A question without it gets no map.
 
 [[group]]
 id = "reach"
@@ -36,6 +40,7 @@ id = "reach"
 group = "reach"
 text = "Does the law reach companies outside the country?"
 field = "A0.extraterritorial"
+deeper = ["false", "true"]
 labels = { true = "yes", false = "no" }
 summary = "Almost always. Nearly every law here reaches a company abroad that offers goods or services to people in its territory, or monitors them."
 foot = "Each law draws the line differently; open a country for its scope article."
@@ -45,6 +50,7 @@ id = "basis"
 group = "collect"
 text = "Do I need consent, or another legal basis?"
 field = "A2.basis_model"
+deeper = ["notice-and-optout", "principles-based", "enumerated-bases", "consent-centric"]
 labels = { "enumerated-bases" = "one of several legal bases", "consent-centric" = "consent first, with exceptions", "notice-and-optout" = "notice, with a right to opt out", "principles-based" = "general principles; consent in set cases" }
 summary = "Three models. The EU, Brazil, China, South Korea and others list legal bases, and consent is only one of them. Japan, Singapore, Canada and the UAE start from consent. The US state laws ask for notice and let people opt out."
 foot = "A legal basis is the reason the law accepts for using personal data."
@@ -54,6 +60,7 @@ id = "sensitive"
 group = "collect"
 text = "Does sensitive data need explicit consent?"
 field = "A2.sensitive_consent"
+deeper = ["absent", "none", "opt-out", "opt-in-explicit"]
 labels = { "opt-in-explicit" = "yes, explicit consent", "opt-out" = "an opt-out is enough", "none" = "no special rule" }
 summary = "Mostly yes. Health, biometric and similar data need explicit consent nearly everywhere. California, Utah and Iowa only require an opt-out; Singapore, the UAE, Alberta and British Columbia set no special consent rule."
 foot = "What counts as sensitive differs by law; open a country for its list."
@@ -63,6 +70,7 @@ id = "assess"
 group = "collect"
 text = "Must I assess risk before processing?"
 field = "A12.dpia_model"
+deeper = ["absent", "none", "risk-analysis-equivalent", "mandatory-triggered"]
 labels = { "mandatory-triggered" = "yes, for risky processing", "risk-analysis-equivalent" = "a risk assessment in some cases", "none" = "not required" }
 summary = "In many places. The EU, the UK, China, Switzerland, Quebec, Vietnam and most US state laws require an assessment before risky processing. Japan, South Korea, Singapore, Australia and federal Canada do not."
 foot = "Risky usually means large-scale sensitive data, profiling or new technology."
@@ -72,6 +80,7 @@ id = "respond"
 group = "rights"
 text = "How long do I have to answer an access request?"
 field = "A6.response_days"
+deeper = ["absent", "90", "60", "45", "30", "21", "15", "10"]
 labels = { absent = "no fixed number" }
 summary = "Usually 30 days. South Korea and Vietnam give 10, Brazil 15 and Malaysia 21; California and the US state laws give 45, and Iowa 90."
 foot = "Most laws allow an extension for complex requests if you tell the person in time."
@@ -81,6 +90,7 @@ id = "delete"
 group = "rights"
 text = "Must I delete data I no longer need?"
 field = "A7.deletion_duty"
+deeper = ["absent", "none", "on-request", "self-executing"]
 labels = { "self-executing" = "yes, without being asked", "on-request" = "only when someone asks", "none" = "no rule" }
 summary = "Almost everywhere you must delete or anonymise data once its purpose is served. Most US state laws only require deletion when someone asks; Minnesota goes further."
 foot = "Other laws may still require you to keep some records; open a country for its exceptions."
@@ -90,6 +100,7 @@ id = "child"
 group = "children"
 text = "Below what age does a parent consent for a child?"
 field = "A9.child_age"
+deeper = ["absent", "12", "13", "14", "15", "16", "18", "20"]
 summary = "Anywhere from 12 to 20. The EU default is 16; the UK, federal Canada, Singapore and most US state laws use 13; China, South Korea and Quebec use 14; Thailand counts childhood until 20."
 foot = "EU countries may set their own age between 13 and 16."
 
@@ -98,6 +109,7 @@ id = "breach"
 group = "wrong"
 text = "How fast must I report a breach to the regulator?"
 field = "A8.authority_deadline_hours"
+deeper = ["absent", "none", "720", "promptness-standard", "fixed-clock", "72", "4"]
 fallback = "A8.clock_model"
 labels = { "promptness-standard" = "as soon as possible", "fixed-clock" = "fixed deadline", "none" = "no duty in this law" }
 summary = "Usually within 72 hours. China asks for 4 hours when about a million people are affected; Japan wants a prompt first notice and the full report within 30 days. Canada, Australia and Switzerland set no number: as soon as possible."
@@ -116,6 +128,7 @@ id = "sue"
 group = "wrong"
 text = "Can people sue me directly?"
 field = "A1.private_right_of_action"
+deeper = ["false", "true"]
 labels = { true = "yes", false = "no, the regulator enforces" }
 summary = "In about half of these laws. People can go to court under the GDPR and in China, Brazil, South Korea, Japan and California (for breaches); the US state laws, India and Malaysia leave enforcement to the regulator."
 foot = "Where people can sue, the regulator usually can act as well."
@@ -125,6 +138,7 @@ id = "abroad"
 group = "abroad"
 text = "Can I send personal data abroad?"
 field = "A10.transfer_model"
+deeper = ["absent", "none", "accountability", "adequacy+mechanisms", "filing", "approval-based", "localization"]
 labels = { "adequacy+mechanisms" = "adequate country or safeguards", "accountability" = "allowed; you stay accountable", "approval-based" = "approval, standard contract or certification", "filing" = "assessment filed with the regulator", "none" = "no general rule", "localization" = "must stay in the country" }
 summary = "Yes almost everywhere, but how differs. China needs approval, a standard contract or certification; Vietnam needs an assessment filed with the regulator; most others accept an adequate country or safeguards. Canada and Australia let data go but keep you accountable; the US state laws set no rule."
 foot = "Quebec, China and Vietnam also require a written assessment of each outbound flow."

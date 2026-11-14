@@ -12,14 +12,16 @@
 :root {
   --paper: #f4f2ee; --ink: #1c1c1a; --ink-2: #5e5c57; --ink-3: #8a877f; --line: #d9d5cd; --line-2: #e6e2db; --well: #ebe8e2;
   --accent: #b3432b;
+  /* Map ramp: one indigo, light to deep (aizome). Validated as an ordinal ramp on --paper, both themes. */
+  --t0: #9aaac6; --t1: #8094b7; --t2: #677ea7; --t3: #4e6897; --t4: #375387; --t5: #203e77; --t6: #082867;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans", "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; --t0: #2f508f; --t1: #4666a1; --t2: #5e7cb3; --t3: #7692c6; --t4: #8fa9d8; --t5: #a9c1eb; --t6: #c4d8fd; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; color-scheme: dark; }
+:root[data-theme="dark"] { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; --t0: #2f508f; --t1: #4666a1; --t2: #5e7cb3; --t3: #7692c6; --t4: #8fa9d8; --t5: #a9c1eb; --t6: #c4d8fd; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -96,6 +98,29 @@ main { display: flex; flex-direction: column; gap: 48px; }
 .meta .cite { font-family: var(--mono); }
 .showmore { padding-top: 16px; }
 .rest { display: flex; flex-direction: column; }
+.map { display: flex; flex-direction: column; gap: 20px; }
+.map svg { display: block; width: 100%; height: auto; }
+.map path { fill: var(--line-2); stroke: var(--paper); stroke-width: 0.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map path[data-to], .map path[data-go], .map circle { cursor: pointer; }
+.map path[data-to]:hover, .map path[data-go]:hover { stroke: var(--ink); stroke-width: 1.2; }
+.map .ring { fill: none; stroke: var(--accent); stroke-width: 1.1; pointer-events: none; }
+.map circle { stroke: var(--paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map circle.ring { fill: none; stroke: var(--accent); }
+.map .t0 { fill: var(--t0); } .sw.t0 { background: var(--t0); }
+.map .t1 { fill: var(--t1); } .sw.t1 { background: var(--t1); }
+.map .t2 { fill: var(--t2); } .sw.t2 { background: var(--t2); }
+.map .t3 { fill: var(--t3); } .sw.t3 { background: var(--t3); }
+.map .t4 { fill: var(--t4); } .sw.t4 { background: var(--t4); }
+.map .t5 { fill: var(--t5); } .sw.t5 { background: var(--t5); }
+.map .t6 { fill: var(--t6); } .sw.t6 { background: var(--t6); }
+.intro + .map { max-width: 880px; }
+.map .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.map .us { display: flex; flex-direction: column; gap: 6px; }
+.map .us span, .map .cap { font-size: 12px; color: var(--ink-2); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.legend li { display: flex; gap: 12px; align-items: baseline; }
+.legend .sw { flex: none; width: 16px; height: 10px; border-radius: 2px; transform: translateY(1px); }
+.legend .n { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
 .coming { display: flex; flex-direction: column; gap: 8px; }
 .coming h3, .sec-label { font-size: 12px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
 .coming p { font-size: 14px; }
@@ -124,6 +149,7 @@ details[open] summary::before { content: "\2212  "; }
 
 footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 32px; }
 @media (max-width: 700px) {
+  .map .lower { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .wrap { gap: 48px; padding: 28px 18px 72px; }
   h1 { font-size: 28px; }
   .answer .summary { font-size: 18px; }
@@ -246,6 +272,9 @@ function viewQuestions() {
   const all = order(q, entries(q));
   const mineRows = mine.length ? all.filter(x => mine.includes(x.rg)) : [];
   const rest = fold(mine.length ? all.filter(x => !mine.includes(x.rg)) : all.map(x => ({ ...x })));
+  const rowOf = {};
+  for (const x of mineRows) rowOf[x.rg] = x.rg;
+  for (const x of rest) { rowOf[x.rg] = x.rg; for (const s of x.same || []) rowOf[s] = x.rg; }
   const html = [];
   html.push(`<section class="intro"><h1>What do you need to know?</h1>
     <p class="quiet">Pick a question. The answer comes first, then each country's rule. Tap a country for the article it comes from.</p>
@@ -260,6 +289,7 @@ function viewQuestions() {
       <h2 class="sr">${esc(q.text)}</h2>
       <p class="summary">${esc(q.summary)}</p>
       ${isNum(q) ? ruler(q, all) : ""}
+      ${answerMap(q, all, rowOf)}
       <div class="rows">
         ${mineRows.length ? `<div class="head">Your countries</div>${mineRows.map(row).join("")}<div class="head">Everywhere else</div>` : ""}
         ${mine.length && !state.showAll ? "" : `<div class="rest">${rest.map(row).join("")}</div>`}
@@ -322,6 +352,7 @@ function chooser() {
 function viewCountries() {
   const bases = REGIMES.filter(rg => !rg.includes("/") || !REGIMES.includes(rg.split("/")[0])).sort(byName);
   return `<section class="intro"><h1>Countries</h1><p class="quiet">Every general privacy law read so far. Open one to read it question by question.</p></section>
+    ${countriesMap()}
     <div class="clist">${bases.map(rg => {
       const subs = REGIMES.filter(x => x.startsWith(rg + "/")).sort(byName);
       const r = REC[rg.split("/")[0]];
@@ -362,7 +393,71 @@ function meta(c) {
   return `<div class="meta">${c.cite ? `<span class="cite">${esc(c.cite)}</span>` : ""}<span${checking(c) ? ' class="checking"' : ""}>${esc(GRADE[c.verification] || c.verification)}</span>${isURL(c.source) ? `<a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(host(c.source))}</a>` : ""}</div>`;
 }
 
+/* ---------- map: the same answers, by place ----------
+   Outlines are Natural Earth's (public domain), projected at build time (tools/mapdata.py).
+   A place is shaded by the most specific law that covers it: a scope paints over its base law.
+   The map is a second view of the rows beside it, so it is hidden from screen readers and
+   nothing on it is only on it. */
+const MAPD = D.map;
+const PAINT = MAPD ? REGIMES.filter(rg => MAPD.regions[rg] || MAPD.dots[rg]).sort((a, b) => a.includes("/") - b.includes("/")) : [];
+function owners(rgs) {
+  const o = {};
+  for (const rg of PAINT) if (rgs.has(rg)) for (const code of MAPD.regions[rg] || []) o[code] = rg;
+  return o;
+}
+const placeName = (code, rg) => { const n = MAPD.world.names[code] || MAPD.us.names[code] || code; return n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
+function toneSteps(n) {
+  // Seven steps of indigo. Fewer answers spread across the inner five, so no answer sits on an extreme by accident.
+  if (n >= 7) return [...Array(n).keys()].map(i => Math.round(i * 6 / (n - 1)));
+  if (n === 1) return [3];
+  return [...Array(n).keys()].map(i => Math.round(1 + i * 4 / (n - 1)));
+}
+function drawLayer(k, own, mark, withDots) {
+  const L = MAPD[k], rings = [];
+  const paths = Object.keys(L.shapes).map(code => {
+    const rg = own[code], m = rg && mark(rg, code);
+    if (!m) return `<path d="${esc(L.shapes[code])}"/>`;
+    if (mine.includes(rg)) rings.push(`<path class="ring" d="${esc(L.shapes[code])}"/>`);
+    return `<path d="${esc(L.shapes[code])}" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></path>`;
+  });
+  const dots = withDots ? Object.keys(MAPD.dots).filter(rg => PAINT.includes(rg)).map(rg => {
+    const m = mark(rg, null), [x, y] = MAPD.dots[rg];
+    if (!m) return `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--line)"/>`;
+    return `<circle cx="${x}" cy="${y}" r="4" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></circle>` +
+      (mine.includes(rg) ? `<circle class="ring" cx="${x}" cy="${y}" r="6.5"/>` : "");
+  }).join("") : "";
+  return `<svg viewBox="${L.box.join(" ")}" focusable="false">${paths.join("")}${rings.join("")}${dots}</svg>`;
+}
+function figure(mark, own, side) {
+  return `<figure class="map" aria-hidden="true">${drawLayer("world", own, mark, true)}
+    <div class="lower"><div class="us">${drawLayer("us", own, mark, false)}<span>United States, lower 48</span></div>${side}</div></figure>`;
+}
+const tokenOf = x => x.c.absent || !("value" in x.c) ? "absent" : String(x.c.value);
+function answerMap(q, all, rowOf) {
+  if (!MAPD || !q.deeper) return "";
+  const by = Object.fromEntries(all.map(x => [x.rg, x]));
+  const present = q.deeper.filter(t => all.some(x => tokenOf(x) === t));
+  const steps = toneSteps(present.length), tone = {};
+  present.forEach((t, i) => { tone[t] = steps[i]; });
+  const mark = (rg, code) => {
+    const x = by[rg];
+    if (!x || tone[tokenOf(x)] === undefined) return null;
+    return { cls: "t" + tone[tokenOf(x)], attr: `data-to="${esc(rowOf[rg] || rg)}"`, title: (code ? placeName(code, rg) : nameOf(rg)) + ": " + x.text };
+  };
+  const label = t => { const c = {}; for (const x of all) if (tokenOf(x) === t) c[x.text] = (c[x.text] || 0) + 1; return Object.keys(c).sort((a, b) => c[b] - c[a])[0]; };
+  const legend = `<div class="us"><ul class="legend">${present.map((t, i) =>
+      `<li><span class="sw t${steps[i]}"></span><span>${esc(label(t))}</span><span class="n">${all.filter(x => tokenOf(x) === t).length}</span></li>`).join("")}</ul>
+    <p class="cap">Shades follow the legend: the further down, the more the law asks of you. Blank: no reading here yet. Where a state or province has its own law, the map shows that one.${mine.length ? " Your countries are outlined." : ""} Tap a place to open its row.</p></div>`;
+  return figure(mark, owners(new Set(Object.keys(by))), legend);
+}
+function countriesMap() {
+  if (!MAPD) return "";
+  const mark = (rg, code) => ({ cls: "t3", attr: `data-go="c-${esc(slug(rg))}"`, title: code ? placeName(code, rg) : nameOf(rg) });
+  return figure(mark, owners(new Set(PAINT)), `<p class="cap">Shaded: a general privacy law read here. Tap a place to read its law.${mine.length ? " Your countries are outlined." : ""} Outlines: Natural Earth.</p>`);
+}
+
 /* ---------- state machine ----------
+
    The page has one state, and only step() changes it. step() is pure: it takes
    the state and an event and returns the next state plus what that change does
    on screen. commit() is the only place that touches the DOM, the URL or scroll.
@@ -383,10 +478,11 @@ function meta(c) {
    DONE             questions   chooser closed                none
    MINE rg on|off   questions   mine changed                  none: values change in place
    CLEAR            questions   mine emptied                  none
+   MAP rg           questions   rg's row opened, shown        row (unless already open); scrolls to the row
    any other event on any other view is ignored.
 */
 const QIDS = new Set(QD.question.map(q => q.id));
-const SETTLE = { page: ".answer > *, .country > *, .clist", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest" };
+const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest" };
 function route(hash, prev) {
   const h = decodeURIComponent(hash.replace(/^#/, ""));
   const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine };
@@ -415,6 +511,12 @@ function step(s, ev) {
       if (!REGIMES.includes(ev.rg)) return none;
       const m = ev.on ? [...new Set([...s.mine, ev.rg])] : s.mine.filter(x => x !== ev.rg);
       return { s: { ...s, mine: m }, motion: null, save: true, focus: `[data-mine="${CSS.escape(ev.rg)}"]` };
+    }
+    case "MAP": {
+      const open = new Set(s.open), was = open.has(ev.rg);
+      open.add(ev.rg);
+      const hidden = s.mine.length && !s.showAll && !s.mine.includes(ev.rg);
+      return { s: was && !hidden ? s : { ...s, open, showAll: s.showAll || !!hidden }, motion: was ? null : "row", target: ev.rg, toRow: ev.rg };
     }
     case "CLEAR": return s.mine.length ? { s: { ...s, mine: [] }, motion: null, save: true } : none;
   }
@@ -447,6 +549,14 @@ function commit(r) {
   }
   if (r.focus) { const f = main.querySelector(r.focus); if (f) f.focus({ preventScroll: true }); }
   if (r.top) window.scrollTo(0, 0);
+  if (r.toRow) {
+    const row = main.querySelector(`.row[data-rg="${CSS.escape(r.toRow)}"]`);
+    if (row) {
+      row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const b = row.querySelector("button");
+      if (b) b.focus({ preventScroll: true });
+    }
+  }
   if (r.toAnswer && window.innerWidth < 760) {
     const a = document.getElementById("answer");
     if (a) a.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -455,6 +565,8 @@ function commit(r) {
 const send = ev => commit(step(state, ev));
 
 main.addEventListener("click", ev => {
+  const m = ev.target.closest("[data-to], [data-go]");
+  if (m) { if (m.dataset.to) send({ type: "MAP", rg: m.dataset.to }); else location.hash = m.dataset.go; return; }
   const t = ev.target.closest("button");
   if (!t) return;
   if (t.dataset.q) send({ type: "PICK", q: t.dataset.q });

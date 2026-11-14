@@ -1,0 +1,58 @@
+# Where each general law applies, for the browsing site's map.
+#
+# Codes are taxonomy/geo/map.json shape codes: Natural Earth ADM0_A3 for countries, ISO 3166-2
+# for US states and Canadian provinces. `subrosa.py check` refuses an unknown code, a regime
+# with no place, and a place for a regime that does not exist.
+#
+# Where two regimes cover one place, the more specific one is shown: a scope paints over its
+# base law. So Quebec shows Law 25 rather than PIPEDA, and Alberta shows its own PIPA. The
+# country page and the rows still list every law that applies.
+#
+# Only places a reading covers are listed. The "us-states" record was read for Virginia, its
+# model statute; other states are shaded only once a variant records them. Malta is in the EU
+# but too small to draw at 1:110m. Northern Cyprus is left blank: EU law is suspended there.
+version = "1"
+
+[regions]
+"ae-pdpl" = ["ARE"]
+"au-apps" = ["AUS"]
+"br-lgpd" = ["BRA"]
+"ca-ab-bc-pipa" = ["CA-AB", "CA-BC"]
+"ca-ab-bc-pipa/ab" = ["CA-AB"]
+"ca-ab-bc-pipa/bc" = ["CA-BC"]
+"ca-pipeda-law25" = ["CA-AB", "CA-BC", "CA-MB", "CA-NB", "CA-NL", "CA-NS", "CA-NT", "CA-NU", "CA-ON", "CA-PE", "CA-QC", "CA-SK", "CA-YT"]
+"ca-pipeda-law25/qc" = ["CA-QC"]
+"ch-nfadp" = ["CHE"]
+"cn-pipl" = ["CHN"]
+"eu-gdpr-uk" = ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
+"eu-gdpr-uk/uk" = ["GBR"]
+"in-dpdpa" = ["IND"]
+"jp-appi" = ["JPN"]
+"kr-pipa" = ["KOR"]
+"my-pdpa" = ["MYS"]
+"ng-ndpa" = ["NGA"]
+"th-pdpa" = ["THA"]
+"us-ca-ccpa" = ["US-CA"]
+"us-states" = ["US-VA"]
+"us-states/al" = ["US-AL"]
+"us-states/co" = ["US-CO"]
+"us-states/ct" = ["US-CT"]
+"us-states/fl" = ["US-FL"]
+"us-states/ia" = ["US-IA"]
+"us-states/ky" = ["US-KY"]
+"us-states/la" = ["US-LA"]
+"us-states/md" = ["US-MD"]
+"us-states/mn" = ["US-MN"]
+"us-states/nj" = ["US-NJ"]
+"us-states/ok" = ["US-OK"]
+"us-states/or" = ["US-OR"]
+"us-states/ri" = ["US-RI"]
+"us-states/tx" = ["US-TX"]
+"us-states/ut" = ["US-UT"]
+"us-states/vt" = ["US-VT"]
+"vn-pdpl" = ["VNM"]
+"za-popia" = ["ZAF"]
+
+# Too small to draw at this scale: shown as a dot at [longitude, latitude].
+[dots]
+"sg-pdpa" = [103.82, 1.35]

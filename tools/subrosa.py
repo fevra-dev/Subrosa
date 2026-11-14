@@ -732,6 +732,7 @@ def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
         errs += validate_crates(crates, schema)
         errs += validate_conflicts(load_conflicts(), recs, schema, crates)
         errs += validate_questions(load_questions(), recs, schema, today)
+        errs += validate_places(load_places(), load_map(), recs)
     return errs, warns, recs, schema
 
 
@@ -1002,6 +1003,42 @@ def _field_values(recs: list[dict], key: str, today: dt.date) -> list:
     return vals
 
 
+def _token(v) -> str:
+    """A value as the browsing page writes it with String(): true/false, 72, consent-centric."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
+
+
+def answer_tokens(recs: list[dict], q: dict, today: dt.date) -> dict[str, str]:
+    """regime -> the answer token the page shades it by, as the page computes it: the conditional
+    tier if there is one, else the field, else the fallback field; "absent" where the law says
+    the rule is absent. Base readings are overlaid by the regime's own scope."""
+    out = {}
+    for rec in recs:
+        if is_sectoral(rec):
+            continue
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        for sc in scopes(rec):
+            if not variant_live(rec, sc, today):
+                continue
+            eff, cond = {}, {}
+            for layer in ([""] if not sc else ["", sc]):
+                for c in rec.get("cell", []):
+                    if c.get("scope", "") != layer or c["field"] == NOTE:
+                        continue
+                    if ("value" in c or c.get("absent")) and cell_state(c, insts, today) == "in-force":
+                        (cond if c.get("condition") else eff)[f'{c["axis"]}.{c["field"]}'] = c
+            c = cond.get(q["field"]) or eff.get(q["field"])
+            if c is None and q.get("fallback"):
+                c = eff.get(q["fallback"])
+            if c is not None:
+                out[regime_id(rec, sc)] = "absent" if "value" not in c else _token(c["value"])
+    return out
+
+
 _NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?:\s*(%|hours?|days?|h\b))?")
 
 
@@ -1051,6 +1088,19 @@ def validate_questions(doc: dict, recs: list[dict], schema: dict, today: dt.date
         for lab in q.get("labels", {}):
             if lab not in allowed:
                 errs.append(f"{where}: label for {lab!r}, which no field here can hold")
+        if "deeper" in q:
+            d = q["deeper"]
+            if not isinstance(d, list) or not all(isinstance(t, str) for t in d) or len(set(d)) != len(d):
+                errs.append(f"{where}: `deeper` must list distinct strings, least demanding first")
+            else:
+                numeric = any(schema["fields"][k]["type"] in ("int", "float") for k in keys)
+                for t in d:
+                    if t not in allowed and not (numeric and re.fullmatch(r"\d+(\.\d+)?", t)):
+                        errs.append(f"{where}: `deeper` lists {t!r}, which no field here can hold")
+                if keys and q.get("field") in schema["fields"]:
+                    for rg, t in sorted(answer_tokens(recs, q, today).items()):
+                        if t not in d:
+                            errs.append(f"{where}: {rg} answers {t!r}, which `deeper` does not place")
         if q.get("field") in schema["fields"] and q.get("summary"):
             for n in summary_numbers_ok(q["summary"], _field_values(recs, q["field"], today), q["field"]):
                 errs.append(f"{where}: summary says {n!r}, but no reading of {q['field']} in force holds it")
@@ -1058,6 +1108,51 @@ def validate_questions(doc: dict, recs: list[dict], schema: dict, today: dt.date
         if rg not in regimes:
             errs.append(f"{w}: name given for unknown regime {rg!r}")
     return errs
+
+
+PLACES_PATH = ROOT / "taxonomy" / "places.toml"
+MAP_PATH = ROOT / "taxonomy" / "geo" / "map.json"
+
+
+def load_places(path: Path = PLACES_PATH) -> dict:
+    return tomllib.loads(path.read_text()) if path.exists() else {"regions": {}, "dots": {}}
+
+
+def load_map(path: Path = MAP_PATH) -> dict:
+    return json.loads(path.read_text()) if path.exists() else {"world": {"shapes": {}}, "us": {"shapes": {}}}
+
+
+def validate_places(doc: dict, geo: dict, recs: list[dict]) -> list[str]:
+    errs, w = [], "taxonomy/places.toml"
+    general = {regime_id(r, sc) for r in recs if not is_sectoral(r) for sc in scopes(r)}
+    shapes = set(geo["world"]["shapes"])
+    regions, dots = doc.get("regions", {}), doc.get("dots", {})
+    for rg, codes in regions.items():
+        if rg not in general:
+            errs.append(f"{w}: places given for {rg!r}, which is not a general law")
+        for code in codes:
+            if code not in shapes:
+                errs.append(f"{w}: {rg} lists {code!r}, which taxonomy/geo/map.json does not draw")
+    for rg, pt in dots.items():
+        if rg not in general:
+            errs.append(f"{w}: dot given for {rg!r}, which is not a general law")
+        if not (isinstance(pt, list) and len(pt) == 2 and -180 <= pt[0] <= 180 and -90 <= pt[1] <= 90):
+            errs.append(f"{w}: dot for {rg} must be [longitude, latitude]")
+    for rg in sorted(general):
+        if not regions.get(rg) and rg not in dots:
+            errs.append(f"{w}: {rg} has no place on the map")
+    return errs
+
+
+def _map_payload() -> dict:
+    """The outlines plus each regime's places, with dots projected into the world layer."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    import mapdata  # noqa: E402  (stdlib-only sibling module)
+    geo, places = load_map(), load_places()
+    layer = lambda k: {"box": geo[k]["box"], "shapes": geo[k]["shapes"], "names": geo[k]["names"]}
+    dots = {rg: mapdata.project_point(geo["world"], mapdata.equal_earth, *pt) for rg, pt in places.get("dots", {}).items()}
+    return {"world": layer("world"), "us": layer("us"), "regions": places.get("regions", {}), "dots": dots}
 
 
 SITE_PAGES = {"index.html": ROOT / "tools" / "site.html", "reference.html": ROOT / "tools" / "site-reference.html"}
@@ -1073,11 +1168,15 @@ def site_pages(recs: list[dict], schema: dict, today: dt.date) -> dict[str, str]
     doc["axes"] = {k: v["name"] for k, v in schema["axis"].items()}
     doc["horizon"] = horizon_rows(recs, today)
     doc["questions"] = _plain(load_questions())
-    data = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    # Inside <script>, "</" could close the element early; "<!--" could open a comment state.
-    data = data.replace("</", "<\\/").replace("<!--", "<\\u0021--")
     out = {}
     for name, template in SITE_PAGES.items():
+        if name == "index.html":
+            doc["map"] = _map_payload()
+        else:
+            doc.pop("map", None)
+        data = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        # Inside <script>, "</" could close the element early; "<!--" could open a comment state.
+        data = data.replace("</", "<\\/").replace("<!--", "<\\u0021--")
         page = template.read_text()
         if page.count(SITE_SLOT) != 1:
             raise ValueError(f"{template} must contain {SITE_SLOT} exactly once")

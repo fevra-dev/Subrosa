@@ -148,3 +148,26 @@ text = "Consent-exempt (strictly necessary) classes. The non-compliant-pattern t
 evidence = "suite"
 source = "skills/consent-language/references/cookie-consent.md"
 checked = 2026-07-05
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "eprivacy"
+text = "Direct marketing by automated calling systems, fax or e-mail needs the subscriber's or user's prior consent. Exception: a business that obtained contact details in the context of a sale may market its own similar products to that customer, if a free, simple opt-out was offered at collection and is offered in every message. Member States choose opt-in or opt-out for other means. Disguising or concealing the sender's identity is prohibited."
+cite = "Art. 13(1)-(4)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.soumu.go.jp/main_content/000196314.pdf"
+checked = 2026-11-14
+doubt = "Read in a copy of the EUR-Lex consolidated text (02002L0058, 19.12.2009) hosted by Japan's Ministry of Internal Affairs and Communications, not on EUR-Lex."
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "eprivacy"
+text = "Providers of publicly available electronic communications services notify personal data breaches to the national authority without undue delay, and to subscribers or individuals likely to be adversely affected; individual notice is not needed where technological protection made the data unintelligible. Member States set effective, proportionate and dissuasive penalties."
+cite = "Arts. 4(3), 15a"
+evidence = "primary"
+source = "https://www.soumu.go.jp/main_content/000196314.pdf"
+checked = 2026-11-14
+doubt = "Read in a copy of the EUR-Lex consolidated text (02002L0058, 19.12.2009) hosted by Japan's Ministry of Internal Affairs and Communications, not on EUR-Lex. Commission Regulation (EU) No 611/2013, which sets the notification timing, was not read."

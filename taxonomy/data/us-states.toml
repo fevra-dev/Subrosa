@@ -491,14 +491,14 @@ doubt = "Read from a scanned copy of the enrolled act on a non-official host, wi
 [[cell]]
 axis = "A1"
 field = "note"
-scope = "la"
 instrument = "la-2026"
-text = "Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31."
-cite = "La. R.S. 51:1780.5"
+scope = "la"
+text = "Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. Under the unfair trade practices law a court may impose a civil penalty with no stated cap, up to USD 5,000 per violation where it finds intent to defraud, plus up to USD 5,000 per violation against an elder person or a person with a disability; violating an injunction carries up to USD 5,000 per violation. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31."
+cite = "La. R.S. 51:1780.5; R.S. 51:1407(B)-(C), 51:1416"
+doubt = "R.S. 51:1407(B) authorises a civil penalty without stating a maximum for violations without intent to defraud; read as uncapped, not as capped at USD 5,000."
 evidence = "primary"
 source = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202"
-checked = 2026-11-13
-doubt = "The penalty amounts sit in the unfair trade practices law, which was not read."
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -746,11 +746,10 @@ field = "note"
 scope = "fl"
 instrument = "va-model"
 text = "Sensitive data needs consent; for a known child aged 13 to 17 the child's own affirmative authorisation, and under 13 COPPA compliance. Selling sensitive data needs consent, and a controller that sells sensitive or biometric data must post a set notice."
-cite = "Fla. Stat. §§ 501.71(2)(d), 501.711(2)-(3), 501.715(1)"
+cite = "Fla. Stat. §§ 501.71(2)(d), 501.711(2)-(3), 501.715(1) (2025 Fla. Stat.; unamended since ch. 2023-201)"
 evidence = "primary"
-source = "https://laws.flrules.org/2023/201"
-checked = 2026-11-14
-doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+source = "https://flsenate.gov/Laws/Statutes/2025/Chapter501/All"
+checked = 2026-11-15
 
 [[cell]]
 axis = "A3"
@@ -796,11 +795,10 @@ scope = "ri"
 instrument = "va-model"
 absent = true
 text = "No general data-minimisation duty in the sections read; necessity limits apply only to processing under § 6-48.1-7's permitted purposes."
-cite = "R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8"
+cite = "R.I. Gen. Laws §§ 6-48.1-3 to 6-48.1-8"
 evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
-checked = 2026-11-13
-doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
+checked = 2026-11-15
 
 [[cell]]
 axis = "A3"
@@ -889,11 +887,10 @@ field = "note"
 scope = "fl"
 instrument = "va-model"
 text = "Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes; no incompatible further processing without consent. Matches the base."
-cite = "Fla. Stat. § 501.71(1)(a), (2)(a)"
+cite = "Fla. Stat. § 501.71(1)(a), (2)(a) (2025 Fla. Stat.; unamended since ch. 2023-201)"
 evidence = "primary"
-source = "https://laws.flrules.org/2023/201"
-checked = 2026-11-14
-doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+source = "https://flsenate.gov/Laws/Statutes/2025/Chapter501/All"
+checked = 2026-11-15
 
 [[cell]]
 axis = "A4"
@@ -913,11 +910,10 @@ scope = "ri"
 instrument = "va-model"
 absent = true
 text = "No general purpose-limitation duty in the sections read."
-cite = "R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8"
+cite = "R.I. Gen. Laws §§ 6-48.1-3 to 6-48.1-8"
 evidence = "primary"
 source = "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm"
-checked = 2026-11-13
-doubt = "§ 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there."
+checked = 2026-11-15
 
 [[cell]]
 axis = "A4"
@@ -1209,11 +1205,10 @@ field = "note"
 scope = "fl"
 instrument = "va-model"
 text = "Base rights plus opt-outs from the collection or processing of sensitive data, including precise geolocation, and from collection through voice or facial recognition. Response within 45 days with one extension of only 15 days; appeals answered within 60 days. Devices may not be used for surveillance when not in active use without express authorisation."
-cite = "Fla. Stat. §§ 501.705-501.707"
+cite = "Fla. Stat. §§ 501.705-501.707 (2025 Fla. Stat.; unamended since ch. 2023-201)"
 evidence = "primary"
-source = "https://laws.flrules.org/2023/201"
-checked = 2026-11-14
-doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+source = "https://flsenate.gov/Laws/Statutes/2025/Chapter501/All"
+checked = 2026-11-15
 
 [[cell]]
 axis = "A7"
@@ -1244,11 +1239,10 @@ field = "note"
 scope = "fl"
 instrument = "va-model"
 text = "Personal data must be deleted once the purpose is met, the contract ends, or two years after the consumer's last interaction, subject to listed exceptions."
-cite = "Fla. Stat. § 501.719(3)"
+cite = "Fla. Stat. § 501.719(3) (2025 Fla. Stat.; unamended since ch. 2023-201)"
 evidence = "primary"
-source = "https://laws.flrules.org/2023/201"
-checked = 2026-11-14
-doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+source = "https://flsenate.gov/Laws/Statutes/2025/Chapter501/All"
+checked = 2026-11-15
 
 [[cell]]
 axis = "A8"
@@ -1374,7 +1368,7 @@ cite = "ORS 646A.578(2)(c)-(d), as amended by HB 2008 (2025), enrolled"
 evidence = "primary"
 source = "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008"
 checked = 2026-11-13
-doubt = "The enrolled bill was read; its operative date (reported as 2026-01-01) is not in the text read."
+doubt = "The enrolled bill states no date. The Legislature's measure history, read in a reproduction, records 2025 Or. Laws ch. 251 with effective date 2026-01-01, the default for a bill without an emergency clause."
 
 [[cell]]
 axis = "A9"
@@ -1589,11 +1583,10 @@ field = "note"
 scope = "fl"
 instrument = "va-model"
 text = "Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities generated on or after 2023-07-01. Matches the base model."
-cite = "Fla. Stat. § 501.713"
+cite = "Fla. Stat. § 501.713 (2025 Fla. Stat.; unamended since ch. 2023-201)"
 evidence = "primary"
-source = "https://laws.flrules.org/2023/201"
-checked = 2026-11-14
-doubt = "Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked."
+source = "https://flsenate.gov/Laws/Statutes/2025/Chapter501/All"
+checked = 2026-11-15
 
 [[cell]]
 axis = "A0"

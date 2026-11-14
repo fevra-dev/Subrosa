@@ -123,8 +123,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2027-01-01 · [primary](https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF), 2026-11-13</sub>
 - [al] `penalty_ceiling:` **USD 15,000 per violation** - Attorney General only. After a notice of violation the controller has 45 days to cure; a court may then assess up to USD 15,000 per violation. No private right of action appears. (Ala. Act 2026-552, § 11) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  
   <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
-- [la] Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31. (La. R.S. 51:1780.5) `[VERIFY - The penalty amounts sit in the unfair trade practices law, which was not read.]`  
-  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
+- [la] Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. Under the unfair trade practices law a court may impose a civil penalty with no stated cap, up to USD 5,000 per violation where it finds intent to defraud, plus up to USD 5,000 per violation against an elder person or a person with a disability; violating an injunction carries up to USD 5,000 per violation. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31. (La. R.S. 51:1780.5; R.S. 51:1407(B)-(C), 51:1416) `[VERIFY - R.S. 51:1407(B) authorises a civil penalty without stating a maximum for violations without intent to defraud; read as uncapped, not as capped at USD 5,000.]`  
+  <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-14</sub>
 - [vt] `penalty_ceiling:` **USD 10,000 per violation** - The act sets no amount of its own; a violation is an unfair or deceptive act under the Consumer Protection Act, for which a court may impose a civil penalty of up to USD 10,000 for each unfair or deceptive act or practice. (9 V.S.A. § 2458(b)(1); 2026 Act 145)  
   <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/statutes/section/09/063/02458), 2026-11-14</sub>
 - [ky] Rights, response times, assessments and enforcement were read on the Legislature's site on 2026-11-14; see the A1, A6 and A12 cells. (KRS 367.3615, 367.3621, 367.3627)  
@@ -182,8 +182,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), 2026-11-13</sub>
 - [ok] Sensitive data needs the consumer's consent; a known child's sensitive data follows COPPA. 'Sale' covers exchange for monetary consideration only. (SB 546 (2026), §§ 1(28), 7(B)(4))  
   <sub>from 2027-01-01 · [primary](https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF), 2026-11-13</sub>
-- [fl] Sensitive data needs consent; for a known child aged 13 to 17 the child's own affirmative authorisation, and under 13 COPPA compliance. Selling sensitive data needs consent, and a controller that sells sensitive or biometric data must post a set notice. (Fla. Stat. §§ 501.71(2)(d), 501.711(2)-(3), 501.715(1)) `[VERIFY - Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked.]`  
-  <sub>from 2023-01-01 · [primary](https://laws.flrules.org/2023/201), 2026-11-14</sub>
+- [fl] Sensitive data needs consent; for a known child aged 13 to 17 the child's own affirmative authorisation, and under 13 COPPA compliance. Selling sensitive data needs consent, and a controller that sells sensitive or biometric data must post a set notice. (Fla. Stat. §§ 501.71(2)(d), 501.711(2)-(3), 501.715(1) (2025 Fla. Stat.; unamended since ch. 2023-201))  
+  <sub>from 2023-01-01 · [primary](https://flsenate.gov/Laws/Statutes/2025/Chapter501/All), 2026-11-15</sub>
 
 ## A3 - Collection limitation
 
@@ -193,8 +193,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-4707.pdf), 2026-11-13</sub>
 - [ct] `test_type:` **proportionality+necessity** - The standard changed on 2026-07-01 from 'adequate, relevant and reasonably necessary' to 'reasonably necessary and proportionate'. (Conn. Gen. Stat. § 42-520(a)(1) (as amended effective 2026-07-01))  
   <sub>from 2023-01-01 · [primary](https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm), 2026-11-13</sub>
-- [ri] `test_type:` **none** - No general data-minimisation duty in the sections read; necessity limits apply only to processing under § 6-48.1-7's permitted purposes. (R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8) `[VERIFY - § 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there.]`  
-  <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm), 2026-11-13</sub>
+- [ri] `test_type:` **none** - No general data-minimisation duty in the sections read; necessity limits apply only to processing under § 6-48.1-7's permitted purposes. (R.I. Gen. Laws §§ 6-48.1-3 to 6-48.1-8)  
+  <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm), 2026-11-15</sub>
 - [ut] `test_type:` **none** - Despite its heading, the section sets no data-minimisation duty: it covers the privacy notice, security, sensitive data, non-discrimination and waivers only. (Utah Code § 13-61-302)  
   <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S302_2022050420231231.html), 2026-11-14</sub>
 - [ia] `test_type:` **none** - The chapter has no general data-minimisation duty. Necessity limits appear only for data processed under the exemptions in § 715D.7. (Iowa Code § 715D.4)  
@@ -209,15 +209,15 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
 - [ok] Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes. Matches the base. (SB 546 (2026), § 7(A)(1) (75A O.S. § 306))  
   <sub>from 2027-01-01 · [primary](https://www.oklegislature.gov/cf_pdf/2025-26%20AMENDMENTS/Amendment%20and%20Engr/SB546%20HASB%20AND%20ENGR.PDF), 2026-11-13</sub>
-- [fl] Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes; no incompatible further processing without consent. Matches the base. (Fla. Stat. § 501.71(1)(a), (2)(a)) `[VERIFY - Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked.]`  
-  <sub>from 2023-01-01 · [primary](https://laws.flrules.org/2023/201), 2026-11-14</sub>
+- [fl] Collection is limited to what is adequate, relevant and reasonably necessary for the disclosed purposes; no incompatible further processing without consent. Matches the base. (Fla. Stat. § 501.71(1)(a), (2)(a) (2025 Fla. Stat.; unamended since ch. 2023-201))  
+  <sub>from 2023-01-01 · [primary](https://flsenate.gov/Laws/Statutes/2025/Chapter501/All), 2026-11-15</sub>
 
 ## A4 - Purpose limitation
 
 - `purpose_binding:` **No processing for purposes incompatible with those disclosed without consent** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing for purposes neither reasonably necessary to nor compatible with the disclosed purposes without consent. (Va. Code § 59.1-578(A)(2))  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-13</sub>
-- [ri] `purpose_binding:` **none** - No general purpose-limitation duty in the sections read. (R.I. Gen. Laws §§ 6-48.1-4 to 6-48.1-8) `[VERIFY - § 6-48.1-3 (information sharing practices) was not read; it is a notice section, but a duty could sit there.]`  
-  <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm), 2026-11-13</sub>
+- [ri] `purpose_binding:` **none** - No general purpose-limitation duty in the sections read. (R.I. Gen. Laws §§ 6-48.1-3 to 6-48.1-8)  
+  <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-7.htm), 2026-11-15</sub>
 - [ut] `purpose_binding:` **none** - The section requires purposes to be disclosed in the notice but sets no purpose-limitation or secondary-use duty. (Utah Code § 13-61-302)  
   <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S302_2022050420231231.html), 2026-11-14</sub>
 - [ia] `purpose_binding:` **none** - The chapter has no general purpose-limitation duty. (Iowa Code § 715D.4)  
@@ -274,8 +274,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/6-48.1-6.htm), 2026-11-13</sub>
 - [ky] Base rights: confirm and access, correct, delete, portable copy, opt out of targeted advertising, sale and significant-decision profiling. Response within 45 days, one 45-day extension, appeals answered within 60 days, free twice a year. No opt-out preference signal duty appears. (KRS 367.3615)  
   <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55838), 2026-11-14</sub>
-- [fl] Base rights plus opt-outs from the collection or processing of sensitive data, including precise geolocation, and from collection through voice or facial recognition. Response within 45 days with one extension of only 15 days; appeals answered within 60 days. Devices may not be used for surveillance when not in active use without express authorisation. (Fla. Stat. §§ 501.705-501.707) `[VERIFY - Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked.]`  
-  <sub>from 2023-01-01 · [primary](https://laws.flrules.org/2023/201), 2026-11-14</sub>
+- [fl] Base rights plus opt-outs from the collection or processing of sensitive data, including precise geolocation, and from collection through voice or facial recognition. Response within 45 days with one extension of only 15 days; appeals answered within 60 days. Devices may not be used for surveillance when not in active use without express authorisation. (Fla. Stat. §§ 501.705-501.707 (2025 Fla. Stat.; unamended since ch. 2023-201))  
+  <sub>from 2023-01-01 · [primary](https://flsenate.gov/Laws/Statutes/2025/Chapter501/All), 2026-11-15</sub>
 
 ## A7 - Retention & erasure
 
@@ -283,8 +283,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 - [mn] `deletion_duty:` **self-executing** - Personal data that is no longer relevant and reasonably necessary may not be retained, unless the law requires it. Deletion on request also applies. (Minn. Stat. § 325M.16 subd. 2(g))  
   <sub>from 2023-01-01 · [primary](https://www.revisor.mn.gov/statutes/cite/325M/pdf), 2026-11-13</sub>
-- [fl] Personal data must be deleted once the purpose is met, the contract ends, or two years after the consumer's last interaction, subject to listed exceptions. (Fla. Stat. § 501.719(3)) `[VERIFY - Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked.]`  
-  <sub>from 2023-01-01 · [primary](https://laws.flrules.org/2023/201), 2026-11-14</sub>
+- [fl] Personal data must be deleted once the purpose is met, the contract ends, or two years after the consumer's last interaction, subject to listed exceptions. (Fla. Stat. § 501.719(3) (2025 Fla. Stat.; unamended since ch. 2023-201))  
+  <sub>from 2023-01-01 · [primary](https://flsenate.gov/Laws/Statutes/2025/Chapter501/All), 2026-11-15</sub>
 
 ## A8 - Breach notification
 
@@ -311,7 +311,7 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://pub.njleg.gov/Bills/2022/PL23/266_.HTM), 2026-11-13</sub>
 - [or] Superseded reading: a reproduction of ORS 646A.578 still showed a consent rule for ages 13 to 15. The enrolled HB 2008 replaces it with the under-16 prohibitions recorded in child_age. (ORS 646A.578(2)(c))  
   <sub>from 2023-01-01 · [primary](https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008), 2026-11-13</sub>
-- [or] `child_age:` **16** - A controller may not process personal data for targeted advertising or significant-decision profiling, or sell it, where it has actual knowledge that, or wilfully disregards whether, the consumer is under 16. These are prohibitions; the earlier consent rule for ages 13 to 15 was struck. (ORS 646A.578(2)(c)-(d), as amended by HB 2008 (2025), enrolled) `[VERIFY - The enrolled bill was read; its operative date (reported as 2026-01-01) is not in the text read.]`  
+- [or] `child_age:` **16** - A controller may not process personal data for targeted advertising or significant-decision profiling, or sell it, where it has actual knowledge that, or wilfully disregards whether, the consumer is under 16. These are prohibitions; the earlier consent rule for ages 13 to 15 was struck. (ORS 646A.578(2)(c)-(d), as amended by HB 2008 (2025), enrolled) `[VERIFY - The enrolled bill states no date. The Legislature's measure history, read in a reproduction, records 2025 Or. Laws ch. 251 with effective date 2026-01-01, the default for a bill without an emergency clause.]`  
   <sub>from 2023-01-01 · [primary](https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2008), 2026-11-13</sub>
 - [la] A child is under 13. The act has no separate rule for ages 13 to 17. (La. R.S. 51:1780.1(5), (17))  
   <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
@@ -360,5 +360,5 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56649), 2026-11-14</sub>
 - [co] Separate assessments are required for online services offered to known minors that pose a heightened risk of harm, for processing created after 2025-10-01. (C.R.S. § 6-1-1309.5)  
   <sub>from 2023-01-01 · [primary](https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_296.pdf), 2026-11-14</sub>
-- [fl] Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities generated on or after 2023-07-01. Matches the base model. (Fla. Stat. § 501.713) `[VERIFY - Read in the session law as enacted (ch. 2023-201); later amendments to this section were not checked.]`  
-  <sub>from 2023-01-01 · [primary](https://laws.flrules.org/2023/201), 2026-11-14</sub>
+- [fl] Assessments for targeted advertising, sale, risky profiling, sensitive data and heightened-risk processing, for activities generated on or after 2023-07-01. Matches the base model. (Fla. Stat. § 501.713 (2025 Fla. Stat.; unamended since ch. 2023-201))  
+  <sub>from 2023-01-01 · [primary](https://flsenate.gov/Laws/Statutes/2025/Chapter501/All), 2026-11-15</sub>

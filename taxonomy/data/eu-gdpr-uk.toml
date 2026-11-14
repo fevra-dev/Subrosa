@@ -71,6 +71,13 @@ source = "https://shifter.io/blog/uk-data-use-and-access-act-web-data"
 
 # ---------------- A0 ----------------
 
+[[watch]]
+id = "uk-digital-consent-age"
+question = "Has the UK used the Art. 8(2A) power to change the digital age of consent (13), or made Art. 8ZA age-verification regulations?"
+finding = "No regulations found. The Government's further consultation response (July 2026) said it will not raise the age of digital consent at this stage; first regulations for the under-16 social media measures are promised by end of 2026."
+checked = 2026-11-14
+source = "https://www.iabuk.com/news-article/government-confirms-further-online-safety-measures-young-people-key-takeaways"
+
 [[cell]]
 axis = "A0"
 field = "scope"
@@ -419,11 +426,10 @@ scope = "uk"
 instrument = "uk-gdpr"
 value = 13
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "AADC defaults are implemented in the product"}]
-text = "UK GDPR Art. 8(1) reads 13 years (formerly DPA 2018 s. 9, folded into the UK GDPR on 2020-12-31). Since DUAA s. 81, Art. 25(1A)-(1B) also require information society services likely to be accessed by children to weigh the 'children's higher protection matters'. The regulator's Age Appropriate Design Code covers under-18s."
-cite = "UK GDPR Arts. 8(1), 25(1A)-(1B); DPA 2018 s. 9 (omitted 2020)"
-doubt = "The 13-year figure is read in DPA 2018 s. 9 and its history; UK GDPR Art. 8(1) itself was not opened."
+text = "UK GDPR Art. 8(1): consent-based processing for an information society service offered directly to a child is lawful from 13; below 13 a holder of parental responsibility must give or authorise consent, with reasonable verification efforts (Art. 8(2)). Since 29 April 2026 the Secretary of State may change the age, or set service-specific ages, within 13 to 16 by affirmative regulations (Art. 8(2A)-(2B)), and may impose age-verification requirements (Art. 8ZA). Since DUAA s. 81, Art. 25(1A)-(1B) also require services likely to be accessed by children to weigh the 'children's higher protection matters'."
+cite = "UK GDPR Arts. 8(1)-(2B), 8ZA, 25(1A)-(1B); Children's Wellbeing and Schools Act 2026 s. 72"
 evidence = "primary"
-source = "https://www.legislation.gov.uk/ukpga/2018/12/section/9/2023-05-05/data.pdf"
+source = "https://www.legislation.gov.uk/eur/2016/679/article/8"
 checked = 2026-11-14
 
 # ---------------- A10 ----------------

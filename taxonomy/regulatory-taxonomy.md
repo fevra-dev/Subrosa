@@ -221,3 +221,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Breach floor split into two tiers** (operator-approved). Thresholds typed as any / risk / risk-or-scale / scale on 16 cells; size-limited clocks (China 4 h, GLBA) carry `condition = "scale"` and fold into a conditional tier. A8 baseline 72 hours; 4 hours above a size threshold. Export format 1.2.
 - **2026-11-14 — Japan read** (official translations of the Act and Enforcement Rules). 20 of 27 cells primary; penalty ceiling restated; breach clock confirmed.
 - **2026-11-14 — Brazil re-read** (Planalto compilation printed 2026-04-27, on gov.br). 17 of 24 cells primary; child age corrected to 12 (flagged); authority now Agência.
+- **2026-11-14 — Gaps closed: Singapore breach regulations (500 people), UK GDPR Art. 8 (13, new power to change within 13-16); Korea still flagged (law.go.kr down).**

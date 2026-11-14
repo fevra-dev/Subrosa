@@ -76,7 +76,7 @@ instrument = "kr-pipa"
 value = "Surcharge up to 3% of total sales (KRW 2bn where none); from 2026-09-11 up to 10% (KRW 5bn where none) for serious or repeated violations; criminal up to 10 years or KRW 100M; administrative fines up to KRW 50M"
 text = "Base surcharge on total sales minus sales unrelated to the violation (Art. 64-2(1)); criminal penalties up to 10 years or KRW 100M (Art. 70) and administrative fines up to KRW 50M (Art. 75). The 10% tier (Art. 64-2(2), Act No. 21445) covers intentional or grossly negligent repeat violations within three years, incidents harming 10 million or more people, and renewed leaks after an ignored corrective order; reductions of up to 40% each for prevention investment and swift response."
 cite = "Arts. 64-2, 70, 75"
-doubt = "The 3% tier and criminal and administrative maxima are read in the KLRI translation (Act No. 20897); the 10% tier is taken from the bill's comparison table and PIPC-briefed press, not from the enacted text of Act No. 21445."
+doubt = "The 3% tier and criminal and administrative maxima are read in the KLRI translation (Act No. 20897). The 10% tier (Art. 64-2(2), KRW 5bn where there are no sales; in force 2026-09-11) is read only in a wiki reproduction of the enacted text of Act No. 21445 and two law-firm briefings that agree; law.go.kr was under maintenance on 2026-11-13/14 and KLRI has not yet published the amended text."
 evidence = "primary"
 source = "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=71740"
 checked = 2026-11-14
@@ -242,7 +242,7 @@ instrument = "kr-pipa"
 value = 10
 text = "Access, suspension of processing and automated-decision requests: within 10 days. The Act itself only says 'within the period prescribed by Presidential Decree' (Art. 35) and 'without delay' (Art. 36); the number sits in the Enforcement Decree."
 cite = "PIPA Art. 35(3); Enforcement Decree Arts. 41, 43, 44"
-doubt = "The 10-day period is in Enforcement Decree Arts. 41(4)-(5), 43(3) and 44(2), read only in consistent secondary sources (a legal wiki quoting the article and a public research institute's procedure); the official Decree text of those articles was not opened."
+doubt = "The 10-day period (Enforcement Decree Art. 41(4): the period is 10 days) is read in a wiki reproduction of the Decree and a legal wiki; the Ministry of Government Legislation interpretation of 2026-05-26 quotes Art. 41(1)-(2) but not (4). law.go.kr was under maintenance on 2026-11-13/14."
 evidence = "primary"
 source = "https://www.nepla.ai/wiki/it-정보-방송통신/개인정보-위치정보-신용정보/-일문일답-정보주체가-자기-정보에-대한-열람-요청을-하면-반드시-열람시켜줘야-할까-0o4866l5q8el"
 checked = 2026-11-14

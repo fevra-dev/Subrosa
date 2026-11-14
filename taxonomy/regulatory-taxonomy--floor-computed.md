@@ -12,7 +12,7 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 
 | Field | Join | Floor (omnibus) | Set by | Evidence | Coverage | With overlays on | Overlay setters |
 |---|---|---|---|---|---|---|---|
-| A0.extraterritorial | any | yes | ae-pdpl, au-apps, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp +26 more | primary | 35/35 | same | - |
+| A0.extraterritorial | any | yes | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +29 more | primary | 35/35 | same | - |
 | A1.admin_penalties | any | yes | ca-pipeda-law25/qc, eu-gdpr-uk, eu-gdpr-uk/uk, th-pdpa, us-ca-ccpa, za-popia | primary | 11/35 | same | ca-on-phipa, eu-ai-act, eu-nis2, uk-osa |
 | A1.private_right_of_action | any | yes | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +13 more | primary | 34/35 | same | ca-on-phipa, us-il-bipa |
 | A2.default_posture | rank | opt-in | ae-pdpl, br-lgpd, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +5 more | primary | 34/35 | same | eu-eprivacy, us-coppa, us-ferpa |

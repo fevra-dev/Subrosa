@@ -32,8 +32,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 - `scope:` **Private-sector organizations, for personal information collected, used or disclosed within the province. Federal works and cross-border commercial flows stay under PIPEDA** - Alberta: every organisation and all personal information, except public bodies and listed purposes (s. 4); non-profits only for commercial activity (s. 56). BC: every organisation, including non-profits (s. 3). Read in the King's Printer consolidation current to 2025-09-01; the 2026 review has produced no amending bill. (AB ss. 4, 56; BC s. 3)  
   <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
-- `extraterritorial:` **no** - None asserted; provincial constitutional scope.  
-  <sub>from 2004-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `extraterritorial:` **yes** - Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, such as offering services there or collecting residents' information, whatever the server location. BC: Clearview AI v. BC (IPC), 2024 BCSC 2311, upheld 2026 BCCA 67 (leave to the Supreme Court of Canada sought April 2026, pending as of June 2026). Alberta: Clearview AI v. Alberta (IPC), 2025 ABKB 287. Corrects the earlier 'none asserted'. (2026 BCCA 67; 2025 ABKB 287) `[VERIFY - The decisions themselves were not read; the holdings are taken from law-firm summaries, and the Supreme Court of Canada leave status was last seen as pending in June 2026.]`  
+  <sub>from 2004-01-01 · [secondary](https://www.blg.com/en/insights/2026/03/court-of-appeal-upholds-broad-reach-of-provincial-privacy-laws), 2026-11-14</sub>
 - [bc] Read on the King's Printer site (current to 2026-11-10). Applies to every organisation except for personal or domestic, journalistic or artistic purposes, matters under the federal Act or FIPPA, and listed court and legislative records (s. 3). Matches the record on: reasonable-person standard for collection and use (ss. 11, 14); consent required unless deemed or excepted, with an opt-out route scaled to sensitivity (ss. 6-8); access to the information, its uses and recipients, and correction with notice to recipients of the past year (ss. 23-24); reasonable security (s. 34); keep information used for a decision at least one year, then destroy or de-identify (s. 35); offence fines of CAD 10,000 for individuals and 100,000 otherwise (s. 56); damages for actual harm after a final order or conviction (s. 57). (BC ss. 3, 6-8, 11, 14, 23-24, 34-35, 56-57)  
   <sub>from 2004-01-01 · [primary](https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01), 2026-11-14</sub>
 
@@ -52,8 +52,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **consent-centric** - Express, implied/deemed, or opt-out as appropriate (AB s. 8; BC ss. 6-9). **Employee-PI carve-out:** collection, use and disclosure of employee personal information without consent where reasonable for establishing, managing or terminating the employment relationship, with prior notice (AB ss. 15/18/21; BC ss. 13/16/19). Withdrawal on reasonable notice (s. 9 in both).  
-  <sub>from 2004-01-01 · P1/P2 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `basis_model:` **consent-centric** - Consent is the rule (AB s. 7; BC s. 6), with listed exceptions for collection, use and disclosure without consent (AB ss. 14, 17, 20; BC ss. 12, 15, 18) and a separate employee-information regime allowing processing without consent where reasonable for the employment relationship, with notice (AB ss. 15, 18, 21; BC ss. 13, 16, 19). (AB ss. 7, 14-21; BC ss. 6, 12-19)  
+  <sub>from 2004-01-01 · P1/P2 · `PROCEDURAL` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - `default_posture:` **mixed** - Consent written or oral, deemed where information is volunteered for an obvious purpose, or by opt-out notice where reasonable for the sensitivity (AB s. 8; BC s. 8). (AB ss. 7-8; BC ss. 6-8)  
   <sub>from 2004-01-01 · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 - `sensitive_consent:` **none** - No sensitive-category concept: neither Act lists categories; sensitivity appears only as a factor, for example in when an opt-out notice is enough (AB s. 8(3)(c)). (AB s. 8(3); BC s. 8)  
@@ -71,8 +71,8 @@ Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **contextual** - No closed list; safeguards and consent form scale with sensitivity.  
-  <sub>from 2004-01-01 · P7 · `ARCH-SATISFIES` · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `sensitive_model:` **contextual** - No list of sensitive categories in either Act; sensitivity is a factor in choosing the form of consent and in reasonable security. (AB ss. 8(3), 34; BC ss. 8, 34)  
+  <sub>from 2004-01-01 · P7 · `ARCH-SATISFIES` · [primary](https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 

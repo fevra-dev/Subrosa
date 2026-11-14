@@ -21,8 +21,8 @@ name = "Personal Information Protection and Electronic Documents Act, S.C. 2000,
 note = "Schedule 1 principles; breach ss. 10.1-10.3"
 enacted = 2000-04-13
 in_force = 2001-01-01
-checked = 2026-11-12
-source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+checked = 2026-11-14
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
 
 [[instrument]]
 id = "law25"
@@ -30,16 +30,16 @@ name = "Quebec Law 25, S.Q. 2021, c. 25 (amending PPIPS)"
 note = "substantive obligations in force 2023-09-22"
 enacted = 2021-09-22
 in_force = 2023-09-22
-checked = 2026-11-12
-source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+checked = 2026-11-14
+source = "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf"
 
 [[instrument]]
 id = "c-15"
 name = "Budget 2025 Implementation Act, No. 1 (Bill C-15), S.C. 2026, c. 3"
-note = "Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (new s. 10.4); operative only once regulations prescribe a framework"
+note = "Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (ss. 10.4-10.6); assented 2026-03-26; not in force, and operative only once regulations prescribe a framework"
 introduced = 2025-11-18
 enacted = 2026-03-26
-checked = 2026-11-12
+checked = 2026-11-14
 source = "https://www.parl.ca/LegisInfo/en/bill/45-1/C-15"
 
 [[instrument]]
@@ -50,10 +50,10 @@ died = 2025-01-06
 [[instrument]]
 id = "c-36"
 name = "Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA)"
-note = "would repeal PIPEDA Part 1; at second reading as of Oct 2026; commencement by Order in Council with a transition period"
+note = "would repeal PIPEDA Part 1; first reading 2026-06-15, at second reading; commencement by Order in Council, not before Part 3, which depends on Bill C-34"
 introduced = 2026-06-15
-checked = 2026-11-12
-source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+checked = 2026-11-14
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
 
 # ---------------- watches ----------------
 
@@ -101,10 +101,11 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "pipeda"
 value = true
-text = "Applies to a foreign organization where there is a real and substantial connection to Canada, weighed on connecting factors; physical location is not determinative (*A.T. v. Globe24h.com*, 2017 FC 114)."
-evidence = "secondary"
-source = "https://news.bloomberglaw.com/privacy-and-data-security/federal-court-of-canada-finds-pipeda-has-extraterritorial-application"
-checked = 2026-11-12
+text = "The Act is silent on territorial reach, so the Federal Court reads it to apply wherever there is a real and substantial connection to Canada. Connecting factors: where the target audience is, where the content comes from, where the operator is and where the host server is; physical location is not decisive for an organisation that operates through a website."
+cite = "A.T. v. Globe24h.com, 2017 FC 114, paras. 50-55"
+evidence = "primary"
+source = "https://decision.tcc-cci.gc.ca/fc-cf/decisions/en/218338/1/document.do"
+checked = 2026-11-14
 
 # ---------------- A1 ----------------
 
@@ -205,39 +206,44 @@ axis = "A1"
 field = "authority"
 instrument = "c-36"
 value = "Digital Safety and Data Protection Commission of Canada (Privacy and Consumer Data Commissioner)"
-text = "Would take over private-sector enforcement from the OPC, with audit, compliance-order and penalty powers."
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+text = "The Digital Safety and Data Protection Commission of Canada, through a Privacy and Consumer Data Commissioner and division; the Commissioner issues notices of contravention with proposed penalties, which the Commission may confirm, vary or cancel. Part 3 depends on Bill C-34 (Safe Social Media Act) receiving assent."
+cite = "Bill C-36 (first reading), Sch. ss. 2(1), 85, 89, 105-110; s. 52"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "c-36"
 value = true
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+text = "For contraventions of listed duties, among them the privacy management program, service-provider protection, purposes, collection limits, consent, disposal, safeguards and breach reporting; not where the organisation followed an approved certification program, is being prosecuted for the same conduct, or shows due diligence."
+cite = "Bill C-36, Sch. s. 113"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "c-36"
-value = "Administrative: greater of CAD 10M or 3% of gross global revenue per investigation; offence tier reported as CAD 25M or 5% for knowing violations"
-doubt = "two secondary sources give the two tiers separately; confirm both against the bill text"
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+text = "Administrative: greater of CAD 10M or 3% of gross global revenue, for all contraventions found in one investigation. Offences (knowing contravention of breach duties, re-identification rules and similar, or obstruction): indictable, greater of CAD 25M or 5%; summary, greater of CAD 20M or 4%."
+cite = "Bill C-36, Sch. ss. 114, 145"
+value = "Administrative: greater of CAD 10M or 3% of gross global revenue per investigation. Offences: CAD 25M or 5% (indictable), CAD 20M or 4% (summary)"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "private_right_of_action"
 instrument = "c-36"
 value = true
-text = "First federal private right of action for damages."
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+text = "Damages for loss or injury once a Commissioner's finding is final (penalty paid, review lapsed or confirmed, appeal dismissed or lapsed), after a Federal Court finding, under a compliance agreement silent on damages, or after a conviction; within two years of learning of it, in the Federal Court or a provincial superior court."
+cite = "Bill C-36, Sch. s. 132"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-11-14
 
 # ---------------- A2 ----------------
 
@@ -259,10 +265,11 @@ axis = "A2"
 field = "default_posture"
 instrument = "pipeda"
 value = "mixed"
-text = "Express or implied as appropriate to sensitivity."
-evidence = "suite"
-source = "skills/consent-language/SKILL.md"
-checked = 2026-07-17
+text = "Knowledge and consent required (Sch. 1 Principle 4.3). The form varies with the sensitivity of the information and the individual's reasonable expectations: express consent generally where information is likely to be sensitive, implied consent where it is less so; consent may not be obtained by deception."
+cite = "PIPEDA s. 6.1; Sch. 1 cls. 4.3.4-4.3.6"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -383,23 +390,23 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "c-15"
-text = "Data-mobility right: on request, an organization must disclose the individual's personal information to another organization - only where both are subject to a data-mobility framework prescribed by regulation. Narrower than Law 25 or GDPR portability; aimed first at open banking."
-cite = "PIPEDA s. 10.4 (as added)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "secondary"
-source = "https://www.blakes.com/insights/budget-implementation-act-financial-services-highlights/"
-checked = 2026-11-12
+text = "Data mobility: on request, and as soon as feasible, an organisation must disclose the individual's personal information to another organisation, but only where both are subject to a data-mobility framework set by regulation; Division 1.2 enforcement amendments accompany it. Enacted by S.C. 2026, c. 3 (assent 2026-03-26); the Justice Laws consolidation lists ss. 10.4-10.6 among amendments not in force. Narrower than Law 25 or GDPR portability; aimed first at open banking."
+cite = "PIPEDA ss. 10.4-10.6 (2026, c. 3, ss. 389-397), not in force"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "rights"
 instrument = "c-36"
-value = ["access", "rectification", "erasure", "objection", "portability", "adm"]
-text = "Adds a disposal right (deletion or anonymization, with retention exceptions), data mobility by regulation, and obligations on automated decision systems. Access/rectification/objection carried over from PIPEDA by assumption."
-doubt = "source confirms deletion, mobility and ADM; carry-over of the existing rights is assumed, not read from the bill"
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+value = ["access", "rectification", "erasure", "portability", "adm"]
+text = "Access (s. 63(1)) with an explanation of automated decisions and a right to make representations (s. 63(4)-(6)); correction (s. 71(1)); disposal on written request in listed cases (s. 54(1)); mobility between designated organisations, subject to regulations (s. 72(1)); withdrawal of consent (s. 17(1)). Access answered within 30 days, extendable by 30 (s. 67). No general objection right was found, so 'objection' is dropped from the earlier list."
+cite = "Bill C-36, Sch. ss. 17, 54, 63, 67, 71, 72"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-11-14
 
 # ---------------- A7 ----------------
 
@@ -473,21 +480,23 @@ axis = "A9"
 field = "age_source"
 instrument = "pipeda"
 value = "guidance"
-text = "No statutory threshold."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+text = "No age in the Act. The Commissioner's position, applied to complaints, is that consent must come from a parent or guardian for anyone unable to give meaningful consent, which in all but exceptional circumstances includes anyone under 13."
+cite = "OPC, Guidelines for obtaining meaningful consent (2018; applied from 2019-01-01)"
+evidence = "primary"
+source = "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "pipeda"
 value = 13
-text = "OPC guidance: under 13 needs meaningful parental consent."
-evidence = "suite"
-source = "skills/consent-language/references/childrens-consent.md"
-checked = 2026-07-17
+text = "Regulator guidance, not statute: under 13, parental or guardian consent except in exceptional circumstances; older minors may consent if the process is adapted to their maturity."
+cite = "OPC, Guidelines for obtaining meaningful consent"
+evidence = "primary"
+source = "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -571,10 +580,11 @@ axis = "A12"
 field = "dpia_model"
 instrument = "pipeda"
 value = "none"
-text = "No statutory duty; OPC guidance recommends PIAs for significant new projects."
-evidence = "suite"
-source = "skills/privacy-impact-assessment/SKILL.md"
-checked = 2026-07-17
+text = "The Act imposes no privacy impact assessment duty; accountability (Sch. 1 Principle 4.1) requires policies and practices only. The OPC recommends assessments for significant new projects as guidance."
+cite = "PIPEDA Sch. 1 Principle 4.1"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"

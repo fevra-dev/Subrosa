@@ -287,12 +287,12 @@ axis = "S5"
 field = "identifiers"
 instrument = "phipa"
 until = 2026-01-01
-value = ["health-or-health-care-history", "provider-identity", "health-number", "substitute-decision-maker-identity", "payments-or-eligibility", "donation-of-body-part-or-substance"]
-text = "Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3))."
-cite = "s. 4(1)(a)-(g)"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-24
+value = ["health-or-health-care-history", "provider-identity", "home-and-community-care-plan", "payments-or-eligibility", "donation-or-testing-of-body-part-or-substance", "health-number", "substitute-decision-maker-identity"]
+text = "Clauses (a)-(g) before the digital health identifier was added: clause (c) was repealed and (c.1), the home and community care plan, added with effect from 2022-05-01 (2020, c. 13, Sch. 3, s. 8). Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3))."
+cite = "s. 4(1)(a)-(g), as amended to 2025-12-31"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S5"

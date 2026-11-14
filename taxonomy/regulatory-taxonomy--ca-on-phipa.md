@@ -87,7 +87,7 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **health-or-health-care-history, provider-identity, health-number, substitute-decision-maker-identity, payments-or-eligibility, donation-of-body-part-or-substance** - Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3)). (s. 4(1)(a)-(g))  
-  <sub>from 2004-11-01 until 2026-01-01 · suite: `.fable/reconciliation-log.md`, 2026-07-24</sub>
+- `identifiers:` **health-or-health-care-history, provider-identity, home-and-community-care-plan, payments-or-eligibility, donation-or-testing-of-body-part-or-substance, health-number, substitute-decision-maker-identity** - Clauses (a)-(g) before the digital health identifier was added: clause (c) was repealed and (c.1), the home and community care plan, added with effect from 2022-05-01 (2020, c. 13, Sch. 3, s. 8). Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3)). (s. 4(1)(a)-(g), as amended to 2025-12-31)  
+  <sub>from 2004-11-01 until 2026-01-01 · [primary](https://www.ontario.ca/laws/statute/04p03), 2026-11-14</sub>
 - `identifiers:` **health-or-health-care-history, provider-identity, home-and-community-care-plan, payments-or-eligibility, donation-or-testing-of-body-part-or-substance, health-number, substitute-decision-maker-identity, digital-health-identifier** - Clauses (a) to (h), with (c) repealed and (c.1), the home and community care plan, in force since 2022-05-01. The digital health identifier, and identifying information related to creating it, is PHI: a design that touches one is inside PHIPA by definition. Mixed records: identifying non-health information in a PHI record is PHI (s. 4(3)); records kept mainly about employees or agents for non-care purposes are excluded (s. 4(4)). The identifier framework is Part V.2, not Part V.1. (s. 4(1)-(4); Part V.2)  
   <sub>from 2026-01-01 · [primary](https://www.ontario.ca/laws/statute/04p03), 2026-11-14</sub>

@@ -12,11 +12,11 @@
 
 | id | instrument | dates | checked |
 |---|---|---|---|
-| `pipeda` | Personal Information Protection and Electronic Documents Act, S.C. 2000, c. 5 - Schedule 1 principles; breach ss. 10.1-10.3 | enacted 2000-04-13 · in force 2001-01-01 | 2026-11-12 ([source](https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa)) |
-| `law25` | Quebec Law 25, S.Q. 2021, c. 25 (amending PPIPS) - substantive obligations in force 2023-09-22 | enacted 2021-09-22 · in force 2023-09-22 | 2026-11-12 ([source](https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa)) |
-| `c-15` | Budget 2025 Implementation Act, No. 1 (Bill C-15), S.C. 2026, c. 3 - Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (new s. 10.4); operative only once regulations prescribe a framework | introduced 2025-11-18 · enacted 2026-03-26 | 2026-11-12 ([source](https://www.parl.ca/LegisInfo/en/bill/45-1/C-15)) |
+| `pipeda` | Personal Information Protection and Electronic Documents Act, S.C. 2000, c. 5 - Schedule 1 principles; breach ss. 10.1-10.3 | enacted 2000-04-13 · in force 2001-01-01 | 2026-11-14 ([source](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html)) |
+| `law25` | Quebec Law 25, S.Q. 2021, c. 25 (amending PPIPS) - substantive obligations in force 2023-09-22 | enacted 2021-09-22 · in force 2023-09-22 | 2026-11-14 ([source](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf)) |
+| `c-15` | Budget 2025 Implementation Act, No. 1 (Bill C-15), S.C. 2026, c. 3 - Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (ss. 10.4-10.6); assented 2026-03-26; not in force, and operative only once regulations prescribe a framework | introduced 2025-11-18 · enacted 2026-03-26 | 2026-11-14 ([source](https://www.parl.ca/LegisInfo/en/bill/45-1/C-15)) |
 | `c-27` | Bill C-27 (Consumer Privacy Protection Act / AIDA) | died 2025-01-06 | - |
-| `c-36` | Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA) - would repeal PIPEDA Part 1; at second reading as of Oct 2026; commencement by Order in Council with a transition period | introduced 2026-06-15 | 2026-11-12 ([source](https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa)) |
+| `c-36` | Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA) - would repeal PIPEDA Part 1; first reading 2026-06-15, at second reading; commencement by Order in Council, not before Part 3, which depends on Bill C-34 | introduced 2026-06-15 | 2026-11-14 ([source](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading)) |
 
 ## Standing watches
 
@@ -37,8 +37,8 @@
   <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `scope:` **Every enterprise that collects, holds, uses or communicates personal information about others in carrying on an enterprise in Quebec, in any medium, whether it keeps the information itself or through a third party; CAI-enforced** - Excludes journalistic, historical and genealogical material; Divisions II and III do not reach information public by law or work-role contact information. (PPIPS s. 1)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- `extraterritorial:` **yes** - Applies to a foreign organization where there is a real and substantial connection to Canada, weighed on connecting factors; physical location is not determinative (*A.T. v. Globe24h.com*, 2017 FC 114).  
-  <sub>from 2001-01-01 · [secondary](https://news.bloomberglaw.com/privacy-and-data-security/federal-court-of-canada-finds-pipeda-has-extraterritorial-application), 2026-11-12</sub>
+- `extraterritorial:` **yes** - The Act is silent on territorial reach, so the Federal Court reads it to apply wherever there is a real and substantial connection to Canada. Connecting factors: where the target audience is, where the content comes from, where the operator is and where the host server is; physical location is not decisive for an organisation that operates through a website. (A.T. v. Globe24h.com, 2017 FC 114, paras. 50-55)  
+  <sub>from 2001-01-01 · [primary](https://decision.tcc-cci.gc.ca/fc-cf/decisions/en/218338/1/document.do), 2026-11-14</sub>
 
 ## A1 - Enforcement
 
@@ -58,21 +58,21 @@
   <sub>from 2001-01-01 · [primary](https://priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda-complaints-and-enforcement-process/federal-court-applications-under-pipeda), 2026-11-12</sub>
 - [qc] `private_right_of_action:` **yes** - Statutory punitive damages of at least CAD 1,000 where an infringement of a right under the Act (or arts. 35-40 of the Civil Code) is intentional or results from gross fault and causes injury. (PPIPS s. 93.1)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- `authority:` **Digital Safety and Data Protection Commission of Canada (Privacy and Consumer Data Commissioner)** - Would take over private-sector enforcement from the OPC, with audit, compliance-order and penalty powers.  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
-- `admin_penalties:` **yes**  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
-- `penalty_ceiling:` **Administrative: greater of CAD 10M or 3% of gross global revenue per investigation; offence tier reported as CAD 25M or 5% for knowing violations** `[VERIFY - two secondary sources give the two tiers separately; confirm both against the bill text]`  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
-- `private_right_of_action:` **yes** - First federal private right of action for damages.  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
+- `authority:` **Digital Safety and Data Protection Commission of Canada (Privacy and Consumer Data Commissioner)** - The Digital Safety and Data Protection Commission of Canada, through a Privacy and Consumer Data Commissioner and division; the Commissioner issues notices of contravention with proposed penalties, which the Commission may confirm, vary or cancel. Part 3 depends on Bill C-34 (Safe Social Media Act) receiving assent. (Bill C-36 (first reading), Sch. ss. 2(1), 85, 89, 105-110; s. 52)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-11-14</sub>
+- `admin_penalties:` **yes** - For contraventions of listed duties, among them the privacy management program, service-provider protection, purposes, collection limits, consent, disposal, safeguards and breach reporting; not where the organisation followed an approved certification program, is being prosecuted for the same conduct, or shows due diligence. (Bill C-36, Sch. s. 113)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-11-14</sub>
+- `penalty_ceiling:` **Administrative: greater of CAD 10M or 3% of gross global revenue per investigation. Offences: CAD 25M or 5% (indictable), CAD 20M or 4% (summary)** - Administrative: greater of CAD 10M or 3% of gross global revenue, for all contraventions found in one investigation. Offences (knowing contravention of breach duties, re-identification rules and similar, or obstruction): indictable, greater of CAD 25M or 5%; summary, greater of CAD 20M or 4%. (Bill C-36, Sch. ss. 114, 145)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-11-14</sub>
+- `private_right_of_action:` **yes** - Damages for loss or injury once a Commissioner's finding is final (penalty paid, review lapsed or confirmed, appeal dismissed or lapsed), after a Federal Court finding, under a compliance agreement silent on damages, or after a conviction; within two years of learning of it, in the Federal Court or a provincial superior court. (Bill C-36, Sch. s. 132)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
 - `basis_model:` **consent-centric** - Knowledge and consent are required for collection, use or disclosure, except where inappropriate; s. 7 lists the exceptions. (PIPEDA Sch. 1, cl. 4.3; s. 7)  
   <sub>from 2001-01-01 · P1/P2 · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
-- `default_posture:` **mixed** - Express or implied as appropriate to sensitivity.  
-  <sub>from 2001-01-01 · suite: `skills/consent-language/SKILL.md`, 2026-07-17</sub>
+- `default_posture:` **mixed** - Knowledge and consent required (Sch. 1 Principle 4.3). The form varies with the sensitivity of the information and the individual's reasonable expectations: express consent generally where information is likely to be sensitive, implied consent where it is less so; consent may not be obtained by deception. (PIPEDA s. 6.1; Sch. 1 cls. 4.3.4-4.3.6)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `sensitive_consent:` **opt-in-explicit** - Consent to use sensitive information for a secondary purpose must be express. Sensitive means information that, by its nature (medical, biometric or otherwise intimate) or by context, carries a high reasonable expectation of privacy. Commercial or philanthropic prospection is not a consistent purpose. (PPIPS s. 12)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - Consent stays central with higher validity standards; purposes stated and recorded before collection; narrow legitimate-interest exceptions; mandatory privacy management program producible to the regulator on request.  
@@ -103,10 +103,10 @@
   <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `response_days:` **30** - In writing, promptly and no later than 30 days after receipt; silence past 30 days is deemed a refusal. The Act sets no extension. Corrects the suite's '10-day extension', which belongs to the public-sector Access Act. (PPIPS s. 32)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- Data-mobility right: on request, an organization must disclose the individual's personal information to another organization - only where both are subject to a data-mobility framework prescribed by regulation. Narrower than Law 25 or GDPR portability; aimed first at open banking. (PIPEDA s. 10.4 (as added))  
-  <sub>**enacted, commencement not fixed** · `PROCEDURAL` · [secondary](https://www.blakes.com/insights/budget-implementation-act-financial-services-highlights/), 2026-11-12</sub>
-- `rights:` **access, rectification, erasure, objection, portability, adm** - Adds a disposal right (deletion or anonymization, with retention exceptions), data mobility by regulation, and obligations on automated decision systems. Access/rectification/objection carried over from PIPEDA by assumption. `[VERIFY - source confirms deletion, mobility and ADM; carry-over of the existing rights is assumed, not read from the bill]`  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
+- Data mobility: on request, and as soon as feasible, an organisation must disclose the individual's personal information to another organisation, but only where both are subject to a data-mobility framework set by regulation; Division 1.2 enforcement amendments accompany it. Enacted by S.C. 2026, c. 3 (assent 2026-03-26); the Justice Laws consolidation lists ss. 10.4-10.6 among amendments not in force. Narrower than Law 25 or GDPR portability; aimed first at open banking. (PIPEDA ss. 10.4-10.6 (2026, c. 3, ss. 389-397), not in force)  
+  <sub>**enacted, commencement not fixed** · `PROCEDURAL` · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
+- `rights:` **access, rectification, erasure, portability, adm** - Access (s. 63(1)) with an explanation of automated decisions and a right to make representations (s. 63(4)-(6)); correction (s. 71(1)); disposal on written request in listed cases (s. 54(1)); mobility between designated organisations, subject to regulations (s. 72(1)); withdrawal of consent (s. 17(1)). Access answered within 30 days, extendable by 30 (s. 67). No general objection right was found, so 'objection' is dropped from the earlier list. (Bill C-36, Sch. ss. 17, 54, 63, 67, 71, 72)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-11-14</sub>
 
 ## A7 - Retention & erasure
 
@@ -126,10 +126,10 @@
 
 ## A9 - Children
 
-- `age_source:` **guidance** - No statutory threshold.  
-  <sub>from 2001-01-01 · `PROCEDURAL` · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
-- `child_age:` **13** - OPC guidance: under 13 needs meaningful parental consent.  
-  <sub>from 2001-01-01 · suite: `skills/consent-language/references/childrens-consent.md`, 2026-07-17</sub>
+- `age_source:` **guidance** - No age in the Act. The Commissioner's position, applied to complaints, is that consent must come from a parent or guardian for anyone unable to give meaningful consent, which in all but exceptional circumstances includes anyone under 13. (OPC, Guidelines for obtaining meaningful consent (2018; applied from 2019-01-01))  
+  <sub>from 2001-01-01 · `PROCEDURAL` · [primary](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/), 2026-11-14</sub>
+- `child_age:` **13** - Regulator guidance, not statute: under 13, parental or guardian consent except in exceptional circumstances; older minors may consent if the process is adapted to their maturity. (OPC, Guidelines for obtaining meaningful consent)  
+  <sub>from 2001-01-01 · [primary](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/), 2026-11-14</sub>
 - [qc] `age_source:` **statutory** - Information about a minor under 14 may not be collected from the minor without the consent of the person with parental authority or the tutor, unless collection is clearly for the minor's benefit. (PPIPS s. 4.1)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - [qc] `child_age:` **14** - For a minor under 14, consent is given by the person having parental authority or the tutor. The prose record carried no Quebec age: 'no statutory threshold' was true of PIPEDA only. (ss. 4.1, 14)  
@@ -151,7 +151,7 @@
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **none** - No statutory duty; OPC guidance recommends PIAs for significant new projects.  
-  <sub>from 2001-01-01 · suite: `skills/privacy-impact-assessment/SKILL.md`, 2026-07-17</sub>
+- `dpia_model:` **none** - The Act imposes no privacy impact assessment duty; accountability (Sch. 1 Principle 4.1) requires policies and practices only. The OPC recommends assessments for significant new projects as guidance. (PIPEDA Sch. 1 Principle 4.1)  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `dpia_model:` **mandatory-triggered** - Mandatory for any project to acquire, develop or overhaul an information system or electronic service delivery system involving personal information, and before any communication outside Quebec. The person in charge of protection is consulted from the outset; the assessment is proportionate to sensitivity, purposes, quantity, distribution and medium. Correction: the suite cited 'Art. 63.5', which is the public-sector Access Act, and listed triggers and a CAI-consultation step that the private-sector Act does not contain. (PPIPS ss. 3.3, 17)  
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>

@@ -235,14 +235,14 @@ checked = 2026-11-13
 [[cell]]
 axis = "A0"
 field = "note"
-scope = "nj"
 instrument = "va-model"
-text = "Read against the session law as enacted (P.L.2023, c.266). Matches the base on minimisation, purpose and security wording and sensitive-data consent (C.56:8-166.12), rights (C.56:8-166.10) and 45 days plus 45 (C.56:8-166.7). Scope: 100,000 consumers, or 25,000 plus any revenue or discount from selling data (C.56:8-166.5). Effective 2025-01-15."
-cite = "N.J.S.A. 56:8-166.4 et seq."
+scope = "nj"
+text = "Read against the session law as enacted (P.L.2023, c.266) and its two amending acts. Matches the base on minimisation, purpose and security wording and sensitive-data consent (C.56:8-166.12), rights (C.56:8-166.10) and 45 days plus 45 (C.56:8-166.7). Scope: 100,000 consumers, or 25,000 plus any revenue or discount from selling data (C.56:8-166.5). Effective 2025-01-15. P.L.2025, c.367 (approved 2026-01-20, effective immediately) restates the exemptions (C.56:8-166.13: HIPAA data, GLBA institutions, secondary-market institutions, insurers, insurance-support organizations, national securities associations, FCRA agencies, public bodies, research subjects) and the definitions (C.56:8-166.4); it gives no nonprofit exemption. P.L.2026, c.25 bans the sale of sensitive data."
+cite = "N.J.S.A. 56:8-166.4 et seq.; P.L.2025, c.367; P.L.2026, c.25"
+doubt = "The enacted texts were read, not a current compilation. P.L.2025, c.367 restates its two sections in full without marking changes, so which exemptions and definitions it altered is not shown; the bill's third reprint suggests insurance-support organizations were the addition."
 evidence = "primary"
 source = "https://pub.njleg.gov/Bills/2022/PL23/266_.HTM"
-checked = 2026-11-13
-doubt = "The enacted text was read, not the current compilation. P.L.2026 c.25 was read on 2026-11-14; P.L.2025 c.367 was not."
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -410,14 +410,14 @@ checked = 2026-11-13
 [[cell]]
 axis = "A1"
 field = "note"
-scope = "ct"
 instrument = "va-model"
+scope = "ct"
 text = "Attorney General only. A violation is an unfair trade practice under the state consumer-protection statute. The mandatory 60-day cure ended 2024-12-31; since then the Attorney General decides whether to offer one. No private right of action."
 cite = "Conn. Gen. Stat. § 42-525"
+doubt = "Public Act 26-64 (signed 2026-05-27) was read on 2026-11-15: it does not amend § 42-525 and adds no cure; its own penalties (USD 200 a day for data-broker registration; Attorney General enforcement of surveillance pricing) sit outside the Act. Other 2026 acts (HB 5222, HB 5563) were not read."
 evidence = "primary"
 source = "https://prdext2.cga.ct.gov/current/pub/chap_743jj.htm"
-checked = 2026-11-13
-doubt = "§ 42-525 is not among the sections the 2026 Supplement amends, so the version read stands as of 2026-01-01; acts of the 2026 session were not checked."
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -654,14 +654,14 @@ checked = 2026-11-13
 [[cell]]
 axis = "A2"
 field = "note"
-scope = "ct"
 instrument = "va-model"
-text = "Selling sensitive data without consent is prohibited from 2026-07-01. Privacy notices must disclose use of personal data to train large language models."
-cite = "Conn. Gen. Stat. § 42-520 (as amended effective 2026-07-01)"
+scope = "ct"
+text = "Selling sensitive data without the consumer's consent is prohibited from 2026-07-01. Public Act 26-64 adds an outright ban: no controller (or third party) may sell any consumer's precise geolocation data, with a utility-metering carve-out; it also drops 'material' from the secondary-use test, so any new purpose neither reasonably necessary to nor compatible with the disclosed ones needs consent. Privacy notices must disclose use of personal data to train large language models."
+cite = "Conn. Gen. Stat. § 42-520(a)(1)(B), (H), (a)(3)(A), as amended by Pub. Act 26-64 § 14; § 42-521 (§ 15)"
+doubt = "The amended wording on processing (not selling) sensitive data ties it to reasonable necessity as well as consent; the exact consent rule was not resolved. Public Act 26-64 marks deletions only, so the geolocation ban's novelty and its effective date (reported as 2026-10-01) rest on law-firm summaries."
 evidence = "primary"
-source = "https://prdext3.cga.ct.gov/2026/sup/chap_743jj.htm"
-checked = 2026-11-13
-doubt = "The amended wording on processing sensitive data ties it to reasonable necessity as well as consent; the exact consent rule was not resolved from the text read."
+source = "https://prdext3.cga.ct.gov/2026/act/pa/pdf/2026PA-00064-R00SB-00004-PA.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -1815,14 +1815,14 @@ checked = 2026-11-14
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
-scope = "mt"
 instrument = "va-model"
+scope = "mt"
 value = "USD 7,500 per violation"
-text = "The Attorney General enforces alone. Up to USD 7,500 per violation, plus fees and investigative costs. No private right of action."
-cite = "Mont. Code Ann. § 30-14-2817, as amended by 2025 Mont. Laws ch. 567 (SB 297)"
-doubt = "Whether SB 297 ended the 60-day cure on 2025-10-01 (as law-firm summaries report) or kept it (the Act also repeals the 2023 sunset of the cure) could not be settled from the enrolled text as extracted, which loses strikethrough."
+text = "The Attorney General enforces alone and, with reasonable cause, may issue a civil investigative demand and ask for any relevant data protection assessment; there is no notice-and-cure step. Up to USD 7,500 per violation, plus fees and investigative costs. No private right of action."
+cite = "Mont. Code Ann. §§ 30-14-2817, 30-14-2820 (MCA 2025)"
+doubt = "§ 30-14-2820(2) still applies the penalty to violations 'following the 30-day period described in 30-14-2817(3)', but § 30-14-2817(3) as codified describes no such period (it is the civil investigative demand); read as a stale cross-reference, not a cure right."
 evidence = "primary"
-source = "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0567.pdf"
+source = "https://mca.legmt.gov/bills/mca/title_0300/chapter_0140/part_0280/section_0170/0300-0140-0280-0170.html"
 checked = 2026-11-14
 
 [[cell]]

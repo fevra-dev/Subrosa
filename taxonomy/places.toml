@@ -27,6 +27,7 @@ version = "1"
 "ca-pipeda-law25" = ["CA-AB", "CA-BC", "CA-MB", "CA-NB", "CA-NL", "CA-NS", "CA-NT", "CA-NU", "CA-ON", "CA-PE", "CA-QC", "CA-SK", "CA-YT"]
 "ca-pipeda-law25/qc" = ["CA-QC"]
 "ch-nfadp" = ["CHE"]
+"cl-pdpl" = ["CHL"]
 "cn-pipl" = ["CHN"]
 "eu-gdpr-uk" = ["AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"]
 "eu-gdpr-uk/uk" = ["GBR"]

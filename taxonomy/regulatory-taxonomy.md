@@ -111,6 +111,7 @@ Each obligation is tagged for whether architecture or only process can satisfy i
 | 🇰🇷 PIPA | `regulatory-taxonomy--kr-pipa.md` | 3b | structured (v2.0) — depth derived |
 | 🇦🇪 PDPL (federal; DIFC/ADGM separate) | `regulatory-taxonomy--ae-pdpl.md` | 3b | structured (v2.0) — depth derived |
 | 🇳🇬 NDPA | `regulatory-taxonomy--ng-ndpa.md` | 3b | structured (v2.0) — depth derived |
+| 🇨🇱 Ley 21.719 (in force 2026-12-01; postponement bill pending) | `regulatory-taxonomy--cl-pdpl.md` | 3b | structured (v2.0) — depth derived |
 | 🇻🇳 PDPL 91/2025/QH15 (re-authored 2026-07-05; predecessor `--vn-pdpd.md` retained as HISTORICAL) | `regulatory-taxonomy--vn-pdpl.md` | 3b | structured (v2.0) — depth derived |
 | Long tail (AR 25.326, NZ Privacy Act, US states, SA/KE/ID — no suite source) | `regulatory-taxonomy--stubs.md` | 3c | STUB |
 | 🇺🇸 HIPAA (health) | `regulatory-taxonomy--us-hipaa.md` | S | structured (v2.0, sectoral overlay) |
@@ -236,3 +237,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Reader tools.** Search, a printable one-page brief per country (Markdown, HTML, CSV), compare two countries, CSV downloads, a glossary and a keyboard-operable map.
 - **2026-11-14 — Australia and South Africa read in the official text.** Both 35 of 35 primary. Australia's lawful-basis model corrected to principles-based; South Africa's access deadline corrected to 'a reasonable time' and its impact-assessment duty (Regulations 2018, reg. 4) recorded.
 - **2026-11-14 — official-text pass on eleven records.** US federal acts, UK Online Safety Act, Brazil's breach rule, Malaysia, Vietnam (Law 91 in the Official Gazette), UAE, ePrivacy, CCPA and the US states base. Corrections: GLBA sets no penalty amount; the Online Safety Act has no special categories.
+- **2026-11-15 — Chile added; state items closed.** Ley 21.719 read in the Diario Oficial: 30 cells, all primary, in force 2026-12-01 unless the postponement to 2027-10-15 is enacted first. Montana has no cure period (MCA 2025); New Jersey's P.L.2025, c.367 and Connecticut's Public Act 26-64 read.

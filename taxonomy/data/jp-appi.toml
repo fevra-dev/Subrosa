@@ -16,10 +16,10 @@ summary = """
 [[instrument]]
 id = "appi"
 name = "Act on the Protection of Personal Information (個人情報の保護に関する法律), Act No. 57 of 2003"
-note = "major amendments 2015 (eff. 2017), 2020 (eff. April 2022), 2021 (renumbering; fully eff. April 2023)"
+note = "major amendments 2015 (eff. 2017), 2020 (eff. April 2022), 2021 (renumbering; fully eff. April 2023). Read 2026-11-14 in the Japanese Law Translation text (last version Act No. 37 of 2021) and the Enforcement Rules (current to PPC Rules No. 5 of 2024)"
 in_force = 2005-04-01
-checked = 2026-11-12
-source = "https://nhimg.org/japan-appi-guide"
+checked = 2026-11-14
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
 
 [[instrument]]
 id = "act-56-2026"
@@ -53,20 +53,22 @@ axis = "A0"
 field = "scope"
 instrument = "appi"
 value = "Business operators handling personal information (personal information databases)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "A business handling personal information is a person using a personal information database for business; national and local government bodies and incorporated administrative agencies are excluded (they have their own chapter)."
+cite = "APPI Art. 16(2)"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
 field = "extraterritorial"
 instrument = "appi"
 value = true
-text = "Applies directly to operators outside Japan that handle personal information in connection with supplying goods or services to persons in Japan. Corrects the prose record, which described contractual 'obligation-follows-the-data' only and cited a non-existent 'Art. 24-bis'."
-cite = "Art. 171"
-evidence = "secondary"
-source = "https://www.globallegalpost.com/lawoverborders/data-protection-1072382791/japan-13618770"
-checked = 2026-11-12
+text = "The Act applies where a business handles, in a foreign country, the personal information of a person in Japan in connection with supplying goods or services to that person."
+cite = "APPI Art. 171"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 # ---------------- A1 enforcement ----------------
 
@@ -75,28 +77,34 @@ axis = "A1"
 field = "authority"
 instrument = "appi"
 value = "Personal Information Protection Commission (PPC)"
-evidence = "secondary"
-source = "https://nhimg.org/japan-appi-guide"
-checked = 2026-11-12
+text = "The Personal Information Protection Commission, established under the Act for Establishment of the Cabinet Office, under the Prime Minister's jurisdiction."
+cite = "APPI Art. 130"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "appi"
-value = "Criminal fines: corporations up to JPY 100M; individuals up to JPY 1M; JPY 500,000 for reporting violations"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = "Criminal: corporations up to JPY 100M (order violations, database misappropriation); individuals up to 1 year or JPY 1M"
+text = "Violating a Commission order: up to 1 year or JPY 1M (Art. 178). Providing or misappropriating a database for illegal profit: up to 1 year or JPY 500,000 (Art. 179). Corporations: up to JPY 100M for either (Art. 184). Failing to report or obstructing inspection: JPY 500,000 (Art. 182)."
+cite = "APPI Arts. 178-179, 182, 184"
+doubt = "Read in the translation current to Act No. 37 of 2021; the later penal-code alignment (imprisonment terms renamed) was not checked."
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "appi"
 value = false
-text = "No administrative fine exists until the 2026 surcharge commences; sanctions are criminal, mainly for breaching a PPC order."
-evidence = "secondary"
-source = "https://nhimg.org/japan-appi-guide"
-checked = 2026-11-12
+text = "No administrative fines. The Commission may require reports and inspect (Art. 146), give guidance (Art. 147), recommend, order, and publish a breach of an order (Art. 148); breach of an order is a crime (Art. 178). Surcharges come only with Act No. 56 of 2026, not yet in force."
+cite = "APPI Arts. 146-148"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -138,22 +146,24 @@ axis = "A2"
 field = "basis_model"
 instrument = "appi"
 value = "consent-centric"
-text = "Hybrid: acquisition is purpose-specification-based; consent governs sensitive acquisition and third-party provision."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Acquisition needs no consent except for sensitive data (Art. 20(2)); use is bound to the specified purpose, and use beyond it (Art. 18(1)) or provision to a third party (Art. 27(1)) needs prior consent, subject to listed exceptions."
+cite = "APPI Arts. 18, 20, 27"
+doubt = "Japan gates use and disclosure, not collection, by consent; recorded as consent-centric on those gates. The operator may prefer another value."
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "appi"
 value = "mixed"
-text = "Third-party provision is ordinarily consent-or-opt-out."
-cite = "Art. 27(1)-(2)"
-evidence = "secondary"
-source = "https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated"
-checked = 2026-11-12
+text = "Third-party provision needs prior consent, but a business may instead provide on an opt-out basis after advance notice and a filing with the Commission; sensitive data, wrongfully acquired data and data itself received by opt-out are excluded."
+cite = "APPI Art. 27(1)-(2)"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -195,13 +205,14 @@ checked = 2026-11-12
 axis = "A4"
 field = "purpose_binding"
 instrument = "appi"
-value = "Purpose specification bounds acquisition and use"
-cite = "Art. 17"
 p = ["P2"]
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation"}]
-evidence = "secondary"
-source = "https://dcmpx.remotevs.com/jp/go/ppc/www/SL/files/pdf/Supplementary_Rules_en.pdf"
-checked = 2026-11-12
+value = "Specify the purpose as far as possible; handle only within it unless the person consents; changes must stay reasonably related"
+text = "Specify the utilization purpose as far as possible; a change must stay within what is reasonably related; handling beyond the purpose needs prior consent; the purpose must be notified or published on acquisition."
+cite = "APPI Arts. 17, 18(1), 21"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 # ---------------- A5 sensitive ----------------
 
@@ -210,12 +221,12 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "appi"
 value = "prohibitive-list"
-text = "Consent-escalation form (要配慮個人情報)."
-cite = "Art. 2(3)"
 tags = [{mode = "ARCH-DISSOLVES", when = "provable-not-disclosable"}, {mode = "PROCEDURAL"}]
-evidence = "secondary"
-source = "https://dcmpx.remotevs.com/jp/go/ppc/www/SL/files/pdf/Supplementary_Rules_en.pdf"
-checked = 2026-11-12
+text = "Sensitive (special care-required) personal information may not be acquired without prior consent, subject to listed exceptions, and may not be provided to third parties by opt-out."
+cite = "APPI Arts. 2(3), 20(2), 27(2)"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -301,12 +312,12 @@ field = "clock_model"
 instrument = "appi"
 from = 2022-04-01
 value = "fixed-clock"
-text = "Fixed clock for PPC reports; promptness for individuals."
-cite = "Art. 26"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Report leaks, losses or damage in the four prescribed classes to the Commission promptly on becoming aware (preliminary report), and complete the report within 30 days, or 60 days for leaks from acts possibly done for wrongful purposes. Notify affected persons promptly."
+cite = "APPI Art. 26; Enforcement Rules Arts. 7, 8, 10"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -314,33 +325,34 @@ field = "authority_deadline_hours"
 instrument = "appi"
 from = 2022-04-01
 value = 720
-text = "Confirmed report within 30 days (60 for improper-purpose incidents). A preliminary report is due 'promptly' - PPC guidance reads that as roughly 3-5 days, so design for the preliminary report, not the 720h figure."
-cite = "Art. 26"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "The complete report is due within 30 days of becoming aware (720 hours); 60 days where the leak may have come from an act done for wrongful purposes. A preliminary report is due promptly, with no fixed number of hours."
+cite = "Enforcement Rules Art. 8(1)-(2)"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold"
 instrument = "appi"
 from = 2022-04-01
-value = "Four classes: sensitive-data breaches; risk of property/financial harm; likely improper purpose (e.g. cyberattack); 1,000+ data subjects"
-cite = "Art. 26"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+value = "Four classes: sensitive data (unless strongly encrypted); possible property damage; possible wrongful-purpose act; more than 1,000 people"
+text = "Sensitive personal information leaked, lost or damaged (unless advanced encryption or similar measures were taken); leaks that could cause property damage if misused; leaks from an act possibly done for wrongful purposes against the business; leaks involving more than 1,000 identifiable people. Actual or possible."
+cite = "Enforcement Rules Art. 7"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
 field = "threshold_kind"
 instrument = "appi"
 value = "risk-or-scale"
-text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
-cite = "Art. 26"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Three harm or risk classes plus a headcount limb (more than 1,000 people) as an alternative, so the clock reaches serious breaches whatever their size."
+cite = "Enforcement Rules Art. 7"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -394,12 +406,12 @@ axis = "A10"
 field = "transfer_model"
 instrument = "appi"
 value = "adequacy+mechanisms"
-text = "Equivalence-confirmation form: confirm an equivalent level of protection at the recipient and give the individual the required information about the transfer."
-cite = "Art. 28"
 tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "data is 匿名加工情報 before export"}]
+text = "Transfer abroad needs consent with prescribed information, a recipient in a country the Commission recognises, or a recipient with a system for equivalent measures: ensured by an appropriate and reasonable method, or certified under an international framework. The exporter must monitor that system and give the person information about it on request."
+cite = "APPI Art. 28; Enforcement Rules Arts. 16, 18"
 evidence = "primary"
-source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
-checked = 2026-11-12
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14
 
 # ---------------- A11 security ----------------
 
@@ -423,4 +435,9 @@ axis = "A12"
 field = "dpia_model"
 instrument = "appi"
 value = "none"
-text = "No statutory DPIA regime located; PPC is understood to recommend PIAs in guidance."
+text = "The Act sets no impact-assessment duty for businesses; the only assessment it mentions is the My Number Act's specific personal information protection assessment."
+cite = "APPI Art. 132(v)"
+doubt = "Absence checked in the table of contents and the second half of the translation, not article by article."
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en"
+checked = 2026-11-14

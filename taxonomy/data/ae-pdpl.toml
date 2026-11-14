@@ -66,10 +66,12 @@ checked = 2026-11-14
 axis = "A1"
 field = "authority"
 instrument = "ae-pdpl"
-value = "UAE Data Office (in transition to a federal AI and data authority announced 2026-06-14)"
-evidence = "secondary"
-source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
-checked = 2026-11-12
+value = "UAE Data Office"
+text = "The Office is the UAE Data Office established by Federal Decree-Law No. 44 of 2021. A federal authority for artificial intelligence and data, announced on 2026-06-14, is to take over its functions (reported in a secondary source)."
+cite = "PDPL Art. 1 'the Office'"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -424,7 +426,6 @@ cite = "Art. 9(1)-(3)"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
 checked = 2026-11-14
-
 
 [[cell]]
 axis = "A8"

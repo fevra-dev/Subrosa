@@ -27,9 +27,9 @@ source = "https://www.ofcom.org.uk/online-safety/protecting-children/online-safe
 [[watch]]
 id = "ofcom-enforcement"
 question = "Ofcom enforcement, new codes measures, and the planned under-16 social-media restrictions"
-finding = "New age-assurance enforcement and a 'vet your vendor' resource this quarter; categorisation register published 2026-07-10; under-16 ban planned, not yet law"
-checked = 2026-11-12
-source = "https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026"
+finding = "New age-assurance enforcement and a 'vet your vendor' resource this quarter; categorisation register published 2026-07-10. A 2026 Act (c. 21, s. 70, in force at Royal Assent) inserted OSA s. 214A: the Secretary of State may by regulations require specified internet services to prevent or restrict access by children of or under a specified age."
+checked = 2026-11-14
+source = "https://www.legislation.gov.uk/ukpga/2026/21/section/70/data.html"
 
 [[cell]]
 axis = "A1"
@@ -44,20 +44,23 @@ checked = 2026-11-12
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "osa"
-value = "GBP 18M or 10% of qualifying worldwide revenue, whichever is greater; business-disruption measures; senior-manager criminal liability for ignoring information notices"
-text = "Largest penalty to date: GBP 1.35M (8579 LLC, February 2026), plus GBP 50,000 for failing to answer an information request."
-evidence = "secondary"
-source = "https://www.lewissilkin.com/en/insights/2026/02/24/ofcom-keeps-busy-with-online-safety-investigations-102mk78"
-checked = 2026-11-12
+value = "GBP 18M or 10% of qualifying worldwide revenue, whichever is greater"
+text = "The maximum penalty on a provider is the greater of GBP 18 million and 10% of its qualifying worldwide revenue for its most recent complete accounting period; a separate paragraph extends the revenue limb to the provider's group. In force since 10 January 2024."
+cite = "OSA 2023 Sch. 13 paras 4-5"
+evidence = "primary"
+source = "https://legislation.gov.uk/ukpga/2023/50/schedule/13/paragraph/4"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
 field = "admin_penalties"
 instrument = "osa"
 value = true
-evidence = "secondary"
-source = "https://www.rpclegal.com/snapshots/consumer/summer-2026/ofcom-fines-4chan-for-breaches-of-online-safety-act/"
-checked = 2026-11-12
+text = "Ofcom imposes penalties itself, under Chapter 6 of Part 7, following a confirmation decision."
+cite = "OSA 2023 Sch. 13; s. 236(1) 'confirmation decision'"
+evidence = "primary"
+source = "https://legislation.gov.uk/ukpga/2023/50/schedule/13/paragraph/4"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
@@ -105,30 +108,34 @@ checked = 2026-07-17
 axis = "A5"
 field = "categories"
 instrument = "osa"
-value = ["biometric"]
-text = "Verification data (face scan, ID image) is biometric or special-category the moment it is collected - the argument against retention-based methods."
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+absent = true
+text = "The Act defines no special categories of personal data: its index of defined terms lists none. The data an age check collects (a face scan, an ID image) is governed by UK GDPR, where biometric data used to identify someone is special category. Previously recorded as ['biometric']."
+cite = "OSA 2023 s. 237"
+evidence = "primary"
+source = "https://www.legislation.gov.uk/ukpga/2023/50/section/237/enacted/data.html"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "age_source"
 instrument = "osa"
 value = "statutory"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Defined in the Act."
+cite = "OSA 2023 s. 236(1) 'child'"
+evidence = "primary"
+source = "https://www.legislation.gov.uk/ukpga/2023/50/section/236"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
 field = "child_age"
 instrument = "osa"
 value = 18
-text = "Age *assurance* (prove the age band) is a hard gate, distinct from age of *consent*: the standard moves from GDPR's reasonable efforts to highly effective."
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "A child is a person under 18; an adult is 18 or over. This is the age of protection the children's safety duties use, not an age of consent. Age assurance must be highly effective at telling whether a user is a child."
+cite = "OSA 2023 s. 236(1) 'child', 'adult'"
+evidence = "primary"
+source = "https://www.legislation.gov.uk/ukpga/2023/50/section/236"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -162,7 +169,17 @@ axis = "S5"
 field = "identifiers"
 instrument = "osa"
 value = ["pornography", "suicide-content", "self-harm-content", "eating-disorder-content"]
-text = "Primary priority content."
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Primary priority content that is harmful to children: pornographic content (other than text-only material), and content that encourages, promotes or provides instructions for suicide, deliberate self-injury, or an eating disorder or associated behaviours."
+cite = "OSA 2023 s. 61(2)-(6)"
+evidence = "primary"
+source = "https://legislation.gov.uk/ukpga/2023/50/section/61/2023-10-26/data.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "osa"
+text = "Penalties to date: GBP 1.35M on 8579 LLC (February 2026) plus GBP 50,000 for failing to answer an information request."
+evidence = "secondary"
+source = "https://www.lewissilkin.com/en/insights/2026/02/24/ofcom-keeps-busy-with-online-safety-investigations-102mk78"
+checked = 2026-11-12

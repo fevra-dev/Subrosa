@@ -125,8 +125,8 @@ One record for the state omnibus laws other than California (which has its own r
   <sub>from 2027-05-01 · [primary](https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf), 2026-11-13</sub>
 - [la] Attorney General. A violation is an unfair or deceptive trade practice under R.S. 51:1401 ff., with the private rights of action of R.S. 51:1409 and 1409.1 excluded. The chapter states no penalty amount of its own. A 30-day notice-and-cure step applies only from 2027-01-01 to 2027-07-31. (La. R.S. 51:1780.5) `[VERIFY - The penalty amounts sit in the unfair trade practices law, which was not read.]`  
   <sub>from 2027-01-01 · [primary](https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202), 2026-11-13</sub>
-- [vt] `penalty_ceiling:` **USD 10,000 per violation** - The act sets no amount; a violation is a violation of the Consumer Protection Act, enforced by the Attorney General under 9 V.S.A. ch. 63, subch. 1. (9 V.S.A. § 2415j(a)) `[VERIFY - The amount comes from one low-authority summary; Act 145 was read and states none. Chapter 63 was not read.]`  
-  <sub>from 2028-01-01 · [secondary](https://www.osano.com/articles/data-privacy-laws), 2026-11-13</sub>
+- [vt] `penalty_ceiling:` **USD 10,000 per violation** - The act sets no amount of its own; a violation is an unfair or deceptive act under the Consumer Protection Act, for which a court may impose a civil penalty of up to USD 10,000 for each unfair or deceptive act or practice. (9 V.S.A. § 2458(b)(1); 2026 Act 145)  
+  <sub>from 2028-01-01 · [primary](https://legislature.vermont.gov/statutes/section/09/063/02458), 2026-11-14</sub>
 - [ky] Rights, response times, assessments and enforcement were read on the Legislature's site on 2026-11-14; see the A1, A6 and A12 cells. (KRS 367.3615, 367.3621, 367.3627)  
   <sub>from 2023-01-01 · [primary](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55844), 2026-11-14</sub>
 - [ri] `penalty_ceiling:` **USD 100 to 500 per intentional disclosure, plus deceptive-trade-practice remedies** - A violation is a deceptive trade practice. Intentional disclosure in violation of the chapter, or to an entity formed to evade it, carries USD 100 to 500 per disclosure. Attorney General only; no private right of action; no cure period appears in the section. (R.I. Gen. Laws § 6-48.1-8)  
@@ -152,8 +152,8 @@ One record for the state omnibus laws other than California (which has its own r
 
 ## A2 - Lawful basis & consent model
 
-- `basis_model:` **notice-and-optout**  
-  <sub>from 2023-01-01 · `PROCEDURAL` · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- `basis_model:` **notice-and-optout** - Read for Virginia, the model statute. No consent is needed for ordinary personal data processed for the disclosed purposes and limited to what is reasonably necessary; consent is needed for sensitive data and for incompatible secondary use; consumers may opt out of targeted advertising, sale and profiling. (Va. Code §§ 59.1-577(A), 59.1-578(A)(1)-(2), (5))  
+  <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-578), 2026-11-14</sub>
 - `default_posture:` **opt-out** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Opt out of targeted advertising, sale, and profiling with legal or similarly significant effects. (Va. Code § 59.1-577(A)(5))  
   <sub>from 2023-01-01 · `ARCH-SATISFIES` when the opt-out signal is honoured by a technical control · [primary](https://law.lis.virginia.gov/vacode/59.1-577), 2026-11-13</sub>
 - `sensitive_consent:` **opt-in-explicit** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. No processing of sensitive data without consent; a known child's data follows COPPA. (Va. Code § 59.1-578(A)(5))  
@@ -225,8 +225,8 @@ One record for the state omnibus laws other than California (which has its own r
 
 ## A5 - Sensitive categories
 
-- `sensitive_model:` **prohibitive-list** - Consent-escalation form.  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- `sensitive_model:` **prohibitive-list** - Read for Virginia, the model statute: a controller may not process sensitive data without the consumer's consent, or for a known child, except in accordance with COPPA. (Va. Code § 59.1-578(A)(5))  
+  <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/), 2026-11-14</sub>
 - `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, genetic, biometric, precise-geolocation** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Also covers citizenship or immigration status and personal data collected from a known child; neither has a slug in the controlled vocabulary. (Va. Code § 59.1-575)  
   <sub>from 2023-01-01 · [primary](https://law.lis.virginia.gov/vacode/59.1-575), 2026-11-13</sub>
 - [nj] `categories:` **racial-ethnic-origin, religious-beliefs, health, sexual-orientation, gender-identity, genetic, biometric, precise-geolocation, financial-account-credentials** - Adds financial account information and transgender or non-binary status to the base list. Also covers sex life, citizenship or immigration status and a known child's data, which have no vocabulary slug. (N.J.S.A. 56:8-166.4)  
@@ -340,8 +340,8 @@ One record for the state omnibus laws other than California (which has its own r
 
 - `dpia_model:` **mandatory-triggered** - Read for Virginia, the model statute; the other states are recorded as variants where they differ. Assessment required for targeted advertising, sale, risky profiling, sensitive data, and other heightened-risk processing. (Va. Code § 59.1-580(A))  
   <sub>from 2023-01-01 · `PROCEDURAL` · [primary](https://law.lis.virginia.gov/vacode/59.1-580), 2026-11-13</sub>
-- [ut] `dpia_model:` **none**  
-  <sub>from 2023-01-01 · [secondary](https://www.enzuzo.com/blog/us-state-privacy-laws), 2026-11-12</sub>
+- [ut] `dpia_model:` **none** - The Utah act contains no data protection assessment requirement; its controller duties cover notice, purpose and minimisation, consent for secondary use, security and non-discrimination. (Utah Code §§ 13-61-301 to 13-61-305)  
+  <sub>from 2023-01-01 · [primary](https://le.utah.gov/xcode/Title13/Chapter61/C13-61_2022050420231231.pdf), 2026-11-14</sub>
 - [ia] `dpia_model:` **none** - No data protection assessment is required anywhere in the chapter. (Iowa Code ch. 715D)  
   <sub>from 2023-01-01 · [primary](https://www.legis.iowa.gov/docs/code/2026/715D.html), 2026-11-13</sub>
 - [al] `dpia_model:` **none** - No data protection assessment duty appears in the enrolled text. (Ala. Act 2026-552) `[VERIFY - Read from a scanned copy of the enrolled act on a non-official host, with OCR errors; not compared with the Legislature's copy.]`  

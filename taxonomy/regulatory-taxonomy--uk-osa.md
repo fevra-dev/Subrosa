@@ -17,7 +17,7 @@
 
 | watch | finding | checked |
 |---|---|---|
-| Ofcom enforcement, new codes measures, and the planned under-16 social-media restrictions | New age-assurance enforcement and a 'vet your vendor' resource this quarter; categorisation register published 2026-07-10; under-16 ban planned, not yet law | 2026-11-12 ([source](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026)) |
+| Ofcom enforcement, new codes measures, and the planned under-16 social-media restrictions | New age-assurance enforcement and a 'vet your vendor' resource this quarter; categorisation register published 2026-07-10. A 2026 Act (c. 21, s. 70, in force at Royal Assent) inserted OSA s. 214A: the Secretary of State may by regulations require specified internet services to prevent or restrict access by children of or under a specified age. | 2026-11-14 ([source](https://www.legislation.gov.uk/ukpga/2026/21/section/70/data.html)) |
 
 **Why this record exists:** the first regime to *mandate* the problem the dissolution map already answers with ZK age predicates. Two implementations of the same duty: retention-based ID checks are a surveillance honeypot; a ZK age proof meets the "highly effective" bar while holding nothing. Companion: conflict C5 in `regulatory-taxonomy--conflicts.md`.
 
@@ -33,10 +33,12 @@
 
 - `authority:` **Ofcom**  
   <sub>from 2025-07-25 · [primary](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026), 2026-11-12</sub>
-- `penalty_ceiling:` **GBP 18M or 10% of qualifying worldwide revenue, whichever is greater; business-disruption measures; senior-manager criminal liability for ignoring information notices** - Largest penalty to date: GBP 1.35M (8579 LLC, February 2026), plus GBP 50,000 for failing to answer an information request.  
+- `penalty_ceiling:` **GBP 18M or 10% of qualifying worldwide revenue, whichever is greater** - The maximum penalty on a provider is the greater of GBP 18 million and 10% of its qualifying worldwide revenue for its most recent complete accounting period; a separate paragraph extends the revenue limb to the provider's group. In force since 10 January 2024. (OSA 2023 Sch. 13 paras 4-5)  
+  <sub>from 2025-07-25 · [primary](https://legislation.gov.uk/ukpga/2023/50/schedule/13/paragraph/4), 2026-11-14</sub>
+- `admin_penalties:` **yes** - Ofcom imposes penalties itself, under Chapter 6 of Part 7, following a confirmation decision. (OSA 2023 Sch. 13; s. 236(1) 'confirmation decision')  
+  <sub>from 2025-07-25 · [primary](https://legislation.gov.uk/ukpga/2023/50/schedule/13/paragraph/4), 2026-11-14</sub>
+- Penalties to date: GBP 1.35M on 8579 LLC (February 2026) plus GBP 50,000 for failing to answer an information request.  
   <sub>from 2025-07-25 · [secondary](https://www.lewissilkin.com/en/insights/2026/02/24/ofcom-keeps-busy-with-online-safety-investigations-102mk78), 2026-11-12</sub>
-- `admin_penalties:` **yes**  
-  <sub>from 2025-07-25 · [secondary](https://www.rpclegal.com/snapshots/consumer/summer-2026/ofcom-fines-4chan-for-breaches-of-online-safety-act/), 2026-11-12</sub>
 
 ## S2 - Obligation spine
 
@@ -51,12 +53,12 @@
 
 - **A3** Minimization applies to the age check itself: retaining verification documents is the non-compliant pattern; verify-and-discard is the compliant one.  
   <sub>from 2025-07-25 · P1/P4 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- **A5** `categories:` **biometric** - Verification data (face scan, ID image) is biometric or special-category the moment it is collected - the argument against retention-based methods.  
-  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- **A9** `age_source:` **statutory**  
-  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
-- **A9** `child_age:` **18** - Age *assurance* (prove the age band) is a hard gate, distinct from age of *consent*: the standard moves from GDPR's reasonable efforts to highly effective.  
-  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- **A5** `categories:` **none** - The Act defines no special categories of personal data: its index of defined terms lists none. The data an age check collects (a face scan, an ID image) is governed by UK GDPR, where biometric data used to identify someone is special category. Previously recorded as ['biometric']. (OSA 2023 s. 237)  
+  <sub>from 2025-07-25 · [primary](https://www.legislation.gov.uk/ukpga/2023/50/section/237/enacted/data.html), 2026-11-14</sub>
+- **A9** `age_source:` **statutory** - Defined in the Act. (OSA 2023 s. 236(1) 'child')  
+  <sub>from 2025-07-25 · [primary](https://www.legislation.gov.uk/ukpga/2023/50/section/236), 2026-11-14</sub>
+- **A9** `child_age:` **18** - A child is a person under 18; an adult is 18 or over. This is the age of protection the children's safety duties use, not an age of consent. Age assurance must be highly effective at telling whether a user is a child. (OSA 2023 s. 236(1) 'child', 'adult')  
+  <sub>from 2025-07-25 · [primary](https://www.legislation.gov.uk/ukpga/2023/50/section/236), 2026-11-14</sub>
 - **A12** `dpia_model:` **mandatory-triggered** - Children's access assessment and risk assessments are mandatory; categorised (Category 1 and 2A) services carry additional risk-assessment duties since the register of 2026-07-10.  
   <sub>from 2025-07-25 · `PROCEDURAL` · [primary](https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026), 2026-11-12</sub>
 
@@ -67,5 +69,5 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **pornography, suicide-content, self-harm-content, eating-disorder-content** - Primary priority content.  
-  <sub>from 2025-07-25 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `identifiers:` **pornography, suicide-content, self-harm-content, eating-disorder-content** - Primary priority content that is harmful to children: pornographic content (other than text-only material), and content that encourages, promotes or provides instructions for suicide, deliberate self-injury, or an eating disorder or associated behaviours. (OSA 2023 s. 61(2)-(6))  
+  <sub>from 2025-07-25 · [primary](https://legislation.gov.uk/ukpga/2023/50/section/61/2023-10-26/data.html), 2026-11-14</sub>

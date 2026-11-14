@@ -54,9 +54,12 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "ferpa"
 value = false
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "The Secretary enforces, through an office and review board that investigates complaints; the section contains no right for individuals to sue. The Supreme Court has held FERPA's provisions create no individual rights enforceable under 42 U.S.C. 1983 (Gonzaga University v. Doe, 2002)."
+cite = "20 U.S.C. § 1232g(f)-(g)"
+doubt = "The Gonzaga holding is stated from general knowledge; the opinion was not re-read in this pass."
+evidence = "primary"
+source = "https://www.govinfo.gov/content/pkg/USCODE-2024-title20/html/USCODE-2024-title20-chap31-subchapIII-part4.htm"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
@@ -123,4 +126,3 @@ cite = "34 CFR § 99.3"
 evidence = "primary"
 source = "https://studentprivacy.ed.gov/Ferpa"
 checked = 2026-11-14
-

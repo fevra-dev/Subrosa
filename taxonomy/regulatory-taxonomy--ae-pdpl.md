@@ -34,8 +34,8 @@
 
 - `private_right_of_action:` **no** - The Decree-Law gives no right to sue for compensation. Data subjects complain to the Data Office (Art. 24); decisions and penalties can be grieved within 30 days (Art. 25). (Arts. 24-25) `[VERIFY - General UAE civil-liability law was not checked.]`  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
-- `authority:` **UAE Data Office (in transition to a federal AI and data authority announced 2026-06-14)**  
-  <sub>from 2022-01-02 · [secondary](https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data), 2026-11-12</sub>
+- `authority:` **UAE Data Office** - The Office is the UAE Data Office established by Federal Decree-Law No. 44 of 2021. A federal authority for artificial intelligence and data, announced on 2026-06-14, is to take over its functions (reported in a secondary source). (PDPL Art. 1 'the Office')  
+  <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
 - `penalty_ceiling:` **Not set: a Council of Ministers decision defines violations and penalties** - The Decree-Law sets no amounts; violations and administrative penalties are to be defined by a Council of Ministers decision on the Office's proposal. (Art. 26) `[VERIFY - That the decision is still unpublished (October 2026) rests on secondary sources.]`  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
 - UAE Data Office. Penalties: **administrative fines AED 50,000 – 5M** (web check 2026-07-05); Data Office may also suspend/restrict processing; factors: severity, sensitive data, volume, intent, history. *(Correction note: the suite's "up to AED 20M for intentional/systematic" figure was not corroborated by the primary-source check — treat as withdrawn.)* Implementing rules: **Cabinet Decision No. 33 of 2024** (in force 2024).  

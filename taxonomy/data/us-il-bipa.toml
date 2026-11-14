@@ -68,11 +68,12 @@ field = "penalty_ceiling"
 instrument = "bipa"
 until = 2024-08-02
 value = "USD 1,000 per negligent violation, USD 5,000 per intentional or reckless violation, accruing per collection with no aggregate cap"
-text = "The per-scan accrual rule of *Cothron v. White Castle* (Ill. 2023)."
-cite = "740 ILCS 14/20"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-05
+text = "Before P.A. 103-769: liquidated damages of USD 1,000 per negligent violation or USD 5,000 per intentional or reckless one, or actual damages if greater, plus fees. Cothron v. White Castle (Ill. 2023) held that a claim accrued with each scan; P.A. 103-769 (in force 2024-08-02) now counts repeated collection from one person by one method as a single violation."
+cite = "740 ILCS 14/20 (as in force before P.A. 103-769)"
+doubt = "The pre-amendment text was read in a 2021 bill that reproduces the section; Cothron was not re-read."
+evidence = "primary"
+source = "https://www.ilga.gov/legislation/102/SB/PDF/10200SB0056.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"

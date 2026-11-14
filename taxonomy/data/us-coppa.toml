@@ -42,10 +42,12 @@ source = "https://www.privacylawnetwork.com/news/coppa-rule-2025-amendments.html
 axis = "A1"
 field = "authority"
 instrument = "coppa"
-value = "FTC; state attorneys general under § 6504(b)"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+value = "FTC; state attorneys general may sue as parens patriae"
+text = "The chapter is enforced by the Commission under the FTC Act, and by the banking, credit-union, transport and farm-credit regulators for entities under them; a state attorney general may bring a civil action for injunctions, compliance, damages or restitution."
+cite = "15 U.S.C. §§ 6504(a)(1), 6505(a)-(b)"
+evidence = "primary"
+source = "https://www.govinfo.gov/link/uscode/15/6505"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -63,9 +65,11 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "coppa"
 value = false
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Enforcement is assigned to the FTC, other federal regulators and state attorneys general; the chapter gives individuals no right to sue."
+cite = "15 U.S.C. §§ 6504-6505"
+evidence = "primary"
+source = "https://www.govinfo.gov/link/uscode/15/6504"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"
@@ -198,11 +202,11 @@ field = "identifiers"
 instrument = "coppa"
 until = 2026-04-22
 value = ["name", "address", "email", "phone", "social-security-number", "persistent-identifiers", "photo-video-audio-of-child", "geolocation", "anything-permitting-contact"]
-text = "Persistent identifiers (cookie, IP, device ID, advertising ID) are PI when associated with a child - quasi-identifiers promoted to PI by rule."
-cite = "16 CFR § 312.2"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-17
+text = "Personal information includes a name, a physical address, online contact information, a screen name that works as one, a phone number, a government identifier, a persistent identifier such as a cookie, IP address or device ID, a photo, video or audio file with the child's image or voice, geolocation down to street or city, biometric identifiers, and information combined with any of these. A child is under 13. Read in the eCFR as of 2026-06-16."
+cite = "16 CFR § 312.2 'personal information', 'child'"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.2"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S5"
@@ -215,4 +219,3 @@ cite = "16 CFR § 312.2 'personal information'"
 evidence = "primary"
 source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
 checked = 2026-11-14
-

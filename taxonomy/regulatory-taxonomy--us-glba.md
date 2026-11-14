@@ -26,12 +26,12 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
 
 ## S1 - Enforcement
 
-- `authority:` **FTC (15 U.S.C. § 6805); state attorneys general may also enforce**  
-  <sub>from 2023-06-09 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `penalty_ceiling:` **Civil penalties to USD 100,000 per violation; individuals to USD 10,000 and imprisonment**  
-  <sub>from 2023-06-09 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `private_right_of_action:` **no** - None - standard characterization, not stated in suite sources. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2023-06-09</sub>
+- `authority:` **CFPB, federal banking agencies, NCUA, SEC, state insurance authorities and the FTC, each for the institutions under it** - Enforced by the federal banking agencies (under 12 U.S.C. 1818), the NCUA, the SEC, state insurance authorities, the CFPB, and the FTC for any other financial institution. Read in the Code as in effect through Pub. L. 119-121. (15 U.S.C. § 6805(a))  
+  <sub>from 2023-06-09 · [primary](https://uscode.house.gov/us/usc/119-121/t15/s6805/), 2026-11-14</sub>
+- `penalty_ceiling:` **No amount in the Act; each regulator applies its own enforcement statute** - The enforcement section sets no penalty amount; violations are pursued under each enforcing agency's own statute, such as 12 U.S.C. 1818 for banks or the FTC Act. Previously recorded as USD 100,000 per violation, a figure that does not appear in the Act. (15 U.S.C. § 6805(a))  
+  <sub>from 2023-06-09 · [primary](https://uscode.house.gov/us/usc/119-121/t15/s6805/), 2026-11-14</sub>
+- `private_right_of_action:` **no** - The subchapter assigns enforcement to the listed agencies and gives individuals no right to sue. (15 U.S.C. § 6805)  
+  <sub>from 2023-06-09 · [primary](https://uscode.house.gov/us/usc/119-121/t15/s6805/), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 
@@ -40,8 +40,8 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
 
 ## S3 - Overlay map (values imposed when S0 fires)
 
-- **A2** `default_posture:` **opt-out** - Privacy Rule: initial and annual notices, and an opt-out before NPI is shared with nonaffiliated third parties. (16 CFR Part 313)  
-  <sub>from 2023-06-09 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A2** `default_posture:` **opt-out** - A financial institution may disclose nonpublic personal information to a nonaffiliated third party only after clearly disclosing that it may, giving the consumer a chance to opt out before the first disclosure, and explaining how. (15 U.S.C. § 6802(b)(1))  
+  <sub>from 2023-06-09 · `PROCEDURAL` · [primary](https://www.govinfo.gov/link/uscode/15/6802), 2026-11-14</sub>
 - **A7** `deletion_duty:` **self-executing** - Customer information must be securely disposed of no later than two years after it was last used to serve the customer, unless needed for business or legal reasons, with periodic review of the retention policy. The earlier cite to (c)(8) was wrong; (c)(8) is monitoring and logging. Read in the eCFR as of 2026-08-13. (16 CFR § 314.4(c)(6))  
   <sub>from 2023-06-09 · P4 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A8** `clock_model:` **fixed-clock** - The FTC must be notified as soon as possible and no later than 30 days after discovery of a notification event involving at least 500 consumers. (16 CFR § 314.4(j))  
@@ -63,5 +63,5 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
 
 ## S5 - Defined lists
 
-- `identifiers:` **account-balances, transaction-history, credit-scores, payment-history, application-data** - Nonpublic personal information: personally identifiable financial information that is not publicly available. (16 CFR § 313.3(n))  
-  <sub>from 2023-06-09 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `identifiers:` **account-balances, transaction-history, credit-scores, payment-history, application-data** - Nonpublic personal information is personally identifiable financial information provided by a consumer, resulting from a transaction or service, or otherwise obtained by the institution, excluding publicly available information. The listed examples are the kinds this covers. (15 U.S.C. § 6809(4))  
+  <sub>from 2023-06-09 · [primary](https://www.govinfo.gov/link/uscode/15/6808), 2026-11-14</sub>

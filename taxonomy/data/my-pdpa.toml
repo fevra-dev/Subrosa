@@ -7,8 +7,9 @@ summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Eac
 id = "my-pdpa"
 name = "Personal Data Protection Act 2010 (Act 709) + PDP (Amendment) Act 2024 (Act A1727 — royal assent Oct 9 2024, gazetted Oct 17 2024, in force in three phases: Jan 1 / Apr 1 / Jun 1 2025) + Commissioner's Guidelines (2025): Data Breach Notification · DPO Appointment · Cross-Border Personal Data Transfer (No. 3/2025, issued Apr 29 2025)"
 in_force = 2025-06-01
-checked = 2026-11-12
-source = "https://www.dlapiperdataprotection.com/?c=MY&t=law"
+checked = 2026-11-14
+note = "The principal Act read in the Commissioner of Law Revision reprint as at 1 July 2023, on a copy; Act A1727 read in its gazetted text, on a copy. Phase dates come from secondary sources."
+source = "https://aipalync.org/document/view/103"
 
 [[watch]]
 id = "guidelines"
@@ -60,10 +61,11 @@ axis = "A1"
 field = "private_right_of_action"
 instrument = "my-pdpa"
 value = false
-text = "No express private right of action under the PDPA; a 2020 consultation paper proposed one."
-evidence = "secondary"
-source = "https://www.dlapiperdataprotection.com/?c=MY"
-checked = 2026-11-12
+text = "The Act gives data subjects no civil right to compensation. Remedies run through complaints to the Commissioner, enforcement notices and the Appeal Tribunal, and criminal offences; the 2024 amendment adds none."
+cite = "PDPA ss. 102-109; Act A1727"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -112,9 +114,11 @@ axis = "A2"
 field = "default_posture"
 instrument = "my-pdpa"
 value = "opt-in"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "A data controller may not process personal data unless the data subject has consented, subject to listed necessity exceptions; sensitive personal data needs explicit consent."
+cite = "PDPA ss. 6(1)-(2), 40(1)(a)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -335,9 +339,12 @@ axis = "A10"
 field = "transfer_model"
 instrument = "my-pdpa"
 value = "adequacy+mechanisms"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Since the 2024 amendment, the Minister's whitelist is gone: a controller may transfer where the destination has a law substantially similar to the Act or ensures an adequate level of protection, or under an exception such as consent, contract necessity, legal proceedings, vital interests, or reasonable precautions and due diligence."
+cite = "PDPA s. 129(2)-(3), as amended by Act A1727 s. 12"
+doubt = "The amending Act was read as amending instructions; the consolidated s. 129 after amendment was not read. Commencement on 2025-04-01 comes from a secondary source."
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -376,9 +383,12 @@ axis = "A12"
 field = "dpia_model"
 instrument = "my-pdpa"
 value = "none"
-evidence = "suite"
-source = ".fable/reconciliation-log.md"
-checked = 2026-07-17
+text = "Neither the Act nor the 2024 amendment requires an impact assessment."
+cite = "PDPA (Act 709); Act A1727"
+doubt = "The Commissioner issued a DPIA guideline on 2026-04-30 (reported in a secondary source); whether it binds was not checked."
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -429,7 +439,6 @@ cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
 evidence = "primary"
 source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
 checked = 2026-11-14
-
 
 [[cell]]
 axis = "A8"

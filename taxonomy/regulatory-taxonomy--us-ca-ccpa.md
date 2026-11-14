@@ -121,8 +121,8 @@
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **none** - No transfer regime in suite sources; obligations follow the data by contract (service-provider terms), not geography. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2020-01-01</sub>
+- `transfer_model:` **none** - The CCPA has no rule on transfers abroad; its duties follow the data through contracts with service providers, contractors and third parties. (Cal. Civ. Code § 1798.100 et seq.)  
+  <sub>from 2020-01-01 · [primary](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf), 2026-11-14</sub>
 
 ## A11 - Security safeguards
 

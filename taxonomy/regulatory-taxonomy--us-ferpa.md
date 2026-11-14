@@ -35,8 +35,8 @@ The exposure model is institutional (federal funding), not litigational. Role-sc
   <sub>from 1974-11-19 · [primary](https://www.ed.gov/about/news/press-release/us-department-of-education-partners-us-department-of-justice-protect-parental-rights), 2026-11-12</sub>
 - `penalty_ceiling:` **Withholding or termination of federal education funding; no monetary penalty scale** - If an institution does not comply voluntarily, the Secretary may withhold payments, issue a cease-and-desist order or terminate eligibility for funding. A third party that violates the rules can be barred from receiving records for at least five years. Read on the Department of Education's page reproducing 34 CFR Part 99. (34 CFR § 99.67)  
   <sub>from 1974-11-19 · [primary](https://studentprivacy.ed.gov/Ferpa), 2026-11-14</sub>
-- `private_right_of_action:` **no**  
-  <sub>from 1974-11-19 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- `private_right_of_action:` **no** - The Secretary enforces, through an office and review board that investigates complaints; the section contains no right for individuals to sue. The Supreme Court has held FERPA's provisions create no individual rights enforceable under 42 U.S.C. 1983 (Gonzaga University v. Doe, 2002). (20 U.S.C. § 1232g(f)-(g)) `[VERIFY - The Gonzaga holding is stated from general knowledge; the opinion was not re-read in this pass.]`  
+  <sub>from 1974-11-19 · [primary](https://www.govinfo.gov/content/pkg/USCODE-2024-title20/html/USCODE-2024-title20-chap31-subchapIII-part4.htm), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 

@@ -30,12 +30,12 @@
 
 ## S1 - Enforcement
 
-- `authority:` **HHS Office for Civil Rights (OCR)**  
-  <sub>from 2003-04-14 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `penalty_ceiling:` **Civil: USD 100-50,000+ per violation, up to USD 1.9M per violation category per year (adjusted annually); criminal: up to 10 years for knowing misuse** (45 CFR § 160.404; 42 U.S.C. § 1320d-6)  
-  <sub>from 2003-04-14 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
-- `private_right_of_action:` **no** - None under HIPAA itself - standard characterization, not stated in suite sources. `[UNVERIFIED - confirm against primary source]`  
-  <sub>from 2003-04-14</sub>
+- `authority:` **HHS Office for Civil Rights (OCR)** - The Secretary of HHS imposes civil money penalties; the Secretary delegated Privacy Rule enforcement to the Director of the Office for Civil Rights (65 FR 82381, 28 December 2000). State attorneys general may also sue. (42 U.S.C. § 1320d-5(a), (d); 65 FR 82381)  
+  <sub>from 2003-04-14 · [primary](https://www.hhs.gov/hipaa/for-professionals/privacy/delegation-of-authority/index.html), 2026-11-14</sub>
+- `penalty_ceiling:` **Up to USD 50,000 per violation and USD 1.5M per calendar year for identical violations, before inflation adjustment; criminal penalties for knowing misuse** - Four culpability tiers with minimums of USD 100, 1,000, 10,000 and 50,000 per violation; each capped at USD 50,000 per violation and USD 1,500,000 a year for identical violations. The amounts are adjusted for inflation each year and published at 45 CFR part 102. State attorneys general may recover up to USD 100 per violation, USD 25,000 a year. (42 U.S.C. § 1320d-5(a)(3), (d)(2); 45 CFR § 160.404(b)(2)) `[VERIFY - The current inflation-adjusted figures in 45 CFR part 102 were not read; the criminal provision (42 U.S.C. § 1320d-6) was not read in this pass.]`  
+  <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-D), 2026-11-14</sub>
+- `private_right_of_action:` **no** - Civil enforcement is by the Secretary and by state attorneys general as parens patriae; the section gives individuals no right to sue. (42 U.S.C. § 1320d-5(a), (d))  
+  <sub>from 2003-04-14 · [primary](https://www.govinfo.gov/link/uscode/42/1320d-5?link-type=html), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 
@@ -52,8 +52,8 @@
   <sub>from 2003-04-14 · [primary](https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf), 2026-11-14</sub>
 - **A3** `test_type:` **minimum-necessary** - Reasonable efforts to limit PHI used, disclosed or requested to the minimum necessary for the purpose. Not applicable to disclosures to a provider for treatment, to the individual, under an authorisation, to the Secretary, or as required by law or for compliance. Implemented through role-based access, standard protocols for routine disclosures and case-by-case review of others; an entire medical record needs specific justification. (45 CFR §§ 164.502(b), 164.514(d)) `[VERIFY - Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked.]`  
   <sub>from 2003-04-14 · P1 · [primary](https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf), 2026-11-14</sub>
-- **A5** `categories:` **health** - All 18 PHI identifiers are CRITICAL regardless of omnibus tiering - including full IP address, all dates except year (ages over 89 aggregate to 90+), and geographic subdivisions below state (3-digit ZIP rules).  
-  <sub>from 2003-04-14 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-05</sub>
+- **A5** `categories:` **health** - Health information about an individual. Safe-harbour de-identification removes 18 identifier categories, including every geographic subdivision below a state (only the first three ZIP digits may stay, and only where that area has more than 20,000 people), all date elements except the year, and ages over 89 (grouped as 90 or older). (45 CFR § 164.514(b)(2)(i))  
+  <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.514), 2026-11-14</sub>
 - **A6** Individuals may get access to their PHI within 30 days, with one extension of up to 30 days, in the form requested if readily producible and for a reasonable cost-based fee; ask for amendment, answered within 60 days plus one 30-day extension; receive an accounting of disclosures for the past six years; and request restrictions, which must be honoured for disclosures to a health plan about items paid for in full out of pocket. (45 CFR §§ 164.522, 164.524, 164.526, 164.528) `[VERIFY - Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked.]`  
   <sub>from 2003-04-14 · [primary](https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf), 2026-11-14</sub>
 - **A7** De-identification is the sanctioned exit from scope - a dissolution with a statutory recipe. (§ 164.514(b))  

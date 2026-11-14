@@ -503,15 +503,14 @@ doubt = "The penalty amounts sit in the unfair trade practices law, which was no
 [[cell]]
 axis = "A1"
 field = "penalty_ceiling"
-scope = "vt"
 instrument = "vt-2026"
+scope = "vt"
 value = "USD 10,000 per violation"
-text = "The act sets no amount; a violation is a violation of the Consumer Protection Act, enforced by the Attorney General under 9 V.S.A. ch. 63, subch. 1."
-cite = "9 V.S.A. § 2415j(a)"
-evidence = "secondary"
-source = "https://www.osano.com/articles/data-privacy-laws"
-checked = 2026-11-13
-doubt = "The amount comes from one low-authority summary; Act 145 was read and states none. Chapter 63 was not read."
+text = "The act sets no amount of its own; a violation is an unfair or deceptive act under the Consumer Protection Act, for which a court may impose a civil penalty of up to USD 10,000 for each unfair or deceptive act or practice."
+cite = "9 V.S.A. § 2458(b)(1); 2026 Act 145"
+evidence = "primary"
+source = "https://legislature.vermont.gov/statutes/section/09/063/02458"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -576,10 +575,12 @@ axis = "A2"
 field = "basis_model"
 instrument = "va-model"
 value = "notice-and-optout"
+text = "Read for Virginia, the model statute. No consent is needed for ordinary personal data processed for the disclosed purposes and limited to what is reasonably necessary; consent is needed for sensitive data and for incompatible secondary use; consumers may opt out of targeted advertising, sale and profiling."
+cite = "Va. Code §§ 59.1-577(A), 59.1-578(A)(1)-(2), (5)"
 tags = [{mode = "PROCEDURAL"}]
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/59.1-578"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -947,10 +948,11 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "va-model"
 value = "prohibitive-list"
-text = "Consent-escalation form."
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "Read for Virginia, the model statute: a controller may not process sensitive data without the consumer's consent, or for a known child, except in accordance with COPPA."
+cite = "Va. Code § 59.1-578(A)(5)"
+evidence = "primary"
+source = "https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -1470,12 +1472,14 @@ checked = 2026-11-13
 [[cell]]
 axis = "A12"
 field = "dpia_model"
-scope = "ut"
 instrument = "va-model"
+scope = "ut"
 value = "none"
-evidence = "secondary"
-source = "https://www.enzuzo.com/blog/us-state-privacy-laws"
-checked = 2026-11-12
+text = "The Utah act contains no data protection assessment requirement; its controller duties cover notice, purpose and minimisation, consent for secondary use, security and non-discrimination."
+cite = "Utah Code §§ 13-61-301 to 13-61-305"
+evidence = "primary"
+source = "https://le.utah.gov/xcode/Title13/Chapter61/C13-61_2022050420231231.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"

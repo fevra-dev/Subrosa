@@ -11,7 +11,7 @@
 
 | id | instrument | dates | checked |
 |---|---|---|---|
-| `my-pdpa` | Personal Data Protection Act 2010 (Act 709) + PDP (Amendment) Act 2024 (Act A1727 — royal assent Oct 9 2024, gazetted Oct 17 2024, in force in three phases: Jan 1 / Apr 1 / Jun 1 2025) + Commissioner's Guidelines (2025): Data Breach Notification · DPO Appointment · Cross-Border Personal Data Transfer (No. 3/2025, issued Apr 29 2025) | in force 2025-06-01 | 2026-11-12 ([source](https://www.dlapiperdataprotection.com/?c=MY&t=law)) |
+| `my-pdpa` | Personal Data Protection Act 2010 (Act 709) + PDP (Amendment) Act 2024 (Act A1727 — royal assent Oct 9 2024, gazetted Oct 17 2024, in force in three phases: Jan 1 / Apr 1 / Jun 1 2025) + Commissioner's Guidelines (2025): Data Breach Notification · DPO Appointment · Cross-Border Personal Data Transfer (No. 3/2025, issued Apr 29 2025) - The principal Act read in the Commissioner of Law Revision reprint as at 1 July 2023, on a copy; Act A1727 read in its gazetted text, on a copy. Phase dates come from secondary sources. | in force 2025-06-01 | 2026-11-14 ([source](https://aipalync.org/document/view/103)) |
 
 ## Standing watches
 
@@ -33,8 +33,8 @@
 
 ## A1 - Enforcement
 
-- `private_right_of_action:` **no** - No express private right of action under the PDPA; a 2020 consultation paper proposed one.  
-  <sub>from 2025-06-01 · [secondary](https://www.dlapiperdataprotection.com/?c=MY), 2026-11-12</sub>
+- `private_right_of_action:` **no** - The Act gives data subjects no civil right to compensation. Remedies run through complaints to the Commissioner, enforcement notices and the Appeal Tribunal, and criminal offences; the 2024 amendment adds none. (PDPA ss. 102-109; Act A1727)  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `authority:` **Personal Data Protection Commissioner** - The Personal Data Protection Commissioner, appointed by the Minister, enforces the Act and monitors compliance. (PDPA ss. 47-48)  
   <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `penalty_ceiling:` **RM 1,000,000 and 3 years imprisonment for breach of the Data Protection Principles** - Contravening the Personal Data Protection Principles: fine of up to RM 1,000,000, imprisonment of up to three years, or both, raised from RM 300,000 and two years by the 2024 amendment and extended to data processors for the Security Principle. Failing to notify a breach: up to RM 250,000 or two years. (PDPA ss. 5(2), 12B (as amended by Act A1727))  
@@ -46,8 +46,8 @@
 
 - `basis_model:` **consent-centric** - Personal data other than sensitive data may not be processed without consent, subject to listed exceptions such as contract performance and legal obligation. (PDPA s. 6(1)-(2))  
   <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
-- `default_posture:` **opt-in**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `default_posture:` **opt-in** - A data controller may not process personal data unless the data subject has consented, subject to listed necessity exceptions; sensitive personal data needs explicit consent. (PDPA ss. 6(1)-(2), 40(1)(a))  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `sensitive_consent:` **opt-in-explicit** - Sensitive personal data may be processed only with explicit consent or under a listed exception such as employment law, vital interests, medical purposes or legal proceedings. (PDPA s. 40)  
   <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `basis_model:` consent-centric — General Principle requires consent unless a listed necessity ground applies (contract, legal obligation, vital interests, justice, public functions). Seven Personal Data Protection Principles structure the Act (General; Notice & Choice; Disclosure; Security; Retention; Data Integrity; Access). Sensitive personal data: explicit consent. Tag: `PROCEDURAL`.  
@@ -118,8 +118,8 @@
 
 ## A10 - Cross-border transfer
 
-- `transfer_model:` **adequacy+mechanisms**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `transfer_model:` **adequacy+mechanisms** - Since the 2024 amendment, the Minister's whitelist is gone: a controller may transfer where the destination has a law substantially similar to the Act or ensures an adequate level of protection, or under an exception such as consent, contract necessity, legal proceedings, vital interests, or reasonable precautions and due diligence. (PDPA s. 129(2)-(3), as amended by Act A1727 s. 12) `[VERIFY - The amending Act was read as amending instructions; the consolidated s. 129 after amendment was not read. Commencement on 2025-04-01 comes from a secondary source.]`  
+  <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - `transfer_model:` **receiving-jurisdiction assessment (whitelist removed)** — A1727 removed the s. 129 ministerial whitelist `[UNVERIFIED at section level]`. **CBPDT Guidelines No. 3/2025 (Apr 29 2025; contents web-verified 2026-07-17):** transfer permitted where the destination has law **substantially similar** to the PDPA, or ensures protection **at least equivalent**, or under enumerated exceptions — a risk-based assessment model replacing the whitelist. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
@@ -132,8 +132,8 @@
 
 ## A12 - DPIA / PIA
 
-- `dpia_model:` **none**  
-  <sub>from 2025-06-01 · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
+- `dpia_model:` **none** - Neither the Act nor the 2024 amendment requires an impact assessment. (PDPA (Act 709); Act A1727) `[VERIFY - The Commissioner issued a DPIA guideline on 2026-04-30 (reported in a secondary source); whether it binds was not checked.]`  
+  <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
 - `dpia_model:` none in the Act. **DPO mandatory from June 1 2025 (web-verified)** for controllers *and* processors meeting thresholds: **>20,000 data subjects; or >10,000 sensitive-data subjects; or regular and systematic monitoring** — Commissioner notified of appointments. (Governance-roles fact — parked for the v1.1 A1 field.) Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 - Since 2026-04-30 there is a Commissioner's **DPIA Guideline** (with a template; review after significant change or at least every two years), alongside guidelines on Data Protection by Design (voluntary) and Automated Decision-Making and Profiling. The Act itself still mandates no DPIA; whether the DPIA Guideline binds was not confirmed.  

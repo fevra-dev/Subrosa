@@ -30,12 +30,12 @@
 
 ## S1 - Enforcement
 
-- `authority:` **FTC; state attorneys general under § 6504(b)**  
-  <sub>from 2000-04-21 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `authority:` **FTC; state attorneys general may sue as parens patriae** - The chapter is enforced by the Commission under the FTC Act, and by the banking, credit-union, transport and farm-credit regulators for entities under them; a state attorney general may bring a civil action for injunctions, compliance, damages or restitution. (15 U.S.C. §§ 6504(a)(1), 6505(a)-(b))  
+  <sub>from 2000-04-21 · [primary](https://www.govinfo.gov/link/uscode/15/6505), 2026-11-14</sub>
 - `penalty_ceiling:` **Civil penalties up to USD 53,088 per violation** - Raised from USD 51,744 with effect from 2025-01-17. No 2026 adjustment was made: OMB cancelled the 2026 inflation multiplier (M-26-11, 2026-04-17), so the 2025 amount stands. (FTC Act § 5(m)(1)(A); 16 CFR § 1.98)  
   <sub>from 2000-04-21 · [primary](https://www.ftc.gov/node/87476), 2026-11-12</sub>
-- `private_right_of_action:` **no**  
-  <sub>from 2000-04-21 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `private_right_of_action:` **no** - Enforcement is assigned to the FTC, other federal regulators and state attorneys general; the chapter gives individuals no right to sue. (15 U.S.C. §§ 6504-6505)  
+  <sub>from 2000-04-21 · [primary](https://www.govinfo.gov/link/uscode/15/6504), 2026-11-14</sub>
 
 ## S2 - Obligation spine
 
@@ -69,7 +69,7 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact** - Persistent identifiers (cookie, IP, device ID, advertising ID) are PI when associated with a child - quasi-identifiers promoted to PI by rule. (16 CFR § 312.2)  
-  <sub>from 2000-04-21 until 2026-04-22 · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
+- `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact** - Personal information includes a name, a physical address, online contact information, a screen name that works as one, a phone number, a government identifier, a persistent identifier such as a cookie, IP address or device ID, a photo, video or audio file with the child's image or voice, geolocation down to street or city, biometric identifiers, and information combined with any of these. A child is under 13. Read in the eCFR as of 2026-06-16. (16 CFR § 312.2 'personal information', 'child')  
+  <sub>from 2000-04-21 until 2026-04-22 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.2), 2026-11-14</sub>
 - `identifiers:` **name, address, email, phone, social-security-number, persistent-identifiers, photo-video-audio-of-child, geolocation, anything-permitting-contact, biometric-identifiers, government-issued-identifiers** - The definition lists: name; address; online contact information; screen or user name functioning as contact information; telephone number; government-issued identifiers such as Social Security, state ID, birth certificate or passport numbers; persistent identifiers; photo, video or audio of the child; geolocation precise to street and city; biometric identifiers such as fingerprints, iris patterns, DNA, voiceprints, gait and faceprints; and information combined with any of these. (16 CFR § 312.2 'personal information')  
   <sub>from 2026-04-22 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312), 2026-11-14</sub>

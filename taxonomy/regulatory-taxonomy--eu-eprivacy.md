@@ -26,8 +26,8 @@
 
 ## S1 - Enforcement
 
-- `authority:` **National authorities under member-state implementations (CNIL the strictest: equal-prominence reject, 13-month consent validity)**  
-  <sub>from 2003-10-31 · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-05</sub>
+- `authority:` **National authorities designated by each member state** - Member states set penalties that are effective, proportionate and dissuasive, and give the competent national authority power to order infringements to stop and to investigate. Which body enforces the cookie rule differs by state (in France, the CNIL). (Directive 2002/58/EC Art. 15a(1)-(3))  
+  <sub>from 2003-10-31 · [primary](https://www.legislation.gov.uk/eudr/2002/58/article/15a), 2026-11-14</sub>
 - UK: since 2026-02-05 PECR breaches face the UK GDPR penalty regime (GBP 17.5M or 4% of global turnover), and analytics and functionality cookies gained consent exemptions under the Data (Use and Access) Act 2025.  
   <sub>from 2003-10-31 · [secondary](https://bratby.law/data-use-and-access-act-2025-commencement/), 2026-11-12</sub>
 
@@ -61,5 +61,5 @@
 
 ## S5 - Defined lists
 
-- `identifiers:` **session-authentication, load-balancing, shopping-cart, consent-storage** - Consent-exempt (strictly necessary) classes. The non-compliant-pattern table lives in the cookie-consent reference.  
-  <sub>from 2003-10-31 · suite: `skills/consent-language/references/cookie-consent.md`, 2026-07-05</sub>
+- `identifiers:` **session-authentication, load-balancing, shopping-cart, consent-storage** - Storing or reading information on a user's device needs consent after clear and comprehensive information, except storage or access solely to carry a communication, or strictly necessary to provide a service the user explicitly requested. Session, load-balancing, cart and consent-storage cookies are the usual examples of the second exemption; the list is illustrative, not in the Directive. (Directive 2002/58/EC Art. 5(3))  
+  <sub>from 2003-10-31 · [primary](https://www.legislation.gov.uk/eudr/2002/58/article/5/data.htm), 2026-11-14</sub>

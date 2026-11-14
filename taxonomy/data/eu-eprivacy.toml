@@ -35,10 +35,12 @@ source = "https://www.technology.org/2026/11/10/gdpr-changes-digital-omnibus-cou
 axis = "A1"
 field = "authority"
 instrument = "eprivacy"
-value = "National authorities under member-state implementations (CNIL the strictest: equal-prominence reject, 13-month consent validity)"
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-05
+value = "National authorities designated by each member state"
+text = "Member states set penalties that are effective, proportionate and dissuasive, and give the competent national authority power to order infringements to stop and to investigate. Which body enforces the cookie rule differs by state (in France, the CNIL)."
+cite = "Directive 2002/58/EC Art. 15a(1)-(3)"
+evidence = "primary"
+source = "https://www.legislation.gov.uk/eudr/2002/58/article/15a"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -144,10 +146,11 @@ axis = "S5"
 field = "identifiers"
 instrument = "eprivacy"
 value = ["session-authentication", "load-balancing", "shopping-cart", "consent-storage"]
-text = "Consent-exempt (strictly necessary) classes. The non-compliant-pattern table lives in the cookie-consent reference."
-evidence = "suite"
-source = "skills/consent-language/references/cookie-consent.md"
-checked = 2026-07-05
+text = "Storing or reading information on a user's device needs consent after clear and comprehensive information, except storage or access solely to carry a communication, or strictly necessary to provide a service the user explicitly requested. Session, load-balancing, cart and consent-storage cookies are the usual examples of the second exemption; the list is illustrative, not in the Directive."
+cite = "Directive 2002/58/EC Art. 5(3)"
+evidence = "primary"
+source = "https://www.legislation.gov.uk/eudr/2002/58/article/5/data.htm"
+checked = 2026-11-14
 
 [[cell]]
 axis = "S2"

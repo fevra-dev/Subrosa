@@ -365,9 +365,11 @@ axis = "A10"
 field = "transfer_model"
 instrument = "ccpa"
 value = "none"
-text = "No transfer regime in suite sources; obligations follow the data by contract (service-provider terms), not geography."
-
-# ---------------- A11 ----------------
+text = "The CCPA has no rule on transfers abroad; its duties follow the data through contracts with service providers, contractors and third parties."
+cite = "Cal. Civ. Code § 1798.100 et seq."
+evidence = "primary"
+source = "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"

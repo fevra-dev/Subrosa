@@ -277,11 +277,11 @@ axis = "A8"
 field = "clock_model"
 instrument = "br-lgpd"
 value = "fixed-clock"
-text = "The Act requires notice of incidents that may cause relevant risk or damage within a reasonable period set by the authority; the authority's regulation sets three business days from knowledge, to the authority and to affected persons, with a supplementary report within 20 business days."
-cite = "LGPD Art. 48 §1; Resolution CD/ANPD No. 15/2024"
-evidence = "secondary"
-source = "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/webnario/apresentacaocis-30abr2025-_final.pdf/@@download/file"
-native = { lang = "pt", text = "O controlador deverá comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança …", cite = "Art. 48, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
+text = "The Act requires notice within a reasonable period set by the authority; the authority's regulation sets three business days from when the controller learns the incident affected personal data, to the ANPD and to the people affected, with a reasoned supplement within 20 business days. Small processing agents get double time."
+cite = "LGPD Art. 48 §1; Resolution CD/ANPD No. 15/2024, Annex Arts. 6, 9"
+evidence = "primary"
+source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento"
+native = { lang = "pt", text = "A comunicação … deverá ser realizada pelo controlador no prazo de três dias úteis …", cite = "Regulamento, art. 6º", source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento" }
 checked = 2026-11-14
 
 [[cell]]
@@ -289,12 +289,12 @@ axis = "A8"
 field = "authority_deadline_hours"
 instrument = "br-lgpd"
 value = 72
-text = "Three business days to the ANPD and to affected data subjects from when the controller learns the breach affected personal data."
-cite = "Art. 48; Resolution CD/ANPD No. 15 of 24 April 2024"
-evidence = "secondary"
-source = "https://www.mattosfilho.com.br/en/unico/resolution-security-incident/"
-checked = 2026-11-12
-doubt = "The clock is three business days, not 72 hours; 72 is the shortest it can be. The A8 note cites the resolution as '15/2023'; sources date it 2024."
+text = "Three business days to the ANPD, and to affected data subjects, from when the controller learns the incident affected personal data. Read in the Official Gazette of 26 April 2024 (DOU No. 81, s. 1, p. 114)."
+cite = "Resolution CD/ANPD No. 15 of 24 April 2024, Annex Arts. 6, 9"
+doubt = "The clock is three business days, not 72 hours; 72 is the shortest it can be."
+evidence = "primary"
+source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -420,10 +420,10 @@ axis = "A8"
 field = "threshold"
 instrument = "br-lgpd"
 value = "Relevant risk or damage: significant impact plus one of six criteria, large scale among them"
-text = "Incidents that may cause relevant risk or damage: a significant impact on holders combined with at least one criterion: sensitive data; data of children, adolescents or older people; financial data; authentication data; data under legal, judicial or professional secrecy; or large-scale data."
-cite = "LGPD Art. 48; Resolution CD/ANPD No. 15/2024 Art. 5"
-evidence = "secondary"
-source = "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/webnario/apresentacaocis-30abr2025-_final.pdf/@@download/file"
+text = "An incident may cause relevant risk or damage when it may significantly affect data subjects' interests and fundamental rights and also involves at least one of: sensitive data; data of children, adolescents or older people; financial data; authentication data; data under legal, judicial or professional secrecy; or data at large scale."
+cite = "Resolution CD/ANPD No. 15/2024, Annex Art. 5"
+evidence = "primary"
+source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento"
 checked = 2026-11-14
 
 [[cell]]
@@ -432,7 +432,7 @@ field = "threshold_kind"
 instrument = "br-lgpd"
 value = "risk-or-scale"
 text = "A harm test with a headcount limb (large scale) among the alternatives, so the clock reaches serious breaches whatever their size."
-cite = "Resolution CD/ANPD No. 15/2024 Art. 5"
-evidence = "secondary"
-source = "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/webnario/apresentacaocis-30abr2025-_final.pdf/@@download/file"
+cite = "Resolution CD/ANPD No. 15/2024, Annex Art. 5"
+evidence = "primary"
+source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento"
 checked = 2026-11-14

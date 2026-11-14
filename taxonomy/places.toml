@@ -8,6 +8,10 @@
 # base law. So Quebec shows Law 25 rather than PIPEDA, and Alberta shows its own PIPA. The
 # country page and the rows still list every law that applies.
 #
+# `[also]` places the sectoral laws, so a place's page can list every law that applies there.
+# "@US", "@CA" and "@EU" stand for every US state, every Canadian province and territory, and
+# every place eu-gdpr-uk covers. Sectoral laws are listed on place pages, never shaded.
+#
 # Only places a reading covers are listed. The "us-states" record was read for Virginia, its
 # model statute; other states are shaded only once a variant records them. Malta is in the EU
 # but too small to draw at 1:110m. Northern Cyprus is left blank: EU law is suspended there.
@@ -52,6 +56,19 @@ version = "1"
 "us-states/vt" = ["US-VT"]
 "vn-pdpl" = ["VNM"]
 "za-popia" = ["ZAF"]
+
+[also]
+"ca-on-phipa" = ["CA-ON"]
+"eu-ai-act" = ["@EU"]
+"eu-dora" = ["@EU"]
+"eu-eprivacy" = ["@EU"]
+"eu-nis2" = ["@EU"]
+"uk-osa" = ["GBR"]
+"us-coppa" = ["@US"]
+"us-ferpa" = ["@US"]
+"us-glba" = ["@US"]
+"us-hipaa" = ["@US"]
+"us-il-bipa" = ["US-IL"]
 
 # Too small to draw at this scale: shown as a dot at [longitude, latitude].
 [dots]

@@ -98,11 +98,18 @@ main { display: flex; flex-direction: column; gap: 48px; }
 .meta .cite { font-family: var(--mono); }
 .showmore { padding-top: 16px; }
 .rest { display: flex; flex-direction: column; }
+.here { display: flex; flex-direction: column; gap: 12px; }
+.here .laws { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.here .law { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; color: inherit; }
+.here .law:hover .name { color: var(--accent); }
+.here .law .sub { font-size: 13px; color: var(--ink-2); }
+.here .more { font-size: 12px; color: var(--ink-3); margin-left: 8px; }
+.lawh { font-size: 20px; font-weight: 400; margin: 0; }
 .map { display: flex; flex-direction: column; gap: 20px; }
 .map svg { display: block; width: 100%; height: auto; }
 .map path { fill: var(--line-2); stroke: var(--paper); stroke-width: 0.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.map path[data-to], .map path[data-go], .map circle { cursor: pointer; }
-.map path[data-to]:hover, .map path[data-go]:hover { stroke: var(--ink); stroke-width: 1.2; }
+.map path[data-go], .map circle[data-go] { cursor: pointer; }
+.map path[data-go]:hover { stroke: var(--ink); stroke-width: 1.2; }
 .map .ring path { fill: none; stroke: var(--accent); stroke-width: 2.4; }
 .map .ring, .map .over { pointer-events: none; }
 .map .tabs { display: flex; gap: 20px; font-size: 12px; }
@@ -277,9 +284,6 @@ function viewQuestions() {
   const all = order(q, entries(q));
   const mineRows = mine.length ? all.filter(x => mine.includes(x.rg)) : [];
   const rest = fold(mine.length ? all.filter(x => !mine.includes(x.rg)) : all.map(x => ({ ...x })));
-  const rowOf = {};
-  for (const x of mineRows) rowOf[x.rg] = x.rg;
-  for (const x of rest) { rowOf[x.rg] = x.rg; for (const s of x.same || []) rowOf[s] = x.rg; }
   const html = [];
   html.push(`<section class="intro"><h1>What do you need to know?</h1>
     <p class="quiet">Pick a question. The answer comes first, then each country's rule. Tap a country for the article it comes from.</p>
@@ -294,7 +298,7 @@ function viewQuestions() {
       <h2 class="sr">${esc(q.text)}</h2>
       <p class="summary">${esc(q.summary)}</p>
       ${isNum(q) ? ruler(q, all) : ""}
-      ${answerMap(q, all, rowOf)}
+      ${answerMap(q, all)}
       <div class="rows">
         ${mineRows.length ? `<div class="head">Your countries</div>${mineRows.map(row).join("")}<div class="head">Everywhere else</div>` : ""}
         ${mine.length && !state.showAll ? "" : `<div class="rest">${rest.map(row).join("")}</div>`}
@@ -365,7 +369,31 @@ function viewCountries() {
         (subs.length ? `<div class="states">${subs.map(s => `<a href="#c-${slug(s)}">${esc(nameOf(s))}</a>`).join("")}</div>` : "");
     }).join("")}</div>`;
 }
-function viewCountry(rg) {
+// A regime's own instruments: those its own in-force readings cite. A record can hold several
+// laws (Alberta's PIPA and BC's; PIPEDA and Quebec's Law 25), so the record's list is a fallback.
+function instsOf(rg) {
+  const r = REC[rg.split("/")[0]], live = r.instruments.filter(i => i.state === "in-force");
+  const cited = new Set(r.cells.filter(c => c.regime === rg && c.state === "in-force").map(c => c.instrument));
+  const own = live.filter(i => cited.has(i.id));
+  return own.length ? own : live;
+}
+const instLine = rg => instsOf(rg).map(i => i.name.split(";")[0]).join(" · ");
+function viewPlace(code) {
+  const P = PLACE[code];
+  if (!P) return viewCountry(null);
+  const parent = code.startsWith("US-") ? "United States" : code.startsWith("CA-") ? "Canada" : (MAPD.regions["eu-gdpr-uk"] || []).includes(code) ? "European Union" : "";
+  const law = (href, name, sub, note) => `<a class="law" href="${href}"><span class="name">${esc(name)}${note ? ` <span class="more">${esc(note)}</span>` : ""}</span><span class="sub">${esc(sub)}</span></a>`;
+  const general = P.general.map((rg, i) => law(`#c-${esc(slug(rg))}`, nameOf(rg), instLine(rg), i === 0 ? "read below" : "also applies"));
+  const sector = P.also.slice().sort().map(id => law(`reference.html#r-${esc(slug(id))}`, REC[id].title.split(" - ").slice(1).join(" - ") || REC[id].title, instLine(id), "full reference"));
+  const head = `<header class="head"><p class="small quiet"><a href="#countries">Countries</a>${parent ? " · " + esc(parent) : ""}</p><h1>${esc(MAPD.world.names[code] || code)}</h1>
+      ${P.general.length ? "" : `<p class="quiet">No general privacy law has been read here yet.</p>`}</header>
+    <section class="here"><span class="sec-label">Laws in force here</span>
+      ${general.length ? `<div class="laws">${general.join("")}</div>` : ""}
+      ${sector.length ? `<p class="small quiet">For particular sectors</p><div class="laws">${sector.join("")}</div>` : ""}</section>`;
+  if (!P.general.length) return `<article class="country">${head}</article>`;
+  return viewCountry(P.general[0], head);
+}
+function viewCountry(rg, placeHead) {
   if (!rg) return `<section class="intro"><h1>Not found</h1><p><a href="#countries">All countries</a></p></section>`;
   const r = REC[rg.split("/")[0]], e = EFF[rg];
   const covered = new Set();
@@ -385,8 +413,8 @@ function viewCountry(rg) {
   const ahead = D.horizon.filter(x => x.state === "pending" && (x.regime === rg || x.regime === r.id) && dateOf(x)).sort((a, b) => dateOf(a).localeCompare(dateOf(b))).slice(0, 6);
   const aheadText = x => { const [ax, f] = x.cell.split("."); const t = f !== "note" && x.value !== null && x.value !== undefined && typeof x.value !== "string" ? human(f) + ": " + plain({}, { value: x.value }, x.cell) : (x.text || ""); return D.axes[ax] + " · " + (t.length > 170 ? t.slice(0, 168).replace(/\s\S*$/, "") + "…" : t); };
   return `<article class="country">
-    <header class="head"><p class="small quiet"><a href="#countries">Countries</a></p><h1>${esc(nameOf(rg))}</h1>
-      <p class="quiet">${esc(insts.map(i => i.name.split(";")[0]).join(" · "))}</p></header>
+    ${placeHead ? placeHead + `<h2 class="lawh">${esc(nameOf(rg))}, question by question</h2>` : `<header class="head"><p class="small quiet"><a href="#countries">Countries</a></p><h1>${esc(nameOf(rg))}</h1>
+      <p class="quiet">${esc(instLine(rg))}</p></header>`}
     ${ahead.length ? `<div class="coming"><h3>Changes coming</h3>${ahead.map(x => `<p><span class="when">${esc(whenLabel(x))}</span>${esc(aheadText(x))}</p>`).join("")}</div>` : ""}
     <div class="reads">${groups}</div>
     ${others.length ? `<details><summary>Every other reading (${others.length})</summary>${others.map(([k, c]) =>
@@ -410,7 +438,28 @@ function owners(rgs) {
   for (const rg of PAINT) if (rgs.has(rg)) for (const code of MAPD.regions[rg] || []) o[code] = rg;
   return o;
 }
-const placeName = (code, rg) => { const n = MAPD.world.names[code] || code; return n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
+const placeName = (code, rg) => { const n = MAPD.world.names[code] || code; return !rg || n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
+/* Every law that applies in a place: general laws, most specific first, then sectoral laws.
+   A base law that only gathers its own scopes (Alberta and British Columbia) is not listed
+   beside the scope that covers the place; a base law with wider reach (federal PIPEDA) is. */
+const PLACE = {};
+if (MAPD) {
+  const size = rg => (MAPD.regions[rg] || []).length;
+  for (const rg of PAINT) for (const code of MAPD.regions[rg] || []) (PLACE[code] = PLACE[code] || { general: [], also: [] }).general.push(rg);
+  for (const [rid, codes] of Object.entries(MAPD.also || {})) for (const code of codes) (PLACE[code] = PLACE[code] || { general: [], also: [] }).also.push(rid);
+  for (const P of Object.values(PLACE)) {
+    P.general.sort((a, b) => b.includes("/") - a.includes("/") || size(a) - size(b));
+    P.general = P.general.filter(rg => {
+      if (rg.includes("/")) return true;
+      const scopes = P.general.filter(x => x.startsWith(rg + "/"));
+      if (!scopes.length) return true;
+      const union = new Set(REGIMES.filter(x => x.startsWith(rg + "/")).flatMap(x => MAPD.regions[x] || []));
+      return !(MAPD.regions[rg] || []).every(c => union.has(c));
+    });
+  }
+}
+const PCODE = Object.fromEntries(Object.keys(PLACE).map(c => [c.toLowerCase(), c]));
+const goPlace = code => PLACE[code] ? ` data-go="p-${esc(code.toLowerCase())}"` : "";
 function toneSteps(n) {
   // Seven steps of indigo. Fewer answers spread across the inner five, so no answer sits on an extreme by accident.
   if (n >= 7) return [...Array(n).keys()].map(i => Math.round(i * 6 / (n - 1)));
@@ -424,18 +473,18 @@ function drawLayer(k, own, mark, withDots) {
   const L = MAPD[k], under = [], over = [];
   const paths = Object.keys(L.shapes).map(code => {
     const rg = own[code], m = rg && mark(rg, code);
-    if (!m) return `<path d="${esc(L.shapes[code])}"/>`;
+    if (!m) return PLACE[code] ? `<path d="${esc(L.shapes[code])}"${goPlace(code)}><title>${esc(placeName(code) + (PLACE[code].general.length ? "" : ": no general privacy law read yet"))}</title></path>` : `<path d="${esc(L.shapes[code])}"/>`;
     if (mine.includes(rg)) {
       under.push(`<path d="${esc(L.shapes[code])}"/>`);
       over.push(`<path d="${esc(L.shapes[code])}" class="${m.cls}"/>`);
     }
-    return `<path d="${esc(L.shapes[code])}" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></path>`;
+    return `<path d="${esc(L.shapes[code])}" class="${m.cls}"${goPlace(code)}><title>${esc(m.title)}</title></path>`;
   });
   const rings = under.length ? [`<g class="ring">${under.join("")}</g><g class="over">${over.join("")}</g>`] : [];
   const dots = withDots ? Object.keys(MAPD.dots).filter(rg => PAINT.includes(rg)).map(rg => {
     const m = mark(rg, null), [x, y] = MAPD.dots[rg];
-    if (!m) return `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--line)"/>`;
-    return `<circle cx="${x}" cy="${y}" r="4" class="${m.cls}" ${m.attr}><title>${esc(m.title)}</title></circle>` +
+    if (!m) return `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--line)" data-go="c-${esc(slug(rg))}"><title>${esc(nameOf(rg))}</title></circle>`;
+    return `<circle cx="${x}" cy="${y}" r="4" class="${m.cls}" data-go="c-${esc(slug(rg))}"><title>${esc(m.title)}</title></circle>` +
       (mine.includes(rg) ? `<circle class="dotring" cx="${x}" cy="${y}" r="6.5"/>` : "");
   }).join("") : "";
   return `<svg viewBox="${L.box.join(" ")}" focusable="false">${paths.join("")}${rings.join("")}${dots}</svg>`;
@@ -455,7 +504,7 @@ function figure(mark, own, side) {
     <div class="lower"><div class="us"><div class="tabs">${tabs}</div><div class="panel">${drawLayer(panel, own, mark, false)}</div><span>${esc(PANELS[panel].caption)}</span></div>${side}</div></figure>`;
 }
 const tokenOf = x => x.c.absent || !("value" in x.c) ? "absent" : String(x.c.value);
-function answerMap(q, all, rowOf) {
+function answerMap(q, all) {
   if (!MAPD || !q.deeper) return "";
   const by = Object.fromEntries(all.map(x => [x.rg, x]));
   const present = q.deeper.filter(t => all.some(x => tokenOf(x) === t));
@@ -464,18 +513,18 @@ function answerMap(q, all, rowOf) {
   const mark = (rg, code) => {
     const x = by[rg];
     if (!x || tone[tokenOf(x)] === undefined) return null;
-    return { cls: "t" + tone[tokenOf(x)], attr: `data-to="${esc(rowOf[rg] || rg)}"`, title: (code ? placeName(code, rg) : nameOf(rg)) + ": " + x.text };
+    return { cls: "t" + tone[tokenOf(x)], title: (code ? placeName(code, rg) : nameOf(rg)) + ": " + x.text };
   };
   const label = t => { const c = {}; for (const x of all) if (tokenOf(x) === t) c[x.text] = (c[x.text] || 0) + 1; return Object.keys(c).sort((a, b) => c[b] - c[a])[0]; };
   const legend = `<div class="us"><ul class="legend">${present.map((t, i) =>
       `<li><span class="sw t${steps[i]}"></span><span>${esc(label(t))}</span><span class="n">${all.filter(x => tokenOf(x) === t).length}</span></li>`).join("")}</ul>
-    <p class="cap">Shades follow the legend: the further down, the more the law asks of you. Blank: no reading here yet. Where a state or province has its own law, the map shows that one.${mine.length ? " Your countries are outlined." : ""} Tap a place to open its row.</p></div>`;
+    <p class="cap">Shades follow the legend: the further down, the more the law asks of you. Blank: no reading here yet. Where a state or province has its own law, the map shows that one.${mine.length ? " Your countries are outlined." : ""} Tap a place for every law that applies there.</p></div>`;
   return figure(mark, owners(new Set(Object.keys(by))), legend);
 }
 function countriesMap() {
   if (!MAPD) return "";
-  const mark = (rg, code) => ({ cls: "t3", attr: `data-go="c-${esc(slug(rg))}"`, title: code ? placeName(code, rg) : nameOf(rg) });
-  return figure(mark, owners(new Set(PAINT)), `<p class="cap">Shaded: a general privacy law read here. Tap a place to read its law.${mine.length ? " Your countries are outlined." : ""} Outlines: Natural Earth.</p>`);
+  const mark = (rg, code) => ({ cls: "t3", title: code ? placeName(code, rg) : nameOf(rg) });
+  return figure(mark, owners(new Set(PAINT)), `<p class="cap">Shaded: a general privacy law read here. Tap any place, a state or province too, for every law that applies there.${mine.length ? " Your countries are outlined." : ""} Outlines: Natural Earth.</p>`);
 }
 
 /* ---------- state machine ----------
@@ -488,6 +537,7 @@ function countriesMap() {
    questions   q, open, showAll, choosing, mine    ROUTE "" or "#q-<id>"
    countries   mine                                ROUTE "#countries"
    country     rg, mine                            ROUTE "#c-<slug>"
+   place       code, mine                          ROUTE "#p-<code>" (any tap on a map)
    missing     mine                                ROUTE "#c-<unknown>"
 
    event            on view     next                          motion (what may move)
@@ -500,7 +550,6 @@ function countriesMap() {
    DONE             questions   chooser closed                none
    MINE rg on|off   questions   mine changed                  none: values change in place
    CLEAR            questions   mine emptied                  none
-   MAP rg           questions   rg's row opened, shown        row (unless already open); scrolls to the row
    PANEL p          questions,  closer map: us or ca          panel: that map only
                     countries   (unset: follows the reader's countries)
    any other event on any other view is ignored.
@@ -511,6 +560,7 @@ function route(hash, prev) {
   const h = decodeURIComponent(hash.replace(/^#/, ""));
   const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine, panel: prev.panel };
   if (h === "countries") return { ...base, view: "countries" };
+  if (h.startsWith("p-") && PCODE[h.slice(2)]) return { ...base, view: "place", code: PCODE[h.slice(2)] };
   if (h.startsWith("c-")) { const rg = RSLUG[h.slice(2)]; return rg ? { ...base, view: "country", rg } : { ...base, view: "missing" }; }
   return { ...base, view: "questions", q: h.startsWith("q-") && QIDS.has(h.slice(2)) ? h.slice(2) : prev.q };
 }
@@ -539,12 +589,6 @@ function step(s, ev) {
       const m = ev.on ? [...new Set([...s.mine, ev.rg])] : s.mine.filter(x => x !== ev.rg);
       return { s: { ...s, mine: m }, motion: null, save: true, focus: `[data-mine="${CSS.escape(ev.rg)}"]` };
     }
-    case "MAP": {
-      const open = new Set(s.open), was = open.has(ev.rg);
-      open.add(ev.rg);
-      const hidden = s.mine.length && !s.showAll && !s.mine.includes(ev.rg);
-      return { s: was && !hidden ? s : { ...s, open, showAll: s.showAll || !!hidden }, motion: was ? null : "row", target: ev.rg, toRow: ev.rg };
-    }
     case "CLEAR": return s.mine.length ? { s: { ...s, mine: [] }, motion: null, save: true } : none;
   }
   return none;
@@ -556,6 +600,7 @@ function draw() {
   mine = state.mine;
   main.innerHTML = state.view === "countries" ? viewCountries()
     : state.view === "country" ? viewCountry(state.rg)
+    : state.view === "place" ? viewPlace(state.code)
     : state.view === "missing" ? viewCountry(null)
     : viewQuestions();
   for (const el of main.querySelectorAll("[data-left]")) el.style.left = el.dataset.left;
@@ -576,14 +621,6 @@ function commit(r) {
   }
   if (r.focus) { const f = main.querySelector(r.focus); if (f) f.focus({ preventScroll: true }); }
   if (r.top) window.scrollTo(0, 0);
-  if (r.toRow) {
-    const row = main.querySelector(`.row[data-rg="${CSS.escape(r.toRow)}"]`);
-    if (row) {
-      row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      const b = row.querySelector("button");
-      if (b) b.focus({ preventScroll: true });
-    }
-  }
   if (r.toAnswer && window.innerWidth < 760) {
     const a = document.getElementById("answer");
     if (a) a.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -592,8 +629,8 @@ function commit(r) {
 const send = ev => commit(step(state, ev));
 
 main.addEventListener("click", ev => {
-  const m = ev.target.closest("[data-to], [data-go]");
-  if (m) { if (m.dataset.to) send({ type: "MAP", rg: m.dataset.to }); else location.hash = m.dataset.go; return; }
+  const m = ev.target.closest("[data-go]");
+  if (m) { location.hash = m.dataset.go; return; }
   const t = ev.target.closest("button");
   if (!t) return;
   if (t.dataset.q) send({ type: "PICK", q: t.dataset.q });

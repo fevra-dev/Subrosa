@@ -1122,11 +1122,36 @@ def load_map(path: Path = MAP_PATH) -> dict:
     return json.loads(path.read_text()) if path.exists() else {"world": {"shapes": {}}, "us": {"shapes": {}}}
 
 
+GROUPS = {"@US": "US-", "@CA": "CA-"}
+
+
+def expand_places(codes: list[str], regions: dict, shapes: set[str]) -> list[str]:
+    """Group tokens to shape codes: @US and @CA by prefix, @EU as eu-gdpr-uk's places."""
+    out = []
+    for c in codes:
+        if c in GROUPS:
+            out += sorted(x for x in shapes if x.startswith(GROUPS[c]))
+        elif c == "@EU":
+            out += regions.get("eu-gdpr-uk", [])
+        else:
+            out.append(c)
+    return sorted(set(out))
+
+
 def validate_places(doc: dict, geo: dict, recs: list[dict]) -> list[str]:
     errs, w = [], "taxonomy/places.toml"
     general = {regime_id(r, sc) for r in recs if not is_sectoral(r) for sc in scopes(r)}
+    sectoral = {r["id"] for r in recs if is_sectoral(r)}
     shapes = set(geo["world"]["shapes"])
     regions, dots = doc.get("regions", {}), doc.get("dots", {})
+    for rid, codes in doc.get("also", {}).items():
+        if rid not in sectoral:
+            errs.append(f"{w}: [also] lists {rid!r}, which is not a sectoral law")
+        for code in codes:
+            if code.startswith("@") and code not in GROUPS and code != "@EU":
+                errs.append(f"{w}: {rid} lists unknown group {code!r}")
+            elif not code.startswith("@") and code not in shapes:
+                errs.append(f"{w}: {rid} lists {code!r}, which taxonomy/geo/map.json does not draw")
     for rg, codes in regions.items():
         if rg not in general:
             errs.append(f"{w}: places given for {rg!r}, which is not a general law")
@@ -1152,7 +1177,9 @@ def _map_payload() -> dict:
     geo, places = load_map(), load_places()
     layer = lambda k: {"box": geo[k]["box"], "shapes": geo[k]["shapes"], "names": geo[k]["names"]}
     dots = {rg: mapdata.project_point(geo["world"], mapdata.equal_earth, *pt) for rg, pt in places.get("dots", {}).items()}
-    return {"world": layer("world"), "us": layer("us"), "ca": layer("ca"), "regions": places.get("regions", {}), "dots": dots}
+    regions, shapes = places.get("regions", {}), set(geo["world"]["shapes"])
+    also = {rid: expand_places(codes, regions, shapes) for rid, codes in places.get("also", {}).items()}
+    return {"world": layer("world"), "us": layer("us"), "ca": layer("ca"), "regions": regions, "dots": dots, "also": also}
 
 
 SITE_PAGES = {"index.html": ROOT / "tools" / "site.html", "reference.html": ROOT / "tools" / "site-reference.html"}

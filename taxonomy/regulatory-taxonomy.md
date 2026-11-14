@@ -226,3 +226,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-14 — Japan Act No. 56 of 2026 and Singapore PDP Regulations read** (operator-supplied official documents). Japan surcharge corrected (benefit received, no turnover percentage); Japan 25 of 27 primary; Singapore transfer mechanisms primary. C4 broadened to Quebec, China and Vietnam.
 - **2026-11-14 — Browsing site rebuilt around plain questions.** `index.html` answers eleven questions from `taxonomy/questions.toml` (summaries checked against the data); `reference.html` keeps the full atlas.
 - **2026-11-14 — Map added to the browsing site.** Answers shaded by place in one indigo ramp, ordered by each question's `deeper` list (checked); `taxonomy/places.toml` and Natural Earth outlines in `taxonomy/geo/map.json`.
+- **2026-11-14 — Place pages.** Tapping any place on a map opens every law in force there; sectoral laws placed via `[also]` in `taxonomy/places.toml`.

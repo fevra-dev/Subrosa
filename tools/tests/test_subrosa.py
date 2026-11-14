@@ -668,6 +668,19 @@ class Map(unittest.TestCase):
         self.assertIn("ng-ndpa has no place on the map", errs)
         self.assertIn("'us-hipaa', which is not a general law", errs)
 
+    def test_sectoral_laws_are_placed_by_group(self):
+        places = copy.deepcopy(subrosa.load_places())
+        places["also"]["jp-appi"] = ["JPN"]
+        places["also"]["us-hipaa"] = ["@MARS"]
+        errs = " | ".join(subrosa.validate_places(places, subrosa.load_map(), subrosa.load_records()))
+        self.assertIn("'jp-appi', which is not a sectoral law", errs)
+        self.assertIn("unknown group '@MARS'", errs)
+        shapes = set(subrosa.load_map()["world"]["shapes"])
+        us = subrosa.expand_places(["@US"], {}, shapes)
+        self.assertIn("US-TX", us)
+        self.assertFalse(any(c.startswith("CA-") for c in us))
+        self.assertEqual(subrosa.expand_places(["@EU"], {"eu-gdpr-uk": ["FRA"]}, shapes), ["FRA"])
+
     def test_deny_answer_the_order_does_not_place(self):
         doc = copy.deepcopy(subrosa.load_questions())
         child = next(q for q in doc["question"] if q["id"] == "child")

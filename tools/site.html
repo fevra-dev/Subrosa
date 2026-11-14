@@ -95,6 +95,7 @@ main { display: flex; flex-direction: column; gap: 48px; }
 .meta { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .meta .cite { font-family: var(--mono); }
 .showmore { padding-top: 16px; }
+.rest { display: flex; flex-direction: column; }
 .coming { display: flex; flex-direction: column; gap: 8px; }
 .coming h3, .sec-label { font-size: 12px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
 .coming p { font-size: 14px; }
@@ -131,7 +132,7 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
   .read .k { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .answer > *, .country > * { animation: settle 220ms ease-out both; }
+  .settle { animation: settle 220ms ease-out both; }
   @keyframes settle { from { opacity: 0.5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 }
 </style>
@@ -240,7 +241,6 @@ function fold(list) {
   return out;
 }
 
-let state = { q: QD.question[0].id, open: new Set(), showAll: false, choosing: false };
 function viewQuestions() {
   const q = QD.question.find(x => x.id === state.q) || QD.question[0];
   const all = order(q, entries(q));
@@ -262,7 +262,7 @@ function viewQuestions() {
       ${isNum(q) ? ruler(q, all) : ""}
       <div class="rows">
         ${mineRows.length ? `<div class="head">Your countries</div>${mineRows.map(row).join("")}<div class="head">Everywhere else</div>` : ""}
-        ${(mine.length && !state.showAll ? [] : rest).map(row).join("")}
+        ${mine.length && !state.showAll ? "" : `<div class="rest">${rest.map(row).join("")}</div>`}
         ${mine.length && !state.showAll ? `<div class="showmore"><button type="button" class="link" data-act="showall">Show ${rest.length} more</button></div>` : ""}
       </div>
       ${coming(q)}
@@ -273,7 +273,7 @@ function viewQuestions() {
 function row(x) {
   const id = slug(x.rg), open = state.open.has(x.rg), c = x.c;
   const same = (x.same || []).map(nameOf);
-  return `<div class="row"><button type="button" data-row="${esc(x.rg)}" aria-expanded="${open}">
+  return `<div class="row" data-rg="${esc(x.rg)}"><button type="button" data-row="${esc(x.rg)}" aria-expanded="${open}">
       <span class="who"><span class="name">${esc(nameOf(x.rg))}</span>${same.length ? `<span class="more">and ${same.length} more</span>` : ""}${checking(c) ? '<span class="checking">checking</span>' : ""}</span>
       <span class="val">${esc(x.text)}</span></button>
     ${open ? `<div class="detail">
@@ -362,49 +362,114 @@ function meta(c) {
   return `<div class="meta">${c.cite ? `<span class="cite">${esc(c.cite)}</span>` : ""}<span${checking(c) ? ' class="checking"' : ""}>${esc(GRADE[c.verification] || c.verification)}</span>${isURL(c.source) ? `<a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(host(c.source))}</a>` : ""}</div>`;
 }
 
-/* ---------- router ---------- */
-const main = document.getElementById("main");
-function render(focusSel) {
-  const h = decodeURIComponent(location.hash.slice(1));
-  let view = "questions";
-  if (h === "countries") { view = "countries"; main.innerHTML = viewCountries(); }
-  else if (h.startsWith("c-")) { view = "countries"; main.innerHTML = viewCountry(RSLUG[h.slice(2)]); }
-  else {
-    if (h.startsWith("q-") && QD.question.some(q => q.id === h.slice(2))) state.q = h.slice(2);
-    main.innerHTML = viewQuestions();
-  }
-  for (const el of main.querySelectorAll("[data-left]")) el.style.left = el.dataset.left;
-  for (const a of document.querySelectorAll("#nav a[data-view]")) {
-    if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-  }
-  if (focusSel) { const f = main.querySelector(focusSel); if (f) f.focus(); }
+/* ---------- state machine ----------
+   The page has one state, and only step() changes it. step() is pure: it takes
+   the state and an event and returns the next state plus what that change does
+   on screen. commit() is the only place that touches the DOM, the URL or scroll.
+
+   view        carries                             entered by
+   questions   q, open, showAll, choosing, mine    ROUTE "" or "#q-<id>"
+   countries   mine                                ROUTE "#countries"
+   country     rg, mine                            ROUTE "#c-<slug>"
+   missing     mine                                ROUTE "#c-<unknown>"
+
+   event            on view     next                          motion (what may move)
+   ROUTE hash       any         view from the hash            page: the new view settles in
+   PICK q           questions   q, rows closed, list folded   answer, only if q changed
+   PICK same q      questions   unchanged                     none (phones still scroll to it)
+   ROW rg           questions   rg opened / closed            row: that row's detail, on open only
+   SHOW_ALL         questions   showAll                       rest: the rows just revealed
+   CHOOSE           questions   chooser toggled               chooser, on open only
+   DONE             questions   chooser closed                none
+   MINE rg on|off   questions   mine changed                  none: values change in place
+   CLEAR            questions   mine emptied                  none
+   any other event on any other view is ignored.
+*/
+const QIDS = new Set(QD.question.map(q => q.id));
+const SETTLE = { page: ".answer > *, .country > *, .clist", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest" };
+function route(hash, prev) {
+  const h = decodeURIComponent(hash.replace(/^#/, ""));
+  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine };
+  if (h === "countries") return { ...base, view: "countries" };
+  if (h.startsWith("c-")) { const rg = RSLUG[h.slice(2)]; return rg ? { ...base, view: "country", rg } : { ...base, view: "missing" }; }
+  return { ...base, view: "questions", q: h.startsWith("q-") && QIDS.has(h.slice(2)) ? h.slice(2) : prev.q };
 }
+function step(s, ev) {
+  const none = { s, motion: null };
+  if (ev.type === "ROUTE") return { s: route(ev.hash, s), motion: "page", top: !!ev.top };
+  if (s.view !== "questions") return none;
+  switch (ev.type) {
+    case "PICK":
+      if (!QIDS.has(ev.q)) return none;
+      if (ev.q === s.q) return { ...none, toAnswer: true };
+      return { s: { ...s, q: ev.q, open: new Set(), showAll: false }, motion: "answer", url: "#q-" + ev.q, focus: `[data-q="${ev.q}"]`, toAnswer: true };
+    case "ROW": {
+      const open = new Set(s.open), opening = !open.has(ev.rg);
+      if (opening) open.add(ev.rg); else open.delete(ev.rg);
+      return { s: { ...s, open }, motion: opening ? "row" : null, target: ev.rg, focus: `[data-row="${CSS.escape(ev.rg)}"]` };
+    }
+    case "SHOW_ALL": return s.showAll ? none : { s: { ...s, showAll: true }, motion: "rest" };
+    case "CHOOSE": return { s: { ...s, choosing: !s.choosing }, motion: s.choosing ? null : "chooser" };
+    case "DONE": return s.choosing ? { s: { ...s, choosing: false }, motion: null } : none;
+    case "MINE": {
+      if (!REGIMES.includes(ev.rg)) return none;
+      const m = ev.on ? [...new Set([...s.mine, ev.rg])] : s.mine.filter(x => x !== ev.rg);
+      return { s: { ...s, mine: m }, motion: null, save: true, focus: `[data-mine="${CSS.escape(ev.rg)}"]` };
+    }
+    case "CLEAR": return s.mine.length ? { s: { ...s, mine: [] }, motion: null, save: true } : none;
+  }
+  return none;
+}
+
+const main = document.getElementById("main");
+let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine };
+function draw() {
+  mine = state.mine;
+  main.innerHTML = state.view === "countries" ? viewCountries()
+    : state.view === "country" ? viewCountry(state.rg)
+    : state.view === "missing" ? viewCountry(null)
+    : viewQuestions();
+  for (const el of main.querySelectorAll("[data-left]")) el.style.left = el.dataset.left;
+  const nav = state.view === "questions" ? "questions" : "countries";
+  for (const a of document.querySelectorAll("#nav a[data-view]")) {
+    if (a.dataset.view === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+}
+function commit(r) {
+  const changed = r.s !== state;
+  state = r.s;
+  if (r.save) { mine = state.mine; saveMine(); }
+  if (r.url) history.replaceState(null, "", r.url);
+  if (changed) draw();
+  if (r.motion) {
+    const sel = r.motion === "row" ? `.row[data-rg="${CSS.escape(r.target)}"] > .detail` : SETTLE[r.motion];
+    for (const el of main.querySelectorAll(sel)) el.classList.add("settle");
+  }
+  if (r.focus) { const f = main.querySelector(r.focus); if (f) f.focus({ preventScroll: true }); }
+  if (r.top) window.scrollTo(0, 0);
+  if (r.toAnswer && window.innerWidth < 760) {
+    const a = document.getElementById("answer");
+    if (a) a.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+const send = ev => commit(step(state, ev));
+
 main.addEventListener("click", ev => {
   const t = ev.target.closest("button");
   if (!t) return;
-  if (t.dataset.q) {
-    state.q = t.dataset.q; state.open.clear(); state.showAll = false;
-    history.replaceState(null, "", "#q-" + state.q);
-    render(`[data-q="${state.q}"]`);
-    if (window.innerWidth < 760) document.getElementById("answer").scrollIntoView({ behavior: "smooth" });
-  } else if (t.dataset.row) {
-    const rg = t.dataset.row;
-    state.open.has(rg) ? state.open.delete(rg) : state.open.add(rg);
-    render(`[data-row="${CSS.escape(rg)}"]`);
-  } else if (t.dataset.act === "showall") { state.showAll = true; render(); }
-  else if (t.dataset.act === "choose") { state.choosing = !state.choosing; render(); }
-  else if (t.dataset.act === "done") { state.choosing = false; render(); }
-  else if (t.dataset.act === "clear") { mine = []; saveMine(); render(); }
+  if (t.dataset.q) send({ type: "PICK", q: t.dataset.q });
+  else if (t.dataset.row) send({ type: "ROW", rg: t.dataset.row });
+  else if (t.dataset.act === "showall") send({ type: "SHOW_ALL" });
+  else if (t.dataset.act === "choose") send({ type: "CHOOSE" });
+  else if (t.dataset.act === "done") send({ type: "DONE" });
+  else if (t.dataset.act === "clear") send({ type: "CLEAR" });
 });
 main.addEventListener("change", ev => {
   const t = ev.target;
-  if (!t.dataset.mine) return;
-  mine = t.checked ? [...new Set([...mine, t.dataset.mine])] : mine.filter(x => x !== t.dataset.mine);
-  saveMine();
-  render(`[data-mine="${CSS.escape(t.dataset.mine)}"]`);
+  if (t.dataset.mine) send({ type: "MINE", rg: t.dataset.mine, on: t.checked });
 });
-window.addEventListener("hashchange", () => { state.open.clear(); state.showAll = false; render(); window.scrollTo(0, 0); });
-render();
+window.addEventListener("hashchange", () => send({ type: "ROUTE", hash: location.hash, top: true }));
+send({ type: "ROUTE", hash: location.hash });
 </script>
 </body>
 </html>

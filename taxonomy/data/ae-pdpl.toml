@@ -26,6 +26,7 @@ text = "Applies to a controller or processor residing outside the State that pro
 cite = "Art. 2(1)(c)"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "كل متحكم أو معالج متواجد خارج الدولة يقوم بمزاولة أنشطة معالجة البيانات الشخصية لأصحاب البيانات …", cite = "المادة (2)، البند 1، الفقرة ج", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-12
 
 [[cell]]
@@ -58,6 +59,7 @@ cite = "Arts. 24-25"
 doubt = "General UAE civil-liability law was not checked."
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "… المكتب بشكوى، إذا كان لديه ما يحمله على الاعتقاد بوقوع أي مخالفة …", cite = "المادة (24)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -79,6 +81,7 @@ cite = "Art. 26"
 doubt = "That the decision is still unpublished (October 2026) rests on secondary sources."
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "يصدر مجلس الوزراء قرارًا بتحديد الأفعال التي تشكل مخالفة لأحكام …", cite = "المادة (26)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -99,6 +102,7 @@ text = "Processing without the data subject's consent is prohibited, except in l
 cite = "Art. 4"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "يُحظر معالجة البيانات الشخصية دون موافقة صاحبها …", cite = "المادة (4)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -250,6 +254,7 @@ text = "Personal data must not be kept after the purpose of processing is exhaus
 cite = "Art. 5(7)"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "… عدم الاحتفاظ بالبيانات الشخصية بعد استنفاد الغرض من معالجتها …", cite = "المادة (5)، البند 7", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -272,6 +277,7 @@ text = "Notify the Data Office on becoming aware of a breach that would prejudic
 cite = "Art. 9"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "… بإبلاغ المكتب عن هذا الاختراق أو الانتهاك ونتائج التحقيق …", cite = "المادة (9)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -314,6 +320,7 @@ cite = "Arts. 22-23"
 doubt = "Art. 22's adequacy route involves the Office's approval; the Art. 23 grounds need none on the text. Operational controls await the Executive Regulations. This changes conflict C3's parties."
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "يجوز نقل البيانات الشخصية إلى خارج الدولة في الأحوال الآتية: … في حال وجود مستوى حماية ملائم …", cite = "المادة (22)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]
@@ -357,6 +364,7 @@ text = "Assess impact before processing that is high-risk because of new technol
 cite = "Art. 21"
 evidence = "primary"
 source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+native = { lang = "ar", text = "يجب على المتحكم قبل القيام بإجراء المعالجة، أن يقوم بتقييم أثر عمليات المعالجة المقترحة …", cite = "المادة (21)", source = "https://uaelegislation.gov.ae/ar/legislations/1972/download" }
 checked = 2026-11-14
 
 [[cell]]

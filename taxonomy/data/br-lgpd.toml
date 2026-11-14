@@ -27,6 +27,7 @@ text = "The offering and collection limbs reach processors outside Brazil."
 cite = "LGPD Art. 3(II)-(III)"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "… a atividade de tratamento tenha por objetivo a oferta ou o fornecimento de bens ou serviços … ; os dados pessoais objeto do tratamento tenham sido coletados no território nacional.", cite = "Art. 3º, II e III", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -58,6 +59,7 @@ text = "A controller or operator that causes patrimonial, moral, individual or c
 cite = "LGPD Art. 42"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "… causar a outrem dano patrimonial, moral, individual ou coletivo … é obrigado a repará-lo.", cite = "Art. 42, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -81,6 +83,7 @@ text = "Simple fine of up to 2% of revenue in Brazil in the last financial year,
 cite = "LGPD Art. 52"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "multa simples, de até 2% (dois por cento) do faturamento da pessoa jurídica de direito privado … limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração", cite = "Art. 52, II", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -101,6 +104,7 @@ text = "Ten legal bases, including consent, legal obligation, contract, legitima
 cite = "LGPD Art. 7"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "O tratamento de dados pessoais somente poderá ser realizado nas seguintes hipóteses: …", cite = "Art. 7º, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -123,6 +127,7 @@ text = "Consent to process sensitive data must be specific and highlighted, for 
 cite = "LGPD Art. 11"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "… quando o titular ou seu responsável legal consentir, de forma específica e destacada, para finalidades específicas;", cite = "Art. 11, I", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -231,6 +236,7 @@ text = "Confirmation or access in simplified form at once; a complete declaratio
 cite = "LGPD Art. 19"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "… fornecida no prazo de até 15 (quinze) dias, contado da data do requerimento do titular.", cite = "Art. 19, II", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -252,6 +258,7 @@ text = "Processing ends when the purpose is met or the data is no longer needed,
 cite = "LGPD Arts. 15-16"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "Os dados pessoais serão eliminados após o término de seu tratamento …", cite = "Art. 16, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -274,6 +281,7 @@ text = "The Act requires notice of incidents that may cause relevant risk or dam
 cite = "LGPD Art. 48 §1; Resolution CD/ANPD No. 15/2024"
 evidence = "secondary"
 source = "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/webnario/apresentacaocis-30abr2025-_final.pdf/@@download/file"
+native = { lang = "pt", text = "O controlador deverá comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança …", cite = "Art. 48, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -320,6 +328,7 @@ cite = "LGPD Art. 14"
 doubt = "The age rests on the Child and Adolescent Statute (Lei 8.069/1990, Art. 2), not read; ECA Digital (Lei 15.211/2025) adds rules for minors online and was not read."
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "O tratamento de dados pessoais de crianças deverá ser realizado com o consentimento específico e em destaque …", cite = "Art. 14, § 1º", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -341,6 +350,7 @@ text = "Transfers to countries with adequate protection, or with safeguards such
 cite = "LGPD Art. 33"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "A transferência internacional de dados pessoais somente é permitida nos seguintes casos: …", cite = "Art. 33, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]
@@ -393,6 +403,7 @@ text = "No general duty: the national authority may require a data protection im
 cite = "LGPD Arts. 10 §3, 37, 38"
 evidence = "primary"
 source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf"
+native = { lang = "pt", text = "A autoridade nacional poderá determinar ao controlador que elabore relatório de impacto à proteção de dados pessoais …", cite = "Art. 38, caput", source = "https://www.gov.br/governodigital/pt-br/identidade/identificacao-do-cidadao-e-carteira-de-identidade-nacional/camara-executiva-federal-de-identificacao-do-cidadao-cefic/L13709.pdf" }
 checked = 2026-11-14
 
 [[cell]]

@@ -26,6 +26,7 @@ text = "Applies to foreign agencies, organisations and individuals directly invo
 cite = "Decree 356/2025/ND-CP Art. 2(3)"
 evidence = "primary"
 source = "https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html"
+native = { lang = "vi", text = "… Cơ quan, tổ chức, cá nhân nước ngoài trực tiếp tham gia hoặc có liên quan đến hoạt động xử lý dữ liệu cá nhân …", cite = "Nghị định 356/2025/NĐ-CP, Điều 2 khoản 3", source = "https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/187276/ND.356.2025.doc" }
 checked = 2026-11-12
 
 [[cell]]
@@ -220,6 +221,7 @@ text = "Reply within 2 working days. Access, correction and portability carried 
 cite = "Decree 356/2025/ND-CP Art. 5(2)-(5)"
 evidence = "primary"
 source = "https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html"
+native = { lang = "vi", text = "… phải phản hồi trong thời hạn 02 ngày làm việc … và thực hiện trong thời hạn 10 ngày …", cite = "Nghị định 356/2025/NĐ-CP, Điều 5 khoản 2-3", source = "https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/187276/ND.356.2025.doc" }
 checked = 2026-11-14
 
 [[cell]]

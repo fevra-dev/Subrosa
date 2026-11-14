@@ -23,7 +23,7 @@ The hand-written pages `--floor.md`, `--conflicts.md` and `--arch-rollup.md` car
 | A6.response_days | min | 10 | kr-pipa, vn-pdpl | primary | 29/35 | same | - |
 | A7.deletion_duty | rank | self-executing | au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25 +14 more | primary | 34/35 | same | eu-eprivacy, us-coppa, us-glba, us-il-bipa |
 | A8.clock_model | rank | fixed-clock | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa +4 more | primary | 33/35 | same | eu-dora, eu-nis2, us-glba, us-hipaa |
-| A8.authority_deadline_hours | min | 72 | br-lgpd, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa +3 more | primary | 10/35 | 4 | eu-dora |
+| A8.authority_deadline_hours | min | 4 | cn-pipl | primary | 11/35 | same | eu-dora |
 | A9.age_source | rank | statutory | br-lgpd, ca-pipeda-law25/qc, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa +19 more | primary | 33/35 | same | uk-osa, us-coppa |
 | A9.child_age | max | 20 | th-pdpa | primary | 27/35 | same | - |
 | A11.standard | rank | principles | ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc +28 more | primary | 34/35 | prescriptive | eu-dora, eu-nis2, us-glba, us-hipaa |

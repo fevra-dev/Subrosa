@@ -373,7 +373,8 @@ class Repo(unittest.TestCase):
         page = subrosa.FLOOR_PAGE
         keep = page.read_text()
         try:
-            page.write_text(keep.replace("| 72 |", "| 96 |", 1))
+            self.assertIn("| rank |", keep)
+            page.write_text(keep.replace("| rank |", "| none |", 1))
             self.assertIn("floor-computed", subrosa.stale_renders(recs, SCHEMA))
         finally:
             page.write_text(keep)

@@ -5,17 +5,17 @@ summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-04. Eac
 
 [[instrument]]
 id = "ae-pdpl"
-name = "Federal Decree-Law No. 45 of 2021; effective Jan 2 2022 (implementing regulations in force 2023 per source)"
+name = "Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data; in force 2 Jan 2022; Executive Regulations not issued"
 in_force = 2022-01-02
-checked = 2026-11-12
-source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+checked = 2026-11-14
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
 
 [[watch]]
 id = "executive-regulations"
 question = "PDPL Executive Regulations and an operational federal regulator"
-finding = "STILL NOT ISSUED as of mid/late 2026 per Chambers 2026, Morgan Lewis (June 2026) and a September 2026 search of the official portal. A Federal Authority for Artificial Intelligence and Data was announced 2026-06-14, absorbing the Data Office; it is expected to finalise the regulations"
-checked = 2026-11-12
-source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
+finding = "STILL NOT ISSUED as of 30 October 2026 (practice guide reviewed that day; also Chambers 2026, Morgan Lewis June 2026, and the federal legislation portal, which lists no related legislation). The Federal Authority for Artificial Intelligence and Data, created 2026-06-14 and absorbing the Data Office, is expected to finalise them. Pages claiming issue in 2023, 2024 or 2026 cite contradictory Cabinet Decision numbers."
+checked = 2026-11-14
+source = "https://worldwincoder.com/it-compliance/uae-pdpl/"
 
 [[cell]]
 axis = "A0"
@@ -33,9 +33,11 @@ axis = "A0"
 field = "scope"
 instrument = "ae-pdpl"
 value = "Processing of personal data of data subjects in the UAE, and by controllers or processors in the UAE; DIFC and ADGM free zones have their own laws"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Processing of personal data of data subjects in the State, by controllers or processors in the State, and by those outside it processing data of people in the State. Excluded: government data and entities, security and judicial authorities, personal use, health and banking/credit data covered by their own laws, and free-zone entities with their own data protection laws (DIFC, ADGM)."
+cite = "Art. 2"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A0"
@@ -50,6 +52,13 @@ checked = 2026-07-04
 axis = "A1"
 field = "private_right_of_action"
 instrument = "ae-pdpl"
+value = false
+text = "The Decree-Law gives no right to sue for compensation. Data subjects complain to the Data Office (Art. 24); decisions and penalties can be grieved within 30 days (Art. 25)."
+cite = "Arts. 24-25"
+doubt = "General UAE civil-liability law was not checked."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -64,10 +73,13 @@ checked = 2026-11-12
 axis = "A1"
 field = "penalty_ceiling"
 instrument = "ae-pdpl"
-value = "Not set: amounts await the Executive Regulations"
-evidence = "secondary"
-source = "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data"
-checked = 2026-11-12
+value = "Not set: a Council of Ministers decision defines violations and penalties"
+text = "The Decree-Law sets no amounts; violations and administrative penalties are to be defined by a Council of Ministers decision on the Office's proposal."
+cite = "Art. 26"
+doubt = "That the decision is still unpublished (October 2026) rests on secondary sources."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A1"
@@ -82,28 +94,34 @@ checked = 2026-07-04
 axis = "A2"
 field = "basis_model"
 instrument = "ae-pdpl"
-value = "enumerated-bases"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "consent-centric"
+text = "Processing without the data subject's consent is prohibited, except in listed cases: public interest, data made public by the subject, legal claims and judicial or security procedures, medical and public-health purposes, archiving and research, protecting the subject, employment and social-security duties, contract, other legal obligations, and cases set by the Executive Regulations. There is no legitimate-interests basis."
+cite = "Art. 4"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "default_posture"
 instrument = "ae-pdpl"
 value = "opt-in"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "Opt-in: consent must be specific, clear and unambiguous, provable, given in writing or electronically, and easy to withdraw."
+cite = "Arts. 1, 6"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
 field = "sensitive_consent"
 instrument = "ae-pdpl"
-value = "opt-in-explicit"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "none"
+text = "No heightened consent rule for sensitive data: the general consent rule and its exceptions apply to all personal data. Explicit consent appears only as a transfer ground (Art. 23)."
+cite = "Arts. 4, 23"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A2"
@@ -120,6 +138,11 @@ axis = "A3"
 field = "test_type"
 instrument = "ae-pdpl"
 value = "necessity"
+text = "Personal data must be sufficient and limited to what is necessary for the purpose of processing."
+cite = "Art. 5(3)"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A3"
@@ -136,10 +159,12 @@ checked = 2026-07-04
 axis = "A4"
 field = "purpose_binding"
 instrument = "ae-pdpl"
-value = "Implicit in the lawful-basis and consent structure; no dedicated anchor located"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "Collected for a specific, clear purpose; no later processing incompatible with it (similar or close purposes allowed)"
+text = "Collect for a specific and clear purpose and do not process later in a way incompatible with it; processing for a similar or close purpose is permitted."
+cite = "Art. 5(2)"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A4"
@@ -157,18 +182,23 @@ axis = "A5"
 field = "sensitive_model"
 instrument = "ae-pdpl"
 value = "prohibitive-list"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+text = "The Decree-Law defines sensitive personal data but adds no processing prohibition beyond the general consent rule; sensitivity triggers DPO appointment (Art. 10) and impact assessment (Art. 21)."
+cite = "Arts. 1, 10, 21"
+doubt = "None of the three enum values fits a list that only triggers governance duties; value kept pending the operator's call."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
 field = "categories"
 instrument = "ae-pdpl"
-value = ["health", "financial-account-credentials", "genetic", "biometric", "criminal-data"]
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = ["racial-ethnic-origin", "political-opinions", "religious-beliefs", "criminal-data", "biometric", "health", "genetic"]
+text = "Data revealing family, ethnic origin, political or philosophical opinions, religious beliefs, criminal record, biometric data, or health (physical, psychological, mental, genetic or sexual condition, including information on health services received). 'Family' has no vocabulary term. Financial data and children's data are not in the definition."
+cite = "Art. 1"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A5"
@@ -185,16 +215,22 @@ axis = "A6"
 field = "rights"
 instrument = "ae-pdpl"
 value = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm"]
-text = "Information, portability, correction and erasure, restriction, objection including to automated processing."
+text = "Information about the processing, free of charge (Art. 13); portability (Art. 14); correction and erasure (Art. 15); restriction (Art. 16); objection to direct marketing, statistical surveys and unlawful processing (Art. 17); objection to automated decisions with legal or serious effects, with human review on request (Art. 18)."
 cite = "Arts. 13-18"
-evidence = "secondary"
-source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
 field = "response_days"
 instrument = "ae-pdpl"
+absent = true
+text = "The Decree-Law sets no response period for rights requests; only correction is due 'without undue delay' (Art. 15(1)). Periods are left to the unissued Executive Regulations."
+cite = "Arts. 13-18"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A6"
@@ -210,13 +246,12 @@ checked = 2026-07-04
 axis = "A7"
 field = "deletion_duty"
 instrument = "ae-pdpl"
-value = "on-request"
-text = "Erasure is a data-subject right."
-cite = "Art. 15"
-evidence = "secondary"
-source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
-checked = 2026-11-12
-doubt = "Article number inferred from the Arts. 13-18 range; a self-executing duty was not checked."
+value = "self-executing"
+text = "Personal data must not be kept after the purpose of processing is exhausted, unless anonymised; erasure is also a data-subject right (Art. 15) and processors must erase at the end of processing (Art. 8)."
+cite = "Art. 5(7)"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A7"
@@ -234,12 +269,11 @@ axis = "A8"
 field = "clock_model"
 instrument = "ae-pdpl"
 value = "promptness-standard"
-text = "A breach-notification duty exists but the Decree-Law gives no number of days; the period is left to Executive Regulations that have not been issued."
+text = "Notify the Data Office on becoming aware of a breach that would prejudice the privacy, confidentiality and security of data, within the period and procedure set by the Executive Regulations (not issued). The notice must give the nature, causes and approximate number of records, DPO details, likely effects and corrective measures."
 cite = "Art. 9"
-evidence = "secondary"
-source = "https://docs.modulos.ai/frameworks/uae-pdpl/faq"
-checked = 2026-11-12
-doubt = "Strictly the period is undefined, not 'prompt'; this is the nearest enum value."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
@@ -255,6 +289,12 @@ checked = 2026-07-04
 axis = "A9"
 field = "age_source"
 instrument = "ae-pdpl"
+value = "none"
+text = "The Decree-Law has no provision on children or minors."
+cite = "Arts. 1-31"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A9"
@@ -269,10 +309,13 @@ checked = 2026-07-04
 axis = "A10"
 field = "transfer_model"
 instrument = "ae-pdpl"
-value = "approval-based"
-evidence = "suite"
-source = "skills/data-minimization/references/regulatory-reference.md"
-checked = 2026-07-04
+value = "adequacy+mechanisms"
+text = "Transfer to jurisdictions with data protection legislation and a supervisory authority, or under agreements the State is party to (Art. 22); otherwise under a contract imposing equivalent obligations, the subject's explicit consent, legal claims, contract performance, international judicial cooperation, or public interest (Art. 23)."
+cite = "Arts. 22-23"
+doubt = "Art. 22's adequacy route involves the Office's approval; the Art. 23 grounds need none on the text. Operational controls await the Executive Regulations. This changes conflict C3's parties."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A10"
@@ -289,12 +332,11 @@ axis = "A11"
 field = "standard"
 instrument = "ae-pdpl"
 value = "principles"
-text = "General personal-data security article."
+text = "Appropriate technical and organisational measures in line with international best practice, reflecting risks and costs, including encryption, pseudonymisation, ongoing confidentiality and resilience, timely restoration after incidents, and regular testing."
 cite = "Art. 20"
-evidence = "secondary"
-source = "https://cybersigmacs.com/knowledge-center/uae-pdpl/"
-checked = 2026-11-12
-doubt = "The article text was not read."
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A11"
@@ -312,11 +354,11 @@ axis = "A12"
 field = "dpia_model"
 instrument = "ae-pdpl"
 value = "mandatory-triggered"
-text = "Impact assessment required before processing that poses a high risk to privacy and confidentiality."
+text = "Assess impact before processing that is high-risk because of new technologies; required in particular for systematic profiling with legal or serious effects and for large-volume sensitive data. The Office may list processing that needs no assessment."
 cite = "Art. 21"
-evidence = "secondary"
-source = "https://cm.twobirds.com/en/insights/2021/uae/how-does-the-new-uae-federal-decree-law-on-personal-data-protection-compare-against-the-gdpr"
-checked = 2026-11-12
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
 
 [[cell]]
 axis = "A12"
@@ -344,3 +386,34 @@ text = "**Correction (2026-11-12).** The '72-hour de facto standard' in the pros
 evidence = "secondary"
 source = "https://www.businessdubai.ae/blogs/uae-pdpl-data-protection"
 checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "ae-pdpl"
+text = "Controllers and processors have six months from issue of the Executive Regulations to comply, extendable by the Council of Ministers (Art. 29); the Regulations were due within six months of promulgation (Art. 28). Penalties come from a separate Council of Ministers decision (Art. 26)."
+cite = "Arts. 26, 28-29"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "ae-pdpl"
+text = "Correction: the Decree-Law does not list children's data as a sensitive category and sets no age threshold."
+cite = "Art. 1"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "ae-pdpl"
+value = "Breach that would prejudice privacy, confidentiality and security of data (Office and data subject)"
+text = "Office: a breach that would prejudice the privacy, confidentiality and security of personal data. Data subject: where the breach would prejudice the privacy and confidentiality of their data. Processors tell the controller of any breach."
+cite = "Art. 9(1)-(3)"
+evidence = "primary"
+source = "https://uaelegislation.gov.ae/en/legislations/1972/download"
+checked = 2026-11-14

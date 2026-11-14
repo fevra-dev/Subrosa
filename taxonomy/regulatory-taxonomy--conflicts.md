@@ -27,7 +27,7 @@
 **Residual risk:** TTL choices are judgment calls a regulator can second-guess; the exception record is the defense.
 **Arch reading:** `ARCH-SATISFIES` — the conflict is dissolved at field granularity, not log granularity.
 **Parties in the data — Mandated logging:** eu-ai-act, eu-dora, eu-nis2, us-glba
-**Parties in the data — Storage limitation:** au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
+**Parties in the data — Storage limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
 
 ## C3 — Localization regimes vs global service architecture and portability
 **Collides:** PIPL Arts. 38–43 (CAC assessment/contract/certification; Art. 43 reciprocity) + **VN PDPL 91/2025 (DPIA + Transfer Impact Assessment dossiers filed with A05; 5%-of-revenue penalty tier — note: the PDPL text reviewed carries no localization mandate; Vietnam's separate Cybersecurity Law/Decree 53 regime may still, `[UNVERIFIED]`)** ↔ GDPR Art. 20 portability, global processing topologies, Law 25 Art. 17 outbound assessments.
@@ -35,7 +35,7 @@
 **Resolution:** regional data residency; collect-locally-process-locally; and the sourced design rule — *if you cannot lawfully transfer it, don't collect it*.
 **Residual risk:** CAC discretion and reciprocity countermeasures are policy-driven and can shift without statutory change.
 **Arch reading:** `ARCH-DISSOLVES` under local-only/edge processing; PSI/MPC/HE let global functions run without the data crossing (`skills/privacy-architecture/SKILL.md`).
-**Parties in the data — Transfer control:** ae-pdpl, cn-pipl, vn-pdpl
+**Parties in the data — Transfer control:** cn-pipl, vn-pdpl
 **Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/fl, us-states/ia, us-states/ky, us-states/md, us-states/mn, us-states/nj, us-states/or, us-states/ri, us-states/tx, us-states/ut, vn-pdpl · design condition: global processing topologies
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 

@@ -36,19 +36,19 @@ Counts of in-force cells carrying each tag, per axis, across all records. A cell
 
 | Axis | ARCH-DISSOLVES | ARCH-SATISFIES | ARCH-MANDATES | PROCEDURAL | Tagged cells |
 |---|---|---|---|---|---|
-| A2 Lawful basis & consent model | 0 | 4 | 0 | 20 | 23 |
-| A3 Collection limitation | 19 | 0 | 0 | 0 | 19 |
-| A4 Purpose limitation | 0 | 13 | 0 | 17 | 18 |
+| A2 Lawful basis & consent model | 0 | 4 | 0 | 19 | 22 |
+| A3 Collection limitation | 18 | 0 | 0 | 0 | 18 |
+| A4 Purpose limitation | 0 | 13 | 0 | 16 | 17 |
 | A5 Sensitive categories | 13 | 4 | 1 | 12 | 18 |
-| A6 Data-subject rights | 1 | 0 | 0 | 24 | 24 |
+| A6 Data-subject rights | 1 | 0 | 0 | 23 | 23 |
 | A7 Retention & erasure | 4 | 20 | 0 | 1 | 21 |
-| A8 Breach notification | 3 | 4 | 0 | 23 | 24 |
+| A8 Breach notification | 3 | 4 | 0 | 22 | 23 |
 | A9 Children | 0 | 1 | 0 | 10 | 10 |
 | A10 Cross-border transfer | 9 | 0 | 0 | 16 | 16 |
-| A11 Security safeguards | 0 | 24 | 0 | 0 | 24 |
+| A11 Security safeguards | 0 | 23 | 0 | 0 | 23 |
 | A12 DPIA / PIA | 0 | 0 | 0 | 14 | 14 |
 | S2 Obligation spine | 7 | 8 | 5 | 19 | 28 |
-| **All** | 56 (19%) | 78 (26%) | 6 (2%) | 156 (53%) | 239 |
+| **All** | 55 (19%) | 77 (27%) | 6 (2%) | 152 (52%) | 233 |
 
 ## Reference code
 

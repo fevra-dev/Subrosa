@@ -12,13 +12,13 @@
 | id | instrument | dates | checked |
 |---|---|---|---|
 | `appi` | Act on the Protection of Personal Information (個人情報の保護に関する法律), Act No. 57 of 2003 - major amendments 2015 (eff. 2017), 2020 (eff. April 2022), 2021 (renumbering; fully eff. April 2023). Read 2026-11-14 in the Japanese Law Translation text (last version Act No. 37 of 2021) and the Enforcement Rules (current to PPC Rules No. 5 of 2024) | in force 2005-04-01 | 2026-11-14 ([source](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en)) |
-| `act-56-2026` | Act No. 56 of 2026, Act Partially Amending the APPI and Other Laws - Cabinet approval 2026-04-07; passed 2026-07-10; staged commencement | enacted 2026-07-17 · in force by 2028-07-17 | 2026-11-12 ([source](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated)) |
+| `act-56-2026` | Act No. 56 of 2026, Act Partially Amending the APPI and Other Laws - Cabinet approval 2026-04-07; passed 2026-07-10; promulgated 2026-07-17. Read in the bill text, outline and old-new comparison published by the PPC (supplied by the operator); secondary sources report passage with supplementary resolutions only, and the enacted article numbers match the bill. Staged: penalties and related provisions from 2027-01-17 (Supplementary Provisions Art. 1(iii)); the rest by Cabinet Order within two years | enacted 2026-07-17 · in force by 2028-07-17 | 2026-11-14 ([source](https://www.ppc.go.jp/news/press/2026/260407/)) |
 
 ## Standing watches
 
 | watch | finding | checked |
 |---|---|---|
-| Cabinet Order fixing the commencement date for the main body of Act No. 56 of 2026 | None reported: source dated late Oct 2026 still gives 'by 17 July 2028 at the latest' | 2026-11-12 ([source](https://nhimg.org/japan-appi-guide)) |
+| Cabinet Order fixing the commencement date for the main body of Act No. 56 of 2026 | Supplementary Provisions Art. 1: main body on a date set by Cabinet Order within two years of promulgation (so by 2028-07-17); penalties, public-notice service and related provisions six months after promulgation (2027-01-17). No commencement Cabinet Order reported as of late October 2026 (weak check). | 2026-11-14 ([source](https://nhimg.org/japan-appi-guide)) |
 | Cabinet Order / PPC rules under Act No. 56: surcharge calculation, 'reasonable care', low-risk breach designation, statistical-creation rules | Not yet issued per source; calculation method and care standard deferred to Cabinet Order and PPC guidelines | 2026-11-12 ([source](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated)) |
 
 **Distinctive:** statutory intermediate data categories - pseudonymously processed (仮名加工情報) and anonymously processed (匿名加工情報) information - the clearest statutory recognition of the ARCH-SATISFIES tier among modeled regimes.
@@ -44,12 +44,14 @@
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
 - `admin_penalties:` **no** - No administrative fines. The Commission may require reports and inspect (Art. 146), give guidance (Art. 147), recommend, order, and publish a breach of an order (Art. 148); breach of an order is a crime (Art. 178). Surcharges come only with Act No. 56 of 2026, not yet in force. (APPI Arts. 146-148)  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
-- `admin_penalties:` **yes** - Administrative surcharge. All five conditions must hold: listed violation (improper acquisition, improper use/provision, statistical-creation breaches); consideration received; failure of reasonable care; significant harm; more than 1,000 individuals affected. Amount tracks the consideration received. (new Art. 148-3)  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
-- Heavier criminal penalties for unlawful provision of personal information databases (now also covering provision intended to cause harm) and a new improper-acquisition offence. Amounts not stated in the source read.  
-  <sub>from 2027-01-17 · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
+- `admin_penalties:` **yes** - Surcharge equal to the money or other benefit received for a listed act or for stopping it, calculated by Cabinet Order. Listed acts: providing personal information to a third party expected to use it for illegal acts or unjust discrimination; using it at such a third party's request; third-party provision without the required consent (Art. 27(1)); breaching the statistics-creation limits (Arts. 30-2, 31-3); and acquiring by improper means and then using it (Art. 20(1)). No order where the business took due care throughout, or where 1,000 people or fewer are affected or other low-harm cases set by Cabinet Order. 1.5 times for a repeat within 10 years (Art. 148-5); halved for self-reporting before an investigation (Art. 148-6). (new Arts. 148-3 to 148-17)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
+- From six months after promulgation: providing or stealing a personal information database for illegal profit or to cause harm, up to 2 years or JPY 1M (Art. 178, was 1 year / JPY 500,000); acquiring personal information by deception, violence, threats, theft, intrusion, wiretapping or unauthorised access, up to 2 years or JPY 1M (new Art. 180); violating a Commission order, up to 1 year or JPY 1M (Art. 181). Corporations: up to JPY 100M for Arts. 178 and 181 (Art. 185). Public officials' file disclosure rises to 3 years / JPY 1.5M (Art. 176). (Arts. 176, 178-181, 185 as amended; Supplementary Provisions Art. 1(iii))  
+  <sub>from 2027-01-17 · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 - `private_right_of_action:` **yes** - The disclosure, correction and cessation claims are judicially enforceable: the principal may sue once two weeks have passed after making the demand to the operator. (Art. 39(1))  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-12</sub>
+- The Commission may also order notice to affected people or publication, may order without a prior recommendation where serious harm is imminent (Art. 148), and may ask the businesses' service providers, and platforms carrying the data, to stop the processing or the flow when an order is ignored, with immunity for complying (Art. 148-2). Processors are barred from handling entrusted data beyond the contracted work (Art. 30-3), and some duties do not apply to processing within a contract in the prescribed form (Art. 58-2). New 'contactable personal-related information' (addresses, phone numbers, e-mail, device identifiers) may not be acquired improperly or used in ways that encourage illegal acts (Arts. 2(8), 31-2). (Arts. 2(8), 30-3, 31-2, 58-2, 148, 148-2 as amended)  
+  <sub>**enacted, commencement not fixed** · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 
 ## A2 - Lawful basis & consent model
 
@@ -59,8 +61,8 @@
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
 - `sensitive_consent:` **opt-in-explicit** - Prior consent to acquire special care-required personal information; the opt-out route for third-party provision is barred for it. (Art. 20(2))  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-12</sub>
-- Consent exceptions broadened: processing clearly necessary for contract performance or not contrary to the individual's intentions; and a new third-party-provision exception for 'statistical creation' including AI training data, subject to PPC rules, publication duties, use limited to the disclosed scope and a ban on onward disclosure (new Arts. 30-2, 31-3). Opt-out provision now requires verifying the recipient's identity and purpose (Art. 27(7)).  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
+- Consent exceptions widened: for life and public-health purposes where there is good reason not to seek consent (not only where it is difficult), and for cases set by PPC rules where processing is clearly necessary for a contract or clearly not against the person's will. A statistics-creation exception lets publicly available sensitive data be acquired, and personal or related information be provided, without consent, under a published description, a written agreement, use limited to that description and a ban on onward provision. Opt-out provision now requires checking the recipient's purpose in advance, with a record; the recipient must not lie. (Arts. 18(3)(ii),(iii),(vii), 20(2), 27(1),(7)-(8), 29(1), 30-2, 31-3 as amended)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 
 ## A3 - Collection limitation
 
@@ -78,8 +80,8 @@
   <sub>from 2005-04-01 · `ARCH-DISSOLVES` when provable-not-disclosable · `PROCEDURAL` · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
 - `categories:` **racial-ethnic-origin, creed, social-status, medical-history, criminal-data, crime-victim-status, disability, health-examination-results** - The Act lists race, creed, social status, medical history, criminal record and the fact of having suffered damage by a crime. The Cabinet Order adds disabilities, the results of medical check-ups, medical guidance or treatment given on that basis, and having been subject to criminal or juvenile-protection procedures. Read in the government's English translations (Act as last amended by Act No. 37 of 2021; Order as amended by Cabinet Order No. 19 of 2025). (APPI Art. 2(3); Cabinet Order Art. 2)  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en), 2026-11-14</sub>
-- New category 'specified biometric personal information' (identifiers from physical characteristics obtainable without special technology, where collection may go unnoticed) - a distinct regime, not an addition to 要配慮個人情報: advance notice of purpose and characteristic (Art. 21-2(1)), suspension-of-use on request without unlawful processing (Art. 35(7)), opt-out provision prohibited (Art. 27(2)). (new Art. 16(5))  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · `ARCH-DISSOLVES` when matching is on-device and no template leaves it · `PROCEDURAL` · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
+- New category 'specified biometric personal information' (identifiers from physical characteristics obtainable without special technology, where collection may go unnoticed) - a distinct regime, not an addition to 要配慮個人情報: advance notice of purpose and characteristic (Art. 21-2(1)), suspension-of-use on request without unlawful processing (Art. 35(7)), opt-out provision prohibited (Art. 27(2)). (Arts. 16(5), 21-2, 27(2), 35(7)-(8) as amended)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · `ARCH-DISSOLVES` when matching is on-device and no template leaves it · `PROCEDURAL` · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 
 ## A6 - Data-subject rights
 
@@ -105,17 +107,17 @@
   <sub>from 2022-04-01 · [primary](https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en), 2026-11-14</sub>
 - `threshold_kind:` **risk-or-scale** - Three harm or risk classes plus a headcount limb (more than 1,000 people) as an alternative, so the clock reaches serious breaches whatever their size. (Enforcement Rules Art. 7)  
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en), 2026-11-14</sub>
-- Possible exemption from direct individual notification where PPC rules designate the breach low-risk and alternative protective measures are taken. Article number not given in the source read.  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
+- Individual notice may be replaced by alternative protective measures not only where notice is difficult but also where PPC rules designate cases in which skipping it is unlikely to harm the person's rights. (Art. 26(2) as amended)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 
 ## A9 - Children
 
-- `age_source:` **none** - No child-specific provisions before the 2026 amendment; PPC guidelines gave only limited guidance.  
-  <sub>from 2005-04-01 · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
-- `age_source:` **statutory**  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
-- `child_age:` **16** - Under 16: consent or notification goes through the legal representative (Art. 40-2); minors may exercise suspension/erasure/cessation rights without the usual preconditions (Art. 35(9)); best interests of the child are a primary consideration (Art. 58-3). (new Arts. 40-2, 35(9), 58-3)  
-  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · `PROCEDURAL` · `ARCH-SATISFIES` when age is proven as a predicate without collecting a birthdate · [secondary](https://www.aoshearman.com/en/insights/ao-shearman-on-data/amendments-to-the-act-on-the-protection-of-personal-information-promulgated), 2026-11-12</sub>
+- `age_source:` **none** - The Act as in force has no age rule; the 2026 amendment inserts the first ones. (Act No. 56 of 2026, Art. 1 (inserting Arts. 35(9), 40-2, 58-3))  
+  <sub>from 2005-04-01 · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
+- `age_source:` **statutory** - The age rule is in the statute. (new Art. 40-2)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
+- `child_age:` **16** - Under 16: the legal representative takes the person's place for consent and notices (Art. 40-2); the child may demand suspension of use or of third-party provision without the usual preconditions, subject to exceptions (Art. 35(9)-(10)); businesses must strive to put the best interests of minors first, and legal representatives must do so when consenting or making requests (Art. 58-3). (new Arts. 35(9)-(10), 40-2, 58-3)  
+  <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · `PROCEDURAL` · `ARCH-SATISFIES` when age is proven as a predicate without collecting a birthdate · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
 
 ## A10 - Cross-border transfer
 

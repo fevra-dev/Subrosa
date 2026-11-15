@@ -127,7 +127,7 @@ name = "Alabama Personal Data Protection Act (HB 351)"
 enacted = 2026-04-17
 in_force = 2027-05-01
 checked = 2026-11-13
-source = "https://www.hinshawlaw.com/en/insights/privacy-cyber-and-ai-decoded-alert/hot-topics-in-data-privacy-staying-cool-and-compliant-this-summer"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 
 [[instrument]]
 id = "la-2026"
@@ -308,12 +308,11 @@ field = "scope"
 scope = "al"
 instrument = "al-2026"
 value = "25,000 consumers, or over 25% of revenue from data sales"
-text = "Persons doing business in Alabama that control or process the personal data of more than 25,000 consumers, or derive more than 25% of gross revenue from selling personal data. Exempt: a business with fewer than 500 employees, or a nonprofit with fewer than 100, that does not sell personal data."
-cite = "Ala. Act 2026-552 (HB 351), §§ 3, 4(a)(7)-(8)"
+text = "Persons doing business in Alabama that control or process the personal data of more than 25,000 consumers, or derive more than 25% of gross revenue from selling personal data. Exempt: a business with fewer than 500 employees, or a nonprofit with fewer than 100, that does not sell personal data. Political action committees, parties and 26 U.S.C. § 527 organisations, and businesses selling data to them, are exempt (§ 4(a)(12)); the Senate added that exemption."
+cite = "Ala. Act 2026-552 (HB 351), §§ 3, 4(a)(7)-(8), (12)"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host; checked on 2026-11-15 against the Legislature's own engrossed copy (House-passed, XDP66ZZ-2), which has the same thresholds and small-business exemptions. Law-firm reports say the Senate added an exemption for political organisations. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A0"
@@ -484,9 +483,8 @@ value = "USD 15,000 per violation"
 text = "Attorney General only. After a notice of violation the controller has 45 days to cure; a court may then assess up to USD 15,000 per violation. No private right of action appears."
 cite = "Ala. Act 2026-552, § 11"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host; checked on 2026-11-15 against the Legislature's own engrossed copy (House-passed, XDP66ZZ-2), which reads the same here. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A1"
@@ -866,9 +864,8 @@ instrument = "al-2026"
 text = "Collection is limited to what is adequate, relevant and reasonably necessary. Matches the base."
 cite = "Ala. Act 2026-552, § 7(a)(1)"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host; checked on 2026-11-15 against the Legislature's own engrossed copy (House-passed, XDP66ZZ-2), which reads the same here. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A3"
@@ -1148,12 +1145,11 @@ axis = "A6"
 field = "note"
 scope = "al"
 instrument = "al-2026"
-text = "Base rights. Response within 45 days with one 45-day extension. No appeal process appears. An opt-out preference signal is mentioned only to settle a conflict with a consumer's controller-specific settings; no duty to honour one is stated."
+text = "Base rights. Response within 45 days with one 45-day extension. No appeal process appears. An opt-out preference signal is mentioned only to settle a conflict with a consumer's controller-specific settings; no duty to honour one is stated. The House-passed bill had required it from 2028-01-01; the Senate removed it (enrolled § 6(b)-(c))."
 cite = "Ala. Act 2026-552, §§ 5, 6(c)(1)"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host. The Legislature's engrossed copy (House-passed, XDP66ZZ-2) matches on rights and deadlines but required controllers to honour opt-out preference signals from 2028-01-01 (§ 6(b)(2)); law-firm reports say a Senate amendment removed that duty, which matches the enrolled scan. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A6"
@@ -1401,9 +1397,8 @@ instrument = "al-2026"
 text = "A child is under 13. For a consumer the controller actually knows is 13 to 15, targeted advertising and sale need the consumer's consent. This is a consent rule, not a prohibition, so child_age stays at the base's 13."
 cite = "Ala. Act 2026-552, §§ 2(4), 7(b)(4)"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host; checked on 2026-11-15 against the Legislature's own engrossed copy (House-passed, XDP66ZZ-2), which reads the same here. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A9"
@@ -1496,9 +1491,8 @@ value = "none"
 text = "No data protection assessment duty appears in the enrolled text."
 cite = "Ala. Act 2026-552"
 evidence = "primary"
-source = "https://curepossession.com/wp-content/uploads/2026/04/Alabama-HB351-2026.pdf"
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
 checked = 2026-11-15
-doubt = "Read from a scanned copy of the enrolled act on a non-official host; checked on 2026-11-15 against the Legislature's own engrossed copy (House-passed, XDP66ZZ-2), which reads the same here. The Legislature's enrolled PDF could not be fetched."
 
 [[cell]]
 axis = "A12"

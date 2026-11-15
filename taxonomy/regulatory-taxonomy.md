@@ -241,3 +241,4 @@ Statute rot is the failure mode of a hand-curated legal reference. Rules:
 - **2026-11-15 — EU overlays read in the Official Journal; state doubts closed.** ePrivacy, NIS2 and DORA (with its reporting RTS) re-read in official copies: EU doubts from 27 to 1. Florida, Rhode Island, Louisiana and Oregon doubts closed or narrowed.
 - **2026-11-15 — Alabama checked against the Legislature's copy.** The engrossed bill matches the enrolled scan on every recorded reading; its opt-out-signal duty was removed in the Senate.
 - **2026-11-15 — Alabama read in the enrolled act.** All six readings confirmed; doubts removed. The Senate dropped the opt-out-signal duty and added political-organisation and electric-provider exemptions.
+- **2026-11-15 — change feed.** Atom and JSON Feed of corrections, new readings, commencements and watch items, each with its evidence grade and checked date (`subrosa.py feed`; `taxonomy/changes.toml`).

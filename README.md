@@ -148,6 +148,15 @@ python3 tools/subrosa.py diff --from 2026-11-13 --to 2027-05-13 --markets in,jp
 
 Lists floor values that move, instruments that commence or lapse, and cells that change state between two dates. Only dated facts already in the records can appear.
 
+### Change feed
+
+```
+python3 tools/subrosa.py feed                          # newest first, as text
+python3 tools/subrosa.py feed --format atom --regime us-states --kind correction
+```
+
+What changed in the readings, what takes effect, and what is being watched, as Atom (`feed.xml`) and JSON Feed (`feed.json`); `site` writes both next to the pages, and the footer links them. Every entry carries its evidence grade and the date it was last checked, so a subscriber sees how far to trust it, not only what it says. Laws taking effect within 400 days either side and open watch items are derived from the records. Corrections, readings newly checked in the official text and new records are written by hand in `taxonomy/changes.toml`; `check` holds each to a known regime, a kind, an evidence grade, past dates and an http(s) source. Filter by `--regime` and `--kind` for one market. Information, not legal advice.
+
 ## Conflicts
 
 `taxonomy/conflicts.toml` holds the cross-regime conflict register. Each conflict has two typed sides; a side is a design condition, a list of named regimes, or a matcher over record cells, so a new record joins a conflict by its data. `python3 tools/subrosa.py conflicts --markets eu,cn` shows the ones that apply. Each Rust crate declares the axis it serves and what the surrounding system must still guarantee in `[package.metadata.subrosa]`; the tool checks those declarations against the register.

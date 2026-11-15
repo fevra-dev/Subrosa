@@ -768,6 +768,7 @@ def check_all(today: dt.date) -> tuple[list[str], list[str], list[dict], dict]:
         errs += validate_conflicts(load_conflicts(), recs, schema, crates)
         errs += validate_questions(load_questions(), recs, schema, today)
         errs += validate_places(load_places(), load_map(), recs)
+        errs += validate_changes(load_changes(), recs, today)
     return errs, warns, recs, schema
 
 
@@ -1015,6 +1016,134 @@ def horizon_rows(recs: list[dict], today: dt.date) -> list[dict]:
                              "when": _when(c, insts).replace("**", ""), "text": c.get("text", "")})
     rows.sort(key=lambda x: (x["state"], x["regime"], x["cell"]))
     return rows
+
+
+# ---------- change feed ----------
+
+CHANGES_PATH = ROOT / "taxonomy" / "changes.toml"
+FEED_HOME = "https://github.com/fevra-dev/Subrosa"
+CHANGE_KINDS = ("correction", "reading", "new-record", "takes-effect", "watch")
+FEED_DAYS = 400
+
+
+def load_changes(path: Path = CHANGES_PATH) -> dict:
+    return tomllib.loads(path.read_text()) if path.exists() else {}
+
+
+def validate_changes(doc: dict, recs: list[dict], today: dt.date) -> list[str]:
+    """Hand-written change entries: a known regime, a kind, an evidence grade, a checked date
+    no earlier than the change and an http(s) source. Entries dated after the as-of date are
+    left out of the feed, not refused, so a build for an earlier date stays valid."""
+    errs, ids = [], {r["id"] for r in recs}
+    seen = set()
+    for i, c in enumerate(doc.get("change", [])):
+        at = f"changes.toml change {i + 1}"
+        for k in ("id", "date", "regime", "kind", "title", "summary", "evidence", "checked", "source"):
+            if k not in c:
+                errs.append(f"{at}: missing {k}")
+        if c.get("id") in seen:
+            errs.append(f"{at}: duplicate id {c.get('id')}")
+        seen.add(c.get("id"))
+        if c.get("regime") not in ids:
+            errs.append(f"{at}: unknown regime {c.get('regime')}")
+        if c.get("kind") not in CHANGE_KINDS:
+            errs.append(f"{at}: kind must be one of {', '.join(CHANGE_KINDS)}")
+        if c.get("evidence") not in GRADE[:3]:
+            errs.append(f"{at}: evidence must be primary, secondary or suite")
+        for k in ("date", "checked"):
+            if k in c and not isinstance(c[k], dt.date):
+                errs.append(f"{at}: {k} must be a date")
+        if isinstance(c.get("date"), dt.date) and isinstance(c.get("checked"), dt.date) and c["checked"] < c["date"]:
+            errs.append(f"{at}: checked is before the change date")
+        if not str(c.get("source", "")).startswith(("https://", "http://")):
+            errs.append(f"{at}: source must be an http(s) URL")
+    return errs
+
+
+def feed_entries(recs: list[dict], changes: dict, today: dt.date) -> list[dict]:
+    """What changed or is about to: the hand-written entries (corrections, readings, new
+    records), plus entries derived from the data: instruments taking effect within FEED_DAYS
+    either side of `today`, and open watch items. Each entry keeps its evidence grade and the
+    date it was last checked, so a reader can see how far to trust it. Newest first."""
+    out = []
+    titles = {r["id"]: r.get("title", r["id"]) for r in recs}
+    for c in changes.get("change", []):
+        if c["date"] > today:
+            continue
+        out.append({"id": f"change/{c['id']}", "date": c["date"], "regime": c["regime"],
+                    "place": titles[c["regime"]], "kind": c["kind"], "title": c["title"],
+                    "summary": c["summary"], "evidence": c["evidence"], "checked": c["checked"],
+                    "source": c["source"]})
+    for r in recs:
+        for i in r.get("instrument", []):
+            d = i.get("in_force")
+            if not isinstance(d, dt.date) or abs((d - today).days) > FEED_DAYS:
+                continue
+            ahead = d > today
+            out.append({"id": f"in-force/{r['id']}/{i['id']}", "date": min(i.get("checked", today), today) if ahead else d,
+                        "regime": r["id"], "place": titles[r["id"]], "kind": "takes-effect",
+                        "title": f"{'Takes effect' if ahead else 'In force'} {d.isoformat()}: {i.get('name', i['id'])}",
+                        "summary": (f"Scheduled to take effect on {d.isoformat()}." if ahead else f"In force since {d.isoformat()}.")
+                                   + (f" {i['note']}" if i.get("note") else ""),
+                        "evidence": "primary" if i.get("source") else "suite", "checked": i.get("checked", today),
+                        "source": i.get("source", FEED_HOME), "effective": d})
+        for w in r.get("watch", []):
+            if not isinstance(w, dict) or "checked" not in w or w["checked"] > today:
+                continue
+            out.append({"id": f"watch/{r['id']}/{w.get('id', w.get('question', '')[:24])}", "date": w["checked"],
+                        "regime": r["id"], "place": titles[r["id"]], "kind": "watch",
+                        "title": f"Watching: {w.get('question', '')}", "summary": w.get("finding", ""),
+                        "evidence": "secondary", "checked": w["checked"],
+                        "source": w.get("source", FEED_HOME)})
+    out.sort(key=lambda e: (e["date"], e["id"]), reverse=True)
+    return out
+
+
+def _esc(s: str) -> str:
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def feed_atom(entries: list[dict], today: dt.date) -> str:
+    """Atom 1.0. Ids are tag URIs, so they stay stable when the site moves."""
+    stamp = lambda d: f"{d.isoformat()}T00:00:00Z"
+    rows = ['<?xml version="1.0" encoding="utf-8"?>',
+            '<feed xmlns="http://www.w3.org/2005/Atom">',
+            "  <title>Subrosa: privacy-law changes</title>",
+            "  <subtitle>What changed in the readings, what takes effect, and what is being watched. Each entry carries its evidence grade and checked date. Information, not legal advice.</subtitle>",
+            "  <id>tag:subrosa.fevra.dev,2026:feed</id>",
+            f'  <link rel="alternate" href="{FEED_HOME}"/>',
+            f"  <updated>{stamp(today)}</updated>",
+            "  <author><name>Subrosa</name></author>",
+            "  <rights>CC BY 4.0</rights>"]
+    for e in entries:
+        body = f"{e['summary']} [Evidence: {e['evidence']}. Checked {e['checked'].isoformat()}.]"
+        rows += ["  <entry>",
+                 f"    <id>tag:subrosa.fevra.dev,2026:{_esc(e['id'])}</id>",
+                 f"    <title>{_esc(e['place'])} — {_esc(e['title'])}</title>",
+                 f"    <updated>{stamp(e['date'])}</updated>",
+                 f'    <link rel="related" href="{_esc(e["source"])}"/>',
+                 f'    <category term="{e["kind"]}"/>',
+                 f'    <category term="{_esc(e["regime"])}" label="regime"/>',
+                 f'    <category term="evidence:{e["evidence"]}"/>',
+                 f"    <summary>{_esc(body)}</summary>",
+                 "  </entry>"]
+    rows.append("</feed>")
+    return "\n".join(rows) + "\n"
+
+
+def feed_json(entries: list[dict], today: dt.date) -> str:
+    """JSON Feed 1.1, with the structured fields under `_subrosa`."""
+    items = [{"id": e["id"], "title": f"{e['place']} — {e['title']}", "content_text": e["summary"],
+              "date_published": f"{e['date'].isoformat()}T00:00:00Z", "external_url": e["source"],
+              "tags": [e["kind"], e["regime"], f"evidence:{e['evidence']}"],
+              "_subrosa": {"regime": e["regime"], "kind": e["kind"], "evidence": e["evidence"],
+                           "checked": e["checked"].isoformat(),
+                           **({"effective": e["effective"].isoformat()} if e.get("effective") else {})}}
+             for e in entries]
+    doc = {"version": "https://jsonfeed.org/version/1.1", "title": "Subrosa: privacy-law changes",
+           "home_page_url": FEED_HOME, "description": "Information, not legal advice. CC BY 4.0.",
+           "_subrosa": {"as_of": today.isoformat()}, "items": items}
+    return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
 
 QUESTIONS_PATH = ROOT / "taxonomy" / "questions.toml"
@@ -1663,6 +1792,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("horizon", parents=[common])
     st = sub.add_parser("site", parents=[common], help="build the browsing site: self-contained HTML pages")
     st.add_argument("--out", default=str(ROOT / "site"), help="directory to write index.html and reference.html into")
+    fd = sub.add_parser("feed", parents=[common], help="the change feed as Atom (default) or JSON Feed")
+    fd.add_argument("--format", choices=["atom", "json", "text"], default="text")
+    fd.add_argument("--regime", action="append", help="only these regimes (repeatable)")
+    fd.add_argument("--kind", action="append", choices=CHANGE_KINDS, help="only these kinds (repeatable)")
     sw = sub.add_parser("sweep", parents=[common], help="the currency-sweep agenda: what is overdue, what to re-check")
     sw.add_argument("--md", action="store_true", help="markdown, for an issue body")
     sw.add_argument("--within", type=int, default=120, help="look-ahead window in days for commencements")
@@ -1843,6 +1976,10 @@ def main(argv: list[str] | None = None) -> int:
         for name, text in site_pages(recs, schema, today).items():
             (out / name).write_text(text)
             print(f"wrote {out / name} ({len(text)} bytes)")
+        ents = feed_entries(recs, load_changes(), today)
+        for name, text in (("feed.xml", feed_atom(ents, today)), ("feed.json", feed_json(ents, today))):
+            (out / name).write_text(text)
+            print(f"wrote {out / name} ({len(ents)} entries)")
         return 0
     if args.cmd == "export":
         text = json.dumps(export_doc(recs, schema, today), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
@@ -1853,6 +1990,17 @@ def main(argv: list[str] | None = None) -> int:
             sys.stdout.write(text)
         return 0
 
+    if args.cmd == "feed":
+        ents = [e for e in feed_entries(recs, load_changes(), today)
+                if (not args.regime or e["regime"] in args.regime) and (not args.kind or e["kind"] in args.kind)]
+        if args.format == "atom":
+            sys.stdout.write(feed_atom(ents, today))
+        elif args.format == "json":
+            sys.stdout.write(feed_json(ents, today))
+        else:
+            for e in ents:
+                print(f"{e['date']} {e['kind']:<12} {e['regime']:<16} {e['title'][:80]}  [{e['evidence']}, checked {e['checked']}]")
+        return 0
     if args.cmd == "horizon":
         rows = horizon_rows(recs, today)
         if args.json:

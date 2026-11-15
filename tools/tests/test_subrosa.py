@@ -836,3 +836,34 @@ class Questions(unittest.TestCase):
         self.assertIn("'A8.nope' not in schema", errs)
         self.assertIn("label for 'maybe'", errs)
         self.assertIn("unknown regime 'xx-nowhere'", errs)
+
+
+class FeedTests(unittest.TestCase):
+    def test_feed_is_well_formed_and_graded(self):
+        import xml.etree.ElementTree as ET
+        today = dt.date(2026, 11, 15)
+        errs, _, recs, _ = subrosa.check_all(today)
+        self.assertEqual(errs, [])
+        ents = subrosa.feed_entries(recs, subrosa.load_changes(), today)
+        self.assertTrue(ents)
+        self.assertEqual(ents, sorted(ents, key=lambda e: (e["date"], e["id"]), reverse=True))
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        root = ET.fromstring(subrosa.feed_atom(ents, today))
+        self.assertEqual(len(root.findall("a:entry", ns)), len(ents))
+        for e in root.findall("a:entry", ns):
+            self.assertIn("[Evidence: ", e.find("a:summary", ns).text)
+        doc = json.loads(subrosa.feed_json(ents, today))
+        self.assertEqual(len({i["id"] for i in doc["items"]}), len(ents))
+        self.assertTrue(all(i["_subrosa"]["evidence"] in ("primary", "secondary", "suite") for i in doc["items"]))
+        earlier = subrosa.feed_entries(recs, subrosa.load_changes(), dt.date(2026, 11, 14))
+        self.assertFalse(any(e["date"] > dt.date(2026, 11, 14) for e in earlier))
+
+    def test_bad_change_entries_are_refused(self):
+        today = dt.date(2026, 11, 15)
+        _, _, recs, _ = subrosa.check_all(today)
+        bad = {"change": [{"id": "x", "date": dt.date(2027, 1, 1), "regime": "nowhere", "kind": "rumour",
+                           "title": "t", "summary": "s", "evidence": "VERIFY", "checked": dt.date(2026, 1, 1), "source": "ftp://x"}]}
+        msgs = " ".join(subrosa.validate_changes(bad, recs, today))
+        for frag in ("unknown regime", "kind must be", "evidence must be", "checked is before", "http(s)"):
+            self.assertIn(frag, msgs)
+

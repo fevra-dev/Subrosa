@@ -49,8 +49,8 @@ p { margin: 0; max-width: 65ch; }
 
 .shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s6); max-width: 1240px; margin: 0 auto; padding: var(--s6) var(--s4); }
 .rail { position: sticky; top: var(--s6); align-self: start; display: grid; gap: var(--s4); }
-.mark { display: flex; align-items: baseline; gap: var(--s1); }
-.hanko { width: 10px; height: 10px; background: var(--shu); display: inline-block; flex: none; transform: translateY(-1px); }
+.mark { display: flex; align-items: center; gap: var(--s1); }
+.rose { display: inline-block; flex: none; font-size: 20px; line-height: 1; transform: rotate(180deg); filter: grayscale(1) contrast(1.15); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .word { font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
 .sub { font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; }
 .sub .mono { white-space: nowrap; font-size: 12px; }
@@ -161,7 +161,7 @@ footer { font-size: 12px; color: var(--ink-2); display: grid; gap: 4px; border-t
 <body>
 <div class="shell">
   <aside class="rail">
-    <div class="mark"><span class="hanko" aria-hidden="true"></span><span class="word">Subrosa</span></div>
+    <div class="mark"><span class="rose" aria-hidden="true">🌹</span><span class="word">Subrosa</span></div>
     <div class="sub">Full reference · as of <span class="mono" id="asof">__AS_OF__</span></div>
     <nav aria-label="Views"><ul id="nav"></ul></nav>
     <p class="small"><a href="index.html">Back to plain questions</a></p>

@@ -40,7 +40,7 @@ h2 { font-size: 22px; font-weight: 400; line-height: 1.35; text-wrap: balance; }
 
 header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; }
 .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.hanko { width: 10px; height: 10px; background: var(--accent); display: inline-block; }
+.rose { display: inline-block; flex: none; font-size: 20px; line-height: 1; transform: rotate(180deg); filter: grayscale(1) contrast(1.15); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .word { font-size: 14px; letter-spacing: 0.2em; }
 nav { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; }
 @media (max-width: 700px) { nav { gap: 8px 20px; } }
@@ -250,7 +250,7 @@ footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line)
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="mark" href="#"><span class="hanko" aria-hidden="true"></span><span class="word">SUBROSA</span></a>
+    <a class="mark" href="#"><span class="rose" aria-hidden="true">🌹</span><span class="word">SUBROSA</span></a>
     <div class="tools">
     <button type="button" class="origt" id="origt" aria-pressed="false" title="Show each reading's provision in the language it was enacted in, where we hold it"><span class="sw" aria-hidden="true"></span>Original text</button>
     <nav aria-label="Main" id="nav">

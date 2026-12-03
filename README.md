@@ -36,6 +36,12 @@ taxonomy/                        The normalized regulatory layer
   --floor.md                     Strictest-regime-wins: build to this, comply everywhere
   --conflicts.md                 C1–C8: where regimes collide (incl. AML vs anonymity)
   --arch-rollup.md               Which obligations dissolve under selective disclosure
+  schema.toml                    The axes as a typed schema: enums + a strictness join per field
+  data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
+                                 matching record page is generated from these
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export · site · new (--json)
+tools/site.html                  template for the browsing site (one self-contained page)
+                                 e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
                                  dogfood tests, phase prompts
 ```
@@ -81,6 +87,10 @@ The canon does not close in 2008. The post-Nakamoto continuation — Assange et 
 
 Each `skills/<name>/SKILL.md` is a Claude Code skill (frontmatter `name`/`description`, references loaded on demand). Install by copying into `~/.claude/skills/` or registering the repo as a plugin; start with `privacy-suite`, which routes to the rest.
 
+## Contributing
+
+Corrections and new records are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). The one rule: every value carries a source you read and the date you read it.
+
 ## License
 
 Dual-licensed by content type: the skills and tooling (`skills/`, `tools/`, `.github/`) are **Apache-2.0** (`LICENSE`); the documentation — the taxonomy records, references prose, `.fable/` methodology, this README — is **CC BY 4.0** (`LICENSE-DOCS`, attribute to *Subrosa*). Use either commercially; keep the attribution and the `Current as of` dates.
@@ -90,3 +100,63 @@ Dual-licensed by content type: the skills and tooling (`skills/`, `tools/`, `.gi
 **Not legal advice.** The taxonomy is an engineering reference for schema design, disclosure drafting, and architecture decisions. Verify effective dates and pending rulemakings against primary sources before advising in a regulated context — the Currency Protocol tells you how stale any record is.
 
 *Hughes, 1993: "Cypherpunks write code." This repo is that code, with citations.*
+
+## What applies to my product?
+
+```
+python3 tools/subrosa.py scope --markets jp,eu,uk,qc,us-ca-ccpa --data health,children
+```
+
+Prints the regimes in scope, the sectoral overlays that fire (and the ones that would with other data classes), the design floor with the evidence grade and statutory anchor behind each value, and the changes already enacted or proposed for those regimes. `--md` for a table, `--json` for tooling. Market codes are country prefixes (`jp`, `eu`, `us`), variant codes (`uk`, `qc`, `tx`) or full regime ids. Not legal advice: an overlay fires on data class and place only, and the entity test is yours to confirm.
+
+## Machine-readable taxonomy
+
+```
+python3 tools/subrosa.py export --out subrosa-taxonomy.json
+```
+
+One JSON document with every record, every cell's derived state and verification grade, the floor with and without overlays, and its provenance. Shape: `taxonomy/export.schema.json`. Tagged releases attach the file. Standard library only.
+
+## Browse it
+
+```
+python3 tools/subrosa.py site            # writes site/index.html and site/reference.html
+```
+
+Two self-contained HTML pages built from the export. `index.html` asks plain questions (does the law reach me, how fast must I report a breach, from what age can a child consent) and answers each in a sentence, then shows every country's rule, folded where they agree, with a thin ruler for numeric answers. Tap a country for its article, source, evidence grade and the date it was checked, or open the country to read all of its rules and what changes next. Pick your countries once and they come first. `reference.html` is the full reference: the matrix of every record against every axis, each field across all regimes, compare, conflicts and a timeline.
+
+Each answer also has a map: every place shaded by its answer in one indigo ramp, deeper where the law asks more, with a closer map beside it, the United States by state or Canada by province (it follows your countries, and you can switch). The Countries view has a map too. Tap any place on either, a US state or Canadian province included, for a page with every law in force there: the general law, read question by question, and the sectoral laws (HIPAA, BIPA, PHIPA, DORA and the rest) with a link into the full reference. The map repeats the rows and never replaces them. Where a state or province has its own law, the map shows that one.
+
+An **Original text** switch at the top (off by default; English stays the reading) adds, under each reading that has one, an excerpt of the provision in the language it was enacted in, with the article in that language's numbering and a link to the full official text. Japan, Thailand, Switzerland (German), Quebec (French), Brazil (Portuguese), China, the UAE (Arabic, set right to left) and Vietnam carry excerpts so far. In the records this is a cell's optional `native` table (`lang`, `text`, `cite`, `source`); `check` holds it to a known language, an http(s) source and the operative words only (at most 400 characters).
+
+Reader tools, all inside the page and offline:
+
+- **Search** (press `/`): a country, a state, a question or a term. "Japan breach" opens the breach answer with Japan's row open.
+- **Brief**: one page per country (`#b-<id>`), every answer with its article and evidence, what changes next and the sources. Print it or save it as a PDF from the print dialog, or download it as Markdown, standalone HTML or CSV.
+- **Compare** (`#vs`): two countries side by side, the answers that differ marked.
+- **CSV**: each answer, each brief, or every reading at once. Cells that would start a spreadsheet formula are prefixed with an apostrophe.
+- **Glossary** (`#glossary`): twenty terms in plain words.
+- **Keyboard map**: Tab onto a map, arrow keys move between places, Enter opens one; a live region names the place and its answer.
+
+The questions live in `taxonomy/questions.toml`. Each points at one field, and `check` refuses a summary that states a number no in-force law holds, so the plain sentence cannot drift from the data. A question's `deeper` list orders its answers for the map, least demanding first, and `check` refuses an answer in the data that the list does not place. `taxonomy/places.toml` says where each law applies. The outlines in `taxonomy/geo/map.json` come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), projected at build time by `tools/mapdata.py`: Equal Earth for the world, so areas stay true, and Albers for the lower 48 and for Canada. They are committed, so building the site needs no network. Both pages work offline, carry their own data, and forbid network requests in their content security policy: no fonts, analytics or CDNs. The pages are built, not committed; release builds attach both.
+
+## What changes, and when?
+
+```
+python3 tools/subrosa.py diff --from 2026-11-13 --to 2027-05-13 --markets in,jp
+```
+
+Lists floor values that move, instruments that commence or lapse, and cells that change state between two dates. Only dated facts already in the records can appear.
+
+### Change feed
+
+```
+python3 tools/subrosa.py feed                          # newest first, as text
+python3 tools/subrosa.py feed --format atom --regime us-states --kind correction
+```
+
+What changed in the readings, what takes effect, and what is being watched, as Atom (`feed.xml`) and JSON Feed (`feed.json`); `site` writes both next to the pages, and the footer links them. Every entry carries its evidence grade and the date it was last checked, so a subscriber sees how far to trust it, not only what it says. Laws taking effect within 400 days either side and open watch items are derived from the records. Corrections, readings newly checked in the official text and new records are written by hand in `taxonomy/changes.toml`; `check` holds each to a known regime, a kind, an evidence grade, past dates and an http(s) source. Filter by `--regime` and `--kind` for one market. Information, not legal advice.
+
+## Conflicts
+
+`taxonomy/conflicts.toml` holds the cross-regime conflict register. Each conflict has two typed sides; a side is a design condition, a list of named regimes, or a matcher over record cells, so a new record joins a conflict by its data. `python3 tools/subrosa.py conflicts --markets eu,cn` shows the ones that apply. Each Rust crate declares the axis it serves and what the surrounding system must still guarantee in `[package.metadata.subrosa]`; the tool checks those declarations against the register.

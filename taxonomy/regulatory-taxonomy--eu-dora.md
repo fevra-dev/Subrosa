@@ -1,35 +1,67 @@
-# Sectoral Record: EU — DORA
+# Sectoral Record: EU - DORA
+
+> **GENERATED** from `taxonomy/data/eu-dora.toml` by `tools/subrosa.py render`. Edit the data file, not this page.
 
 | | |
 |---|---|
-| **Record** | `eu-dora` · **Status:** SECTORAL-OVERLAY (S-profile v1.1) · **Current as of:** 2026-07-05 |
-| **Instruments** | Regulation (EU) 2022/2554 (Digital Operational Resilience); applies from Jan 17 2025 |
-| **Sources** | `skills/data-minimization/references/regulatory-reference.md` §DORA |
+| **Record** | `eu-dora` · **Schema:** v2.0 (sectoral overlay S0-S5, ADR-0004) |
+| **Current as of** | 2026-11-12 (derived: oldest instrument/watch check) |
 
-## S0 — Scope Trigger
-**Financial entities** — credit/payment/investment institutions, insurers, credit-rating agencies, crowdfunding, **crypto-asset service providers (CASPs) under MiCA** — plus their **critical ICT third-party providers** (directly supervised). Web3 relevance is direct: a CASP using AI tooling or cloud must run DORA third-party due diligence on it (sourced).
+## Instruments
 
-## S1 — Enforcement
-National financial supervisors (ECB for significant institutions, BaFin, etc.).
+| id | instrument | dates | checked |
+|---|---|---|---|
+| `dora` | Regulation (EU) 2022/2554 (Digital Operational Resilience Act) | enacted 2022-12-14 · in force 2025-01-17 | 2026-11-12 ([source](https://www.legiscope.com/blog/nis2-enforcement-tracker-2026.html)) |
 
-## S2 — Obligation Spine
-- **Art. 9:** information-security policy; **encryption of data at rest and in transit (Art. 9(2))**; access control; strong authentication; data classification.
-- **Art. 10:** ICT ops security — logging, anomaly detection, documented incident management.
-- **Art. 17:** incident classification (clients >10%/50k; duration >24h; data loss >0.1% AUM; ≥3 member states; reputation) with reporting: **initial within 4 hours of major-incident classification** (or 24h of awareness) → intermediate **72h** → final **1 month**. The 4-hour clock is the tightest in the suite.
-- **Arts. 28–30:** ICT third-party risk — contracts must cover data location, audit rights, security standards, incident reporting.
+## Standing watches
 
-## S3 — Overlay Map (when S0 fires)
-| Axis | Override |
-|---|---|
-| A8 | **4-hour initial notification** for classified major incidents — plan the pipeline against this, not GDPR's 72h |
-| A11 | Art. 9(2) encryption mandated (P7 as regulation) |
-| A10 | data-location terms contractualized with every ICT provider |
-| A7 | Art. 10 logging mandates → conflict **C2** party |
+| watch | finding | checked |
+|---|---|---|
+| Digital Omnibus single entry point: effect on DORA incident reporting | Proposed only; ENISA would build the entry point within 18 months of the Omnibus entering into force | 2026-11-12 ([source](https://data.consilium.europa.eu/doc/document/WK-2399-2026-INIT/en/pdf)) |
 
-## S4 — Interactions
-Layered with GDPR (PI-breach clock runs separately), NIS2 (DORA lex specialis for financials `[UNVERIFIED — standard rule, not in suite sources]`), MiCA (defines the CASP class). C2 resolution (field-level log minimization) applies.
+The 4-hour initial notification is the tightest clock in the suite. Minimized client-data holdings shrink the "data affected" classification criterion - dissolution logic operating inside a resilience regulation.
 
-## S5 — Defined Lists
-Art. 17 classification criteria table; financial-entity class list.
+**Migration note (2026-11-12):** no amendment to DORA itself was found. The Digital Omnibus proposes folding its incident reporting into a single EU entry point; that is tracked on the NIS2 record.
 
-**Tags:** encryption/authentication `ARCH-SATISFIES`; classification + reporting cadence + third-party contract program `PROCEDURAL`; minimized client-data holdings shrink the "data affected" classification criterion — dissolution logic operating inside a resilience regulation.
+## S0 - Scope trigger
+
+**Data:** financial · **Where:** eu
+
+**Financial entities** - credit, payment and investment institutions, insurers, credit-rating agencies, crowdfunding, crypto-asset service providers under MiCA - and their **critical ICT third-party providers**, which are directly supervised. A CASP using AI tooling or cloud must run DORA third-party due diligence on it.
+
+## S1 - Enforcement
+
+- `authority:` **National financial supervisors (ECB for significant institutions, BaFin, etc.)** - Sector supervisors under each financial entity's own legislation (for credit institutions the CRD authority, with the ECB for significant institutions); critical ICT third-party providers are overseen by a Lead Overseer among the ESAs, which may impose periodic penalty payments of up to 1% of average daily worldwide turnover for up to six months. Member States set the penalties for financial entities. (Arts. 35(6)-(9), 46, 50-51)  
+  <sub>from 2025-01-17 · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+
+## S2 - Obligation spine
+
+- **Art. 9:** ICT security policies for resilience, continuity and availability, covering data at rest, in use and in transit; access limited to what approved functions require; strong authentication; cryptographic key protection, with encryption applied according to data classification and risk assessment (9(4)(d)). **Art. 10:** prompt detection of anomalies, layered controls and alert thresholds. **Arts. 28-30:** the entity stays fully responsible; a register of all ICT contracts; contracts must state where functions are provided and data processed and stored, with advance notice of changes (Art. 30(2)(b)). (Arts. 9-10, 28, 30(2))  
+  <sub>from 2025-01-17 · `ARCH-SATISFIES` · `PROCEDURAL` · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+
+## S3 - Overlay map (values imposed when S0 fires)
+
+- **A7** Art. 10 logging mandates make DORA a party to conflict C2; field-level log minimization is the resolution.  
+  <sub>from 2025-01-17 · suite: `taxonomy/regulatory-taxonomy--conflicts.md`, 2026-07-05</sub>
+- **A8** `clock_model:` **fixed-clock** - Major ICT-related incidents are reported to the competent authority as an initial notification, intermediate report and final report (DORA Art. 19(4)); the time limits are set by the RTS adopted under Art. 20: Delegated Regulation (EU) 2025/301, Art. 5. (DORA Arts. 19(4), 20; Del. Reg. 2025/301 Art. 5)  
+  <sub>from 2025-01-17 · `PROCEDURAL` · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
+- **A8** `authority_deadline_hours:` **4** - Initial notification as early as possible and within 4 hours of classifying the incident as major, but no later than 24 hours after awareness (a late classification starts a fresh 4 hours); intermediate report within 72 hours of the initial notification; final report within one month of the latest intermediate report. Weekend and holiday deadlines move to noon of the next working day, except for initial and intermediate reports by credit institutions, CCPs, trading venues and NIS2 essential or important entities. Plan the pipeline against this, not GDPR's 72 hours. (Del. Reg. (EU) 2025/301 Art. 5(1)-(5))  
+  <sub>from 2025-01-17 · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
+- **A8** `threshold:` **Major incident by classification on six criteria: clients and counterparts affected and reputational impact; duration and downtime; geographical spread (more than two Member States); data losses; criticality of services; economic impact. Numeric thresholds are in Delegated Regulation (EU) 2024/1772** - The materiality thresholds sit in the RTS (Delegated Regulation (EU) 2024/1772), which was not read; the earlier figures in this cell (10% or 50,000 clients, 0.1% of AUM) are removed until it is. (Art. 18(1), (3))  
+  <sub>from 2025-01-17 · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+- **A8** `threshold_kind:` **risk-or-scale** - A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size. (Art. 18(1), (3))  
+  <sub>from 2025-01-17 · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+- **A10** Contracts with ICT providers must state the locations (regions or countries) where functions and services are provided and data is processed and stored, and require advance notice of changes. (Art. 30(2)(b))  
+  <sub>from 2025-01-17 · `PROCEDURAL` · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+- **A11** `standard:` **prescriptive** - Prescriptive in kind: protection, prevention, detection, response and third-party controls are mandated. Encryption is required according to data classification and the ICT risk assessment, not unconditionally (Art. 9(4)(d)); the earlier text overstated it. (Arts. 9-10)  
+  <sub>from 2025-01-17 · P7 · `ARCH-SATISFIES` · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>
+
+## S4 - Interactions
+
+- **layers** `eu-gdpr-uk` - Layered with GDPR: the personal-data-breach clock runs separately.
+- **layers** `eu-nis2` - Understood to be *lex specialis* to NIS2 for financial entities - the standard rule, not stated in suite sources.
+
+## S5 - Defined lists
+
+- `identifiers:` **credit-institutions, payment-institutions, investment-firms, insurers, credit-rating-agencies, crowdfunding-providers, crypto-asset-service-providers, critical-ict-third-party-providers** - Art. 2(1) lists twenty-one classes, among them credit, payment and e-money institutions, account-information providers, investment firms, crypto-asset service providers, CSDs, CCPs, trading venues and trade repositories, fund managers, insurers and intermediaries, occupational pension funds, credit rating agencies, benchmark administrators, crowdfunding providers, securitisation repositories and ICT third-party service providers. (Art. 2(1))  
+  <sub>from 2025-01-17 · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>

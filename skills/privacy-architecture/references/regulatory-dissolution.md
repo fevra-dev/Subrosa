@@ -55,7 +55,7 @@ From `taxonomy/regulatory-taxonomy--conflicts.md`; each residual-risk note appli
 | C1 erasure vs immutability | Commitments on-chain, PII off-chain; crypto-erasure (unsettled — flag) |
 | C2 mandated logging vs storage limitation | Field-level tokenization inside logs; tiered TTLs (see `SKILL.md` §Privacy-Preserving Audit Logs; ZK compliance attestation at the frontier) |
 | C3 localization vs global architecture | Local-only processing; PSI/MPC — compute crosses, data doesn't |
-| C4 Quebec outbound assessment vs cloud | Regional residency + non-personal-before-export |
+| C4 Outbound transfer assessments (Quebec, China, Vietnam) vs cloud | Regional residency + non-personal-before-export |
 | C5 child-verification paradox | Ephemeral verification today; ZKP age/guardianship predicates as end-state |
 | C6 detection fidelity vs minimization | HMAC equality-matching; documented exception record for the irreducible remainder |
 | C7 erasure vs statutory retention | `SEPARATE` (P6) — retention-mandated data lives apart from erasable data |

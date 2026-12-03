@@ -1,0 +1,329 @@
+schema = "2.0"
+id = "ca-on-phipa"
+kind = "sectoral"
+title = "Canada (Ontario) - PHIPA"
+summary = """
+**Do not port HIPAA assumptions.** Same overlay shape, but consent-based rather than authorization-based: HIPAA permits without consent inside treatment/payment/operations; PHIPA *implies* consent and lets the patient revoke it (the lockbox).
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-24) knew one administrative penalty decision. There are now three: Decision 298 (Aug 2025), Decision 334 (2026-04-23, CAD 2,000 against an individual clerk for 436 unauthorized accesses) and Decision 341 (2026-08-26). All three concern insider snooping caught by access logs. A regulation to widen digital-health-identifier services was proposed on 2026-08-22.
+"""
+
+[trigger]
+data = ["health"]
+where = ["ca"]
+within = ["on"]
+cite = "PHIPA s. 3; O. Reg. 329/04 s. 6"
+text = """
+**PHI x (health information custodian, agent, or health-sector service provider), Ontario.** Custodians: practitioners, hospitals, pharmacies, labs, long-term-care homes, the ministry, others prescribed. Agents (s. 17) act for a custodian, which stays liable. Electronic service providers and health information network providers carry their own duties - this is what pulls a health-tech SaaS into PHIPA without it ever being a custodian. Non-custodian recipients are bound by s. 49.
+"""
+
+[[instrument]]
+id = "phipa"
+name = "Personal Health Information Protection Act, 2004, S.O. 2004, c. 3, Sched. A; O. Reg. 329/04"
+in_force = 2004-11-01
+checked = 2026-11-14
+source = "https://www.ontario.ca/laws/statute/04p03"
+
+[[instrument]]
+id = "2020-c5-unproclaimed"
+name = "S.O. 2020, c. 5, Sched. 6 - provisions awaiting proclamation (s. 10.1 electronic audit log; s. 54.1 consumer electronic service providers; amended de-identify definition)"
+note = "still unproclaimed per sources dated Sept-Oct 2026"
+enacted = 2020-03-25
+checked = 2026-11-12
+source = "https://fusioncomputing.ca/ipc-ai-healthcare-checklist-clinic-walkthrough/"
+
+[[instrument]]
+id = "2025-c7-dhi"
+name = "More Convenient Care Act, 2025 (Bill 11), S.O. 2025, c. 7, Sched. 6 - digital health identifier amendments"
+note = "s. 10(4) in force 2025-06-05 per the Act's own amendment table; ss. 1-9, 10(1)-(3), 11-13 in force 2026-01-01 by O.C. 1649/2025"
+in_force = 2026-01-01
+checked = 2026-11-12
+source = "https://www.ontario.ca/orders-in-council/oc-16492025"
+
+[[instrument]]
+id = "dhi-reg-2026"
+name = "Proposed amendment to O. Reg. 329/04 - wider digital-health-identifier services (Ontario Gazette notice)"
+introduced = 2026-08-22
+checked = 2026-11-12
+source = "https://www.ontario.ca/document/ontario-gazette-volume-159-issue-34-august-22-2026"
+
+[[watch]]
+id = "amp-decisions"
+question = "IPC administrative monetary penalty decisions under PHIPA"
+finding = "Three to date: Decisions 298, 334 (2026-04-23) and 341 (2026-08-26)"
+checked = 2026-11-12
+source = "https://www.ipc.on.ca/en/about-us/trust-in-digital-health"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "phipa"
+value = "Information and Privacy Commissioner of Ontario (IPC)"
+text = "Anyone with reasonable grounds may complain to the Commissioner, who reviews and may make orders, including access, compliance and administrative penalty orders."
+cite = "ss. 56(1), 61(1); Part VI"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "phipa"
+from = 2024-01-01
+value = true
+text = "By order against any person whose activities the Commissioner reviewed, so a custodian or an individual employee. The purpose is to encourage compliance or strip economic benefit; the amount follows the regulations; no order more than two years after the latest contravention came to the Commissioner's knowledge. Appeal to the Divisional Court on a question of law within 30 days."
+cite = "ss. 61(1)(h.1), 61.1, 62(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "phipa"
+value = "Administrative: CAD 50,000 individuals / 500,000 others, per order for any number of contraventions, plus any economic benefit gained. Offences (s. 72): CAD 200,000 and/or 1 year (individuals) / 1,000,000 (others)"
+text = "Administrative maxima are set by regulation and cover all the contraventions in one order; the Commissioner may add the economic benefit gained, and weighs eight listed factors including prevention, harm, mitigation, the number affected, whether the Commissioner and individuals were notified, and prior contraventions. Offence maxima are in the Act."
+cite = "s. 72(2); O. Reg. 329/04 s. 35"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "phipa"
+value = true
+text = "Action in the Superior Court for actual harm once a Commissioner's order or a conviction is final; up to CAD 10,000 more for mental anguish where the conduct was wilful or reckless. Enforcement measures do not exclude other remedies available in law (s. 65.1). Common-law claims: *Hopkins v. Kay*, 2015 ONCA 112 (case not read in this pass)."
+cite = "ss. 65, 65.1"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+tags = [{mode = "PROCEDURAL"}]
+text = "**Circle-of-care implied consent** - a custodian that receives PHI to provide health care may assume implied consent to collect, use and disclose it for that care, unless it knows the individual expressly withheld or withdrew consent. Consent must be express for a disclosure to a non-custodian, or to another custodian for a purpose other than care. Fundraising needs express consent, or implied consent limited to name and prescribed contact details."
+cite = "ss. 18(1)-(3), 20(2), 32(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+tags = [{mode = "ARCH-MANDATES"}]
+text = "**Consent directives (the lockbox)** - consent, express or implied, may be withdrawn by notice, without retroactive effect; a condition cannot stop recording required by law or professional standards. A custodian that lacks consent to disclose everything it thinks reasonably necessary for care must tell the receiving custodian so. The system must be able to segment and withhold per datum and per recipient, revocably."
+cite = "ss. 19, 20(2)-(3)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+tags = [{mode = "ARCH-DISSOLVES"}]
+text = "**De-identification exit** - PHI is identifying information, meaning it identifies or could foreseeably be used, alone or with other information, to identify; to de-identify is to remove all of that. Using PHI to dispose of it or to modify it to conceal identity is a permitted use without consent. An unproclaimed amendment would require removal 'in accordance with such requirements as may be prescribed'."
+cite = "ss. 2, 4(2), 37(1)(f)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "2020-c5-unproclaimed"
+tags = [{mode = "ARCH-MANDATES"}]
+text = "**Electronic audit log** - on proclamation, custodians handling PHI electronically must maintain, audit and monitor a log recording, for every viewing, handling or modification, the type of information, the date and time, everyone who dealt with it and whose PHI it was, and give the Commissioner a copy on request. Shown as not in force in the consolidation from 2026-01-01. Build it now: all three penalty decisions to date were only possible because an access trail existed."
+cite = "s. 10.1 (2020, c. 5, Sched. 6, s. 3)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "phipa"
+value = "mixed"
+text = "Implied within the circle of care, express outside it, and qualified by directives - consent is granular and revocable in flight."
+cite = "ss. 18-20"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "phipa"
+value = "proportionality+necessity"
+p = ["P1", "P3"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+text = "Dual test: do not collect, use or disclose PHI if other information will serve the purpose; and never more than reasonably necessary for it. Neither limb applies to PHI the custodian is required by law to collect, use or disclose."
+cite = "s. 30(1)-(3)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "phipa"
+value = ["health"]
+text = "All PHI is sensitive - no internal tiering; the safeguard ceiling applies to the whole record."
+cite = "s. 4(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "phipa"
+value = ["access", "rectification"]
+tags = [{mode = "PROCEDURAL"}]
+text = "Access to one's record, with a copy on request, unless an exception applies; written correction request once access is granted. No duty to correct a record the custodian did not create and cannot competently correct, or a professional opinion or observation made in good faith."
+cite = "ss. 52(1), 54(1), 55(1), (8)-(9)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "phipa"
+value = 30
+text = "As soon as possible and no later than 30 days, for access and for correction; one extension of up to 30 days with written notice and reasons. A correction request not granted in time is deemed refused."
+cite = "ss. 54(2)-(4), 55(3)-(5)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "phipa"
+value = "promptness-standard"
+tags = [{mode = "PROCEDURAL"}]
+text = "No fixed clock: notify the individual at the first reasonable opportunity, telling them of the right to complain to the Commissioner; notify the Commissioner at the first reasonable opportunity where a prescribed circumstance exists. A researcher who received the PHI under s. 44 notifies only through the disclosing custodian. Every custodian also files an annual count of thefts, losses and unauthorised uses, disclosures and EHR collections by March 1."
+cite = "s. 12(2)-(4); O. Reg. 329/04 ss. 6.3(3), 6.4"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "phipa"
+value = "Individual: any theft, loss or unauthorized use or disclosure. Commissioner: seven prescribed circumstances, including knowing unauthorised use or disclosure, theft, further use after a breach, a pattern, a College-reportable event, or a breach judged significant"
+text = "Commissioner notice is required where the custodian has reasonable grounds to believe PHI was used or disclosed without authority by someone who knew or ought to have known it; was stolen; was or will be further misused after an initial breach; where the breach is part of a pattern; where a College must be (or would be, for an agent) notified; or where the custodian judges it significant, weighing sensitivity, volume, number of individuals and whether more than one custodian or agent was responsible."
+cite = "s. 12(2)-(3); O. Reg. 329/04 s. 6.3(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "phipa"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "s. 12(2)-(3); O. Reg. 329/04 s. 6.3(1)"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "phipa"
+value = "principles"
+cite = "ss. 12(1), 13"
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Steps reasonable in the circumstances against theft, loss and unauthorised use or disclosure, and against unauthorised copying, modification or disposal of records; secure retention, transfer and disposal. Hardens toward prescriptive when s. 10.1 is proclaimed."
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "phipa"
+value = "mandatory-triggered"
+tags = [{mode = "PROCEDURAL"}]
+text = "Mandatory only for health information network providers (services to two or more custodians mainly to let them exchange PHI electronically): a written assessment of security threats, vulnerabilities and risks and of privacy effects, given to each custodian. For ordinary custodians a PIA is best practice, not law."
+cite = "O. Reg. 329/04 s. 6(2), (3) para. 5"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "dhi-reg-2026"
+text = "Would expand the digital health services patients can reach through the digital health identifier, with duties on Ontario Health and on 'Digital Health Resource Providers' using its authentication services, including records of each use of an identifier."
+evidence = "primary"
+source = "https://www.ontario.ca/document/ontario-gazette-volume-159-issue-34-august-22-2026"
+checked = 2026-11-12
+
+[[interaction]]
+kind = "displaces"
+other = "ca-pipeda-law25"
+text = "Displaces PIPEDA for custodians' in-Ontario collection, use and disclosure; PIPEDA re-attaches to cross-border commercial flows."
+cite = "SOR/2005-399"
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[interaction]]
+kind = "layers"
+other = "ca-ab-bc-pipa"
+text = "An Ontario clinic chain with AB/BC back-office staff runs PHIPA (patient data), the provincial PIPAs (employee data) and PIPEDA (interprovincial flows) at once."
+evidence = "suite"
+source = "examples/borealis-worked-example.md"
+checked = 2026-07-24
+
+[[interaction]]
+kind = "parallels"
+other = "us-hipaa"
+text = "Same overlay shape; consent-based rather than authorization-based."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-24
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "phipa"
+until = 2026-01-01
+value = ["health-or-health-care-history", "provider-identity", "home-and-community-care-plan", "payments-or-eligibility", "donation-or-testing-of-body-part-or-substance", "health-number", "substitute-decision-maker-identity"]
+text = "Clauses (a)-(g) before the digital health identifier was added: clause (c) was repealed and (c.1), the home and community care plan, added with effect from 2022-05-01 (2020, c. 13, Sch. 3, s. 8). Plus mixed-record capture: identifying non-health information in a PHI record is PHI (s. 4(3))."
+cite = "s. 4(1)(a)-(g), as amended to 2025-12-31"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "2025-c7-dhi"
+from = 2026-01-01
+value = ["health-or-health-care-history", "provider-identity", "home-and-community-care-plan", "payments-or-eligibility", "donation-or-testing-of-body-part-or-substance", "health-number", "substitute-decision-maker-identity", "digital-health-identifier"]
+text = "Clauses (a) to (h), with (c) repealed and (c.1), the home and community care plan, in force since 2022-05-01. The digital health identifier, and identifying information related to creating it, is PHI: a design that touches one is inside PHIPA by definition. Mixed records: identifying non-health information in a PHI record is PHI (s. 4(3)); records kept mainly about employees or agents for non-care purposes are excluded (s. 4(4)). The identifier framework is Part V.2, not Part V.1."
+cite = "s. 4(1)-(4); Part V.2"
+evidence = "primary"
+source = "https://www.ontario.ca/laws/statute/04p03"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "phipa"
+text = "**Health-tech vendors** - a supplier enabling a custodian's electronic handling of PHI, if not its agent, may use PHI only as needed to provide the service, may not disclose it, and must bind staff to the same terms; on those terms supplying the service is not a disclosure by the custodian. A health information network provider must also tell each custodian at the first reasonable opportunity of its own unauthorised handling or any unauthorised access; publish a plain-language description of its services and safeguards; keep, and produce on request, logs of every access (who, when) and every transfer (who, to whom, when); give each custodian a written threat-and-privacy assessment; flow the terms down to subcontractors; and sign a written agreement with each custodian."
+cite = "PHIPA s. 10(4); O. Reg. 329/04 s. 6(1)-(4)"
+tags = [{mode = "ARCH-MANDATES"}]
+evidence = "primary"
+source = "https://www.ontario.ca/laws/regulation/040329"
+checked = 2026-11-14

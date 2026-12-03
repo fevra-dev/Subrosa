@@ -1,0 +1,33 @@
+name: release
+# On a version tag: run the checks, build the machine-readable taxonomy, attach it to the release.
+# Not yet exercised - first run needs watching.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/validate.py
+      - run: python3 -m unittest discover -s tools/tests
+      - name: Build export
+        run: |
+          python3 tools/subrosa.py export --out "subrosa-taxonomy-${GITHUB_REF_NAME}.json"
+          cp taxonomy/export.schema.json "subrosa-taxonomy-${GITHUB_REF_NAME}.schema.json"
+          python3 tools/subrosa.py site --out site
+          cp site/index.html "subrosa-site-${GITHUB_REF_NAME}.html"
+          cp site/reference.html "subrosa-reference-${GITHUB_REF_NAME}.html"
+          sha256sum subrosa-taxonomy-*.json subrosa-site-*.html subrosa-reference-*.html > SHA256SUMS
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" subrosa-taxonomy-*.json subrosa-site-*.html subrosa-reference-*.html SHA256SUMS --clobber

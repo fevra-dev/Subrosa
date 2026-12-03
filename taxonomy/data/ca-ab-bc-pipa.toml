@@ -1,0 +1,356 @@
+schema = "2.0"
+id = "ca-ab-bc-pipa"
+title = "Canada - Alberta PIPA + British Columbia PIPA"
+summary = """
+**Role of this record:** for consumer data the Law 25 / GDPR floor already exceeds both PIPAs on every axis. These statutes bind where the federal and Quebec layers do not: intra-provincial processing in AB/BC and, above all, **employee personal information**, which PIPEDA does not reach for provincially regulated employers.
+
+Both are designated substantially similar to PIPEDA (SOR/2004-219 Alberta, SOR/2004-220 BC). Base cells below are shared; the `ab` and `bc` variants carry the divergences. The two that matter: **breach notification** (AB mandatory, BC none) and the **access clock** (AB 45 days, BC 30).
+
+**Migration note (2026-11-12):** no change to either statute was found. Alberta's consultation on modernizing PIPA closed 2026-02-17 and no amendment bill has been located; BC's 2026 privacy bill (Bill 9) amends the public-sector FIPPA only.
+"""
+
+[[variant]]
+id = "ab"
+name = "Alberta Personal Information Protection Act, S.A. 2003, c. P-6.5"
+
+[[variant]]
+id = "bc"
+name = "British Columbia Personal Information Protection Act, S.B.C. 2003, c. 63"
+
+[[instrument]]
+id = "ab-pipa"
+name = "Alberta PIPA, S.A. 2003, c. P-6.5"
+in_force = 2004-01-01
+checked = 2026-11-14
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+
+[[instrument]]
+id = "bc-pipa"
+name = "British Columbia PIPA, S.B.C. 2003, c. 63"
+in_force = 2004-01-01
+checked = 2026-11-12
+source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
+
+[[watch]]
+id = "ab-amendment-bill"
+question = "Alberta PIPA amendment bill following the Feb 2025 committee report (administrative penalties, children's provisions, de-identification definitions)"
+finding = "Government consultation survey closed 2026-02-17; no amendment bill located in this check"
+checked = 2026-11-12
+source = "https://www.alberta.ca/modernizing-albertas-personal-information-protection-act-private-sector-organization-representative-survey"
+
+[[watch]]
+id = "bc-breach-duty"
+question = "BC private-sector mandatory breach notification (recommended by the 2021 Special Committee)"
+finding = "Still none: a 2026 survey of Canadian breach law confirms BC PIPA has no mandatory reporting. Bill 9 (2026-02-26) amends public-sector FIPPA only"
+checked = 2026-11-12
+source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "ab-pipa"
+value = "Private-sector organizations, for personal information collected, used or disclosed within the province. Federal works and cross-border commercial flows stay under PIPEDA"
+text = "Alberta: every organisation and all personal information, except public bodies and listed purposes (s. 4); non-profits only for commercial activity (s. 56). BC: every organisation, including non-profits (s. 3). Read in the King's Printer consolidation current to 2025-09-01; the 2026 review has produced no amending bill."
+cite = "AB ss. 4, 56; BC s. 3"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "ab-pipa"
+value = true
+text = "Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, such as offering services there or collecting residents' information, whatever the server location. BC: Clearview AI v. BC (IPC), 2024 BCSC 2311, upheld 2026 BCCA 67 (leave to the Supreme Court of Canada sought April 2026, pending as of June 2026). Alberta: Clearview AI v. Alberta (IPC), 2025 ABKB 287. Corrects the earlier 'none asserted'."
+cite = "2026 BCCA 67; 2025 ABKB 287"
+evidence = "secondary"
+source = "https://www.blg.com/en/insights/2026/03/court-of-appeal-upholds-broad-reach-of-provincial-privacy-laws"
+checked = 2026-11-14
+doubt = "The decisions themselves were not read; the holdings are taken from law-firm summaries, and the Supreme Court of Canada leave status was last seen as pending in June 2026."
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "ab"
+instrument = "ab-pipa"
+value = "Office of the Information and Privacy Commissioner of Alberta (orders)"
+cite = "AB Parts 4-5, s. 52"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+scope = "bc"
+instrument = "bc-pipa"
+value = "Office of the Information and Privacy Commissioner for British Columbia (orders)"
+text = "Monitors the Act, investigates and audits on reasonable grounds, and resolves complaints; after an inquiry must make an order, including stopping unlawful collection, use or disclosure and requiring destruction of improperly collected information."
+cite = "BC ss. 36, 52"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "ab-pipa"
+value = "Offence fines: CAD 10,000 individuals / 100,000 organizations"
+text = "Both provinces: offences only, fines up to CAD 10,000 for individuals and 100,000 otherwise. Alberta's offences include contravening Part 2 in collecting, using or disclosing, destroying records to evade an access request, and obstructing or misleading the Commissioner."
+cite = "AB s. 59(1)-(2); BC s. 56"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "ab-pipa"
+value = false
+text = "Neither statute gives the Commissioner a power to impose monetary penalties; enforcement is by order and by prosecution of offences."
+cite = "AB ss. 52, 59; BC ss. 52, 56"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "ab-pipa"
+value = true
+text = "In both provinces, damages once a Commissioner's order or a conviction is final: Alberta for loss or injury, BC for actual harm. Corrects the earlier text, which gave the conviction route to BC only."
+cite = "AB s. 60(1)-(2); BC s. 57"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "ab-pipa"
+value = "consent-centric"
+p = ["P1", "P2"]
+tags = [{mode = "PROCEDURAL"}]
+text = "Consent is the rule (AB s. 7; BC s. 6), with listed exceptions for collection, use and disclosure without consent (AB ss. 14, 17, 20; BC ss. 12, 15, 18) and a separate employee-information regime allowing processing without consent where reasonable for the employment relationship, with notice (AB ss. 15, 18, 21; BC ss. 13, 16, 19)."
+cite = "AB ss. 7, 14-21; BC ss. 6, 12-19"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "ab-pipa"
+value = "mixed"
+text = "Consent written or oral, deemed where information is volunteered for an obvious purpose, or by opt-out notice where reasonable for the sensitivity (AB s. 8; BC s. 8)."
+cite = "AB ss. 7-8; BC ss. 6-8"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "ab-pipa"
+value = "none"
+text = "No sensitive-category concept: neither Act lists categories; sensitivity appears only as a factor, for example in when an opt-out notice is enough (AB s. 8(3)(c))."
+cite = "AB s. 8(3); BC s. 8"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "ab-pipa"
+value = "reasonableness"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+text = "AB s. 11: collect only for reasonable purposes and only to the extent reasonable for them. BC s. 11: only for purposes a reasonable person would consider appropriate. No non-indiscriminate limb (contrast PIPEDA Cl. 4.4.1)."
+cite = "AB s. 11; BC s. 11"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "ab-pipa"
+value = "Use and disclosure only for reasonable purposes and to a reasonable extent; without-consent grounds enumerated"
+p = ["P2", "P4"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "purpose-binding is enforced by separation and scoped identifiers"}]
+cite = "AB ss. 16-17, 19-20; BC ss. 14-15, 17-18"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "ab-pipa"
+value = "contextual"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "No list of sensitive categories in either Act; sensitivity is a factor in choosing the form of consent and in reasonable security."
+cite = "AB ss. 8(3), 34; BC ss. 8, 34"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "ab-pipa"
+value = ["access", "rectification"]
+tags = [{mode = "PROCEDURAL"}]
+text = "Access to one's information and to information about its use and disclosure (AB s. 24; BC s. 23); correction of errors or omissions, made as soon as reasonably possible, or annotation if refused (AB s. 25; BC s. 24). No erasure, portability, objection, de-indexing or ADM rights."
+cite = "AB ss. 24-25; BC ss. 23-24"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+scope = "ab"
+instrument = "ab-pipa"
+value = 45
+text = "No later than 45 days from receipt of the written request; silence is a refusal. Extendable by up to 30 days, or longer with the Commissioner's permission, for insufficient detail, volume, interference with operations or consultation."
+cite = "AB ss. 28, 31"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+scope = "bc"
+instrument = "bc-pipa"
+value = 30
+text = "Within 30 days; extendable by up to 30 more days, or longer with the Commissioner's permission, for insufficient detail, volume or consultation, with notice of reasons and complaint rights."
+cite = "BC ss. 29, 31"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "ab-pipa"
+value = "self-executing"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "AB s. 35: keep only as long as reasonably required for legal or business purposes, then within a reasonable time destroy or render non-identifying; withdrawal of consent does not shorten the period. BC s. 35: keep information used for a decision about the individual at least one year, then destroy or de-identify once no purpose remains."
+cite = "AB s. 35; BC s. 35"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ab"
+instrument = "ab-pipa"
+value = "promptness-standard"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES", when = "holdings are minimized (the harm threshold is a function of what was held)"}]
+text = "Notify the Commissioner without unreasonable delay; the Commissioner may then require notice to individuals, in a prescribed form and within a time the Commissioner sets, with an expedited route where the risk is obvious and immediate. The regulator, not the organisation, controls individual notification."
+cite = "AB ss. 34.1, 37.1"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ab"
+instrument = "ab-pipa"
+value = "A reasonable person would consider there to be a real risk of significant harm"
+text = "Loss of, or unauthorised access to or disclosure of, personal information under the organisation's control."
+cite = "AB s. 34.1(1)"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ab"
+instrument = "ab-pipa"
+value = "risk"
+text = "The test is harm or risk; no headcount limb decides whether a breach is notifiable."
+cite = "AB s. 34.1(1)"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "bc"
+instrument = "bc-pipa"
+value = "none"
+text = "No statutory breach notification duty; the Act requires reasonable security arrangements only. Run one breach playbook to the Alberta standard."
+cite = "BC s. 34"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "ab-pipa"
+value = "none"
+text = "Neither statute has children's provisions or an age threshold; the Alberta review raised adding them."
+cite = "AB; BC"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "ab-pipa"
+value = "accountability"
+p = ["P6"]
+tags = [{mode = "PROCEDURAL"}]
+text = "No transfer restriction, localisation or assessment duty; organisations stay responsible for information handled for them. Alberta adds notice: before or when a service provider outside Canada collects, or is sent, personal information collected with consent, tell the individual how to get information about the provider's policies and whom to ask. BC has no equivalent."
+cite = "AB s. 13.1; BC s. 4(2)"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "ab-pipa"
+value = "principles"
+text = "Reasonable security arrangements against unauthorized access, collection, use, disclosure, copying, modification or disposal."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+cite = "AB s. 34; BC s. 34"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "ab-pipa"
+value = "none"
+text = "Neither statute requires a privacy impact assessment."
+cite = "AB; BC"
+evidence = "primary"
+source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+scope = "bc"
+instrument = "bc-pipa"
+text = "Read on the King's Printer site (current to 2026-11-10). Applies to every organisation except for personal or domestic, journalistic or artistic purposes, matters under the federal Act or FIPPA, and listed court and legislative records (s. 3). Matches the record on: reasonable-person standard for collection and use (ss. 11, 14); consent required unless deemed or excepted, with an opt-out route scaled to sensitivity (ss. 6-8); access to the information, its uses and recipients, and correction with notice to recipients of the past year (ss. 23-24); reasonable security (s. 34); keep information used for a decision at least one year, then destroy or de-identify (s. 35); offence fines of CAD 10,000 for individuals and 100,000 otherwise (s. 56); damages for actual harm after a final order or conviction (s. 57)."
+cite = "BC ss. 3, 6-8, 11, 14, 23-24, 34-35, 56-57"
+evidence = "primary"
+source = "https://free.bcpublications.ca/civix/document/id/complete/statreg/03063_01"
+checked = 2026-11-14
+

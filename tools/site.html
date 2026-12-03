@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Subrosa · Privacy law, question by question</title>
+<style>
+/* One quiet column. Ma: space does the separating, hairlines only where rows need them.
+   One accent (shu, vermilion) marks only the current choice, readings still being checked, and focus. */
+:root {
+  --paper: #f4f2ee; --ink: #1c1c1a; --ink-2: #5e5c57; --ink-3: #8a877f; --line: #d9d5cd; --line-2: #e6e2db; --well: #ebe8e2;
+  --accent: #b3432b;
+  /* Map ramp: one indigo, light to deep (aizome). Validated as an ordinal ramp on --paper, both themes. */
+  --t0: #9aaac6; --t1: #8094b7; --t2: #677ea7; --t3: #4e6897; --t4: #375387; --t5: #203e77; --t6: #082867;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; --t0: #2f508f; --t1: #4666a1; --t2: #5e7cb3; --t3: #7692c6; --t4: #8fa9d8; --t5: #a9c1eb; --t6: #c4d8fd; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #141413; --ink: #e7e4dd; --ink-2: #a19d94; --ink-3: #77746d; --line: #2e2d2a; --line-2: #242321; --well: #1c1b19; --accent: #d5674a; --t0: #2f508f; --t1: #4666a1; --t2: #5e7cb3; --t3: #7692c6; --t4: #8fa9d8; --t5: #a9c1eb; --t6: #c4d8fd; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 34px; font-weight: 400; line-height: 1.25; letter-spacing: 0.01em; text-wrap: balance; }
+h2 { font-size: 22px; font-weight: 400; line-height: 1.35; text-wrap: balance; }
+.quiet { color: var(--ink-2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.small { font-size: 13px; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 64px; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.rose { display: inline-block; flex: none; font-size: 20px; line-height: 1; transform: rotate(180deg); filter: grayscale(1) contrast(1.15); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.word { font-size: 14px; letter-spacing: 0.2em; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; }
+@media (max-width: 700px) { nav { gap: 8px 20px; } }
+nav a { text-decoration: none; color: var(--ink-2); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tools { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.origt { all: unset; cursor: pointer; font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+.origt:hover { color: var(--ink); }
+.origt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.origt .sw { width: 26px; height: 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--well); position: relative; }
+.origt .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.origt[aria-pressed="true"] .sw { border-color: var(--ink-2); }
+.origt[aria-pressed="true"] .sw::after { left: 14px; background: var(--ink); }
+.orig { margin: 4px 0 2px; padding: 2px 0 2px 16px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.orig blockquote { margin: 0; font-size: 15px; line-height: 1.8; }
+.orig figcaption { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.orig figcaption .cite { font-family: var(--mono); }
+.orig[dir="rtl"] { border-left: 0; border-right: 2px solid var(--line); padding: 2px 16px 2px 0; }
+.origcount { font-size: 13px; color: var(--ink-2); }
+.searchbar { position: relative; max-width: 560px; }
+.searchbar input { all: unset; box-sizing: border-box; width: 100%; font: inherit; font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.searchbar input::placeholder { color: var(--ink-3); }
+.searchbar input:focus-visible { border-bottom-color: var(--ink-2); }
+#found { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+#found li { padding: 8px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+#found li[aria-selected="true"], #found li:hover { background: var(--well); }
+#found .l { font-size: 15px; }
+#found .s { font-size: 12px; color: var(--ink-2); }
+#found .none { color: var(--ink-2); font-size: 14px; cursor: default; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.brief, .cmp, .gloss { display: flex; flex-direction: column; gap: 32px; max-width: 900px; }
+table.bt { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.bt th, table.bt td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line-2); }
+table.bt thead th { font-size: 12px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; border-bottom-color: var(--line); }
+table.bt tbody th { font-weight: 400; color: var(--ink-2); width: 34%; }
+table.bt .cite { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+table.cmpt td { display: table-cell; }
+table.cmpt td > span { display: block; }
+table.cmpt td .ans { font-family: var(--mono); font-size: 14px; }
+table.cmpt tr.diff td .ans { color: var(--ink); }
+table.cmpt tr:not(.diff) td .ans { color: var(--ink-2); }
+.dmark { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; transform: translateY(-2px); }
+.pick { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+.pick label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.pick select { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 8px 10px; min-width: 240px; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+ul.plain .when { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 8px; }
+dl.gl { margin: 0; display: flex; flex-direction: column; }
+dl.gl .term { padding: 16px 0; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 32px; }
+dl.gl dt { font-size: 15px; }
+dl.gl dd { margin: 0; font-size: 15px; color: var(--ink-2); max-width: 640px; }
+dl.gl .term.focus dt { color: var(--accent); }
+.map svg:focus { outline: none; }
+.map svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.map path.kcur, .map circle.kcur { stroke: var(--accent); stroke-width: 2.2; }
+.csvline { font-size: 13px; }
+@media (max-width: 700px) {
+  dl.gl .term { grid-template-columns: minmax(0, 1fr); }
+  table.bt tbody th { width: auto; }
+  table.cmpt thead { display: none; }
+  table.cmpt tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+  table.cmpt th[scope="row"] { grid-column: 1 / -1; border: 0; padding: 0; }
+  table.cmpt td { border: 0; padding: 0; }
+  table.cmpt td::before { content: attr(data-who); display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000; --ink-2: #333; --line: #bbb; --line-2: #ddd; }
+  body { background: #fff; }
+  header.top, footer, .noprint, .searchbar { display: none !important; }
+  .wrap { padding: 0; gap: 16px; }
+  .brief { gap: 16px; max-width: none; }
+  table.bt th, table.bt td { padding: 6px 10px 6px 0; }
+  a { color: inherit; text-decoration: none; }
+  .settle { animation: none !important; }
+}
+
+main { display: flex; flex-direction: column; gap: 48px; }
+.intro { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.mine { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
+.mine b { font-weight: 400; color: var(--ink); }
+.link { all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; font-size: 14px; }
+.link:hover { color: var(--accent); }
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chooser { background: var(--well); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.chooser .opts { columns: 200px; column-gap: 32px; }
+.chooser label { display: flex; gap: 10px; align-items: center; min-height: 36px; break-inside: avoid; font-size: 15px; cursor: pointer; }
+.chooser input { accent-color: var(--accent); width: 16px; height: 16px; }
+.chooser .acts { display: flex; gap: 24px; }
+
+.split { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; }
+.qs { flex: 1 1 300px; display: flex; flex-direction: column; gap: 32px; }
+.grp { display: flex; flex-direction: column; }
+.grp h3 { font-size: 12px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.q { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 14px; align-items: baseline; width: 100%; min-height: 48px; padding: 12px 0; border-bottom: 1px solid var(--line-2); color: var(--ink-2); }
+.q:hover { color: var(--ink); }
+.q .dash { width: 14px; flex: none; color: var(--accent); }
+.q[aria-current="true"] { color: var(--ink); }
+.q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.answer { flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 24px; }
+.answer .summary { font-size: 21px; line-height: 1.55; max-width: 34em; }
+.ruler-box { overflow-x: auto; }
+.ruler { position: relative; min-width: 520px; height: 72px; margin: 0 28px; }
+.ruler .axis { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: var(--line); }
+.ruler-cap { font-size: 12px; color: var(--ink-3); margin-top: -8px; }
+.ruler .pt { position: absolute; top: 8px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ruler .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.ruler .pt.mine .dot { background: var(--accent); box-shadow: none; }
+.ruler .v { font-family: var(--mono); font-size: 12px; white-space: nowrap; margin-top: 2px; }
+.ruler .n { font-size: 11px; color: var(--ink-3); }
+
+.rows { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.rows .head { font-size: 12px; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; padding: 20px 0 8px; border-bottom: 1px solid var(--line); }
+.rows .head:first-child { padding-top: 8px; }
+.row { border-bottom: 1px solid var(--line-2); }
+.row > button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: baseline; width: 100%; min-height: 48px; padding: 12px 0; }
+.row > button:hover .name { color: var(--accent); }
+.row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row .who { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.row .val { text-align: right; font-family: var(--mono); font-size: 14px; }
+.checking { font-size: 12px; color: var(--accent); }
+.more { font-size: 12px; color: var(--ink-3); }
+.detail { padding: 0 0 20px; display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+.detail p { font-size: 15px; }
+.meta { font-size: 12px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.meta .cite { font-family: var(--mono); }
+.showmore { padding-top: 16px; }
+.rest { display: flex; flex-direction: column; }
+.here { display: flex; flex-direction: column; gap: 12px; }
+.here .laws { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.here .law { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line-2); text-decoration: none; color: inherit; }
+.here .law:hover .name { color: var(--accent); }
+.here .law .sub { font-size: 13px; color: var(--ink-2); }
+.here .more { font-size: 12px; color: var(--ink-3); margin-left: 8px; }
+.lawh { font-size: 20px; font-weight: 400; margin: 0; }
+.map { display: flex; flex-direction: column; gap: 20px; }
+.map svg { display: block; width: 100%; height: auto; }
+.map path { fill: var(--line-2); stroke: var(--paper); stroke-width: 0.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map path[data-go], .map circle[data-go] { cursor: pointer; }
+.map path[data-go]:hover { stroke: var(--ink); stroke-width: 1.2; }
+.map .ring path { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.map .ring, .map .over { pointer-events: none; }
+.map .tabs { display: flex; gap: 20px; font-size: 12px; }
+.map .tabs button { all: unset; cursor: pointer; color: var(--ink-3); padding: 4px 0; border-bottom: 1px solid transparent; }
+.map .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink-2); }
+.map .tabs button:hover { color: var(--accent); }
+.map circle { stroke: var(--paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map circle.dotring { fill: none; stroke: var(--accent); pointer-events: none; }
+.map .t0 { fill: var(--t0); } .sw.t0 { background: var(--t0); }
+.map .t1 { fill: var(--t1); } .sw.t1 { background: var(--t1); }
+.map .t2 { fill: var(--t2); } .sw.t2 { background: var(--t2); }
+.map .t3 { fill: var(--t3); } .sw.t3 { background: var(--t3); }
+.map .t4 { fill: var(--t4); } .sw.t4 { background: var(--t4); }
+.map .t5 { fill: var(--t5); } .sw.t5 { background: var(--t5); }
+.map .t6 { fill: var(--t6); } .sw.t6 { background: var(--t6); }
+.intro + .map { max-width: 880px; }
+.map .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.map .us { display: flex; flex-direction: column; gap: 6px; }
+.map .us span, .map .cap { font-size: 12px; color: var(--ink-2); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.legend li { display: flex; gap: 12px; align-items: baseline; }
+.legend .sw { flex: none; width: 16px; height: 10px; border-radius: 2px; transform: translateY(1px); }
+.legend .n { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.coming { display: flex; flex-direction: column; gap: 8px; }
+.coming h3, .sec-label { font-size: 12px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
+.coming p { font-size: 14px; }
+.coming .when { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-right: 8px; }
+.foot { font-size: 13px; color: var(--ink-2); }
+
+/* countries */
+.clist { columns: 240px; column-gap: 48px; }
+.clist a { display: block; padding: 8px 0; text-decoration: none; break-inside: avoid; border-bottom: 1px solid var(--line-2); }
+.clist a .sub { color: var(--ink-3); font-size: 13px; }
+.clist .states { break-inside: avoid; padding: 8px 0 8px 16px; font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; border-bottom: 1px solid var(--line-2); }
+.clist .states a { display: inline; padding: 0; border: 0; }
+.country { display: flex; flex-direction: column; gap: 56px; max-width: 760px; }
+.country .head { display: flex; flex-direction: column; gap: 10px; }
+.reads { display: flex; flex-direction: column; gap: 40px; }
+.reads section { display: flex; flex-direction: column; }
+.read { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 18px 0; border-top: 1px solid var(--line-2); }
+.read .k { flex: 0 0 220px; font-size: 14px; color: var(--ink-2); }
+.read .v { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.read .val { font-family: var(--mono); font-size: 14px; }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); list-style: none; min-height: 32px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "+  "; font-family: var(--mono); }
+details[open] summary::before { content: "\2212  "; }
+
+footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+@media (max-width: 700px) {
+  .map .lower { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .wrap { gap: 48px; padding: 28px 18px 72px; }
+  h1 { font-size: 28px; }
+  .answer .summary { font-size: 18px; }
+  nav { gap: 22px; }
+  .split { gap: 40px; }
+  .read .k { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .settle { animation: settle 220ms ease-out both; }
+  @keyframes settle { from { opacity: 0.5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#"><span class="rose" aria-hidden="true">🌹</span><span class="word">SUBROSA</span></a>
+    <div class="tools">
+    <button type="button" class="origt" id="origt" aria-pressed="false" title="Show each reading's provision in the language it was enacted in, where we hold it"><span class="sw" aria-hidden="true"></span>Original text</button>
+    <nav aria-label="Main" id="nav">
+      <a href="#" data-view="questions">Questions</a>
+      <a href="#countries" data-view="countries">Countries</a>
+      <a href="#vs" data-view="compare">Compare</a>
+      <a href="#glossary" data-view="glossary">Glossary</a>
+      <a href="reference.html">Full reference</a>
+    </nav>
+    </div>
+  </header>
+  <div class="searchbar noprint" role="search">
+    <label class="sr" for="find">Search countries, places, questions and terms</label>
+    <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Search, e.g. Japan breach or Texas fine" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
+    <ul id="found" role="listbox" aria-label="Results" hidden></ul>
+  </div>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <span>Read from official texts as of <span class="mono">__AS_OF__</span></span>
+    <span>Not legal advice</span>
+    <span>This page makes no network requests</span>
+    <span><a href="feed.xml" type="application/atom+xml">Change feed</a> · <a href="feed.json">JSON</a></span>
+    <span><button type="button" class="link" id="csvall">Every reading as CSV</button></span>
+  </footer>
+</div>
+<script type="application/json" id="data">/*__SUBROSA_DATA__*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const QD = D.questions;
+
+/* ---------- helpers: every string enters the page through esc() ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const isURL = s => typeof s === "string" && /^https?:\/\//.test(s);
+const host = s => { try { return new URL(s).hostname.replace(/^www\./, ""); } catch (e) { return s; } };
+const human = f => f.replace(/_/g, " ");
+const GRADE = { "primary": "Official text", "secondary": "Secondary source", "VERIFY": "Being checked", "suite": "Not yet sourced", "UNVERIFIED": "Unverified", "not-located": "Not located" };
+const checking = c => c.verification !== "primary";
+
+/* ---------- regimes: general laws only, in force today ---------- */
+const RECS = D.records.filter(r => r.kind === "omnibus");
+const REC = Object.fromEntries(D.records.map(r => [r.id, r]));
+const REGIMES = RECS.flatMap(r => r.live_regimes);
+const nameOf = rg => QD.names[rg] || (REC[rg.split("/")[0]] || { title: rg }).title.split(" - ")[0] + (rg.includes("/") ? " · " + rg.split("/")[1].toUpperCase() : "");
+const RSLUG = Object.fromEntries(REGIMES.map(rg => [slug(rg), rg]));
+const byName = (a, b) => nameOf(a).localeCompare(nameOf(b));
+
+function effective(rg) {
+  // In force today: the base readings, overlaid by the regime's own scope. Conditional readings kept apart.
+  const r = REC[rg.split("/")[0]], out = {}, cond = {};
+  for (const layer of rg === r.id ? [r.id] : [r.id, rg])
+    for (const c of r.cells)
+      if (c.regime === layer && c.state === "in-force" && c.field !== "note" && ("value" in c || c.absent))
+        (c.condition ? cond : out)[c.axis + "." + c.field] = c;
+  return { cells: out, cond };
+}
+const EFF = Object.fromEntries(REGIMES.map(rg => [rg, effective(rg)]));
+
+/* ---------- plain values ---------- */
+function plain(q, c, key) {
+  key = key || q.field;
+  const labels = q.labels || {};
+  if (c.absent) return labels.absent || "none in this law";
+  const v = c.value;
+  if (labels[String(v)] !== undefined) return labels[String(v)];
+  if (typeof v === "boolean") return v ? "yes" : "no";
+  if (typeof v === "number") {
+    if (key.endsWith("_hours")) return v >= 48 && v % 24 === 0 && v !== 72 ? (v / 24) + " days" : v + " hours";
+    if (key.endsWith("_days")) return v + " days";
+    return String(v);
+  }
+  if (Array.isArray(v)) return v.join(", ");
+  let s = String(v).split(/;|\s\(/)[0];
+  return s.length > 64 ? s.slice(0, 62).replace(/\s\S*$/, "") + "…" : s;
+}
+const isNum = q => ["int", "float"].includes((D.fields[q.field] || {}).type);
+
+/* ---------- original-language excerpts ----------
+   A cell may quote its provision in the language it was enacted in (cell.native). English stays
+   the reading and the default; the switch adds the excerpt beneath it, marked with its language
+   so screen readers pronounce it, and set right to left where the script needs it. */
+const LANGS = { ja: "Japanese", ko: "Korean", th: "Thai", zh: "Chinese", vi: "Vietnamese", fr: "French", de: "German",
+  it: "Italian", pt: "Portuguese", es: "Spanish", ar: "Arabic" };
+const RTL = new Set(["ar"]);
+let original = false;
+try { original = localStorage.getItem("subrosa.original") === "1"; } catch (e) { original = false; }
+const saveOriginal = () => { try { localStorage.setItem("subrosa.original", original ? "1" : "0"); } catch (e) { /* storage unavailable */ } };
+function orig(c) {
+  const n = c && c.native;
+  if (!original || !n || !LANGS[n.lang]) return "";
+  return `<figure class="orig"${RTL.has(n.lang) ? ' dir="rtl"' : ""}><blockquote lang="${esc(n.lang)}">${esc(n.text)}</blockquote>
+    <figcaption dir="ltr"><span>${esc(LANGS[n.lang])}, excerpt of the enacted text</span><span class="cite" lang="${esc(n.lang)}">${esc(n.cite)}</span>${isURL(n.source) ? `<a href="${esc(n.source)}" rel="noopener noreferrer" target="_blank">Full text, ${esc(host(n.source))}</a>` : ""}</figcaption></figure>`;
+}
+
+/* ---------- my countries (kept in this browser only) ---------- */
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem("subrosa.countries") || "[]").filter(rg => REGIMES.includes(rg)); } catch (e) { mine = []; }
+const saveMine = () => { try { localStorage.setItem("subrosa.countries", JSON.stringify(mine)); } catch (e) { /* storage unavailable: keep in memory */ } };
+
+/* ---------- answers ---------- */
+function entries(q) {
+  const out = [];
+  for (const rg of REGIMES) {
+    const e = EFF[rg];
+    let c = e.cells[q.field], key = q.field, cond = e.cond[q.field];
+    if (cond) { out.push({ rg, c: cond, key, text: plain(q, cond) + ", above a size threshold" }); continue; }
+    if (!c && q.fallback && e.cells[q.fallback]) { c = e.cells[q.fallback]; key = q.fallback; }
+    if (c) out.push({ rg, c, key, text: plain(q, c, key) });
+  }
+  return out;
+}
+function order(q, list) {
+  const num = x => x.key === q.field && typeof x.c.value === "number" && !x.c.absent ? x.c.value : Infinity;
+  const vals = (D.fields[q.field] || {}).values || [];
+  return list.sort((a, b) => num(a) - num(b) || vals.indexOf(a.c.value) - vals.indexOf(b.c.value) || a.text.localeCompare(b.text) || byName(a.rg, b.rg));
+}
+function fold(list) {
+  // A scope that says the same as its base law is folded into the base row.
+  const base = {}, out = [];
+  for (const x of list) if (!x.rg.includes("/")) base[x.rg] = x;
+  for (const x of list) {
+    const b = x.rg.includes("/") && base[x.rg.split("/")[0]];
+    if (b && b.text === x.text && b.c.verification === x.c.verification) { (b.same = b.same || []).push(x.rg); continue; }
+    out.push(x);
+  }
+  return out;
+}
+
+function viewQuestions() {
+  const q = QD.question.find(x => x.id === state.q) || QD.question[0];
+  const all = order(q, entries(q));
+  const mineRows = mine.length ? all.filter(x => mine.includes(x.rg)) : [];
+  const rest = fold(mine.length ? all.filter(x => !mine.includes(x.rg)) : all.map(x => ({ ...x })));
+  // A search for "Japan breach" lands here with that country's row open, folded or not.
+  focusRow = null;
+  if (state.focusRg) {
+    const hit = mineRows.find(x => x.rg === state.focusRg) || rest.find(x => x.rg === state.focusRg || (x.same || []).includes(state.focusRg));
+    if (hit) focusRow = hit.rg;
+  }
+  const html = [];
+  html.push(`<section class="intro"><h1>What do you need to know?</h1>
+    <p class="quiet">Pick a question. The answer comes first, then each country's rule. Tap a country for the article it comes from.</p>
+    ${chooserLine()}</section>`);
+  if (state.choosing) html.push(chooser());
+  html.push(`<div class="split"><div class="qs" role="list">${QD.group.map(g => {
+      const qs = QD.question.filter(x => x.group === g.id);
+      return qs.length ? `<div class="grp" role="listitem"><h3>${esc(g.title)}</h3>${qs.map(x =>
+        `<button type="button" class="q" data-q="${esc(x.id)}" aria-current="${x.id === q.id}"><span class="dash" aria-hidden="true">${x.id === q.id ? "—" : ""}</span><span>${esc(x.text)}</span></button>`).join("")}</div>` : "";
+    }).join("")}</div>
+    <section class="answer" id="answer" aria-live="polite" aria-label="Answer">
+      <h2 class="sr">${esc(q.text)}</h2>
+      <p class="summary">${esc(q.summary)}</p>
+      ${isNum(q) ? ruler(q, all) : ""}
+      ${answerMap(q, all)}
+      <div class="rows">
+        ${mineRows.length ? `<div class="head">Your countries</div>${mineRows.map(row).join("")}<div class="head">Everywhere else</div>` : ""}
+        ${mine.length && !state.showAll ? "" : `<div class="rest">${rest.map(row).join("")}</div>`}
+        ${mine.length && !state.showAll ? `<div class="showmore"><button type="button" class="link" data-act="showall">Show ${rest.length} more</button></div>` : ""}
+      </div>
+      <p class="csvline noprint"><button type="button" class="link" data-act="csv-q" data-q2="${esc(q.id)}">This answer as CSV</button></p>
+      ${coming(q)}
+      ${q.foot ? `<p class="foot">${esc(q.foot)}</p>` : ""}
+    </section></div>`);
+  return html.join("");
+}
+function row(x) {
+  const id = slug(x.rg), open = state.open.has(x.rg) || x.rg === focusRow, c = x.c;
+  const same = (x.same || []).map(nameOf);
+  return `<div class="row" data-rg="${esc(x.rg)}"${x.rg === focusRow ? " data-focus" : ""}><button type="button" data-row="${esc(x.rg)}" aria-expanded="${open}">
+      <span class="who"><span class="name">${esc(nameOf(x.rg))}</span>${same.length ? `<span class="more">and ${same.length} more</span>` : ""}${checking(c) ? '<span class="checking">checking</span>' : ""}</span>
+      <span class="val">${esc(x.text)}</span></button>
+    ${open ? `<div class="detail">
+      ${c.text ? `<p>${esc(c.text)}</p>` : ""}
+      ${orig(c)}
+      ${c.doubt ? `<p class="small quiet">Being checked: ${esc(c.doubt)}</p>` : ""}
+      <div class="meta">${c.cite ? `<span class="cite">${esc(c.cite)}</span>` : ""}<span>${esc(GRADE[c.verification] || c.verification)}</span>${c.checked ? `<span>checked ${esc(c.checked)}</span>` : ""}${isURL(c.source) ? `<a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(host(c.source))}</a>` : ""}</div>
+      ${same.length ? `<p class="small quiet">The same in ${esc(same.join(", "))}.</p>` : ""}
+      <p class="small"><a href="#c-${id}">Read ${esc(nameOf(x.rg))} in full</a></p></div>` : ""}</div>`;
+}
+function ruler(q, all) {
+  const pts = {};
+  for (const x of all) if (x.key === q.field && typeof x.c.value === "number" && !x.c.absent) (pts[x.c.value] = pts[x.c.value] || []).push(x.rg);
+  const vals = Object.keys(pts).map(Number).sort((a, b) => a - b);
+  if (vals.length < 2) return "";
+  const hours = q.field.endsWith("_hours");
+  let lo, hi, pos;
+  if (hours) { lo = 1; hi = 1000; pos = v => Math.log(v) / Math.log(hi) * 100; }
+  else { const pad = Math.max(1, Math.round((vals[vals.length - 1] - vals[0]) * 0.08)); lo = Math.max(0, vals[0] - pad); hi = vals[vals.length - 1] + pad; pos = v => (v - lo) / (hi - lo) * 100; }
+  const short = v => hours ? (v >= 48 && v % 24 === 0 && v !== 72 ? (v / 24) + " d" : v + " h") : String(v);
+  const cap = hours ? "Hours, on a log scale" : q.field.endsWith("_days") ? "Days" : "Years of age";
+  return `<div class="ruler-box" role="img" aria-label="${esc(vals.map(v => short(v) + ": " + pts[v].length).join(", "))}"><div class="ruler">
+    <div class="axis"></div>
+    ${vals.map(v => `<div class="pt${pts[v].some(rg => mine.includes(rg)) ? " mine" : ""}" data-left="${pos(v).toFixed(2)}%">
+      <span class="dot"></span><span class="v">${esc(short(v))}</span><span class="n">${pts[v].length}</span></div>`).join("")}
+  </div></div><p class="ruler-cap">${esc(cap)}. The small number is how many laws give that answer${mine.length ? "; filled dots include your countries" : ""}.</p>`;
+}
+const dateOf = x => (/\d{4}-\d{2}-\d{2}/.exec(x.when) || [""])[0];
+const whenLabel = x => (/\bby\b/.test(x.when) ? "by " : "") + dateOf(x);
+function coming(q, rgs) {
+  const rows = D.horizon.filter(x => x.state === "pending" && x.cell === q.field && /\d{4}-\d{2}-\d{2}/.test(x.when) && REC[x.regime.split("/")[0]].kind === "omnibus" && (!rgs || rgs.includes(x.regime)))
+    .sort((a, b) => dateOf(a).localeCompare(dateOf(b))).slice(0, 4);
+  if (!rows.length) return "";
+  return `<div class="coming"><h3>Changes coming</h3>${rows.map(x => `<p><span class="when">${esc(whenLabel(x))}</span>${esc(nameOf(x.regime))}: ${esc(x.value !== null && x.value !== undefined ? plain(q, { value: x.value }) : (x.text || "").slice(0, 140))}</p>`).join("")}</div>`;
+}
+function chooserLine() {
+  if (!mine.length) return `<p class="mine">Showing every country. <button type="button" class="link" data-act="choose">Choose your countries</button></p>`;
+  return `<p class="mine">Your countries: <b>${esc(mine.slice().sort(byName).map(nameOf).join(", "))}</b> <button type="button" class="link" data-act="choose">Change</button></p>`;
+}
+function chooser() {
+  return `<section class="chooser" aria-label="Choose your countries"><p class="small quiet">Your choice stays in this browser. Answers show these countries first.</p>
+    <div class="opts">${REGIMES.slice().sort(byName).map(rg => `<label for="m-${slug(rg)}"><input type="checkbox" id="m-${slug(rg)}" data-mine="${esc(rg)}"${mine.includes(rg) ? " checked" : ""}>${esc(nameOf(rg))}</label>`).join("")}</div>
+    <div class="acts"><button type="button" class="link" data-act="done">Done</button><button type="button" class="link" data-act="clear">Clear</button></div></section>`;
+}
+
+/* ---------- countries ---------- */
+function viewCountries() {
+  const bases = REGIMES.filter(rg => !rg.includes("/") || !REGIMES.includes(rg.split("/")[0])).sort(byName);
+  return `<section class="intro"><h1>Countries</h1><p class="quiet">Every general privacy law read so far. Open one to read it question by question, or <a href="#vs">compare two</a>.</p></section>
+    ${countriesMap()}
+    <div class="clist">${bases.map(rg => {
+      const subs = REGIMES.filter(x => x.startsWith(rg + "/")).sort(byName);
+      const r = REC[rg.split("/")[0]];
+      return `<a href="#c-${slug(rg)}">${esc(nameOf(rg))} <span class="sub">${esc(r.title.split(" - ").slice(1).join(" - "))}</span></a>` +
+        (subs.length ? `<div class="states">${subs.map(s => `<a href="#c-${slug(s)}">${esc(nameOf(s))}</a>`).join("")}</div>` : "");
+    }).join("")}</div>`;
+}
+// A regime's own instruments: those its own in-force readings cite. A record can hold several
+// laws (Alberta's PIPA and BC's; PIPEDA and Quebec's Law 25), so the record's list is a fallback.
+function instsOf(rg) {
+  const r = REC[rg.split("/")[0]], live = r.instruments.filter(i => i.state === "in-force");
+  const cited = new Set(r.cells.filter(c => c.regime === rg && c.state === "in-force").map(c => c.instrument));
+  const own = live.filter(i => cited.has(i.id));
+  return own.length ? own : live;
+}
+const instLine = rg => instsOf(rg).map(i => i.name.split(";")[0]).join(" · ");
+function viewPlace(code) {
+  const P = PLACE[code];
+  if (!P) return viewCountry(null);
+  const parent = code.startsWith("US-") ? "United States" : code.startsWith("CA-") ? "Canada" : (MAPD.regions["eu-gdpr-uk"] || []).includes(code) ? "European Union" : "";
+  const law = (href, name, sub, note) => `<a class="law" href="${href}"><span class="name">${esc(name)}${note ? ` <span class="more">${esc(note)}</span>` : ""}</span><span class="sub">${esc(sub)}</span></a>`;
+  const general = P.general.map((rg, i) => law(`#c-${esc(slug(rg))}`, nameOf(rg), instLine(rg), i === 0 ? "read below" : "also applies"));
+  const sector = P.also.slice().sort().map(id => law(`reference.html#r-${esc(slug(id))}`, REC[id].title.split(" - ").slice(1).join(" - ") || REC[id].title, instLine(id), "full reference"));
+  const head = `<header class="head"><p class="small quiet"><a href="#countries">Countries</a>${parent ? " · " + esc(parent) : ""}</p><h1>${esc(MAPD.world.names[code] || code)}</h1>
+      ${P.general.length ? "" : `<p class="quiet">No general privacy law has been read here yet.</p>`}</header>
+    <section class="here"><span class="sec-label">Laws in force here</span>
+      ${general.length ? `<div class="laws">${general.join("")}</div>` : ""}
+      ${sector.length ? `<p class="small quiet">For particular sectors</p><div class="laws">${sector.join("")}</div>` : ""}</section>`;
+  if (!P.general.length) return `<article class="country">${head}</article>`;
+  return viewCountry(P.general[0], head);
+}
+function viewCountry(rg, placeHead) {
+  if (!rg) return `<section class="intro"><h1>Not found</h1><p><a href="#countries">All countries</a></p></section>`;
+  const r = REC[rg.split("/")[0]], e = EFF[rg];
+  const covered = new Set();
+  const groups = QD.group.map(g => {
+    const items = QD.question.filter(q => q.group === g.id).map(q => {
+      let c = e.cond[q.field] || e.cells[q.field], key = q.field;
+      if (!c && q.fallback && e.cells[q.fallback]) { c = e.cells[q.fallback]; key = q.fallback; }
+      if (!c) return "";
+      covered.add(key);
+      const val = plain(q, c, key) + (c.condition ? ", above a size threshold" : "");
+      return `<div class="read"><span class="k">${esc(q.text)}</span><div class="v"><span class="val">${esc(val)}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${orig(c)}${meta(c)}</div></div>`;
+    }).join("");
+    return items ? `<section><span class="sec-label">${esc(g.title)}</span>${items}</section>` : "";
+  }).join("");
+  const others = Object.entries(e.cells).filter(([k]) => !covered.has(k)).sort();
+  const insts = r.instruments.filter(i => i.state === "in-force");
+  const ahead = D.horizon.filter(x => x.state === "pending" && (x.regime === rg || x.regime === r.id) && dateOf(x)).sort((a, b) => dateOf(a).localeCompare(dateOf(b))).slice(0, 6);
+  const aheadText = x => { const [ax, f] = x.cell.split("."); const t = f !== "note" && x.value !== null && x.value !== undefined && typeof x.value !== "string" ? human(f) + ": " + plain({}, { value: x.value }, x.cell) : (x.text || ""); return D.axes[ax] + " · " + (t.length > 170 ? t.slice(0, 168).replace(/\s\S*$/, "") + "…" : t); };
+  return `<article class="country">
+    ${placeHead ? placeHead + `<h2 class="lawh">${esc(nameOf(rg))}, question by question</h2>` : `<header class="head"><p class="small quiet"><a href="#countries">Countries</a></p><h1>${esc(nameOf(rg))}</h1>
+      <p class="quiet">${esc(instLine(rg))}</p></header>`}
+    <p class="links noprint"><a href="#b-${esc(slug(rg))}">One-page brief: print, PDF, Markdown, HTML, CSV</a><a href="#vs-${esc(slug(rg))}--">Compare with another country</a></p>
+    ${ahead.length ? `<div class="coming"><h3>Changes coming</h3>${ahead.map(x => `<p><span class="when">${esc(whenLabel(x))}</span>${esc(aheadText(x))}</p>`).join("")}</div>` : ""}
+    ${(() => { const all = Object.values(e.cells).concat(Object.values(e.cond)); const n = all.filter(c => c.native).length;
+       return n ? `<p class="origcount">${original ? `Showing the enacted ${esc(LANGS[all.find(c => c.native).native.lang] || "")} text for ${n} of ${all.length} readings.` : `${n} readings can show the enacted ${esc(LANGS[all.find(c => c.native).native.lang] || "")} text. Turn on Original text at the top.`}</p>` : ""; })()}
+    <div class="reads">${groups}</div>
+    ${others.length ? `<details><summary>Every other reading (${others.length})</summary>${others.map(([k, c]) =>
+      `<div class="read"><span class="k">${esc(D.axes[k.split(".")[0]])} · ${esc(human(k.split(".")[1]))}</span><div class="v"><span class="val">${esc(plain({}, c, k))}</span>${c.text ? `<p class="small">${esc(c.text)}</p>` : ""}${orig(c)}${meta(c)}</div></div>`).join("")}</details>` : ""}
+    <p class="small"><a href="reference.html#r-${slug(r.id)}">Open ${esc(nameOf(rg))} in the full reference</a></p>
+  </article>`;
+}
+function meta(c) {
+  return `<div class="meta">${c.cite ? `<span class="cite">${esc(c.cite)}</span>` : ""}<span${checking(c) ? ' class="checking"' : ""}>${esc(GRADE[c.verification] || c.verification)}</span>${isURL(c.source) ? `<a href="${esc(c.source)}" rel="noopener noreferrer" target="_blank">${esc(host(c.source))}</a>` : ""}</div>`;
+}
+
+/* ---------- map: the same answers, by place ----------
+   Outlines are Natural Earth's (public domain), projected at build time (tools/mapdata.py).
+   A place is shaded by the most specific law that covers it: a scope paints over its base law.
+   The map is a second view of the rows beside it, so it is hidden from screen readers and
+   nothing on it is only on it. */
+const MAPD = D.map;
+const PAINT = MAPD ? REGIMES.filter(rg => MAPD.regions[rg] || MAPD.dots[rg]).sort((a, b) => a.includes("/") - b.includes("/")) : [];
+function owners(rgs) {
+  const o = {};
+  for (const rg of PAINT) if (rgs.has(rg)) for (const code of MAPD.regions[rg] || []) o[code] = rg;
+  return o;
+}
+const placeName = (code, rg) => { const n = MAPD.world.names[code] || code; return !rg || n === nameOf(rg) ? n : n + " · " + nameOf(rg); };
+/* Every law that applies in a place: general laws, most specific first, then sectoral laws.
+   A base law that only gathers its own scopes (Alberta and British Columbia) is not listed
+   beside the scope that covers the place; a base law with wider reach (federal PIPEDA) is. */
+const PLACE = {};
+if (MAPD) {
+  const size = rg => (MAPD.regions[rg] || []).length;
+  for (const rg of PAINT) for (const code of MAPD.regions[rg] || []) (PLACE[code] = PLACE[code] || { general: [], also: [] }).general.push(rg);
+  for (const [rid, codes] of Object.entries(MAPD.also || {})) for (const code of codes) (PLACE[code] = PLACE[code] || { general: [], also: [] }).also.push(rid);
+  for (const P of Object.values(PLACE)) {
+    P.general.sort((a, b) => b.includes("/") - a.includes("/") || size(a) - size(b));
+    P.general = P.general.filter(rg => {
+      if (rg.includes("/")) return true;
+      const scopes = P.general.filter(x => x.startsWith(rg + "/"));
+      if (!scopes.length) return true;
+      const union = new Set(REGIMES.filter(x => x.startsWith(rg + "/")).flatMap(x => MAPD.regions[x] || []));
+      return !(MAPD.regions[rg] || []).every(c => union.has(c));
+    });
+  }
+}
+const PCODE = Object.fromEntries(Object.keys(PLACE).map(c => [c.toLowerCase(), c]));
+const goPlace = code => PLACE[code] ? ` data-go="p-${esc(code.toLowerCase())}"` : "";
+function toneSteps(n) {
+  // Seven steps of indigo. Fewer answers spread across the inner five, so no answer sits on an extreme by accident.
+  if (n >= 7) return [...Array(n).keys()].map(i => Math.round(i * 6 / (n - 1)));
+  if (n === 1) return [3];
+  return [...Array(n).keys()].map(i => Math.round(1 + i * 4 / (n - 1)));
+}
+function drawLayer(k, own, mark, withDots) {
+  // Chosen places get one outline around the whole group, not a line on every inner border:
+  // a wide vermilion stroke is drawn under a second, filled copy of the same shapes, which
+  // hides the half of the stroke that falls inside. Only the outer edge stays visible.
+  const L = MAPD[k], under = [], over = [];
+  const paths = Object.keys(L.shapes).map(code => {
+    const rg = own[code], m = rg && mark(rg, code);
+    if (!m) return PLACE[code] ? `<path d="${esc(L.shapes[code])}"${goPlace(code)}><title>${esc(placeName(code) + (PLACE[code].general.length ? "" : ": no general privacy law read yet"))}</title></path>` : `<path d="${esc(L.shapes[code])}"/>`;
+    if (mine.includes(rg)) {
+      under.push(`<path d="${esc(L.shapes[code])}"/>`);
+      over.push(`<path d="${esc(L.shapes[code])}" class="${m.cls}"/>`);
+    }
+    return `<path d="${esc(L.shapes[code])}" class="${m.cls}"${goPlace(code)}><title>${esc(m.title)}</title></path>`;
+  });
+  const rings = under.length ? [`<g class="ring">${under.join("")}</g><g class="over">${over.join("")}</g>`] : [];
+  const dots = withDots ? Object.keys(MAPD.dots).filter(rg => PAINT.includes(rg)).map(rg => {
+    const m = mark(rg, null), [x, y] = MAPD.dots[rg];
+    if (!m) return `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--line)" data-go="c-${esc(slug(rg))}"><title>${esc(nameOf(rg))}</title></circle>`;
+    return `<circle cx="${x}" cy="${y}" r="4" class="${m.cls}" data-go="c-${esc(slug(rg))}"><title>${esc(m.title)}</title></circle>` +
+      (mine.includes(rg) ? `<circle class="dotring" cx="${x}" cy="${y}" r="6.5"/>` : "");
+  }).join("") : "";
+  const label = { world: "World map", us: "Map of the United States", ca: "Map of Canada" }[k];
+  return `<svg viewBox="${L.box.join(" ")}" tabindex="0" role="group" data-layer="${k}" aria-label="${label}. Arrow keys move between places; Enter opens one."><g aria-hidden="true">${paths.join("")}${rings.join("")}${dots}</g></svg>`;
+}
+const PANELS = { us: { name: "United States", caption: "United States, lower 48", prefix: "us-" }, ca: { name: "Canada", caption: "Canada, by province", prefix: "ca-" } };
+function autoPanel() {
+  // The closer view follows the reader's countries: Canada if they chose Canadian laws and no US ones.
+  const has = p => mine.some(rg => rg.startsWith(PANELS[p].prefix));
+  return has("ca") && !has("us") ? "ca" : "us";
+}
+const panelOf = s => s.panel || autoPanel();
+function figure(mark, own, side) {
+  const panel = panelOf(state);
+  const tabs = Object.keys(PANELS).filter(k => MAPD[k]).map(k =>
+    `<button type="button" data-panel="${k}" aria-pressed="${k === panel}">${esc(PANELS[k].name)}</button>`).join("");
+  return `<figure class="map"><p class="sr mapsay" aria-live="polite"></p>${drawLayer("world", own, mark, true)}
+    <div class="lower"><div class="us"><div class="tabs">${tabs}</div><div class="panel"><p class="sr mapsay" aria-live="polite"></p>${drawLayer(panel, own, mark, false)}</div><span>${esc(PANELS[panel].caption)}</span></div>${side}</div></figure>`;
+}
+const tokenOf = x => x.c.absent || !("value" in x.c) ? "absent" : String(x.c.value);
+function answerMap(q, all) {
+  if (!MAPD || !q.deeper) return "";
+  const by = Object.fromEntries(all.map(x => [x.rg, x]));
+  const present = q.deeper.filter(t => all.some(x => tokenOf(x) === t));
+  const steps = toneSteps(present.length), tone = {};
+  present.forEach((t, i) => { tone[t] = steps[i]; });
+  const mark = (rg, code) => {
+    const x = by[rg];
+    if (!x || tone[tokenOf(x)] === undefined) return null;
+    return { cls: "t" + tone[tokenOf(x)], title: (code ? placeName(code, rg) : nameOf(rg)) + ": " + x.text };
+  };
+  const label = t => { const c = {}; for (const x of all) if (tokenOf(x) === t) c[x.text] = (c[x.text] || 0) + 1; return Object.keys(c).sort((a, b) => c[b] - c[a])[0]; };
+  const legend = `<div class="us"><ul class="legend">${present.map((t, i) =>
+      `<li><span class="sw t${steps[i]}"></span><span>${esc(label(t))}</span><span class="n">${all.filter(x => tokenOf(x) === t).length}</span></li>`).join("")}</ul>
+    <p class="cap">Shades follow the legend: the further down, the more the law asks of you. Blank: no reading here yet. Where a state or province has its own law, the map shows that one.${mine.length ? " Your countries are outlined." : ""} Tap a place for every law that applies there.</p></div>`;
+  return figure(mark, owners(new Set(Object.keys(by))), legend);
+}
+function countriesMap() {
+  if (!MAPD) return "";
+  const mark = (rg, code) => ({ cls: "t3", title: code ? placeName(code, rg) : nameOf(rg) });
+  return figure(mark, owners(new Set(PAINT)), `<p class="cap">Shaded: a general privacy law read here. Tap any place, a state or province too, for every law that applies there.${mine.length ? " Your countries are outlined." : ""} Outlines: Natural Earth.</p>`);
+}
+
+/* ---------- downloads: CSV, Markdown, HTML ----------
+   Built in the page and handed to the browser as a file; nothing is sent anywhere. */
+// Inside a host that mediates downloads (an embedded viewer that forbids plain download links),
+// hand the file to the host, which asks the reader first; on a plain page, a blob link.
+let hostSaver;
+async function download(name, type, text) {
+  if (hostSaver === undefined) hostSaver = window.claude && typeof window.claude.use === "function" ? window.claude.use("downloads").catch(() => null) : null;
+  const saver = hostSaver && await hostSaver;
+  if (saver) { try { await saver.save({ filename: name, data: text }); } catch (e) { /* declined or unavailable */ } return; }
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  } catch (e) { /* downloads unavailable here; the brief still prints */ }
+}
+// A cell that a spreadsheet would read as a formula (= + - @, tab, return) is prefixed with ' (CSV injection).
+const csvCell = v => {
+  let s = v === undefined || v === null ? "" : Array.isArray(v) ? v.join("; ") : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+const toCSV = rows => "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+const fileDate = () => (document.querySelector("footer .mono") || { textContent: "" }).textContent.trim();
+function csvQuestion(q) {
+  const rows = [["country", "answer", "value", "article", "evidence", "checked", "source", "being_checked"]];
+  for (const x of order(q, entries(q)).sort((a, b) => byName(a.rg, b.rg)))
+    rows.push([nameOf(x.rg), x.text, x.c.absent ? "" : x.c.value, x.c.cite || "", GRADE[x.c.verification] || x.c.verification, x.c.checked || "", x.c.source || "", x.c.doubt || ""]);
+  download(`subrosa-${q.id}-${fileDate()}.csv`, "text/csv;charset=utf-8", toCSV(rows));
+}
+function csvAll() {
+  const rows = [["regime", "country", "axis", "axis_name", "field", "value", "absent", "text", "article", "evidence", "checked", "source", "being_checked", "condition"]];
+  for (const rg of REGIMES.slice().sort(byName)) {
+    const e = EFF[rg];
+    for (const [k, c] of Object.entries(e.cells).concat(Object.entries(e.cond)).sort((a, b) => a[0].localeCompare(b[0]))) {
+      const [ax, f] = k.split(".");
+      rows.push([rg, nameOf(rg), ax, D.axes[ax] || "", f, c.absent ? "" : c.value, c.absent ? "yes" : "", c.text || "", c.cite || "",
+        GRADE[c.verification] || c.verification, c.checked || "", c.source || "", c.doubt || "", c.condition || ""]);
+    }
+  }
+  download(`subrosa-every-reading-${fileDate()}.csv`, "text/csv;charset=utf-8", toCSV(rows));
+}
+
+/* ---------- briefs: one page per country ---------- */
+function briefRows(rg) {
+  const e = EFF[rg];
+  return QD.question.map(q => {
+    let c = e.cond[q.field] || e.cells[q.field], key = q.field;
+    if (!c && q.fallback && e.cells[q.fallback]) { c = e.cells[q.fallback]; key = q.fallback; }
+    return { q, c, answer: c ? plain(q, c, key) + (c.condition ? ", above a size threshold" : "") : "Not recorded" };
+  });
+}
+function aheadOf(rg) {
+  const r = REC[rg.split("/")[0]];
+  return D.horizon.filter(x => x.state === "pending" && (x.regime === rg || x.regime === r.id) && dateOf(x)).sort((a, b) => dateOf(a).localeCompare(dateOf(b)));
+}
+function aheadLine(x) {
+  const [ax, f] = x.cell.split(".");
+  const t = f !== "note" && x.value !== null && x.value !== undefined && typeof x.value !== "string" ? human(f) + ": " + plain({}, { value: x.value }, x.cell) : (x.text || "");
+  return D.axes[ax] + " · " + t;
+}
+const briefTitle = rg => nameOf(rg) + ": privacy law brief";
+function briefMarkdown(rg) {
+  const cellmd = s => String(s).replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
+  const L = [`# ${briefTitle(rg)}`, "", `${instLine(rg)}`, "", `As of ${fileDate()}. Not legal advice: check each reading's evidence and date before relying on it.`, "",
+    "| Question | Answer | Article | Evidence | Checked |", "|---|---|---|---|---|"];
+  for (const x of briefRows(rg)) L.push(`| ${cellmd(x.q.text)} | ${cellmd(x.answer)} | ${cellmd(x.c && x.c.cite || "")} | ${cellmd(x.c ? GRADE[x.c.verification] || x.c.verification : "")} | ${x.c && x.c.checked || ""} |`);
+  const ahead = aheadOf(rg);
+  if (ahead.length) { L.push("", "## Changes coming", ""); for (const x of ahead) L.push(`- ${whenLabel(x)}: ${cellmd(aheadLine(x))}`); }
+  L.push("", "## Sources", "");
+  for (const i of instsOf(rg)) L.push(`- ${cellmd(i.name)}${isURL(i.source) ? ` <${i.source}>` : ""}`);
+  L.push("", "From Subrosa, licensed CC BY 4.0.", "");
+  return L.join("\n");
+}
+function briefHTML(rg) {
+  const rows = briefRows(rg).map(x => `<tr><td>${esc(x.q.text)}</td><td>${esc(x.answer)}</td><td>${esc(x.c && x.c.cite || "")}</td><td>${esc(x.c ? GRADE[x.c.verification] || x.c.verification : "")}</td><td>${esc(x.c && x.c.checked || "")}</td></tr>`).join("");
+  const ahead = aheadOf(rg).map(x => `<li><b>${esc(whenLabel(x))}</b> ${esc(aheadLine(x))}</li>`).join("");
+  const src = instsOf(rg).map(i => `<li>${esc(i.name)}${isURL(i.source) ? ` <a href="${esc(i.source)}">${esc(host(i.source))}</a>` : ""}</li>`).join("");
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(briefTitle(rg))}</title>
+<style>body{font:15px/1.6 -apple-system,"Helvetica Neue","Hiragino Sans","Noto Sans","Segoe UI",Arial,sans-serif;color:#1c1c1a;background:#fff;max-width:900px;margin:40px auto;padding:0 20px}
+h1{font-weight:400;font-size:28px;margin:0 0 6px}p.s{color:#5e5c57;margin:0 0 4px}table{border-collapse:collapse;width:100%;margin:24px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d9d5cd;padding:8px 10px 8px 0;font-size:14px}th{font-weight:500;color:#5e5c57;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+h2{font-weight:400;font-size:18px;margin:28px 0 8px}li{margin:4px 0}footer{margin-top:32px;color:#5e5c57;font-size:13px}</style></head>
+<body><h1>${esc(briefTitle(rg))}</h1><p class="s">${esc(instLine(rg))}</p><p class="s">As of ${esc(fileDate())}. Not legal advice: check each reading's evidence and date before relying on it.</p>
+<table><thead><tr><th>Question</th><th>Answer</th><th>Article</th><th>Evidence</th><th>Checked</th></tr></thead><tbody>${rows}</tbody></table>
+${ahead ? `<h2>Changes coming</h2><ul>${ahead}</ul>` : ""}<h2>Sources</h2><ul>${src}</ul>
+<footer>From Subrosa, licensed CC BY 4.0.</footer></body></html>
+`;
+}
+function csvBrief(rg) {
+  const rows = [["question", "answer", "value", "article", "evidence", "checked", "source"]];
+  for (const x of briefRows(rg)) rows.push([x.q.text, x.answer, x.c && !x.c.absent ? x.c.value : "", x.c && x.c.cite || "", x.c ? GRADE[x.c.verification] || x.c.verification : "", x.c && x.c.checked || "", x.c && x.c.source || ""]);
+  download(`subrosa-${slug(rg)}-${fileDate()}.csv`, "text/csv;charset=utf-8", toCSV(rows));
+}
+function viewBrief(rg) {
+  if (!rg) return viewCountry(null);
+  const rows = briefRows(rg).map(x => `<tr><th scope="row">${esc(x.q.text)}</th><td class="ans">${esc(x.answer)}</td><td class="cite">${esc(x.c && x.c.cite || "")}</td><td${x.c && checking(x.c) ? ' class="checking"' : ""}>${esc(x.c ? GRADE[x.c.verification] || x.c.verification : "")}</td></tr>`).join("");
+  const ahead = aheadOf(rg);
+  return `<article class="brief">
+    <p class="small quiet noprint"><a href="#countries">Countries</a> · <a href="#c-${esc(slug(rg))}">${esc(nameOf(rg))} in full</a></p>
+    <header class="head"><h1>${esc(briefTitle(rg))}</h1><p class="quiet">${esc(instLine(rg))}</p>
+      <p class="small quiet">As of ${esc(fileDate())}. Not legal advice: check each reading's evidence and date before relying on it.</p></header>
+    <div class="acts noprint" role="group" aria-label="Save this brief">
+      <button type="button" class="link" data-act="print">Print or save as PDF</button>
+      <button type="button" class="link" data-act="brief-md" data-rg="${esc(rg)}">Markdown</button>
+      <button type="button" class="link" data-act="brief-html" data-rg="${esc(rg)}">HTML</button>
+      <button type="button" class="link" data-act="brief-csv" data-rg="${esc(rg)}">CSV</button></div>
+    <table class="bt"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Article</th><th scope="col">Evidence</th></tr></thead><tbody>${rows}</tbody></table>
+    ${ahead.length ? `<section><h2 class="lawh">Changes coming</h2><ul class="plain">${ahead.map(x => `<li><span class="when">${esc(whenLabel(x))}</span> ${esc(aheadLine(x))}</li>`).join("")}</ul></section>` : ""}
+    <section><h2 class="lawh">Sources</h2><ul class="plain">${instsOf(rg).map(i => `<li>${esc(i.name)}${isURL(i.source) ? ` · <a href="${esc(i.source)}" rel="noopener noreferrer" target="_blank">${esc(host(i.source))}</a>` : ""}</li>`).join("")}</ul></section>
+  </article>`;
+}
+
+/* ---------- compare two countries ---------- */
+function viewCompare(a, b) {
+  const opts = sel => `<option value="">Choose…</option>` + REGIMES.slice().sort(byName).map(rg => `<option value="${esc(slug(rg))}"${rg === sel ? " selected" : ""}>${esc(nameOf(rg))}</option>`).join("");
+  let body = `<p class="quiet">Choose two countries to see their answers side by side.</p>`;
+  if (a && b) {
+    const ra = briefRows(a), rb = briefRows(b);
+    const diff = ra.filter((x, i) => x.answer !== rb[i].answer).length;
+    body = `<p class="quiet">${diff} of ${ra.length} answers differ.${diff ? " Differences are marked." : ""}</p>
+      <table class="bt cmpt"><thead><tr><th scope="col">Question</th><th scope="col">${esc(nameOf(a))}</th><th scope="col">${esc(nameOf(b))}</th></tr></thead><tbody>${ra.map((x, i) => {
+        const y = rb[i], d = x.answer !== y.answer;
+        const cell = (r, who) => `<td data-who="${esc(who)}"><span class="ans">${esc(r.answer)}</span>${r.c && r.c.cite ? `<span class="cite">${esc(r.c.cite)}</span>` : ""}${r.c && checking(r.c) ? `<span class="checking">${esc(GRADE[r.c.verification] || "")}</span>` : ""}</td>`;
+        return `<tr${d ? ' class="diff"' : ""}><th scope="row">${d ? '<span class="dmark" aria-hidden="true"></span><span class="sr">Differs: </span>' : ""}${esc(x.q.text)}</th>${cell(x, nameOf(a))}${cell(y, nameOf(b))}</tr>`;
+      }).join("")}</tbody></table>
+      <p class="small"><a href="#b-${esc(slug(a))}">${esc(nameOf(a))} brief</a> · <a href="#b-${esc(slug(b))}">${esc(nameOf(b))} brief</a></p>`;
+  }
+  return `<article class="cmp"><header class="head"><h1>Compare two countries</h1></header>
+    <div class="pick"><label>First <select data-cmp="a">${opts(a)}</select></label><label>Second <select data-cmp="b">${opts(b)}</select></label></div>
+    ${body}</article>`;
+}
+
+/* ---------- glossary ---------- */
+const GLOSSARY = [
+  ["Personal data", "Information about an identified or identifiable living person: a name, an email address, a device identifier, a location. Some laws say personal information; the idea is the same."],
+  ["Sensitive data", "Categories the law guards more closely, such as health, biometric and genetic data, religion, sexual orientation, or a child's data. Usually needs explicit consent or a specific legal ground."],
+  ["Controller", "The business that decides why and how personal data is used. Most duties fall on it. Some laws say personal information handler or data fiduciary."],
+  ["Processor", "A business that handles personal data on a controller's behalf and under its instructions, such as a cloud or payroll provider."],
+  ["Data subject", "The person the data is about. Some laws say principal, consumer or individual."],
+  ["Lawful basis", "The legal reason that makes using personal data allowed: consent, a contract, a legal duty, vital interests, a public task or legitimate interests. Some laws list several; others start from consent."],
+  ["Consent", "A person's clear agreement to a specific use of their data. Explicit consent means stated outright, often in writing, not inferred from silence or a pre-ticked box."],
+  ["Legitimate interests", "A lawful basis that lets a business use data for its own reasonable purposes, unless the person's rights outweigh them."],
+  ["Opt-out", "A model where data may be used until the person says no. Many US state laws work this way for sale and targeted advertising."],
+  ["Extraterritorial reach", "A law that also applies to businesses outside the country, typically when they offer goods or services to, or monitor, people inside it."],
+  ["Access request", "A person's request to see the data held about them, often with a copy. Laws set how fast a business must answer."],
+  ["Erasure", "Deleting personal data, on request or because it is no longer needed. Some laws require it without being asked once the purpose ends."],
+  ["Impact assessment", "A written review of the risks of a planned use of data, done before it starts. Called a DPIA, a PIA or a data protection assessment."],
+  ["Breach notification", "Telling the regulator, and sometimes the people affected, that personal data was lost, leaked or accessed without authority. Many laws set a deadline, often 72 hours."],
+  ["Cross-border transfer", "Sending personal data to another country. Laws allow it where the destination is adequate, under approved safeguards such as standard contracts, or with approval or a filing."],
+  ["Adequacy", "A decision by a government or regulator that another country protects personal data well enough for transfers to flow freely."],
+  ["Private right of action", "The right of a person to sue a business directly over a breach of the law, rather than only complain to a regulator."],
+  ["Cure period", "A window after a regulator's notice in which a business can fix a violation and avoid a penalty. Some US states have them; some have let them expire."],
+  ["Penalty ceiling", "The highest fine the law allows, often a fixed amount or a share of revenue, whichever is higher."],
+  ["Evidence grade", "How each reading here was sourced. Official text: read in the law itself. Being checked: read, with a stated doubt. Secondary source: from a reputable summary. Not yet sourced: carried over and still to be read."],
+];
+const gslug = t => slug(t);
+function viewGlossary(focus) {
+  return `<article class="gloss"><header class="head"><h1>Glossary</h1><p class="quiet">The terms this site uses, in plain words. Laws use their own names for some of them.</p></header>
+    <dl class="gl">${GLOSSARY.map(([t, d]) => `<div class="term${gslug(t) === focus ? " focus" : ""}" id="g-${gslug(t)}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></article>`;
+}
+
+/* ---------- search ---------- */
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const words = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+const ALIASES = {
+  "eu-gdpr-uk": "eu europe european gdpr", "eu-gdpr-uk/uk": "uk britain united kingdom england gdpr", "us-ca-ccpa": "ccpa cpra california",
+  "us-states": "virginia vcdpa usa united states america", "kr-pipa": "korea south pipa", "cn-pipl": "china pipl prc", "jp-appi": "japan appi",
+  "br-lgpd": "brazil lgpd", "ca-pipeda-law25": "canada pipeda", "ca-pipeda-law25/qc": "quebec law 25", "ch-nfadp": "switzerland swiss fadp dsg",
+  "ae-pdpl": "uae emirates dubai", "in-dpdpa": "india dpdpa", "za-popia": "south africa popia", "au-apps": "australia privacy act",
+  "ng-ndpa": "nigeria ndpa", "cl-pdpl": "chile ley 21719", "sg-pdpa": "singapore pdpa", "th-pdpa": "thailand pdpa", "vn-pdpl": "vietnam pdpl", "my-pdpa": "malaysia pdpa",
+};
+const QWORDS = {
+  reach: "reach apply applies extraterritorial outside abroad foreign scope", basis: "consent basis lawful legal legitimate interest interests",
+  sensitive: "sensitive health biometric genetic special religion", assess: "dpia pia impact assessment assess risk",
+  respond: "access request requests respond response dsar deadline days", delete: "delete deletion erase erasure retention retain",
+  child: "child children kid kids minor minors age parental parent", breach: "breach breaches leak leaks incident notify notification report",
+  fine: "fine fines penalty penalties sanction sanctions enforcement", sue: "sue lawsuit court damages private action",
+  abroad: "transfer transfers abroad cross border international export",
+};
+const IDX = (() => {
+  const out = [];
+  for (const rg of REGIMES) out.push({ kind: "law", rg, label: nameOf(rg), sub: instLine(rg), href: `#c-${slug(rg)}`, w: words(nameOf(rg) + " " + (ALIASES[rg] || "")) });
+  const have = new Set(out.map(e => norm(e.label)));
+  for (const code of Object.keys(PLACE)) {
+    const n = (MAPD && MAPD.world.names[code]) || code;
+    if (have.has(norm(n))) continue;
+    have.add(norm(n));
+    const P = PLACE[code];
+    out.push({ kind: "place", code, rg: P.general[0], label: n, sub: P.general.length ? "Place · " + nameOf(P.general[0]) : "Place · sector laws only", href: `#p-${code.toLowerCase()}`, w: words(n) });
+  }
+  for (const q of QD.question) out.push({ kind: "question", q, label: q.text, sub: "Question", href: `#q-${q.id}`, w: words((QWORDS[q.id] || "") + " " + q.text).filter(x => x.length > 3 || QWORDS[q.id].includes(x)) });
+  const TWORDS = { "Impact assessment": "dpia pia", "Access request": "dsar sar", "Data subject": "principal consumer", "Controller": "fiduciary handler", "Personal data": "personal information pii", "Private right of action": "sue lawsuit", "Penalty ceiling": "fine" };
+  for (const [t, d] of GLOSSARY) out.push({ kind: "term", label: t, sub: "Glossary", href: `#glossary-${gslug(t)}`, w: words(t + " glossary term " + (TWORDS[t] || "")) });
+  return out;
+})();
+function search(text) {
+  const toks = words(text).filter(t => t.length >= 2);
+  if (!toks.length) return [];
+  const used = e => toks.filter(t => e.w.some(w => w.startsWith(t)));
+  const scored = IDX.map(e => ({ e, u: used(e) })).filter(x => x.u.length);
+  const rank = { law: 0, place: 1, question: 2, term: 3 };
+  scored.sort((a, b) => b.u.length - a.u.length || rank[a.e.kind] - rank[b.e.kind] || a.e.label.localeCompare(b.e.label));
+  const lands = scored.filter(x => (x.e.kind === "law" || x.e.kind === "place") && x.e.rg);
+  const qs = scored.filter(x => x.e.kind === "question");
+  const combos = [];
+  for (const l of lands.slice(0, 3)) for (const q of qs.slice(0, 2)) {
+    if (q.u.every(t => l.u.includes(t))) continue;
+    const rows = briefRows(l.e.rg), r = rows.find(x => x.q.id === q.e.q.id);
+    combos.push({ e: { kind: "answer", label: `${l.e.label} · ${q.e.q.text}`, sub: r ? r.answer : "", href: `#qa-${q.e.q.id}--${slug(l.e.rg)}` }, u: [...new Set([...l.u, ...q.u])] });
+  }
+  combos.sort((a, b) => b.u.length - a.u.length);
+  return combos.concat(scored).slice(0, 8).map(x => x.e);
+}
+
+/* ---------- keyboard map ----------
+   The map is one tab stop per layer. Arrow keys move between places, Enter opens the one
+   under the cursor, and a live region says where the cursor is. */
+const mapCursor = {};
+const centre = el => { if (!el._c) { const b = el.getBBox(); el._c = [b.x + b.width / 2, b.y + b.height / 2]; } return el._c; };
+function mapKey(svg, key) {
+  const items = [...svg.querySelectorAll("[data-go]")];
+  if (!items.length) return false;
+  const layer = svg.dataset.layer;
+  let cur = items.find(el => el.dataset.go === mapCursor[layer]);
+  const say = text => { const live = svg.parentElement.querySelector(".mapsay"); if (live) live.textContent = text; };
+  if (key === "Enter" || key === " ") { if (cur) { location.hash = cur.dataset.go; return true; } return false; }
+  if (key === "Escape") { if (cur) cur.classList.remove("kcur"); mapCursor[layer] = null; say(""); return true; }
+  const dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[key];
+  if (!dir && key !== "Home") return false;
+  let next;
+  if (!cur || key === "Home") {
+    const vb = svg.viewBox.baseVal, mid = [vb.width / 2, vb.height / 2];
+    next = items.reduce((best, el) => { const [x, y] = centre(el), d = Math.hypot(x - mid[0], y - mid[1]); return !best || d < best[1] ? [el, d] : best; }, null)[0];
+  } else {
+    const [cx, cy] = centre(cur);
+    let best = null;
+    for (const el of items) {
+      if (el === cur) continue;
+      const [x, y] = centre(el), dx = x - cx, dy = y - cy, along = dx * dir[0] + dy * dir[1], across = Math.abs(dx * dir[1] - dy * dir[0]);
+      if (along <= 0.5) continue;
+      const score = along + across * 2.5;
+      if (!best || score < best[1]) best = [el, score];
+    }
+    next = best ? best[0] : cur;
+  }
+  if (cur) cur.classList.remove("kcur");
+  next.classList.add("kcur");
+  mapCursor[layer] = next.dataset.go;
+  const t = next.querySelector("title");
+  say((t ? t.textContent : next.dataset.go) + ". Enter opens it.");
+  return true;
+}
+
+/* ---------- state machine ----------
+
+   The page has one state, and only step() changes it. step() is pure: it takes
+   the state and an event and returns the next state plus what that change does
+   on screen. commit() is the only place that touches the DOM, the URL or scroll.
+
+   view        carries                             entered by
+   questions   q, open, showAll, choosing, mine    ROUTE "" or "#q-<id>"
+   countries   mine                                ROUTE "#countries"
+   country     rg, mine                            ROUTE "#c-<slug>"
+   place       code, mine                          ROUTE "#p-<code>" (any tap on a map)
+   brief       rg                                  ROUTE "#b-<slug>" (one page: print, Markdown, HTML, CSV)
+   compare     a, b                                ROUTE "#vs-<slug>--<slug>" (either may be empty)
+   glossary    focus                               ROUTE "#glossary" or "#glossary-<term>"
+   questions   q, focusRg                          ROUTE "#qa-<question>--<slug>": a search hit, that row open
+   missing     mine                                ROUTE "#c-<unknown>"
+
+   event            on view     next                          motion (what may move)
+   ROUTE hash       any         view from the hash            page: the new view settles in
+   PICK q           questions   q, rows closed, list folded   answer, only if q changed
+   PICK same q      questions   unchanged                     none (phones still scroll to it)
+   ROW rg           questions   rg opened / closed            row: that row's detail, on open only
+   SHOW_ALL         questions   showAll                       rest: the rows just revealed
+   CHOOSE           questions   chooser toggled               chooser, on open only
+   DONE             questions   chooser closed                none
+   MINE rg on|off   questions   mine changed                  none: values change in place
+   CLEAR            questions   mine emptied                  none
+   ORIGINAL         any         excerpts shown or hidden      original: the excerpts just shown
+   PANEL p          questions,  closer map: us or ca          panel: that map only
+                    countries   (unset: follows the reader's countries)
+   any other event on any other view is ignored.
+*/
+const QIDS = new Set(QD.question.map(q => q.id));
+let focusRow = null;
+const SETTLE = { page: ".answer > *, .country > *, .clist, .intro + .map, .brief > *, .cmp > *, .gloss > *", answer: ".answer > *", chooser: ".chooser", rest: ".rows .rest", panel: ".map .panel", original: ".orig" };
+function route(hash, prev) {
+  const h = decodeURIComponent(hash.replace(/^#/, ""));
+  const base = { q: prev.q, open: new Set(), showAll: false, choosing: false, mine: prev.mine, panel: prev.panel, original: prev.original };
+  if (h === "countries") return { ...base, view: "countries" };
+  if (h.startsWith("b-")) return { ...base, view: "brief", rg: RSLUG[h.slice(2)] || null };
+  if (h === "vs" || h.startsWith("vs-")) { const [a, b] = h.slice(3).split("--"); return { ...base, view: "compare", a: RSLUG[a] || null, b: RSLUG[b] || null }; }
+  if (h === "glossary" || h.startsWith("glossary-")) return { ...base, view: "glossary", focus: h.slice(9) };
+  if (h.startsWith("qa-")) { const [qid, rs] = h.slice(3).split("--"); if (QIDS.has(qid) && RSLUG[rs]) return { ...base, view: "questions", q: qid, focusRg: RSLUG[rs], showAll: true }; }
+  if (h.startsWith("p-") && PCODE[h.slice(2)]) return { ...base, view: "place", code: PCODE[h.slice(2)] };
+  if (h.startsWith("c-")) { const rg = RSLUG[h.slice(2)]; return rg ? { ...base, view: "country", rg } : { ...base, view: "missing" }; }
+  return { ...base, view: "questions", q: h.startsWith("q-") && QIDS.has(h.slice(2)) ? h.slice(2) : prev.q };
+}
+function step(s, ev) {
+  const none = { s, motion: null };
+  if (ev.type === "ROUTE") return { s: route(ev.hash, s), motion: "page", top: !!ev.top };
+  if (ev.type === "ORIGINAL") return { s: { ...s, original: !s.original }, motion: s.original ? null : "original", saveOrig: true };
+  if (ev.type === "PANEL")
+    return PANELS[ev.p] && MAPD[ev.p] && ev.p !== panelOf(s) && (s.view === "questions" || s.view === "countries")
+      ? { s: { ...s, panel: ev.p }, motion: "panel" } : none;
+  if (s.view !== "questions") return none;
+  switch (ev.type) {
+    case "PICK":
+      if (!QIDS.has(ev.q)) return none;
+      if (ev.q === s.q) return { ...none, toAnswer: true };
+      return { s: { ...s, q: ev.q, open: new Set(), showAll: false }, motion: "answer", url: "#q-" + ev.q, focus: `[data-q="${ev.q}"]`, toAnswer: true };
+    case "ROW": {
+      const open = new Set(s.open);
+      if (focusRow) open.add(focusRow);
+      const opening = !open.has(ev.rg);
+      if (opening) open.add(ev.rg); else open.delete(ev.rg);
+      return { s: { ...s, open, focusRg: null }, motion: opening ? "row" : null, target: ev.rg, focus: `[data-row="${CSS.escape(ev.rg)}"]` };
+    }
+    case "SHOW_ALL": return s.showAll ? none : { s: { ...s, showAll: true }, motion: "rest" };
+    case "CHOOSE": return { s: { ...s, choosing: !s.choosing }, motion: s.choosing ? null : "chooser" };
+    case "DONE": return s.choosing ? { s: { ...s, choosing: false }, motion: null } : none;
+    case "MINE": {
+      if (!REGIMES.includes(ev.rg)) return none;
+      const m = ev.on ? [...new Set([...s.mine, ev.rg])] : s.mine.filter(x => x !== ev.rg);
+      return { s: { ...s, mine: m }, motion: null, save: true, focus: `[data-mine="${CSS.escape(ev.rg)}"]` };
+    }
+    case "CLEAR": return s.mine.length ? { s: { ...s, mine: [] }, motion: null, save: true } : none;
+  }
+  return none;
+}
+
+const main = document.getElementById("main");
+let state = { view: "questions", q: QD.question[0].id, open: new Set(), showAll: false, choosing: false, mine, panel: null, original };
+function draw() {
+  mine = state.mine;
+  original = state.original;
+  document.getElementById("origt").setAttribute("aria-pressed", String(original));
+  main.innerHTML = state.view === "countries" ? viewCountries()
+    : state.view === "country" ? viewCountry(state.rg)
+    : state.view === "place" ? viewPlace(state.code)
+    : state.view === "missing" ? viewCountry(null)
+    : state.view === "brief" ? viewBrief(state.rg)
+    : state.view === "compare" ? viewCompare(state.a, state.b)
+    : state.view === "glossary" ? viewGlossary(state.focus)
+    : viewQuestions();
+  for (const el of main.querySelectorAll("[data-left]")) el.style.left = el.dataset.left;
+  const nav = { questions: "questions", compare: "compare", glossary: "glossary" }[state.view] || "countries";
+  for (const svg of main.querySelectorAll("svg[data-layer]")) {
+    const el = mapCursor[svg.dataset.layer] && svg.querySelector(`[data-go="${CSS.escape(mapCursor[svg.dataset.layer])}"]`);
+    if (el) el.classList.add("kcur");
+  }
+  document.title = state.view === "brief" && state.rg ? briefTitle(state.rg) : state.view === "compare" ? "Subrosa · Compare" : state.view === "glossary" ? "Subrosa · Glossary" : "Subrosa";
+  for (const a of document.querySelectorAll("#nav a[data-view]")) {
+    if (a.dataset.view === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+}
+function commit(r) {
+  const changed = r.s !== state;
+  state = r.s;
+  if (r.save) { mine = state.mine; saveMine(); }
+  if (r.saveOrig) { original = state.original; saveOriginal(); }
+  if (r.url) history.replaceState(null, "", r.url);
+  if (changed) draw();
+  if (r.motion) {
+    const sel = r.motion === "row" ? `.row[data-rg="${CSS.escape(r.target)}"] > .detail` : SETTLE[r.motion];
+    for (const el of main.querySelectorAll(sel)) el.classList.add("settle");
+  }
+  if (r.focus) { const f = main.querySelector(r.focus); if (f) f.focus({ preventScroll: true }); }
+  if (r.top) window.scrollTo(0, 0);
+  if (r.motion === "page") {
+    const f = main.querySelector(".row[data-focus]") || (state.view === "glossary" && state.focus && main.querySelector(`#g-${CSS.escape(state.focus)}`));
+    if (f) f.scrollIntoView({ block: "center" });
+  }
+  if (r.toAnswer && window.innerWidth < 760) {
+    const a = document.getElementById("answer");
+    if (a) a.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+const send = ev => commit(step(state, ev));
+
+main.addEventListener("click", ev => {
+  const m = ev.target.closest("[data-go]");
+  if (m) { location.hash = m.dataset.go; return; }
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.q) send({ type: "PICK", q: t.dataset.q });
+  else if (t.dataset.row) send({ type: "ROW", rg: t.dataset.row });
+  else if (t.dataset.panel) send({ type: "PANEL", p: t.dataset.panel });
+  else if (t.dataset.act === "showall") send({ type: "SHOW_ALL" });
+  else if (t.dataset.act === "choose") send({ type: "CHOOSE" });
+  else if (t.dataset.act === "done") send({ type: "DONE" });
+  else if (t.dataset.act === "clear") send({ type: "CLEAR" });
+  else if (t.dataset.act === "csv-q") { const q = QD.question.find(x => x.id === t.dataset.q2); if (q) csvQuestion(q); }
+  else if (t.dataset.act === "print") window.print();
+  else if (t.dataset.act === "brief-md") download(`subrosa-${slug(t.dataset.rg)}-${fileDate()}.md`, "text/markdown;charset=utf-8", briefMarkdown(t.dataset.rg));
+  else if (t.dataset.act === "brief-html") download(`subrosa-${slug(t.dataset.rg)}-${fileDate()}.html`, "text/html;charset=utf-8", briefHTML(t.dataset.rg));
+  else if (t.dataset.act === "brief-csv") csvBrief(t.dataset.rg);
+});
+main.addEventListener("keydown", ev => {
+  const svg = ev.target.closest && ev.target.closest("svg[data-layer]");
+  if (svg && mapKey(svg, ev.key)) ev.preventDefault();
+});
+main.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset.mine) send({ type: "MINE", rg: t.dataset.mine, on: t.checked });
+  if (t.dataset.cmp) {
+    const sel = main.querySelectorAll("select[data-cmp]");
+    location.hash = `vs-${sel[0].value}--${sel[1].value}`;
+  }
+});
+document.getElementById("csvall").addEventListener("click", csvAll);
+(() => {
+  // Search: a combobox. Typing lists up to eight hits; arrows move, Enter opens, Escape closes.
+  const input = document.getElementById("find"), list = document.getElementById("found");
+  let hits = [], at = -1;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); at = -1; };
+  const paint = () => {
+    list.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="hit-${i}" aria-selected="${i === at}" data-i="${i}"><span class="l">${esc(h.label)}</span><span class="s">${esc(h.sub || "")}</span></li>`).join("")
+      : `<li class="none" role="option" aria-disabled="true">Nothing found. Try a country, a state or a word like breach, child or fine.</li>`;
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+    if (at >= 0) input.setAttribute("aria-activedescendant", `hit-${at}`); else input.removeAttribute("aria-activedescendant");
+  };
+  const go = i => { const h = hits[i]; if (!h) return; close(); input.value = ""; input.blur(); location.hash = h.href.slice(1); };
+  input.addEventListener("input", () => { hits = search(input.value); at = hits.length ? 0 : -1; if (input.value.trim()) paint(); else close(); });
+  input.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" && hits.length) { at = (at + 1) % hits.length; paint(); ev.preventDefault(); }
+    else if (ev.key === "ArrowUp" && hits.length) { at = (at - 1 + hits.length) % hits.length; paint(); ev.preventDefault(); }
+    else if (ev.key === "Enter") { if (at >= 0) { go(at); ev.preventDefault(); } }
+    else if (ev.key === "Escape") { close(); }
+  });
+  list.addEventListener("mousedown", ev => { const li = ev.target.closest("li[data-i]"); if (li) { ev.preventDefault(); go(+li.dataset.i); } });
+  input.addEventListener("blur", () => setTimeout(close, 100));
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { ev.preventDefault(); input.focus(); }
+  });
+})();
+document.getElementById("origt").addEventListener("click", () => send({ type: "ORIGINAL" }));
+window.addEventListener("hashchange", () => send({ type: "ROUTE", hash: location.hash, top: true }));
+send({ type: "ROUTE", hash: location.hash });
+</script>
+</body>
+</html>

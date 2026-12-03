@@ -1,0 +1,240 @@
+# Subrosa structured-cell schema (ADR-0004).
+#
+# Machine-readable encoding of the frozen axis set A0-A12 defined in
+# taxonomy/regulatory-taxonomy.md. This file does not change the axes; it types
+# them. Every field declares:
+#   type  = enum | int | bool | set | text
+#   join  = how "strictest regime wins" folds this field across regimes:
+#             rank  - enum; `values` is ordered weakest -> strictest, max wins
+#             min   - int; smallest wins (deadlines, response clocks)
+#             max   - int; largest wins (child age thresholds)
+#             any   - bool; true wins
+#             union - set; union of all regimes
+#             none  - not comparable; reported per regime, never folded
+#   required = counts toward derived record depth (FULL needs all of them)
+#
+# The universal field `note` (free prose, repeatable) is legal on every axis.
+
+version = "2.0"
+axes_frozen = 2026-07-04
+
+tag_modes = ["ARCH-DISSOLVES", "ARCH-SATISFIES", "ARCH-MANDATES", "PROCEDURAL"]
+principles = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+evidence = ["primary", "secondary", "suite", "none"]
+stale_days = 92
+# A cell carrying `condition` binds only above a size threshold recorded on the same axis
+# (`threshold_kind` with the same value, same instrument and scope). The floor folds such
+# cells into a separate conditional tier, so a rule for the largest incidents cannot pose
+# as the baseline for every incident.
+conditions = ["scale"]
+
+# ---- Sectoral Overlay Profile (S0-S5) ----
+# A sectoral record (kind = "sectoral") is a modifier on the omnibus baseline:
+#   S0  [trigger]        data classes x where x entity text - what pulls a system in
+#   S1  cells on A1      enforcement, in the same fields as any regime
+#   S2  cells on axis S2 the law's own obligation spine (notes, tagged)
+#   S3  cells on A0-A12  the overlay map: the values this law imposes when triggered.
+#                        They join the fold as one more regime once the overlay fires.
+#   S4  [[interaction]]  preemption / displacement / layering against other records
+#   S5  cells on axis S5 the law's own defined lists
+trigger_data = ["health", "children", "biometric", "financial", "education", "terminal-equipment",
+                "critical-infrastructure", "ai-system", "online-service"]
+interaction_kinds = ["displaces", "exempts", "layers", "hardens", "parallels", "conflicts"]
+
+# ---- Places ----
+# Sub-national places a sectoral overlay can be confined to with `trigger.within`.
+# `country` must appear in that overlay's `trigger.where`. `regimes` are the omnibus
+# regimes that govern the place, selected when the place code is given as a market.
+# A bare country code as a market means everywhere in it, so it satisfies every place.
+[place.on]
+name = "Ontario"
+country = "ca"
+regimes = ["ca-pipeda-law25"]
+[place.il]
+name = "Illinois"
+country = "us"
+regimes = []
+
+[axis.A0]
+name = "Scope & applicability"
+[axis.A0.field.scope]
+type = "text"
+join = "none"
+required = true
+[axis.A0.field.extraterritorial]
+type = "bool"
+join = "any"
+required = true
+
+[axis.A1]
+name = "Enforcement"
+[axis.A1.field.authority]
+type = "text"
+join = "none"
+required = true
+[axis.A1.field.penalty_ceiling]
+type = "text"
+join = "none"
+required = true
+[axis.A1.field.admin_penalties]
+type = "bool"
+join = "any"
+[axis.A1.field.private_right_of_action]
+type = "bool"
+join = "any"
+required = true
+
+[axis.A2]
+name = "Lawful basis & consent model"
+[axis.A2.field.basis_model]
+type = "enum"
+# "principles-based" added 2026-11-12 for ch-nfadp (processing lawful unless it breaches the
+# principles; no enumerated bases). Not folded (join = none). Approved by the operator 2026-11-13.
+values = ["notice-and-optout", "consent-centric", "enumerated-bases", "principles-based"]
+join = "none"
+required = true
+[axis.A2.field.default_posture]
+type = "enum"
+values = ["opt-out", "mixed", "opt-in"]
+join = "rank"
+required = true
+[axis.A2.field.sensitive_consent]
+type = "enum"
+values = ["none", "opt-out", "opt-in-explicit"]
+join = "rank"
+
+[axis.A3]
+name = "Collection limitation"
+[axis.A3.field.test_type]
+type = "enum"
+# Ordering approved by the operator 2026-11-12. It is a judgment, not statute: HIPAA's per-disclosure minimum-necessary is ranked
+# above bare necessity (as the us-hipaa record argues) and below a two-limb test.
+values = ["reasonableness", "necessity", "minimum-necessary", "proportionality+necessity"]
+join = "rank"
+required = true
+
+[axis.A4]
+name = "Purpose limitation"
+[axis.A4.field.purpose_binding]
+type = "text"
+join = "none"
+required = true
+
+[axis.A5]
+name = "Sensitive categories"
+[axis.A5.field.sensitive_model]
+type = "enum"
+# governance-trigger-list (operator-approved 2026-11-14): a defined list that adds no processing
+# prohibition or right, only governance duties such as a DPO or an impact assessment (UAE PDPL).
+values = ["contextual", "rights-based-list", "prohibitive-list", "governance-trigger-list"]
+join = "none"
+required = true
+[axis.A5.field.categories]
+type = "set"
+# Controlled vocabulary (approved by the operator 2026-11-12), so the union across regimes does not split one category
+# into two spellings. Keep a regime's narrower term only where it is really narrower.
+values = ["racial-ethnic-origin", "religious-beliefs", "creed", "political-opinions", "trade-union-membership",
+          "health", "medical-history", "health-examination-results", "disability", "genetic", "biometric",
+          "sexual-orientation", "gender-identity", "criminal-data", "crime-victim-status", "social-status",
+          "government-id-numbers", "financial-account-credentials", "precise-geolocation", "communications-contents"]
+join = "union"
+
+[axis.A6]
+name = "Data-subject rights"
+[axis.A6.field.rights]
+type = "set"
+values = ["access", "rectification", "erasure", "restriction", "portability", "objection", "adm", "opt-out-of-sale", "limit-sensitive", "de-indexing"]
+join = "union"
+required = true
+[axis.A6.field.response_days]
+type = "int"
+join = "min"
+required = true
+
+[axis.A7]
+name = "Retention & erasure"
+[axis.A7.field.deletion_duty]
+type = "enum"
+values = ["none", "on-request", "self-executing"]
+join = "rank"
+required = true
+
+[axis.A8]
+name = "Breach notification"
+[axis.A8.field.clock_model]
+type = "enum"
+values = ["none", "promptness-standard", "fixed-clock"]
+join = "rank"
+required = true
+[axis.A8.field.authority_deadline_hours]
+type = "int"
+join = "min"
+[axis.A8.field.threshold]
+type = "text"
+join = "none"
+# What the threshold turns on (approved by the operator 2026-11-14):
+#   any            - every breach is notifiable
+#   risk           - a harm or risk test only
+#   risk-or-scale  - a harm test with a headcount limb among alternatives
+#   scale          - a headcount or volume test only (e.g. 1 million people)
+# A clock whose threshold is `scale` must carry `condition = "scale"`: it binds only above
+# that size, so it is folded into the floor's conditional tier, never the baseline.
+[axis.A8.field.threshold_kind]
+type = "enum"
+values = ["any", "risk", "risk-or-scale", "scale"]
+join = "none"
+
+[axis.A9]
+name = "Children"
+[axis.A9.field.age_source]
+type = "enum"
+values = ["none", "guidance", "statutory"]
+join = "rank"
+required = true
+[axis.A9.field.child_age]
+type = "int"
+join = "max"
+
+[axis.A10]
+name = "Cross-border transfer"
+[axis.A10.field.transfer_model]
+type = "enum"
+# "none" added 2026-11-12 (us-ca-ccpa carried the off-enum `none-specific`). Approved by the operator 2026-11-12.
+# "filing" added 2026-11-13 (vn-pdpl: an assessment is filed with the authority; no approval is needed, but the
+# authority can halt transfers). Approved by the operator 2026-11-13.
+values = ["none", "accountability", "filing", "adequacy+mechanisms", "approval-based", "localization"]
+join = "none"
+required = true
+
+# Operator-approved 2026-11-14: a statutory assessment the exporter must run for an outbound
+# transfer, whether before the flow (Quebec, China) or filed soon after it (Vietnam, within 60
+# days). Lets conflict C4 match every such regime, not only Quebec.
+[axis.A10.field.transfer_assessment]
+type = "bool"
+join = "any"
+[axis.A11]
+name = "Security safeguards"
+[axis.A11.field.standard]
+type = "enum"
+values = ["principles", "prescriptive"]
+join = "rank"
+required = true
+
+[axis.A12]
+name = "DPIA / PIA"
+[axis.A12.field.dpia_model]
+type = "enum"
+values = ["none", "risk-analysis-equivalent", "mandatory-triggered"]
+join = "rank"
+required = true
+
+[axis.S2]
+name = "Obligation spine"
+sectoral = true
+
+[axis.S5]
+name = "Defined lists"
+sectoral = true
+[axis.S5.field.identifiers]
+type = "set"
+join = "none"

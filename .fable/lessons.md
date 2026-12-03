@@ -1,5 +1,14 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A date is not evidence — fourteen of sixteen migrated records were wrong on their stamp
+Of the sixteen records migrated on 2026-11-12, fourteen had a change, a missing duty or an error their "Current as of" did not know about (only `ca-ab-bc-pipa` and `eu-dora` came through clean), including two stamped "verification pass": COPPA's Rule amendments called "proposed" three months after their compliance date, BIPA's per-scan damages two years after the legislature ended them, a Japanese amendment promulgated on the stamp day itself. None was a transcription error; each was a sweep that re-read what the record already said. Rule adopted (ADR-0004): currency is derived from dated, sourced checks, one per instrument and per watch; and every sweep must search for what it is *not* watching. Expect the remaining 14 prose records to be wrong at about the same rate.
+
+## The overlay map was already a set of cells
+The S3 "overlay map" looked like it needed its own override construct. It did not: "A8 → 60-day clock" is a cell on A8. Modelling S3 as ordinary cells that join the fold only when the trigger fires gave composition for free and made `floor --data health` a one-line change. When a new structure seems to need a new mechanism, check first whether it is an existing one with a condition on it.
+
+## Reference code breaks its own ADR where the type system stops helping
+ADR-0002 rule 5 said key material never crosses the API as bare `[u8; N]`; both key types had a by-value `from_bytes`. The rule was enforced by a Semgrep check on `Debug` derives and logging, which is where the author was looking; `Copy` semantics were not on the list. A `deny_*` test that asserts the *caller's buffer* is wiped is what pins it.
+
 ## Sectoral laws compose as overlays, not parallels — and they're where ARCH-MANDATES lives
 The operator-approved S0–S5 profile models sectoral laws as modifiers on omnibus floors (S3 map), keeping floor/conflict derivations composable. Payoff was immediate: the profile surfaced two more ARCH-MANDATES instances (BIPA § 15(c) profit ban; COPPA's non-bypassable no-PI age gate) and the cleanest dissolution argument in the suite — BIPA's entire class-action exposure collapses under on-device biometric matching. Sectoral statutes, being single-purpose, state architectural requirements more directly than omnibus ones.
 

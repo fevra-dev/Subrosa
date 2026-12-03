@@ -1,0 +1,415 @@
+schema = "2.0"
+id = "au-apps"
+title = "Australia - Privacy Act 1988 + APPs"
+summary = "**Distinctive:** the only modeled regime that statutorily mandates *offering* anonymity (APP 2) — see A2 and the arch roll-up.\n\n**Migrated 2026-11-12** from the prose record stamped 2026-07-17. On 2026-11-14 the Act was read on the Federal Register of Legislation (Compilation No. 104) and every axis note rewritten from it; the migrated prose and its `[UNVERIFIED]` markers are in git history."
+
+[[instrument]]
+id = "au-apps"
+name = "Privacy Act 1988 (Cth), Compilation No. 104 (4 June 2026), with the Australian Privacy Principles (Sch. 1) and the statutory tort (Sch. 2)"
+in_force = 2014-03-12
+checked = 2026-11-14
+note = "Read on the Federal Register of Legislation. The Privacy and Other Legislation Amendment Act 2024 (No. 128, 2024; assented 10 December 2024) is in the compilation except Sch. 1 Pt 15 (APP 1.7-1.9, from 2026-12-10), read in the Act as made."
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+
+[[watch]]
+id = "childrens-code"
+question = "Children's Online Privacy Code"
+finding = "Must be developed and registered within 24 months of the 2024 amendment's assent on 10 December 2024 (s. 26GC(10)). An exposure draft was published 2026-03-31 (reported in a secondary source); not yet registered as of the compilation read."
+checked = 2026-11-14
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+
+[[watch]]
+id = "second-tranche"
+question = "Second tranche of Privacy Act reforms (small-business exemption, fair-and-reasonable test)"
+finding = "Not checked in this pass"
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "au-apps"
+value = true
+text = "The Act extends to acts and practices outside Australia by an organisation or small business operator with an Australian link, which includes any entity that carries on business in Australia."
+cite = "Privacy Act 1988 s. 5B(1A)-(3)"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "au-apps"
+value = "APP entities: agencies and organisations; small businesses (annual turnover AUD 3M or less) generally exempt"
+text = "APP entities are agencies and organisations; a small business operator, with annual turnover of AUD 3,000,000 or less in the previous financial year, is not an organisation. Read in Compilation No. 104 (4 June 2026)."
+cite = "Privacy Act 1988 ss. 6C, 6D"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "au-apps"
+text = "Applies to APP entities, meaning agencies and organisations; a small business operator (annual turnover AUD 3M or less) is not an organisation unless an exception brings it back in. Reaches acts and practices abroad by an entity with an Australian link, which includes any that carries on business in Australia."
+cite = "Privacy Act 1988 ss. 5B, 6C, 6D"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "au-apps"
+value = true
+text = "A statutory tort: an individual may sue for an intentional or reckless serious invasion of privacy, by intrusion on seclusion or misuse of information, without proof of damage. Non-economic and exemplary damages are capped at the greater of AUD 478,550 or the defamation cap. It is not a general right to sue for APP breaches."
+cite = "Privacy Act 1988 Sch. 2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "au-apps"
+value = "Office of the Australian Information Commissioner (OAIC)"
+text = "The Commissioner is the Information Commissioner under the Australian Information Commissioner Act 2010, who heads the OAIC."
+cite = "Privacy Act 1988 s. 6(1) 'Commissioner'"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "au-apps"
+value = "AUD 50M, or 3x the benefit obtained, or 30% of adjusted turnover, for serious or repeated interferences"
+text = "Serious interference with privacy: for a body corporate the greatest of AUD 50 million, three times the benefit obtained, or 30% of adjusted turnover; up to AUD 2.5 million for an individual. Lower tiers of 2,000 and 200 penalty units apply to other interferences and to listed APP breaches."
+cite = "Privacy Act 1988 ss. 13G, 13H, 13K"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "au-apps"
+text = "The Commissioner investigates and makes determinations (Part V) and has monitoring, investigation, civil penalty, infringement notice, compliance notice and enforceable undertaking powers (Part VIB). Penalty tiers sit at ss. 13G, 13H and 13K; the statutory tort for serious invasions of privacy is in Schedule 2."
+cite = "Privacy Act 1988 Pts V, VIB; ss. 13G-13K; Sch. 2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "au-apps"
+value = "principles-based"
+text = "No list of legal bases and no general consent requirement: an organisation may collect personal information that is reasonably necessary for its functions or activities, by lawful and fair means, and may use it for that primary purpose. Another purpose needs consent or an exception; sensitive information needs consent. Previously recorded as consent-centric."
+cite = "APP 3.2, 3.3, 3.5, 6.1"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "au-apps"
+value = "mixed"
+text = "Ordinary collection needs no consent; sensitive information does; direct marketing is allowed with an opt-out the organisation must offer."
+cite = "APP 3.2-3.3, 7"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "au-apps"
+value = "opt-in-explicit"
+text = "An APP entity may collect sensitive information only if the individual consents and the collection is reasonably necessary, subject to listed exceptions such as collection required or authorised by law."
+cite = "APP 3.3-3.4"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "au-apps"
+text = "Individuals must have the option of not identifying themselves, or of using a pseudonym, unless the law or a court requires identification or dealing with unidentified individuals is impracticable. Consent may be express or implied."
+cite = "APP 2.1-2.2; Privacy Act 1988 s. 6(1) 'consent'"
+p = ["P1", "P2", "P5"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "au-apps"
+value = "necessity"
+text = "An organisation may collect personal information only where it is reasonably necessary for one or more of its functions or activities, and only by lawful and fair means."
+cite = "APP 3.2, 3.5"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "au-apps"
+text = "Collect only what is reasonably necessary for the entity's functions or activities, by lawful and fair means."
+cite = "APP 3.2, 3.5"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "au-apps"
+value = "Use or disclose only for the primary purpose of collection, or a secondary purpose with consent or an exception"
+text = "Information collected for a primary purpose may not be used or disclosed for another purpose unless the individual consents or a listed exception applies, such as a related purpose the individual would reasonably expect."
+cite = "APP 6.1-6.2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "au-apps"
+text = "Primary-purpose rule: use or disclosure for a secondary purpose needs consent or an APP 6.2 exception, such as a related purpose the individual would reasonably expect."
+cite = "APP 6.1-6.2"
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "au-apps"
+value = "prohibitive-list"
+text = "Sensitive information may be collected only with consent and where reasonably necessary, unless a listed exception applies."
+cite = "APP 3.3-3.4"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "au-apps"
+value = ["racial-ethnic-origin", "political-opinions", "religious-beliefs", "creed", "trade-union-membership", "sexual-orientation", "criminal-data", "health", "genetic", "biometric"]
+text = "Racial or ethnic origin; political opinions; membership of a political association; religious beliefs or affiliations; philosophical beliefs; membership of a professional or trade association or trade union; sexual orientation or practices; criminal record; health information; genetic information; biometric information used for automated verification or identification, and biometric templates."
+cite = "Privacy Act 1988 s. 6(1) 'sensitive information'"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "au-apps"
+text = "The s. 6(1) list goes beyond the GDPR's in places: philosophical beliefs, membership of a professional or trade association, criminal record and biometric templates. Consent is required on top of the necessity test."
+cite = "Privacy Act 1988 s. 6(1); APP 3.3"
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "au-apps"
+value = ["access", "rectification"]
+text = "Access to one's personal information (APP 12) and correction of it (APP 13). There is no erasure, portability or objection right; an individual may opt out of direct marketing (APP 7)."
+cite = "APP 7, 12, 13"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "au-apps"
+value = 30
+text = "An agency must respond to an access request within 30 days; an organisation must respond within a reasonable period."
+cite = "APP 12.4"
+doubt = "The 30-day figure binds agencies. For organisations the principle says only 'a reasonable period'; 30 days is the regulator's guidance."
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "au-apps"
+text = "Access (APP 12) and correction (APP 13); no erasure, portability or objection right. Agencies answer access requests within 30 days, organisations within a reasonable period."
+cite = "APP 12, 13"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "au-apps"
+value = "self-executing"
+text = "An entity must take reasonable steps to destroy or de-identify personal information it no longer needs for a permitted purpose."
+cite = "APP 11.2"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "au-apps"
+text = "Take reasonable steps to destroy or de-identify personal information no longer needed for any permitted purpose."
+cite = "APP 11.2"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "au-apps"
+value = "promptness-standard"
+text = "An entity that suspects an eligible data breach must take reasonable steps to finish assessing it within 30 days; once it believes one has occurred, it gives the Commissioner a statement as soon as practicable, then notifies individuals as soon as practicable. No hour count."
+cite = "Privacy Act 1988 ss. 26WH(2), 26WK(2), 26WL(3)"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "au-apps"
+text = "An eligible data breach is unauthorised access, disclosure or loss that a reasonable person would conclude is likely to result in serious harm. Notice goes to every affected individual, or to those at risk, or, where neither is practicable, by publishing the statement on the entity's website. Part IIIC binds APP entities that must comply with APP 11.1, credit reporting bodies, credit providers and file number recipients."
+cite = "Privacy Act 1988 ss. 26WE, 26WL(2)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "au-apps"
+value = "guidance"
+text = "The Act sets no age of consent; the age comes from the regulator's guidance."
+cite = "OAIC, Children and young people (guidance)"
+evidence = "primary"
+source = "https://www.oaic.gov.au/privacy/your-privacy-rights/children-and-young-people"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "au-apps"
+value = 15
+text = "Capacity is decided case by case; where that is not practical, an entity may assume an individual over the age of 15 has capacity, unless unsure. The Act defines a child as under 18 but sets no consent age."
+cite = "OAIC, Children and young people (guidance); Privacy Act 1988 s. 6(1) 'child'"
+doubt = "The guidance says 'over the age of 15'; whether 15 itself counts is not settled on that page. A registered Children's Online Privacy Code would set the rule for the services it binds."
+evidence = "primary"
+source = "https://www.oaic.gov.au/privacy/your-privacy-rights/children-and-young-people"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "au-apps"
+text = "The Commissioner must develop and register a Children's Online Privacy Code within 24 months of the 2024 amendment's Royal Assent (10 December 2024). It binds social media, relevant electronic and designated internet services likely to be accessed by children, and any entities the code names. Section 26GC sets no age of consent itself."
+cite = "Privacy Act 1988 s. 26GC(5), (10)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "au-apps"
+value = "accountability"
+text = "Before disclosing to an overseas recipient an entity must take reasonable steps to ensure the recipient does not breach the APPs, and the recipient's acts are treated as the entity's own."
+cite = "APP 8.1; Privacy Act 1988 s. 16C"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "au-apps"
+text = "Before disclosing overseas, take reasonable steps so the recipient does not breach the APPs; the entity stays accountable for the recipient's acts. Not required where the entity reasonably believes the recipient is bound by a substantially similar law or binding scheme the individual can enforce, or where the individual consents after being told APP 8.1 will not apply."
+cite = "APP 8.1-8.2(b); Privacy Act 1988 s. 16C"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "au-apps"
+value = "principles"
+text = "Reasonable steps to protect information from misuse, interference, loss and unauthorised access, modification or disclosure; such steps include technical and organisational measures."
+cite = "APP 11.1, 11.3"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "au-apps"
+text = "Reasonable steps to protect personal information from misuse, interference and loss, and from unauthorised access, modification or disclosure, including technical and organisational measures."
+cite = "APP 11.1, 11.3"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "au-apps"
+value = "none"
+text = "No assessment duty for organisations. The Commissioner may direct an agency to give a privacy impact assessment, and the Act calls for a review of whether that power should extend to organisations."
+cite = "Privacy Act 1988 s. 33D(1), (7)"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "au-apps"
+text = "Agencies only: the Commissioner's s. 33D direction. Organisations carry no statutory privacy impact assessment."
+cite = "Privacy Act 1988 s. 33D"
+evidence = "primary"
+source = "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "au-apps"
+from = 2026-12-10
+text = "From 10 December 2026, an entity that arranges for a computer program to make, or to do something substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual's rights or interests, using their personal information, must say in its privacy policy what kinds of personal information and decisions are involved. Applies to decisions made after that date, whenever the program was set up."
+cite = "APP 1.7-1.9, inserted by Privacy and Other Legislation Amendment Act 2024 Sch. 1 Pt 15 (application: item 89)"
+evidence = "primary"
+source = "https://legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html"
+checked = 2026-11-14

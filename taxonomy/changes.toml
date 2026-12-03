@@ -1,0 +1,96 @@
+# Hand-written entries for the change feed (`subrosa.py feed`, and feed.xml / feed.json in the
+# built site). Use these for what the data cannot show by itself: a corrected reading, a
+# reading newly checked in the official text, a new record. Entries about laws taking effect
+# and open watch items are derived from the data and need no entry here.
+#
+# kind: correction | reading | new-record | takes-effect | watch
+# evidence: the grade of the reading the entry reports (primary, secondary, suite)
+# Information, not legal advice.
+
+[[change]]
+id = "2026-11-15-al-enrolled"
+date = 2026-11-15
+regime = "us-states"
+kind = "reading"
+title = "Alabama: read in the enrolled act; no opt-out-signal duty"
+summary = "The Legislature's enrolled HB 351 confirms the 25,000-consumer threshold, 45-day responses, a 45-day cure that does not sunset, and up to USD 15,000 per violation. The Senate removed the House bill's duty to honour opt-out preference signals from 2028-01-01, and added exemptions for political organisations and NERC-regulated electric providers. Takes effect 2027-05-01."
+evidence = "primary"
+checked = 2026-11-15
+source = "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
+
+[[change]]
+id = "2026-11-15-cl-new"
+date = 2026-11-15
+regime = "cl-pdpl"
+kind = "new-record"
+title = "Chile added: Ley 21.719, in force 2026-12-01 unless postponed"
+summary = "Chile's GDPR-pattern law, read in the Diario Oficial. Reaches foreign controllers that offer goods or services to, or monitor, people in Chile. Fines up to 20,000 UTM, and 2% or 4% of annual revenue for repeat serious infractions by larger companies. A bill moving the date to 2027-10-15 has passed the Senate; it is not law."
+evidence = "primary"
+checked = 2026-11-15
+source = "https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf"
+
+[[change]]
+id = "2026-11-15-ct-pa26-64"
+date = 2026-11-15
+regime = "us-states"
+kind = "reading"
+title = "Connecticut: precise geolocation data may not be sold"
+summary = "Public Act 26-64 bans any sale of a consumer's precise geolocation data and drops 'material' from the secondary-use test. It leaves enforcement and cure unchanged."
+evidence = "primary"
+checked = 2026-11-15
+source = "https://prdext3.cga.ct.gov/2026/act/pa/pdf/2026PA-00064-R00SB-00004-PA.pdf"
+
+[[change]]
+id = "2026-11-15-mt-cure"
+date = 2026-11-15
+regime = "us-states"
+kind = "correction"
+title = "Montana: no notice-and-cure step"
+summary = "The codified Act (MCA 2025 § 30-14-2817) has no cure period; § 30-14-2820(2) keeps a stale cross-reference to a '30-day period'. Up to USD 7,500 per violation."
+evidence = "primary"
+checked = 2026-11-15
+source = "https://mca.legmt.gov/bills/mca/title_0300/chapter_0140/part_0280/section_0170/0300-0140-0280-0170.html"
+
+[[change]]
+id = "2026-11-15-eu-oj"
+date = 2026-11-15
+regime = "eu-nis2"
+kind = "reading"
+title = "NIS2 and DORA read in the Official Journal"
+summary = "NIS2 and DORA readings, and DORA's incident-reporting deadlines (initial notice within 4 hours of classification and 24 hours of awareness), re-read in OJ PDFs. DORA leaves fines on financial entities to member states."
+evidence = "primary"
+checked = 2026-11-15
+source = "https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf"
+
+[[change]]
+id = "2026-11-14-glba-penalty"
+date = 2026-11-14
+regime = "us-glba"
+kind = "correction"
+title = "GLBA sets no penalty amount"
+summary = "The often-quoted USD 100,000 per violation belongs to 12 U.S.C. § 1818, not the Gramm-Leach-Bliley Act; the Act leaves enforcement to the functional regulators."
+evidence = "primary"
+checked = 2026-11-14
+source = "https://www.govinfo.gov/link/uscode/15/6805?link-type=html"
+
+[[change]]
+id = "2026-11-14-uk-osa-categories"
+date = 2026-11-14
+regime = "uk-osa"
+kind = "correction"
+title = "UK Online Safety Act: no special categories of data"
+summary = "Section 237 defines no special categories; the reading is now absent. Penalties are up to GBP 18 million or 10% of qualifying worldwide revenue."
+evidence = "primary"
+checked = 2026-11-14
+source = "https://www.legislation.gov.uk/ukpga/2023/50/section/237"
+
+[[change]]
+id = "2026-11-14-vn-law91"
+date = 2026-11-14
+regime = "vn-pdpl"
+kind = "reading"
+title = "Vietnam: Law 91 read in the Official Gazette, in Vietnamese"
+summary = "Basis model consent-centric (Arts. 9, 19(1)); explicit consent for sensitive data; six readings now carry the Vietnamese wording."
+evidence = "primary"
+checked = 2026-11-14
+source = "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf"

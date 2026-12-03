@@ -54,9 +54,23 @@ const NONCE_LEN: usize = 24; // XChaCha20-Poly1305 extended nonce
 pub struct DataKey([u8; KEY_LEN]);
 
 impl DataKey {
-    /// Wrap 32 bytes of key material.
-    pub fn from_bytes(bytes: [u8; KEY_LEN]) -> Self {
-        Self(bytes)
+    /// Take 32 bytes of key material out of the caller's buffer (e.g. a key
+    /// unwrapped from a KMS), **wiping the buffer** before returning. There is
+    /// deliberately no by-value constructor: `[u8; 32]` is `Copy`, so passing it
+    /// by value would leave an un-zeroized duplicate in the caller's frame
+    /// (ADR-0002 rule 5) - and a surviving copy of the key defeats erasure.
+    pub fn take_from(bytes: &mut [u8; KEY_LEN]) -> Self {
+        let key = Self(*bytes);
+        bytes.zeroize();
+        key
+    }
+
+    /// Generate a fresh key from the OS RNG, written directly into the typed
+    /// secret so no intermediate stack copy exists.
+    fn generate() -> Result<Self, EraseError> {
+        let mut key = Self([0u8; KEY_LEN]);
+        getrandom::getrandom(&mut key.0).map_err(|_| EraseError::RngUnavailable)?;
+        Ok(key)
     }
 
     /// Borrow the raw key bytes. Do not log, format, or persist the result
@@ -111,9 +125,7 @@ pub struct Vault {
 impl Vault {
     /// Create a vault with a fresh random key from the OS RNG.
     pub fn generate() -> Result<Self, EraseError> {
-        let mut k = [0u8; KEY_LEN];
-        getrandom::getrandom(&mut k).map_err(|_| EraseError::RngUnavailable)?;
-        Ok(Self { key: DataKey::from_bytes(k) })
+        Ok(Self { key: DataKey::generate()? })
     }
 
     /// Create a vault from an existing key (e.g. one unwrapped from a KMS).
@@ -180,6 +192,20 @@ mod tests {
         // Anyone without the exact destroyed key (here: a fresh one) fails.
         let replacement = Vault::generate().unwrap();
         assert_eq!(replacement.decrypt(&ct), Err(EraseError::Undecryptable));
+    }
+
+    #[test]
+    fn deny_key_copy_left_in_caller_buffer() {
+        // A key copy that outlives the vault makes "erased" ciphertext
+        // recoverable. take_from must wipe the buffer the key came from.
+        let mut raw = [0x5Au8; KEY_LEN];
+        let vault = Vault::with_key(DataKey::take_from(&mut raw));
+        assert_eq!(raw, [0u8; KEY_LEN], "source buffer still holds key material");
+        let ct = vault.encrypt(b"record").unwrap();
+        vault.erase();
+        // The wiped buffer no longer opens the ciphertext.
+        let stale = Vault::with_key(DataKey::take_from(&mut raw));
+        assert_eq!(stale.decrypt(&ct), Err(EraseError::Undecryptable));
     }
 
     #[test]

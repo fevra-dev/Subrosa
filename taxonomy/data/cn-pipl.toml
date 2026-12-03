@@ -1,0 +1,550 @@
+schema = "2.0"
+id = "cn-pipl"
+title = "China - PIPL"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "cn-pipl"
+name = "Personal Information Protection Law of the PRC, promulgated Aug 20 2021, effective Nov 1 2021"
+in_force = 2021-11-01
+checked = 2026-11-14
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+
+[[instrument]]
+id = "cn-incident-2025"
+name = "National Cybersecurity Incident Reporting Management Measures (CAC, 2025-09-11)"
+in_force = 2025-11-01
+checked = 2026-11-14
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+
+[[instrument]]
+id = "cn-ndsmr"
+name = "Network Data Security Management Regulations (State Council Order No. 790)"
+enacted = 2024-09-24
+in_force = 2025-01-01
+checked = 2026-11-14
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+
+[[instrument]]
+id = "cn-csl-2025"
+name = "NPCSC Decision amending the Cybersecurity Law (2025-10-28)"
+enacted = 2025-10-28
+in_force = 2026-01-01
+checked = 2026-11-14
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
+
+[[watch]]
+id = "csl-amendment"
+question = "Adjacent law: amended Cybersecurity Law"
+finding = "In force 2026-01-01; read 2026-11-14. Personal-information duties stay with the PIPL (new Art. 42(2)); PI violations are penalised under the relevant laws (Art. 71); security-duty fines raised (Art. 61). See the cn-csl-2025 cells"
+checked = 2026-11-14
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "cn-pipl"
+value = true
+text = "Applies to processing abroad of personal information of individuals in China where the purpose is to provide them products or services, to analyse or assess their behaviour, or in other cases set by law; such overseas processors must set up a dedicated body or appoint a representative in China and report it."
+cite = "Arts. 3(2), 53"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "在中华人民共和国境外处理中华人民共和国境内自然人个人信息的活动，有下列情形之一的，也适用本法：…", cite = "第三条第二款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "cn-pipl"
+value = "Processing within China, and processing abroad to provide products or services to, or to analyse the behaviour of, individuals in China"
+cite = "Art. 3"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "cn-pipl"
+text = "Personal information is information about an identified or identifiable natural person recorded electronically or otherwise, excluding anonymised information; anonymisation means the person cannot be identified and the processing cannot be reversed. Processing covers collection, storage, use, processing, transmission, provision, disclosure and deletion."
+cite = "Arts. 4, 73(4)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "cn-pipl"
+value = true
+text = "An individual may sue if a processor refuses a rights request (Art. 50); infringement liability is fault-presumed, with damages by the individual's loss or the processor's gain, or as the court determines (Art. 69); procuratorates, designated consumer organisations and CAC-designated organisations may bring public-interest suits where many individuals are harmed (Art. 70)."
+cite = "Arts. 50, 69, 70"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "…应当承担损害赔偿等侵权责任。", cite = "第六十九条第一款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "cn-pipl"
+value = "Cyberspace Administration of China (CAC), with sector regulators"
+text = "The CAC coordinates personal information protection and related supervision; State Council departments act within their remits and local authorities as the State sets; together they are the 'departments performing personal information protection duties'."
+cite = "Art. 60"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "cn-pipl"
+value = "RMB 50M or 5% of prior-year revenue; responsible individuals up to RMB 1M"
+text = "Ordinary violations: correction, warning, confiscation of unlawful gains, suspension or termination of offending apps, and on refusal to correct up to RMB 1M (responsible individuals RMB 10,000-100,000). Serious violations, by provincial-level or higher authorities: up to RMB 50M or 5% of prior-year turnover, suspension of business, revocation of licences, and responsible individuals RMB 100,000-1M plus bans from senior roles."
+cite = "Art. 66"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "…并处五千万元以下或者上一年度营业额百分之五以下罚款，…", cite = "第六十六条第二款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "cn-pipl"
+text = "Enforcement sits with the CAC and sector departments (Art. 60); penalties are two-tier (Art. 66). Responsible individuals face personal fines and bans from senior roles. See the typed A1 cells."
+cite = "Arts. 60, 66"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "cn-pipl"
+value = "enumerated-bases"
+text = "Seven bases: consent; necessity for a contract with the individual or for HR management under lawful rules or collective contracts; statutory duties; public-health emergencies or protecting life, health or property in emergencies; news reporting and public-opinion oversight within reasonable limits; information the individual disclosed or that was lawfully disclosed, within reasonable limits; other cases set by law. No legitimate-interests basis."
+cite = "Art. 13"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "符合下列情形之一的，个人信息处理者方可处理个人信息：…", cite = "第十三条", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "cn-pipl"
+value = "opt-in"
+text = "Consent must be informed, voluntary and explicit; separate or written consent where the law requires; fresh consent when the purpose, method or categories change."
+cite = "Art. 14"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "cn-pipl"
+value = "opt-in-explicit"
+text = "Separate consent for sensitive personal information, written where law or regulation requires."
+cite = "Art. 29"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "处理敏感个人信息应当取得个人的单独同意；…", cite = "第二十九条", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}]
+text = "Consent is one of seven bases (Art. 13), not the default for every use, but there is no legitimate-interests basis - a structural gap compared with GDPR. Consent standard: informed, voluntary, explicit, refreshed on change (Art. 14)."
+cite = "Arts. 13-14"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "cn-pipl"
+value = "minimum-necessary"
+text = "A clear and reasonable purpose, directly related processing, the method with the least impact on the individual's rights, collection limited to the minimum scope needed, and no excessive collection."
+cite = "Art. 6"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "cn-pipl"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+text = "Minimum-necessary plus an express prohibition on excessive collection, and a least-impact method requirement."
+cite = "Art. 6"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "cn-pipl"
+value = "Processing must be directly related to the purpose and use the method with least impact"
+cite = "Arts. 6, 14"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "cn-pipl"
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES"}]
+text = "Processing directly related to the purpose; a change of purpose, method or categories needs fresh consent where consent is the basis."
+cite = "Arts. 6, 14(2)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "cn-pipl"
+value = "prohibitive-list"
+text = "Sensitive personal information may be processed only with a specific purpose, real necessity and strict protection, and separate consent; minors' information under 14 is sensitive by definition."
+cite = "Arts. 28-29, 31"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "cn-pipl"
+value = ["biometric", "religious-beliefs", "health", "financial-account-credentials", "precise-geolocation"]
+text = "Information whose leak or misuse readily harms dignity or personal or property safety: biometrics, religious beliefs, specific identities (no slug), medical and health, financial accounts, whereabouts, and any information of minors under 14 (no slug)."
+cite = "Art. 28"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+text = "Heightened-requirements list rather than a prohibition: specific purpose, sufficient necessity, strict protection and separate consent (Arts. 28-29); a PIA is required before processing (Art. 55)."
+cite = "Arts. 28-29, 55"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "cn-pipl"
+value = ["access", "rectification", "erasure", "restriction", "objection", "portability", "adm"]
+text = "Know and decide, and restrict or refuse processing (Art. 44); access and copy (Art. 45(1)); transfer to another processor where CAC conditions are met (Art. 45(3)); correction and completion (Art. 46); erasure on listed grounds (Art. 47); explanation of, and refusal of, solely automated decisions with major impact (Art. 24)."
+cite = "Arts. 24, 44-47"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "cn-pipl"
+absent = true
+text = "No fixed period in the Law: processors keep a convenient mechanism for requests and give reasons for any refusal; a refused individual may sue (PIPL Art. 50). The 2025 Regulations add only 'promptly', with no unreasonable conditions (Art. 23). The 15-working-day figure in practice comes from a recommended national standard, not law."
+cite = "PIPL Art. 50; NDSMR Art. 23"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "个人信息处理者应当建立便捷的个人行使权利的申请受理和处理机制。拒绝个人行使权利的请求的，应当说明理由。", cite = "第五十条", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}]
+text = "Rights at Arts. 44-47 and 24; requests handled through a convenient mechanism with reasons for refusal (Art. 50). Guardians act for minors under 14 (Art. 31)."
+cite = "Arts. 24, 31, 44-47, 50"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "cn-pipl"
+value = "self-executing"
+text = "Retain only for the shortest period necessary for the purpose (Art. 19); the processor must delete on its own initiative when the purpose is achieved or lapses, the service ends or the retention period expires, consent is withdrawn, or processing breaks the law; where deletion is technically infeasible or a legal retention period runs, stop all processing except storage and security."
+cite = "Arts. 19, 47"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "有下列情形之一的，个人信息处理者应当主动删除个人信息；…", cite = "第四十七条第一款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "cn-pipl"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Retention period disclosed in notice (Art. 17); self-executing deletion with listed triggers (Art. 47)."
+cite = "Arts. 17, 19, 47"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "cn-pipl"
+value = "promptness-standard"
+text = "On an actual or possible leak, tampering or loss, take remedial measures immediately and notify the authority and the individuals (categories, cause and possible harm; remedies; what individuals can do; contact). Individual notice may be skipped where measures effectively avoid harm, unless the authority requires it."
+cite = "Art. 57"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "发生或者可能发生个人信息泄露、篡改、丢失的，个人信息处理者应当立即采取补救措施，并通知履行个人信息保护职责的部门和个人。", cite = "第五十七条第一款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}]
+text = "PIPL sets no number of hours. Since 2025-11-01 the CAC's incident-reporting measures add hour clocks for incidents rated relatively major or above, including leaks of 1 million people's information (see the dated cells)."
+cite = "Art. 57"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "cn-pipl"
+value = "statutory"
+cite = "Arts. 28, 31"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "cn-pipl"
+value = 14
+text = "Under 14: parent or guardian consent and dedicated processing rules; such information is sensitive by definition."
+cite = "Arts. 28, 31"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "…不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。", cite = "第三十一条第一款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}]
+text = "**Under 14** - minors' information is sensitive (Art. 28): guardian consent and dedicated processing rules (Art. 31)."
+cite = "Arts. 28, 31"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "cn-pipl"
+value = "approval-based"
+text = "One of: a CAC security assessment, certification, the CAC standard contract, or other conditions set by law or the CAC; the recipient must meet PIPL-level protection. CII operators and processors over CAC-set volumes store data in China and pass a security assessment to transfer."
+cite = "Arts. 38, 40"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "…确需向中华人民共和国境外提供个人信息的，应当具备下列条件之一：…", cite = "第三十八条第一款", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-DISSOLVES"}]
+text = "Volume bands since 2024-03-22 (counted from 1 January each year, non-CII processors): under 100,000 people's non-sensitive information, exempt; 100,000 to under 1 million non-sensitive, or under 10,000 sensitive, standard contract or certification; over 1 million non-sensitive, over 10,000 sensitive, or any important data, CAC security assessment, valid three years and extendable. CII operators always need an assessment. Also exempt: transfers necessary for a contract with the individual, cross-border HR, emergencies, and data collected abroad and re-exported; free trade zones may publish negative lists. Replaces the earlier 2022 thresholds in this note."
+cite = "Provisions on Promoting and Regulating Cross-Border Data Flows (CAC Order No. 16), Arts. 3-9"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "cn-pipl"
+value = "principles"
+cite = "Art. 51"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "cn-pipl"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Internal rules and procedures; classified management; encryption and de-identification; access limits and training; incident response plans; and other measures (Art. 51). Processors above CAC volumes appoint a protection officer (Art. 52)."
+cite = "Arts. 51-52"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "cn-pipl"
+value = "mandatory-triggered"
+cite = "Arts. 55-56"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+native = { lang = "zh", text = "有下列情形之一的，个人信息处理者应当事前进行个人信息保护影响评估，…", cite = "第五十五条", source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "cn-pipl"
+tags = [{mode = "PROCEDURAL"}]
+text = "PIA before processing sensitive information, automated decision-making, entrusting, sharing or disclosing, overseas transfer, and other processing with major impact; it covers lawfulness and necessity, impact and risk, and the adequacy of safeguards; reports kept three years (PIPL Arts. 55-56). Since 2025-05-01 processors of more than 10 million people's information must run a compliance audit at least every two years, and authorities may order audits after incidents or where risk is high."
+cite = "PIPL Arts. 54-56, 64; Compliance Audit Measures (CAC Order No. 18)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-02/14/c_1741232791991016.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+condition = "scale"
+instrument = "cn-incident-2025"
+from = 2025-11-01
+value = 4
+text = "Network operators report incidents rated relatively major or above to the provincial CAC within 4 hours; critical information infrastructure operators within 1 hour to their protection department and the police; central and state organs within 2 hours. An initial report may carry only the basics, with the rest supplemented; a final report within 30 days after handling ends."
+cite = "Measures Arts. 4, 7, 8"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "cn-incident-2025"
+from = 2025-11-01
+value = "Relatively major or above under the grading guide: typically personal information of 1 million or more people leaked or stolen, or direct loss of RMB 5 million or more (major: 10 million people or RMB 20 million; particularly major: 100 million people or RMB 100 million)"
+text = "Thresholds are indicative ('typically'); qualitative criteria also apply. Incidents below them are 'general' and outside the reporting procedure."
+cite = "Measures Art. 4; Annex (grading guide)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "cn-incident-2025"
+value = "scale"
+text = "The stated typical criteria are counts of people (1 million or more) and amounts of loss (RMB 5 million or more), so the 4-hour clock binds only for the largest incidents and is recorded as conditional."
+cite = "Measures Art. 4; Annex (grading guide)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Consent-based processing: collect only what the product or service needs; no consent obtained by misleading, fraud or coercion; separate consent for sensitive information; guardian consent under 14; no repeated consent requests after an explicit refusal; fresh consent on change. Processing rules must be published in one place, prominently and clearly, including retention periods and how to exercise each right, with separate rules for under-14s."
+cite = "NDSMR Arts. 21-22"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Processors must accept requests to access, copy, correct, supplement, delete or restrict, to cancel accounts and to withdraw consent, through convenient channels, promptly. Portability: give a designated processor access where identity is verified, the data was provided by consent or under a contract, transfer is technically feasible and does not harm others; necessary fees only for excessive requests. Large platforms using automated push must offer an easy off switch for personalised recommendation and let users delete tags."
+cite = "NDSMR Arts. 23, 25, 42"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Delete or anonymise data collected beyond necessity (including by automated collection), collected without lawful consent, or tied to a cancelled account; where a legal retention period runs or deletion is infeasible, stop all processing except storage and security. Records of providing or entrusting personal information kept at least three years."
+cite = "NDSMR Arts. 12, 24"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Keep an incident response plan and activate it immediately; report to the competent authorities as required; notify affected persons promptly where their rights are harmed (phone, SMS, messaging, e-mail or public notice); report suspected crimes. No fixed clock here: the hour clocks come from the 2025 incident-reporting measures."
+cite = "NDSMR Art. 11"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Personal information may go abroad on any of eight grounds: CAC security assessment, certification, the standard contract, necessity for a contract with the individual, cross-border HR, legal duties, emergencies, or other conditions set by law or the CAC; important data always needs an assessment, but data not notified or published as important need not be declared; transfers stay within the approved scope."
+cite = "NDSMR Arts. 35-38"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Processors of more than 10 million people's personal information take on the important-data duties: a network data security responsible person from management and a security management body that sets policies and incident plans and runs risk monitoring, assessments, drills and training. Large platforms (50 million registered or 10 million monthly active users) publish an annual personal-information social responsibility report."
+cite = "NDSMR Arts. 28, 30, 32, 44, 62(8)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "cn-ndsmr"
+text = "Regulation fines: for listed violations (including Arts. 12 and 22 and platform duties) up to RMB 1M with suspension or licence revocation, and RMB 10,000-100,000 for responsible individuals; personal-information violations not listed fall back to the PIPL's Art. 66."
+cite = "NDSMR Arts. 55, 58"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "cn-csl-2025"
+text = "Amended Cybersecurity Law: network operators processing personal information must comply with the Civil Code and the PIPL (Art. 42(2)); personal-information violations are penalised under the relevant laws, not the CSL (Art. 71). Security-duty fines rise: RMB 10,000-50,000 base for general operators, up to RMB 500,000 on refusal or harm; RMB 500,000-2M for serious harm such as large-scale data leaks; RMB 2-10M for especially serious harm, with personal fines up to RMB 1M (Art. 61). New AI clause (Art. 20) and mitigation under the Administrative Penalty Law (Art. 73)."
+cite = "CSL Arts. 20, 42(2), 61, 71, 73 (as amended)"
+evidence = "primary"
+source = "https://www.ncsti.gov.cn/zcfg/flfg/202510/t20251029_223557.html"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_assessment"
+instrument = "cn-pipl"
+value = true
+text = "A personal information protection impact assessment is required before providing personal information abroad, alongside the transfer mechanism itself."
+cite = "PIPL Arts. 38, 55(4)"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+checked = 2026-11-14

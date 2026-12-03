@@ -1,0 +1,188 @@
+schema = "2.0"
+id = "us-glba"
+kind = "sectoral"
+title = "United States - GLBA"
+summary = """
+The most prescriptive US security regulation outside HIPAA. Minimized holdings shrink both the inventory duty and the disposal surface.
+
+**Migration note (2026-11-12):** the prose record (stamped 2026-07-05) had no breach-notification duty. There has been one since 2024-05-13: the Safeguards Rule requires notice to the FTC within 30 days of discovering a notification event involving 500 or more consumers. Added on A8.
+"""
+
+[trigger]
+data = ["financial"]
+where = ["us"]
+text = """
+**Nonpublic personal information x financial institution under FTC jurisdiction.** Non-bank entities significantly engaged in financial activities: mortgage brokers, payday lenders, tax preparers, auto dealers, credit counselors, debt collectors, non-SEC investment advisers. The FTC has signaled crypto exchanges, DeFi platforms and NFT marketplaces handling financial data may be in scope - verify current guidance.
+"""
+
+[[instrument]]
+id = "glba"
+name = "GLBA, 15 U.S.C. §§ 6801-6809; FTC Safeguards Rule, 16 CFR Part 314; FTC Privacy Rule, 16 CFR Part 313"
+note = "Safeguards Rule revised Dec 2021, enforced from 2023-06-09"
+in_force = 2023-06-09
+checked = 2026-11-12
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+
+[[instrument]]
+id = "safeguards-2023"
+name = "Safeguards Rule amendment - notification events (published 2023-11-13)"
+enacted = 2023-11-13
+in_force = 2024-05-13
+checked = 2026-11-12
+source = "https://public-inspection.federalregister.gov/2026-17331.pdf"
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "glba"
+value = "CFPB, federal banking agencies, NCUA, SEC, state insurance authorities and the FTC, each for the institutions under it"
+text = "Enforced by the federal banking agencies (under 12 U.S.C. 1818), the NCUA, the SEC, state insurance authorities, the CFPB, and the FTC for any other financial institution. Read in the Code as in effect through Pub. L. 119-121."
+cite = "15 U.S.C. § 6805(a)"
+evidence = "primary"
+source = "https://uscode.house.gov/us/usc/119-121/t15/s6805/"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "glba"
+value = "No amount in the Act; each regulator applies its own enforcement statute"
+text = "The enforcement section sets no penalty amount; violations are pursued under each enforcing agency's own statute, such as 12 U.S.C. 1818 for banks or the FTC Act. Previously recorded as USD 100,000 per violation, a figure that does not appear in the Act."
+cite = "15 U.S.C. § 6805(a)"
+evidence = "primary"
+source = "https://uscode.house.gov/us/usc/119-121/t15/s6805/"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "glba"
+value = false
+text = "The subchapter assigns enforcement to the listed agencies and gives individuals no right to sue."
+cite = "15 U.S.C. § 6805"
+evidence = "primary"
+source = "https://uscode.house.gov/us/usc/119-121/t15/s6805/"
+checked = 2026-11-14
+
+[[cell]]
+axis = "S2"
+field = "note"
+instrument = "glba"
+text = "**§ 314.4 program:** qualified individual (a); written risk assessment (b); access controls (c)(1); **data inventory (c)(2)** - the closest US analog to GDPR Art. 30; encryption at rest and in transit (c)(5); MFA for anyone accessing customer information (c)(6); secure disposal within 2 years of last use (c)(8); change management (c)(9); annual penetration test and semiannual vulnerability assessments (d)(2); service-provider oversight (f); written incident-response plan (h); annual board reporting (i). Under 5,000 customer records exempts the pen-test and audit-trail items only (§ 314.6)."
+cite = "16 CFR § 314.4"
+tags = [{mode = "ARCH-SATISFIES"}, {mode = "PROCEDURAL"}]
+evidence = "suite"
+source = "skills/data-minimization/references/regulatory-reference.md"
+checked = 2026-07-05
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "glba"
+value = "opt-out"
+text = "A financial institution may disclose nonpublic personal information to a nonaffiliated third party only after clearly disclosing that it may, giving the consumer a chance to opt out before the first disclosure, and explaining how."
+cite = "15 U.S.C. § 6802(b)(1)"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://www.govinfo.gov/link/uscode/15/6802"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "glba"
+value = "self-executing"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Customer information must be securely disposed of no later than two years after it was last used to serve the customer, unless needed for business or legal reasons, with periodic review of the retention policy. The earlier cite to (c)(8) was wrong; (c)(8) is monitoring and logging. Read in the eCFR as of 2026-08-13."
+cite = "16 CFR § 314.4(c)(6)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "safeguards-2023"
+value = "fixed-clock"
+tags = [{mode = "PROCEDURAL"}, {mode = "ARCH-SATISFIES", when = "customer information is encrypted and the key is not exposed"}]
+text = "The FTC must be notified as soon as possible and no later than 30 days after discovery of a notification event involving at least 500 consumers."
+cite = "16 CFR § 314.4(j)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+condition = "scale"
+instrument = "safeguards-2023"
+value = 720
+text = "30 days after discovery, recorded as 720 hours."
+cite = "16 CFR § 314.4(j)(1)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "safeguards-2023"
+value = "Notification event: unencrypted customer information of 500 or more consumers acquired without authorization"
+text = "A notification event is the acquisition of unencrypted customer information without the authorisation of the individual it pertains to."
+cite = "16 CFR §§ 314.2, 314.4(j)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "safeguards-2023"
+value = "scale"
+text = "A size test only: 500 or more consumers. The clock is recorded as conditional."
+cite = "16 CFR §§ 314.2, 314.4(j)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "glba"
+value = "prescriptive"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Named controls: access limits, data and system inventory, encryption in transit and at rest, secure development, multi-factor authentication, disposal, change management, and monitoring and logging, under a qualified individual."
+cite = "16 CFR § 314.4(a), (c)(1)-(8)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "glba"
+value = "risk-analysis-equivalent"
+tags = [{mode = "PROCEDURAL"}]
+text = "A written risk assessment, repeated periodically, and a written report to the board at least annually. Institutions holding data on fewer than 5,000 consumers are exempt from the written assessment, incident response plan and board report."
+cite = "16 CFR §§ 314.4(b), (i), 314.6"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-11-14
+
+[[interaction]]
+kind = "exempts"
+other = "us-ca-ccpa"
+text = "GLBA-covered data is generally understood to be CCPA-exempt (Cal. Civ. Code § 1798.145(e)) - not in suite sources."
+
+[[cell]]
+axis = "S5"
+field = "identifiers"
+instrument = "glba"
+value = ["account-balances", "transaction-history", "credit-scores", "payment-history", "application-data"]
+text = "Nonpublic personal information is personally identifiable financial information provided by a consumer, resulting from a transaction or service, or otherwise obtained by the institution, excluding publicly available information. The listed examples are the kinds this covers."
+cite = "15 U.S.C. § 6809(4)"
+evidence = "primary"
+source = "https://www.govinfo.gov/link/uscode/15/6808"
+checked = 2026-11-14

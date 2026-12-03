@@ -12,6 +12,8 @@ Checks (stdlib only, no dependencies):
      older than one quarter are reported as STALE (warning — statutes rot,
      builds shouldn't break by clock).
   4. [UNVERIFIED] census: per-file counts, reported for drift tracking.
+  5. Structured cells (ADR-0004): taxonomy/data/*.toml validates against
+     taxonomy/schema.toml and each generated record page matches its data.
 
 Exit 1 on structural failures (broken refs, bad frontmatter, missing
 Current-as-of). Staleness and the census are informational.
@@ -26,6 +28,7 @@ REF = re.compile(r"`([A-Za-z0-9._/-]+\.md)`")
 STALE_DAYS = 92  # one quarter, per the Currency Protocol
 CURRENCY_EXEMPT = {  # derived artifacts, stubs, historical records
     "regulatory-taxonomy--floor.md",
+    "regulatory-taxonomy--floor-computed.md",
     "regulatory-taxonomy--conflicts.md",
     "regulatory-taxonomy--arch-rollup.md",
     "regulatory-taxonomy--stubs.md",
@@ -173,6 +176,22 @@ def check_code() -> int:
     return len(crates)
 
 
+def check_data() -> int:
+    """ADR-0004: structured-cell records validate against taxonomy/schema.toml,
+    and every generated record page matches its data file (no hand edits)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import subrosa
+    errs, warns, recs, schema = subrosa.check_all(datetime.date.today())
+    failures.extend(f"data: {e}" for e in errs)
+    # STALE is already reported from the generated page by check_currency().
+    warnings.extend(f"data: {w}" for w in warns if not w.startswith("STALE"))
+    if not errs:
+        for rid in subrosa.stale_renders(recs, schema):
+            failures.append(f"data: regulatory-taxonomy--{rid}.md differs from its data file "
+                            f"- run `python3 tools/subrosa.py render` (ADR-0004)")
+    return len(recs)
+
+
 def census() -> None:
     total = 0
     rows = []
@@ -191,6 +210,7 @@ def main() -> int:
     print(f"skills checked:     {check_frontmatter()}")
     print(f"records checked:    {check_currency()}")
     print(f"code crates checked:{check_code()}")
+    print(f"structured records: {check_data()}")
     census()
     for w in warnings:
         print(f"WARN: {w}")

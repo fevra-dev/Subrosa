@@ -6,6 +6,16 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[package.metadata.subrosa]
+denies = "a cell below k in the output"
+conflicts = []
+
+[[package.metadata.subrosa.serves]]
+axis = "A7"
+principle = "P4"
+claim = "k-threshold suppression, so a statistical release holds no cell covering fewer than k people."
+system_must = "Aggregate over the whole population, prevent differencing across releases, and keep suppressed cells out of totals."
+
 [lints]
 workspace = true
 

@@ -1,0 +1,869 @@
+"""Tests for the structured-cell engine (ADR-0004). Stdlib unittest.
+
+Run: python3 -m unittest discover -s tools/tests
+`deny_*` tests assert a specific rejection, per ADR-0002 rule 3.
+"""
+import copy
+import json
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import subrosa  # noqa: E402
+
+D = dt.date
+TODAY = D(2026, 11, 12)
+SCHEMA = subrosa.load_schema()
+URL = "https://example.test/src"
+
+
+def record(**over):
+    r = {
+        "schema": SCHEMA["version"], "id": "xx-test", "title": "Test",
+        "instrument": [{"id": "act", "name": "Act", "enacted": D(2020, 1, 1), "in_force": D(2021, 1, 1),
+                        "checked": D(2026, 11, 1), "source": URL}],
+        "watch": [],
+        "cell": [],
+    }
+    r.update(over)
+    return r
+
+
+def cell(axis, field, value=None, **kw):
+    c = {"axis": axis, "field": field, "instrument": "act"}
+    if value is not None:
+        c["value"] = value
+    c.update(kw)
+    return c
+
+
+def errors(rec, today=TODAY):
+    return subrosa.validate(rec, SCHEMA, today)[0]
+
+
+def warnings(rec, today=TODAY):
+    return subrosa.validate(rec, SCHEMA, today)[1]
+
+
+class DerivedState(unittest.TestCase):
+    def test_instrument_state_is_a_function_of_dates(self):
+        i = {"introduced": D(2026, 6, 15)}
+        self.assertEqual(subrosa.instrument_state(i, TODAY), "bill")
+        i["enacted"] = D(2026, 7, 17)
+        self.assertEqual(subrosa.instrument_state(i, TODAY), "enacted")
+        i["in_force"] = D(2028, 7, 17)
+        self.assertEqual(subrosa.instrument_state(i, TODAY), "enacted")
+        self.assertEqual(subrosa.instrument_state(i, D(2028, 7, 17)), "in-force")
+        self.assertEqual(subrosa.instrument_state({"died": D(2025, 1, 6)}, TODAY), "dead")
+
+    def test_cell_goes_live_with_the_clock_and_no_edit(self):
+        r = record()
+        r["instrument"].append({"id": "amend", "name": "Amendment", "enacted": D(2026, 7, 17),
+                                "checked": D(2026, 11, 1), "source": URL})
+        r["cell"] = [cell("A9", "child_age", 16, instrument="amend", **{"from": D(2027, 1, 17)})]
+        self.assertEqual(errors(r), [])
+        self.assertNotIn("A9.child_age", subrosa.view(r, "", D(2027, 1, 16)))
+        self.assertEqual(subrosa.view(r, "", D(2027, 1, 17))["A9.child_age"]["value"], 16)
+
+    def test_currency_is_the_oldest_live_check(self):
+        r = record(watch=[{"id": "w", "question": "q", "finding": "f", "checked": D(2026, 7, 17), "source": URL}])
+        self.assertEqual(subrosa.currency(r, TODAY), D(2026, 7, 17))
+        self.assertTrue(any(w.startswith("STALE (118d)") for w in warnings(r)))
+
+    def test_verification_is_derived_from_evidence(self):
+        self.assertEqual(subrosa.verification(cell("A9", "child_age")), "not-located")
+        self.assertEqual(subrosa.verification(cell("A9", "child_age", 13)), "UNVERIFIED")
+        c = cell("A9", "child_age", 13, evidence="secondary", source=URL, checked=TODAY)
+        self.assertEqual(subrosa.verification(c), "secondary")
+        self.assertEqual(subrosa.verification({**c, "doubt": "old numbering"}), "VERIFY")
+
+    def test_absent_rule_is_located_but_never_folded(self):
+        # "No fixed period" is a finding, not a gap: it counts toward depth and stays out of the floor.
+        r = record(cell=[cell("A6", "response_days", absent=True, text="without delay",
+                              evidence="secondary", source=URL, checked=TODAY)])
+        self.assertEqual(errors(r), [])
+        self.assertEqual(subrosa.verification(r["cell"][0]), "secondary")
+        self.assertNotIn("A6.response_days", subrosa.floor([r], SCHEMA, TODAY)["fields"])
+        bad = record(cell=[cell("A6", "response_days", 30, absent=True, text="x")])
+        self.assertTrue(any("means the regime has no such rule" in e for e in errors(bad)))
+
+    def test_commencement_date_without_signing_date_is_enacted_not_a_bill(self):
+        future = {"id": "x", "in_force": D(2027, 7, 1)}
+        self.assertEqual(subrosa.instrument_state(future, TODAY), "enacted")
+        self.assertEqual(subrosa.instrument_state(future, D(2027, 7, 1)), "in-force")
+        # A bill that states its own commencement date is still a bill.
+        self.assertEqual(subrosa.instrument_state({"id": "b", "introduced": D(2026, 1, 1), "in_force": D(2027, 7, 1)}, TODAY), "bill")
+
+    def test_deny_variant_folding_before_its_own_law_is_in_force(self):
+        # A state law signed but not yet in force must not inherit the base and fold as if it applied.
+        recs = subrosa.load_records()
+        us = next(r for r in recs if r["id"] == "us-states")
+        self.assertEqual(subrosa.view(us, "ok", D(2026, 11, 13)), {})
+        self.assertEqual(subrosa.view(us, "ok", D(2027, 1, 1))["A1.penalty_ceiling"]["value"], "USD 7,500 per violation")
+        self.assertNotIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2026, 11, 13))["regimes"])
+        self.assertIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2027, 1, 1))["regimes"])
+        self.assertNotIn("us-states/vt", subrosa.floor(recs, SCHEMA, D(2027, 12, 31))["regimes"])
+        rep = subrosa.scope_report(recs, SCHEMA, D(2026, 11, 13), {"ok"}, set())
+        self.assertEqual((rep["regimes_not_yet_in_force"], rep["floor"]), (["us-states/ok"], {}))
+        bad = copy.deepcopy(us); bad["variant"][-1]["instrument"] = "nope"
+        self.assertTrue(any("does not exist" in e for e in subrosa.validate(bad, SCHEMA, TODAY)[0]))
+
+    def test_deny_variant_inheriting_a_rule_it_says_is_absent(self):
+        base = {"axis": "A3", "field": "test_type", "instrument": "act", "value": "necessity",
+                "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}
+        gone = {"axis": "A3", "field": "test_type", "scope": "xx", "instrument": "act", "absent": True,
+                "text": "No such duty.", "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}
+        rec = record(variant=[{"id": "xx", "name": "X"}], cell=[base, gone])
+        self.assertIn("A3.test_type", subrosa.view(rec, "", TODAY))
+        self.assertNotIn("A3.test_type", subrosa.view(rec, "xx", TODAY))
+        ia = next(r for r in subrosa.load_records() if r["id"] == "us-states")
+        self.assertNotIn("A3.test_type", subrosa.view(ia, "ia", TODAY))
+        self.assertEqual(subrosa.view(ia, "ia", TODAY)["A6.response_days"]["value"], 90)
+
+    def test_variant_overlays_base(self):
+        r = record(variant=[{"id": "qc", "name": "Quebec"}])
+        r["cell"] = [cell("A12", "dpia_model", "none"),
+                     cell("A12", "dpia_model", "mandatory-triggered", scope="qc")]
+        self.assertEqual(errors(r), [])
+        self.assertEqual(subrosa.view(r, "", TODAY)["A12.dpia_model"]["value"], "none")
+        self.assertEqual(subrosa.view(r, "qc", TODAY)["A12.dpia_model"]["value"], "mandatory-triggered")
+
+
+class Floor(unittest.TestCase):
+    def test_each_join(self):
+        f = SCHEMA["fields"]
+        self.assertEqual(subrosa.join(f["A8.authority_deadline_hours"], [("a", 720), ("b", 72)]), (72, ["b"]))
+        self.assertEqual(subrosa.join(f["A9.child_age"], [("a", 13), ("b", 16)]), (16, ["b"]))
+        self.assertEqual(subrosa.join(f["A8.clock_model"], [("a", "promptness-standard"), ("b", "fixed-clock")]),
+                         ("fixed-clock", ["b"]))
+        self.assertEqual(subrosa.join(f["A0.extraterritorial"], [("a", False), ("b", True)]), (True, ["b"]))
+        self.assertEqual(subrosa.join(f["A6.rights"], [("a", ["access"]), ("b", ["erasure"])]),
+                         (["access", "erasure"], ["a", "b"]))
+        self.assertEqual(subrosa.join(f["A1.authority"], [("a", "x")]), (None, []))
+
+    def deny_proposed_and_pending_cells_in_floor(self):
+        r = record()
+        r["instrument"] += [
+            {"id": "bill", "name": "Bill", "introduced": D(2026, 6, 15), "checked": D(2026, 11, 1), "source": URL},
+            {"id": "amend", "name": "Amendment", "enacted": D(2026, 7, 17), "checked": D(2026, 11, 1), "source": URL},
+        ]
+        r["cell"] = [cell("A9", "child_age", 13),
+                     cell("A9", "child_age", 18, instrument="bill"),
+                     cell("A9", "child_age", 16, instrument="amend", from_by=D(2028, 7, 17))]
+        self.assertEqual(errors(r), [])
+        res = subrosa.floor([r], SCHEMA, TODAY)
+        self.assertEqual(res["fields"]["A9.child_age"]["floor"], 13)
+
+    test_deny_proposed_and_pending_cells_in_floor = deny_proposed_and_pending_cells_in_floor
+
+    @staticmethod
+    def big_incident_regime():
+        r = record(id="yy-big")
+        r["cell"] = [cell("A8", "authority_deadline_hours", 4, condition="scale"),
+                     cell("A8", "threshold", "1 million or more people"),
+                     cell("A8", "threshold_kind", "scale")]
+        return r
+
+    def deny_size_limited_clock_as_baseline(self):
+        # A clock that binds only above 1 million people must not become everyone's floor;
+        # it is reported as a conditional tier with the threshold that limits it.
+        base = record()
+        base["cell"] = [cell("A8", "authority_deadline_hours", 72), cell("A8", "threshold_kind", "risk")]
+        big = self.big_incident_regime()
+        self.assertEqual(errors(big), [])
+        f = subrosa.floor([base, big], SCHEMA, TODAY)["fields"]["A8.authority_deadline_hours"]
+        self.assertEqual((f["floor"], f["set_by"]), (72, ["xx-test"]))
+        self.assertEqual(f["conditional"], {"floor": 4, "set_by": ["yy-big"],
+                                            "when": {"yy-big": "1 million or more people"}})
+        self.assertIn("| 72 ?; 4 above a size threshold (yy-big) |", subrosa.floor_page([base, big], SCHEMA, TODAY))
+
+    test_deny_size_limited_clock_as_baseline = deny_size_limited_clock_as_baseline
+
+    def test_no_tier_when_the_conditional_value_is_not_stricter(self):
+        base = record()
+        base["cell"] = [cell("A8", "authority_deadline_hours", 2)]
+        f = subrosa.floor([base, self.big_incident_regime()], SCHEMA, TODAY)["fields"]["A8.authority_deadline_hours"]
+        self.assertEqual(f["floor"], 2)
+        self.assertNotIn("conditional", f)
+
+
+def overlay(**over):
+    r = record(id="xx-sector", kind="sectoral",
+               trigger={"data": ["health"], "where": ["xx"], "text": "PHI x covered entity"})
+    r["cell"] = [cell("A8", "authority_deadline_hours", 48), cell("S2", "note", text="spine")]
+    r.update(over)
+    return r
+
+
+class Sectoral(unittest.TestCase):
+    def base(self):
+        return record(cell=[cell("A8", "authority_deadline_hours", 72)])
+
+    def test_overlay_is_silent_until_its_data_class_is_in_play(self):
+        recs = [self.base(), overlay()]
+        self.assertEqual(errors(recs[1]), [])
+        plain = subrosa.floor(recs, SCHEMA, TODAY)
+        self.assertEqual(plain["fields"]["A8.authority_deadline_hours"]["floor"], 72)
+        self.assertEqual(plain["overlays"], [])
+        fired = subrosa.floor(recs, SCHEMA, TODAY, data={"health"})
+        self.assertEqual(fired["fields"]["A8.authority_deadline_hours"]["floor"], 48)
+        self.assertEqual(fired["fields"]["A8.authority_deadline_hours"]["set_by"], ["xx-sector"])
+        self.assertEqual([o["id"] for o in fired["overlays"]], ["xx-sector"])
+
+    def test_deny_overlay_from_another_jurisdiction(self):
+        other = overlay(trigger={"data": ["health"], "where": ["zz"], "text": "elsewhere"})
+        res = subrosa.floor([self.base(), other], SCHEMA, TODAY, data={"health"})
+        self.assertEqual(res["overlays"], [])
+        self.assertEqual(res["fields"]["A8.authority_deadline_hours"]["floor"], 72)
+
+    def test_named_overlay_fires_without_a_data_class(self):
+        res = subrosa.floor([self.base(), overlay()], SCHEMA, TODAY, overlays={"xx-sector"})
+        self.assertEqual([o["id"] for o in res["overlays"]], ["xx-sector"])
+
+    def test_variant_scope_is_a_where_code(self):
+        self.assertEqual(subrosa.where_codes("eu-gdpr-uk/uk"), {"eu", "uk"})
+        self.assertEqual(subrosa.where_codes("us-ca-ccpa"), {"us"})
+
+    def test_deny_sectoral_without_trigger(self):
+        r = overlay()
+        del r["trigger"]
+        self.assertTrue(any("needs [trigger]" in e for e in errors(r)))
+
+    def test_deny_spine_axis_on_omnibus_record(self):
+        r = record(cell=[cell("S2", "note", text="x")])
+        self.assertTrue(any("only legal on a sectoral record" in e for e in errors(r)))
+
+    def test_deny_interaction_with_unknown_record(self):
+        r = overlay(interaction=[{"kind": "displaces", "other": "no-such-record", "text": "x"}])
+        self.assertTrue(any("does not exist" in e for e in errors(r)))
+
+    def test_superseded_cell_closes_when_its_successor_opens(self):
+        # us-coppa S5: the PI definition before and after the 2026-04-22 compliance date.
+        coppa = next(r for r in subrosa.load_records() if r["id"] == "us-coppa")
+        before = subrosa.view(coppa, "", D(2026, 4, 21))["S5.identifiers"]["value"]
+        after = subrosa.view(coppa, "", D(2026, 4, 22))["S5.identifiers"]["value"]
+        self.assertNotIn("biometric-identifiers", before)
+        self.assertIn("biometric-identifiers", after)
+
+    def test_repo_overlays_compose(self):
+        recs = subrosa.load_records()
+        us = subrosa.floor(recs, SCHEMA, TODAY, {"us-ca-ccpa"}, data={"health"})
+        self.assertEqual([o["id"] for o in us["overlays"]], ["us-hipaa"])
+        self.assertEqual(us["fields"]["A8.authority_deadline_hours"]["floor"], 1440)
+        self.assertEqual(us["fields"]["A11.standard"]["floor"], "prescriptive")
+        eu = subrosa.floor(recs, SCHEMA, TODAY, {"eu-gdpr-uk"}, data={"financial", "critical-infrastructure"})
+        self.assertEqual(sorted(o["id"] for o in eu["overlays"]), ["eu-dora", "eu-nis2"])
+        self.assertEqual(eu["fields"]["A8.authority_deadline_hours"]["floor"], 4)
+        self.assertEqual(eu["fields"]["A8.authority_deadline_hours"]["set_by"], ["eu-dora"])
+        uk = subrosa.floor(recs, SCHEMA, TODAY, {"eu-gdpr-uk/uk"}, data={"children"})
+        self.assertEqual([o["id"] for o in uk["overlays"]], ["uk-osa"])
+        self.assertEqual(uk["fields"]["A9.child_age"]["floor"], 18)
+        ca = subrosa.floor(recs, SCHEMA, TODAY, {"ca-pipeda-law25"}, data={"health"})
+        self.assertEqual([o["id"] for o in ca["overlays"]], ["ca-on-phipa"])
+        self.assertEqual(ca["fields"]["A3.test_type"]["floor"], "proportionality+necessity")
+
+
+class Sweep(unittest.TestCase):
+    def test_agenda_surfaces_stale_checks_and_upcoming_commencements(self):
+        r = record(watch=[{"id": "w", "question": "q?", "finding": "f", "checked": D(2026, 7, 17), "source": URL}])
+        r["instrument"].append({"id": "amend", "name": "Amendment", "enacted": D(2026, 7, 17),
+                                "checked": D(2026, 11, 1), "source": URL})
+        r["cell"] = [cell("A9", "child_age", 16, instrument="amend", **{"from": D(2027, 1, 17)})]
+        ag = subrosa.agenda([r], SCHEMA, TODAY)
+        self.assertTrue(any("watch `w` last checked 118d ago" in o["why"] for o in ag["overdue"]))
+        self.assertEqual(ag["checks"][0]["id"], "w")  # oldest first
+        self.assertTrue(any(u["date"] == D(2027, 1, 17) for u in ag["upcoming"]))
+
+    def test_fresh_record_is_not_overdue(self):
+        ag = subrosa.agenda([record()], SCHEMA, TODAY)
+        self.assertEqual([o for o in ag["overdue"] if o["record"] == "xx-test"], [])
+
+
+class Deny(unittest.TestCase):
+    """Each asserts one specific rejection."""
+
+    def assertRejected(self, rec, fragment, today=TODAY):
+        errs = errors(rec, today)
+        self.assertTrue(any(fragment in e for e in errs), f"expected {fragment!r} in {errs}")
+
+    def test_deny_scale_threshold_with_unconditioned_clock(self):
+        r = Floor.big_incident_regime()
+        del r["cell"][0]["condition"]
+        self.assertRejected(r, "must carry condition = 'scale'")
+
+    def test_deny_condition_without_its_threshold(self):
+        r = Floor.big_incident_regime()
+        r["cell"][2]["value"] = "risk"
+        self.assertRejected(r, "needs a threshold_kind = 'scale' cell")
+        r["cell"][0]["condition"] = "size"
+        self.assertRejected(r, "condition 'size' not in")
+
+    def test_deny_currency_without_evidence(self):
+        # The day-one test: a "current as of" claim with no source behind it.
+        r = record()
+        del r["instrument"][0]["source"]
+        self.assertRejected(r, "requires both `source` and `checked`")
+        r = record()
+        del r["instrument"][0]["checked"]
+        self.assertRejected(r, "requires both `source` and `checked`")
+
+    def test_deny_future_dated_check(self):
+        r = record()
+        r["instrument"][0]["checked"] = D(2026, 12, 1)
+        self.assertRejected(r, "is in the future")
+
+    def test_deny_verified_looking_cell_without_source(self):
+        r = record(cell=[cell("A9", "child_age", 13, evidence="primary")])
+        self.assertRejected(r, "requires both `source` and `checked`")
+
+    def test_deny_unverified_cell_dressed_as_checked(self):
+        r = record(cell=[cell("A9", "child_age", 13, checked=TODAY)])
+        self.assertRejected(r, "evidence=none must not carry source/checked")
+
+    def test_deny_suite_evidence_that_does_not_resolve(self):
+        r = record(cell=[cell("A9", "child_age", 13, evidence="suite", source="skills/nope.md", checked=TODAY)])
+        self.assertRejected(r, "needs a repo path that resolves")
+
+    def test_deny_off_enum_value(self):
+        # The prose CA record carried `test_type: necessity + non-indiscriminate`, outside the frozen enum.
+        r = record(cell=[cell("A3", "test_type", "necessity + non-indiscriminate")])
+        self.assertRejected(r, "not in enum")
+
+    def test_deny_bill_with_commencement_date(self):
+        r = record()
+        r["instrument"].append({"id": "bill", "name": "Bill", "introduced": D(2026, 6, 15),
+                                "checked": D(2026, 11, 1), "source": URL})
+        r["cell"] = [cell("A9", "child_age", 18, instrument="bill", **{"from": D(2027, 1, 1)})]
+        self.assertRejected(r, "instrument is a bill")
+
+    def test_deny_two_values_in_force_at_once(self):
+        r = record(cell=[cell("A9", "child_age", 13),
+                         cell("A9", "child_age", 16, **{"from": D(2027, 1, 17)})])
+        self.assertRejected(r, "overlaps cell #0")
+        r["cell"][0]["until"] = D(2027, 1, 17)
+        self.assertEqual(errors(r), [])
+
+    def test_deny_undeclared_scope_and_instrument(self):
+        self.assertRejected(record(cell=[cell("A9", "child_age", 13, scope="qc")]), "not a declared variant")
+        self.assertRejected(record(cell=[cell("A9", "child_age", 13, instrument="ghost")]), "not declared")
+
+    def test_missed_commencement_deadline_is_surfaced(self):
+        r = record()
+        r["instrument"].append({"id": "amend", "name": "Amendment", "enacted": D(2026, 7, 17),
+                                "checked": D(2026, 11, 1), "source": URL})
+        r["cell"] = [cell("A9", "child_age", 16, instrument="amend", from_by=D(2028, 7, 17))]
+        self.assertEqual(warnings(r), [])
+        self.assertTrue(any("passed from_by 2028-07-17" in w for w in warnings(r, D(2028, 7, 18))))
+
+
+class Repo(unittest.TestCase):
+    def test_committed_data_is_valid_and_rendered(self):
+        errs, _, recs, schema = subrosa.check_all(dt.date.today())
+        self.assertEqual(errs, [])
+        self.assertEqual(subrosa.stale_renders(recs, schema), [])
+
+    def test_tier1_fold_reproduces_the_hand_derived_floor(self):
+        # regulatory-taxonomy--floor.md, Tier-1 rows, as of the migration date.
+        tier1 = {"ca-pipeda-law25", "ca-pipeda-law25/qc", "eu-gdpr-uk", "eu-gdpr-uk/uk", "us-ca-ccpa"}
+        f = subrosa.floor(subrosa.load_records(), SCHEMA, TODAY, tier1)["fields"]
+        self.assertEqual(f["A8.authority_deadline_hours"]["floor"], 72)
+        self.assertEqual(f["A8.authority_deadline_hours"]["set_by"], ["eu-gdpr-uk", "eu-gdpr-uk/uk"])
+        self.assertEqual(f["A2.sensitive_consent"]["floor"], "opt-in-explicit")
+        self.assertEqual(f["A3.test_type"]["floor"], "proportionality+necessity")
+        self.assertEqual(f["A6.response_days"]["floor"], 30)
+        self.assertEqual(f["A12.dpia_model"]["floor"], "mandatory-triggered")
+        for right in ("de-indexing", "opt-out-of-sale", "limit-sensitive", "restriction", "adm"):
+            self.assertIn(right, f["A6.rights"]["floor"])
+
+    def test_deny_proposed_omnibus_clock_in_floor(self):
+        # The Digital Omnibus would lengthen the GDPR breach clock; a proposal must not move the floor.
+        f = subrosa.floor(subrosa.load_records(), SCHEMA, dt.date(2030, 1, 1), {"eu-gdpr-uk"})["fields"]
+        self.assertEqual(f["A8.authority_deadline_hours"]["floor"], 72)
+
+    def test_render_does_not_depend_on_the_clock(self):
+        for rec in subrosa.load_records():
+            a = subrosa.render(copy.deepcopy(rec), SCHEMA)
+            self.assertNotIn(dt.date.today().isoformat() + " (today)", a)
+            self.assertEqual(a, subrosa.render(copy.deepcopy(rec), SCHEMA))
+
+    def test_deny_india_phase3_cells_before_commencement(self):
+        # DPDP Act duties commence 2027-05-13; until then they are pending and must not fold.
+        recs = subrosa.load_records()
+        before = subrosa.floor(recs, SCHEMA, D(2026, 11, 13), {"in-dpdpa"})["fields"]
+        after = subrosa.floor(recs, SCHEMA, D(2027, 5, 13), {"in-dpdpa"})["fields"]
+        self.assertNotIn("A9.child_age", before)
+        self.assertNotIn("A8.authority_deadline_hours", before)
+        self.assertEqual(after["A8.authority_deadline_hours"]["floor"], 72)
+        self.assertEqual(after["A6.response_days"]["floor"], 90)
+
+    def test_floor_page_is_a_pure_function_of_data_and_date(self):
+        recs = subrosa.load_records()
+        a = subrosa.floor_page(recs, SCHEMA, TODAY)
+        self.assertEqual(a, subrosa.floor_page(copy.deepcopy(recs), SCHEMA, TODAY))
+        self.assertIn("**Computed as of 2026-11-12**", a)
+
+    def test_floor_page_shows_overlay_hardening(self):
+        row = next(l for l in subrosa.floor_page(subrosa.load_records(), SCHEMA, TODAY).splitlines()
+                   if l.startswith("| A11.standard"))
+        self.assertIn("| principles |", row)
+        self.assertIn("| prescriptive |", row)
+        self.assertIn("us-hipaa", row)
+
+    def test_deny_hand_edited_floor_page(self):
+        recs = subrosa.load_records()
+        page = subrosa.FLOOR_PAGE
+        keep = page.read_text()
+        try:
+            self.assertIn("| rank |", keep)
+            page.write_text(keep.replace("| rank |", "| none |", 1))
+            self.assertIn("floor-computed", subrosa.stale_renders(recs, SCHEMA))
+        finally:
+            page.write_text(keep)
+        self.assertEqual(subrosa.stale_renders(recs, SCHEMA), [])
+
+
+def _check(schema, node, value, path="$"):
+    """A small JSON Schema checker: just the keywords export.schema.json uses."""
+    if "$ref" in node:
+        node = schema["$defs"][node["$ref"].rsplit("/", 1)[1]]
+    errs = []
+    if "const" in node and value != node["const"]:
+        errs.append(f"{path}: not {node['const']!r}")
+    if "enum" in node and value not in node["enum"]:
+        errs.append(f"{path}: {value!r} not in enum")
+    if "type" in node:
+        names = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool, "null": type(None)}
+        want = node["type"] if isinstance(node["type"], list) else [node["type"]]
+        ok = any(isinstance(value, names[w]) and not (w == "integer" and isinstance(value, bool)) for w in want)
+        if not ok:
+            return errs + [f"{path}: expected {want}, got {type(value).__name__}"]
+    if isinstance(value, dict):
+        errs += [f"{path}: missing {k}" for k in node.get("required", []) if k not in value]
+        props, extra = node.get("properties", {}), node.get("additionalProperties", True)
+        for k, v in value.items():
+            if k in props:
+                errs += _check(schema, props[k], v, f"{path}.{k}")
+            elif extra is False:
+                errs.append(f"{path}: unexpected key {k}")
+            elif isinstance(extra, dict):
+                errs += _check(schema, extra, v, f"{path}.{k}")
+    if isinstance(value, list) and "items" in node:
+        for i, v in enumerate(value):
+            errs += _check(schema, node["items"], v, f"{path}[{i}]")
+    return errs
+
+
+class Product(unittest.TestCase):
+    """provenance, scope and export - the surfaces other tools consume."""
+    recs = subrosa.load_records()
+
+    def test_union_provenance_is_its_weakest_member(self):
+        a = record(id="aa-one", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["access"],
+                                       "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}])
+        b = record(id="bb-two", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["access", "erasure"],
+                                       "evidence": "secondary", "source": URL, "checked": D(2026, 11, 1)}])
+        res = subrosa.floor([a, b], SCHEMA, TODAY)
+        p = subrosa.provenance([a, b], SCHEMA, TODAY, res)["A6.rights"]
+        self.assertEqual(p["elements"]["access"]["best"], "primary")
+        self.assertEqual((p["best"], p["weakest_element"]), ("secondary", "erasure"))
+
+    def test_every_floor_value_rests_on_a_primary_source(self):
+        res = subrosa.floor(self.recs, SCHEMA, TODAY)
+        prov = subrosa.provenance(self.recs, SCHEMA, TODAY, res)
+        weak = sorted(k for k, v in prov.items() if v["best"] != "primary")
+        # Reached zero on 2026-11-14. A new entry here is a regression: read the law or drop the value.
+        self.assertEqual(weak, [])
+
+    def test_market_code_never_pulls_in_a_variant_by_country(self):
+        got, unknown, left, _ = subrosa.resolve_markets(self.recs, {"eu"}, SCHEMA)
+        self.assertEqual((got, unknown, left), ({"eu-gdpr-uk"}, [], ["eu-gdpr-uk/uk"]))
+        got, _, _, _ = subrosa.resolve_markets(self.recs, {"qc", "us-states/tx"}, SCHEMA)
+        self.assertEqual(got, {"ca-pipeda-law25/qc", "us-states/tx"})
+
+    def test_deny_place_confined_overlay_firing_outside_its_place(self):
+        # Ontario's health law must not fire for a Quebec-only product, nor Illinois BIPA for California.
+        fired = lambda m, d: [o["id"] for o in subrosa.scope_report(self.recs, SCHEMA, TODAY, m, d)["overlays_fired"]]
+        self.assertEqual(fired({"qc"}, {"health"}), [])
+        self.assertEqual(fired({"ab", "bc"}, {"health"}), [])
+        self.assertEqual(fired({"on"}, {"health"}), ["ca-on-phipa"])
+        self.assertEqual(fired({"qc", "on"}, {"health"}), ["ca-on-phipa"])
+        self.assertEqual(fired({"ca"}, {"health"}), ["ca-on-phipa"])  # the whole country includes Ontario
+        self.assertEqual(fired({"us-ca-ccpa"}, {"biometric"}), [])
+        self.assertEqual(fired({"il"}, {"biometric"}), ["us-il-bipa"])
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"qc"}, {"health"})
+        self.assertEqual([(o["id"], o["needs_place"]) for o in rep["overlays_dormant"] if o["id"] == "ca-on-phipa"],
+                         [("ca-on-phipa", ["on"])])
+
+    def test_place_code_selects_the_regimes_that_govern_it(self):
+        got, unknown, _, places = subrosa.resolve_markets(self.recs, {"on"}, SCHEMA)
+        self.assertEqual((got, unknown, places), ({"ca-pipeda-law25"}, [], {"on"}))
+
+    def test_floor_api_place_selection(self):
+        f = lambda places: [o["id"] for o in subrosa.floor(self.recs, SCHEMA, TODAY, {"ca-pipeda-law25"},
+                                                           data={"health"}, places=places)["overlays"]]
+        self.assertEqual(f(set()), [])
+        self.assertEqual(f({"on"}), ["ca-on-phipa"])
+        self.assertEqual(f(None), ["ca-on-phipa"])  # no place selection made: nothing filtered
+
+    def test_deny_overlay_confined_to_an_unknown_or_foreign_place(self):
+        base = next(r for r in self.recs if r["id"] == "ca-on-phipa")
+        a = copy.deepcopy(base); a["trigger"]["within"] = ["zz"]
+        b = copy.deepcopy(base); b["trigger"]["within"] = ["il"]
+        self.assertTrue(any("not a place" in e for e in subrosa.validate(a, SCHEMA, TODAY)[0]))
+        self.assertTrue(any("not in trigger.where" in e for e in subrosa.validate(b, SCHEMA, TODAY)[0]))
+
+    def test_deny_unknown_market_or_data_class(self):
+        with self.assertRaisesRegex(ValueError, "unknown market"):
+            subrosa.scope_report(self.recs, SCHEMA, TODAY, {"zz"}, set())
+        with self.assertRaisesRegex(ValueError, "unknown data class"):
+            subrosa.scope_report(self.recs, SCHEMA, TODAY, {"jp"}, {"helth"})
+
+    def test_scope_fires_overlays_and_lists_dormant_ones(self):
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"us-ca-ccpa"}, {"health"})
+        self.assertEqual([o["id"] for o in rep["overlays_fired"]], ["us-hipaa"])
+        self.assertIn("us-coppa", [o["id"] for o in rep["overlays_dormant"]])
+        self.assertEqual(rep["floor"]["A11.standard"]["floor"], "prescriptive")
+        self.assertIn("Not legal advice", subrosa.scope_text(rep))
+
+    def test_scope_horizon_is_limited_to_selected_regimes(self):
+        rep = subrosa.scope_report(self.recs, SCHEMA, TODAY, {"jp"}, set())
+        self.assertTrue(rep["horizon"])
+        self.assertEqual({x["regime"] for x in rep["horizon"]}, {"jp-appi"})
+
+    def test_export_matches_its_schema_and_is_deterministic(self):
+        import json
+        doc = subrosa.export_doc(self.recs, SCHEMA, TODAY)
+        text = json.dumps(doc, sort_keys=True)
+        self.assertEqual(text, json.dumps(subrosa.export_doc(subrosa.load_records(), SCHEMA, TODAY), sort_keys=True))
+        schema = json.loads((subrosa.ROOT / "taxonomy" / "export.schema.json").read_text())
+        self.assertEqual(_check(schema, schema, json.loads(text)), [])
+        self.assertEqual(len(doc["records"]), len(self.recs))
+
+    def test_deny_export_that_breaks_the_schema(self):
+        import json
+        doc = json.loads(json.dumps(subrosa.export_doc(self.recs, SCHEMA, TODAY)))
+        doc["records"][0]["cells"][0]["state"] = "live"
+        del doc["floor"]["provenance"]
+        schema = json.loads((subrosa.ROOT / "taxonomy" / "export.schema.json").read_text())
+        errs = _check(schema, schema, doc)
+        self.assertTrue(any("not in enum" in e for e in errs) and any("missing provenance" in e for e in errs))
+
+
+class Register(unittest.TestCase):
+    """Typed conflicts, crate links, diff."""
+    recs = subrosa.load_records()
+    doc = subrosa.load_conflicts()
+    crates = subrosa.load_crates()
+
+    def test_new_record_joins_a_conflict_by_its_cells(self):
+        new = record(id="zz-new", cell=[{"axis": "A6", "field": "rights", "instrument": "act", "value": ["erasure"],
+                                         "evidence": "primary", "source": URL, "checked": D(2026, 11, 1)}])
+        c1 = next(c for c in subrosa.conflict_view(self.doc, self.recs + [new], SCHEMA, TODAY) if c["id"] == "C1")
+        self.assertIn("zz-new", c1["sides"][0]["parties"])
+        before = next(c for c in subrosa.conflict_view(self.doc, self.recs, SCHEMA, TODAY) if c["id"] == "C1")
+        self.assertNotIn("zz-new", before["sides"][0]["parties"])
+
+    def test_pending_cells_do_not_make_a_party(self):
+        # India's erasure right is enacted but not in force until 2027-05-13.
+        c1 = lambda d: next(c for c in subrosa.conflict_view(self.doc, self.recs, SCHEMA, d) if c["id"] == "C1")
+        self.assertNotIn("in-dpdpa", c1(D(2026, 11, 13))["sides"][0]["parties"])
+        self.assertIn("in-dpdpa", c1(D(2027, 5, 13))["sides"][0]["parties"])
+
+    def test_gated_conflict_needs_its_data_class(self):
+        cv = subrosa.conflict_view(self.doc, self.recs, SCHEMA, TODAY)
+        ids = lambda data: {c["id"] for c in subrosa.applicable_conflicts(cv, {"eu-gdpr-uk"}, data)}
+        self.assertNotIn("C8", ids(set()))
+        self.assertIn("C8", ids({"financial"}))
+        self.assertNotIn("C5", ids({"children"}))  # no age-assurance overlay selected
+        self.assertIn("C5", {c["id"] for c in subrosa.applicable_conflicts(cv, {"eu-gdpr-uk", "uk-osa"}, {"children"})})
+
+    def test_deny_conflict_naming_a_regime_that_does_not_exist(self):
+        bad = copy.deepcopy(self.doc)
+        bad["conflict"][0]["side"][0]["named"] = [{"regime": "xx-nowhere"}]
+        bad["conflict"][1]["side"][1]["match"] = [{"field": "A7.deletion_duty", "eq": "x", "has": "y"}]
+        errs = subrosa.validate_conflicts(bad, self.recs, SCHEMA, self.crates)
+        self.assertTrue(any("xx-nowhere" in e for e in errs) and any("exactly one of" in e for e in errs))
+
+    def test_deny_crate_without_a_declared_claim_or_system_duty(self):
+        errs = subrosa.validate_crates({"subrosa-x": {}, "subrosa-y": {"denies": "d", "serves": [
+            {"axis": "A7", "principle": "P4", "claim": "c"}]}}, SCHEMA)
+        self.assertTrue(any("subrosa-x" in e and "serves" in e for e in errs))
+        self.assertTrue(any("subrosa-y" in e and "system_must" in e for e in errs))
+
+    def test_deny_crate_and_register_disagreeing(self):
+        crates = copy.deepcopy(self.crates)
+        crates["subrosa-aggregate"]["conflicts"] = ["C1"]
+        errs = subrosa.validate_conflicts(self.doc, self.recs, SCHEMA, crates)
+        self.assertTrue(any("subrosa-aggregate" in e and "disagree" in e for e in errs))
+
+    def test_conflicts_page_keeps_every_prose_part(self):
+        page = subrosa.conflicts_page(self.doc, self.recs, SCHEMA, TODAY)
+        for c in self.doc["conflict"]:
+            for pt in c["part"]:
+                self.assertIn(pt["label"], page)
+                self.assertIn(pt["text"].split("\n")[0][:80], page)
+
+    def test_diff_shows_india_commencing(self):
+        rep = subrosa.diff_report(self.recs, SCHEMA, D(2026, 11, 13), D(2027, 5, 13), {"in-dpdpa"})
+        self.assertIn({"record": "in-dpdpa", "instrument": "phase3", "from": "enacted", "to": "in-force"}, rep["instruments"])
+        moved = {x["field"]: (x["from"], x["to"]) for x in rep["floor"]}
+        self.assertEqual(moved["A8.authority_deadline_hours"], (None, 72))
+        self.assertTrue(all(x["from"] == "pending" and x["to"] == "in-force" for x in rep["cells"]))
+
+    def test_diff_of_a_date_with_itself_is_empty(self):
+        rep = subrosa.diff_report(self.recs, SCHEMA, TODAY, TODAY)
+        self.assertEqual((rep["floor"], rep["instruments"], rep["cells"]), ([], [], []))
+
+
+class Contributor(unittest.TestCase):
+    def _scaffold(self, **kw):
+        import tomllib
+        text = subrosa.scaffold(SCHEMA, kw.pop("rid", "nz-privacy-act"), "New Zealand - Privacy Act", "Privacy Act 2020",
+                                URL, TODAY, **kw)
+        return tomllib.loads(text)
+
+    def test_scaffold_lists_every_required_field_and_is_not_yet_a_record(self):
+        rec = self._scaffold(in_force=D(2020, 12, 1))
+        have = {f'{c["axis"]}.{c["field"]}' for c in rec["cell"]}
+        self.assertEqual(have, {k for k, sp in SCHEMA["fields"].items() if sp.get("required")})
+        errs, _ = subrosa.validate(rec, SCHEMA, TODAY)
+        self.assertEqual([e for e in errs if "TODO" not in e], [])
+        self.assertTrue(any("TODO placeholder" in e for e in errs))
+        self.assertEqual(subrosa.depth(rec, SCHEMA, TODAY)[1], 0)
+
+    def test_filled_scaffold_validates(self):
+        rec = self._scaffold(in_force=D(2020, 12, 1))
+        rec["summary"] = "A principles-based act."
+        self.assertEqual(subrosa.validate(rec, SCHEMA, TODAY)[0], [])
+
+    def test_sectoral_scaffold_carries_a_trigger(self):
+        rec = self._scaffold(rid="us-vppa", sectoral=True, data=["online-service"], in_force=D(1988, 11, 5))
+        self.assertEqual((rec["kind"], rec["trigger"]["where"], rec["trigger"]["data"]), ("sectoral", ["us"], ["online-service"]))
+
+    def test_deny_bad_scaffold_inputs(self):
+        for kw, msg in ((dict(rid="NZ_act"), "must look like"), (dict(sectoral=True), "needs --data"),
+                        (dict(sectoral=True, data=["helth"]), "unknown data class")):
+            with self.assertRaisesRegex(ValueError, msg):
+                self._scaffold(**kw)
+        with self.assertRaisesRegex(ValueError, "must be the URL"):
+            subrosa.scaffold(SCHEMA, "nz-x", "t", "i", "a book", TODAY)
+
+
+class Map(unittest.TestCase):
+    """The map: every general law has a place, every place is drawn, every answer is ordered."""
+
+    def test_shipped_places_and_order_pass(self):
+        self.assertEqual(subrosa.validate_places(subrosa.load_places(), subrosa.load_map(), subrosa.load_records()), [])
+        self.assertEqual(subrosa.validate_questions(subrosa.load_questions(), subrosa.load_records(), SCHEMA, TODAY), [])
+
+    def test_deny_undrawn_code_missing_place_and_sectoral_law(self):
+        places = copy.deepcopy(subrosa.load_places())
+        places["regions"]["jp-appi"] = ["XXX"]
+        del places["regions"]["ng-ndpa"]
+        places["regions"]["us-hipaa"] = ["USA"]
+        errs = " | ".join(subrosa.validate_places(places, subrosa.load_map(), subrosa.load_records()))
+        self.assertIn("'XXX', which taxonomy/geo/map.json does not draw", errs)
+        self.assertIn("ng-ndpa has no place on the map", errs)
+        self.assertIn("'us-hipaa', which is not a general law", errs)
+
+    def test_sectoral_laws_are_placed_by_group(self):
+        places = copy.deepcopy(subrosa.load_places())
+        places["also"]["jp-appi"] = ["JPN"]
+        places["also"]["us-hipaa"] = ["@MARS"]
+        errs = " | ".join(subrosa.validate_places(places, subrosa.load_map(), subrosa.load_records()))
+        self.assertIn("'jp-appi', which is not a sectoral law", errs)
+        self.assertIn("unknown group '@MARS'", errs)
+        shapes = set(subrosa.load_map()["world"]["shapes"])
+        us = subrosa.expand_places(["@US"], {}, shapes)
+        self.assertIn("US-TX", us)
+        self.assertFalse(any(c.startswith("CA-") for c in us))
+        self.assertEqual(subrosa.expand_places(["@EU"], {"eu-gdpr-uk": ["FRA"]}, shapes), ["FRA"])
+
+    def test_deny_answer_the_order_does_not_place(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        child = next(q for q in doc["question"] if q["id"] == "child")
+        child["deeper"].remove("16")
+        doc["question"][0]["deeper"] = ["false", "true", "maybe"]
+        errs = " | ".join(subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY))
+        self.assertIn("eu-gdpr-uk answers '16', which `deeper` does not place", errs)
+        self.assertIn("`deeper` lists 'maybe'", errs)
+
+    def test_tokens_follow_the_page(self):
+        q = {"field": "A8.authority_deadline_hours", "fallback": "A8.clock_model"}
+        toks = subrosa.answer_tokens(subrosa.load_records(), q, TODAY)
+        self.assertEqual(toks["eu-gdpr-uk"], "72")
+        self.assertEqual(subrosa._token(True), "true")
+        self.assertEqual(subrosa._token(72.0), "72")
+
+    def test_only_the_questions_page_carries_the_map(self):
+        pages = subrosa.site_pages(subrosa.load_records(), SCHEMA, TODAY)
+        def data(page):
+            raw = page.split('<script type="application/json" id="data">', 1)[1].split("</script>", 1)[0]
+            return json.loads(raw)
+        idx, ref = data(pages["index.html"]), data(pages["reference.html"])
+        self.assertIn("map", idx)
+        self.assertNotIn("map", ref)
+        self.assertIn("US-TX", idx["map"]["us"]["shapes"])
+        self.assertIn("CA-QC", idx["map"]["ca"]["shapes"])
+        self.assertIn("sg-pdpa", idx["map"]["dots"])
+
+    def test_projection(self):
+        import mapdata
+        self.assertEqual(mapdata.equal_earth(0, 0), (0.0, -0.0))
+        x1, y1 = mapdata.equal_earth(100, 40)
+        x2, y2 = mapdata.equal_earth(-100, -40)
+        self.assertAlmostEqual(x1, -x2)
+        self.assertAlmostEqual(y1, -y2)
+        line = [(0, 0), (1, 0.01), (2, 0), (3, 5), (4, 0)]
+        self.assertEqual(mapdata._simplify(line, 0.5), [(0, 0), (2, 0), (3, 5), (4, 0)])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class Site(unittest.TestCase):
+    """The browsing site: self-contained pages, no network loads, script-safe data, stable output."""
+
+    def pages(self, recs=None):
+        recs = recs if recs is not None else subrosa.load_records()
+        return subrosa.site_pages(recs, SCHEMA, TODAY)
+
+    def test_pages_are_self_contained(self):
+        pages = self.pages()
+        self.assertEqual(set(pages), {"index.html", "reference.html"})
+        for name, page in pages.items():
+            with self.subTest(page=name):
+                self.assertTrue(page.startswith("<!DOCTYPE html>"))
+                self.assertNotIn(subrosa.SITE_SLOT, page)
+                self.assertNotIn("__AS_OF__", page)
+                self.assertIn("connect-src 'none'", page)
+                for bad in ("<script src", "<link", "<iframe", "<img", "@import", "url(http"):
+                    self.assertNotIn(bad, page)
+
+    def test_data_round_trips_and_cannot_close_the_script(self):
+        recs = subrosa.load_records()
+        cell = next(c for r in recs for c in r.get("cell", []) if c.get("text"))
+        cell["text"] = "breaks out </script><script>alert(1)</script> <!-- here"
+        for name, page in self.pages(recs).items():
+            with self.subTest(page=name):
+                self.assertEqual(page.count("</script>"), 2)  # the data block and the app script, nothing else
+                tag = '<script type="application/json" id="data">'
+                start = page.index(tag) + len(tag)
+                doc = json.loads(page[start:page.index("</script>", start)])
+                self.assertIn(cell["text"], [c.get("text") for r in doc["records"] for c in r["cells"]])
+                self.assertEqual(set(doc["axes"]), set(SCHEMA["axis"]))
+                self.assertTrue(doc["questions"]["question"])
+
+    def test_pages_are_deterministic(self):
+        self.assertEqual(self.pages(), self.pages())
+
+    def test_reader_tools_are_wired(self):
+        page = self.pages()["index.html"]
+        for needle in ('id="find"', 'role="combobox"', 'href="#vs"', 'href="#glossary"', 'id="csvall"',
+                       'h.startsWith("b-")', 'h.startsWith("vs-")', 'h.startsWith("qa-")', "@media print",
+                       'tabindex="0" role="group" data-layer', 'class="sr mapsay" aria-live="polite"'):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, page)
+
+    def test_csv_cells_cannot_become_formulas(self):
+        import shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        src = (Path(subrosa.__file__).parent / "site.html").read_text(encoding="utf-8")
+        start = src.index("const csvCell = v => {")
+        fn = src[start:src.index("};", start) + 2]
+        cases = ["=1+1", "+SUM(A1)", "-2", "@cmd", "\tx", "plain", 'say "hi", ok', ["a", "b"], None]
+        out = subprocess.run([node, "-e", fn + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(csvCell)))"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), ["'=1+1", "'+SUM(A1)", "'-2", "'@cmd", "'\tx", "plain", '"say ""hi"", ok"', "a; b", ""])
+
+
+class Native(unittest.TestCase):
+    """Original-language excerpts: the operative words, in a known language, with an official source."""
+
+    def test_shipped_excerpts_pass_and_reach_the_export(self):
+        recs = subrosa.load_records()
+        errs = [e for r in recs for i, c in enumerate(r.get("cell", [])) for e in subrosa.native_errors(f"{r['id']} #{i}", c)]
+        self.assertEqual(errs, [])
+        doc = subrosa.export_doc(recs, SCHEMA, TODAY)
+        langs = {c["native"]["lang"] for r in doc["records"] for c in r["cells"] if "native" in c}
+        self.assertTrue({"ja", "th", "de", "fr"} <= langs, langs)
+
+    def test_deny_bad_excerpts(self):
+        base = {"axis": "A8", "field": "clock_model", "value": "fixed-clock"}
+        ok = {"lang": "ja", "text": "報告しなければならない。", "cite": "第二十六条第一項", "source": "https://example.go.jp/x"}
+        self.assertEqual(subrosa.native_errors("w", {**base, "native": ok}), [])
+        self.assertEqual(subrosa.native_errors("w", {"axis": "A6", "field": "response_days", "absent": True, "native": ok}), [])
+        bad = " | ".join(subrosa.native_errors("w", {**base, "native": {**ok, "lang": "xx", "source": "file:///x", "extra": 1}}))
+        self.assertIn("native.lang 'xx'", bad)
+        self.assertIn("http(s) URL", bad)
+        self.assertIn("unknown keys", bad)
+        long = subrosa.native_errors("w", {**base, "native": {**ok, "text": "あ" * 500}})
+        self.assertTrue(any("operative words only" in e for e in long), long)
+        none = subrosa.native_errors("w", {"axis": "A8", "field": "clock_model", "native": ok})
+        self.assertTrue(any("must hold a reading" in e for e in none), none)
+
+
+class Questions(unittest.TestCase):
+    """Plain questions: their fields exist, and a summary cannot state a number the readings lack."""
+
+    def test_shipped_questions_pass(self):
+        self.assertEqual(subrosa.validate_questions(subrosa.load_questions(), subrosa.load_records(), SCHEMA, TODAY), [])
+
+    def deny_summary_number_not_in_the_data(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        q = next(x for x in doc["question"] if x["field"] == "A8.authority_deadline_hours")
+        q["summary"] = "Usually within 48 hours."
+        errs = subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY)
+        self.assertTrue(any("'48 hours'" in e for e in errs), errs)
+
+    test_deny_summary_number_not_in_the_data = deny_summary_number_not_in_the_data
+
+    def test_hours_may_be_written_as_days(self):
+        self.assertEqual(subrosa.summary_numbers_ok("full report within 30 days", [720], "A8.authority_deadline_hours"), [])
+        self.assertEqual(subrosa.summary_numbers_ok("10% of sales", ["up to 10% (KRW 5bn)"], "A1.penalty_ceiling"), [])
+
+    def test_deny_unknown_field_label_and_regime(self):
+        doc = copy.deepcopy(subrosa.load_questions())
+        doc["question"][0]["field"] = "A8.nope"
+        doc["question"][1]["labels"] = {"maybe": "perhaps"}
+        doc["names"]["xx-nowhere"] = "Nowhere"
+        errs = " | ".join(subrosa.validate_questions(doc, subrosa.load_records(), SCHEMA, TODAY))
+        self.assertIn("'A8.nope' not in schema", errs)
+        self.assertIn("label for 'maybe'", errs)
+        self.assertIn("unknown regime 'xx-nowhere'", errs)
+
+
+class FeedTests(unittest.TestCase):
+    def test_feed_is_well_formed_and_graded(self):
+        import xml.etree.ElementTree as ET
+        today = dt.date(2026, 11, 15)
+        errs, _, recs, _ = subrosa.check_all(today)
+        self.assertEqual(errs, [])
+        ents = subrosa.feed_entries(recs, subrosa.load_changes(), today)
+        self.assertTrue(ents)
+        self.assertEqual(ents, sorted(ents, key=lambda e: (e["date"], e["id"]), reverse=True))
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        root = ET.fromstring(subrosa.feed_atom(ents, today))
+        self.assertEqual(len(root.findall("a:entry", ns)), len(ents))
+        for e in root.findall("a:entry", ns):
+            self.assertIn("[Evidence: ", e.find("a:summary", ns).text)
+        doc = json.loads(subrosa.feed_json(ents, today))
+        self.assertEqual(len({i["id"] for i in doc["items"]}), len(ents))
+        self.assertTrue(all(i["_subrosa"]["evidence"] in ("primary", "secondary", "suite") for i in doc["items"]))
+        earlier = subrosa.feed_entries(recs, subrosa.load_changes(), dt.date(2026, 11, 14))
+        self.assertFalse(any(e["date"] > dt.date(2026, 11, 14) for e in earlier))
+
+    def test_bad_change_entries_are_refused(self):
+        today = dt.date(2026, 11, 15)
+        _, _, recs, _ = subrosa.check_all(today)
+        bad = {"change": [{"id": "x", "date": dt.date(2027, 1, 1), "regime": "nowhere", "kind": "rumour",
+                           "title": "t", "summary": "s", "evidence": "VERIFY", "checked": dt.date(2026, 1, 1), "source": "ftp://x"}]}
+        msgs = " ".join(subrosa.validate_changes(bad, recs, today))
+        for frag in ("unknown regime", "kind must be", "evidence must be", "checked is before", "http(s)"):
+            self.assertIn(frag, msgs)
+

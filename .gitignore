@@ -9,3 +9,7 @@ other docs/
 
 # Rust build artifacts
 /code/target/
+__pycache__/
+
+# Built browsing site (python3 tools/subrosa.py site)
+/site/

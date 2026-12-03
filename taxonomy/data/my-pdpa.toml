@@ -1,0 +1,452 @@
+schema = "2.0"
+id = "my-pdpa"
+title = "Malaysia - PDPA"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-17. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "my-pdpa"
+name = "Personal Data Protection Act 2010 (Act 709) + PDP (Amendment) Act 2024 (Act A1727 — royal assent Oct 9 2024, gazetted Oct 17 2024, in force in three phases: Jan 1 / Apr 1 / Jun 1 2025) + Commissioner's Guidelines (2025): Data Breach Notification · DPO Appointment · Cross-Border Personal Data Transfer (No. 3/2025, issued Apr 29 2025)"
+in_force = 2025-06-01
+checked = 2026-11-14
+note = "The principal Act read in the Commissioner of Law Revision reprint as at 1 July 2023, on a copy; Act A1727 read in its gazetted text, on a copy. Phase dates come from secondary sources."
+source = "https://aipalync.org/document/view/103"
+
+[[watch]]
+id = "guidelines"
+question = "Commissioner's guidelines under Act A1727"
+finding = "Second tranche issued 2026-04-30: DPIA, Data Protection by Design, Automated Decision-Making and Profiling. Data-portability guideline still to come"
+checked = 2026-11-12
+source = "https://www.roedl.com/en/insights/malaysia-new-personal-data-protection-guidelines/"
+
+[[watch]]
+id = "cross-border"
+question = "State of the 2024 amendment's transfer and breach rules"
+finding = "Cross-border rules in force 2025-04-01 (transfer guidelines 2025-04-29 require a transfer impact assessment); breach notification under s. 12B operative 2025-06-01."
+checked = 2026-11-12
+source = "https://www.dlapiperdataprotection.com/?c=MY"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "my-pdpa"
+value = true
+text = "Besides persons established in Malaysia, the Act applies to a person not established there who uses equipment in Malaysia to process personal data otherwise than for transit. Data processed wholly outside Malaysia is excluded unless intended for further processing in Malaysia. Recorded as true on the equipment limb; previously false."
+cite = "PDPA ss. 2(2), 3(2)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "my-pdpa"
+value = "Processing of personal data in commercial transactions; federal and state governments excluded"
+text = "Any person who processes, or controls or authorises the processing of, personal data in respect of commercial transactions. The Federal and State Governments are excluded. Read in the official reprint as at 1 July 2023, on a third-party host, together with Amendment Act A1727."
+cite = "PDPA ss. 2(1), 3(1)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "my-pdpa"
+text = "Processing of personal data in respect of **commercial transactions**; Federal/State Governments excluded. 2024 Amendment renames \"data user\" → **\"data controller\"** and extends direct obligations to **data processors** (security). Extraterritorial reach: limited (established-in-Malaysia or equipment-in-Malaysia model)."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "my-pdpa"
+value = false
+text = "The Act gives data subjects no civil right to compensation. Remedies run through complaints to the Commissioner, enforcement notices and the Appeal Tribunal, and criminal offences; the 2024 amendment adds none."
+cite = "PDPA ss. 102-109; Act A1727"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "my-pdpa"
+value = "Personal Data Protection Commissioner"
+text = "The Personal Data Protection Commissioner, appointed by the Minister, enforces the Act and monitors compliance."
+cite = "PDPA ss. 47-48"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "my-pdpa"
+value = "RM 1,000,000 and 3 years imprisonment for breach of the Data Protection Principles"
+text = "Contravening the Personal Data Protection Principles: fine of up to RM 1,000,000, imprisonment of up to three years, or both, raised from RM 300,000 and two years by the 2024 amendment and extended to data processors for the Security Principle. Failing to notify a breach: up to RM 250,000 or two years."
+cite = "PDPA ss. 5(2), 12B (as amended by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "my-pdpa"
+text = "Personal Data Protection Commissioner (JPDP/PDPD). Penalties (web-verified): Data Protection Principles breaches raised **RM300,000 → RM1,000,000** and imprisonment **2 → 3 years** (A1727). Private right of action: *not located*."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "my-pdpa"
+value = "consent-centric"
+text = "Personal data other than sensitive data may not be processed without consent, subject to listed exceptions such as contract performance and legal obligation."
+cite = "PDPA s. 6(1)-(2)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "my-pdpa"
+value = "opt-in"
+text = "A data controller may not process personal data unless the data subject has consented, subject to listed necessity exceptions; sensitive personal data needs explicit consent."
+cite = "PDPA ss. 6(1)-(2), 40(1)(a)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "my-pdpa"
+value = "opt-in-explicit"
+text = "Sensitive personal data may be processed only with explicit consent or under a listed exception such as employment law, vital interests, medical purposes or legal proceedings."
+cite = "PDPA s. 40"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "my-pdpa"
+text = "`basis_model:` consent-centric — General Principle requires consent unless a listed necessity ground applies (contract, legal obligation, vital interests, justice, public functions). Seven Personal Data Protection Principles structure the Act (General; Notice & Choice; Disclosure; Security; Retention; Data Integrity; Access). Sensitive personal data: explicit consent. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "my-pdpa"
+value = "necessity"
+text = "Processing must be for a lawful purpose directly related to an activity of the controller, and the data must be adequate but not excessive in relation to that purpose."
+cite = "PDPA s. 6(3)"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "my-pdpa"
+text = "`test_type:` necessity — personal data must not be excessive in relation to purpose. P-mapping: **P1**. Tag: `ARCH-DISSOLVES`."
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "my-pdpa"
+value = "Notice and Choice fixes the purpose set; no disclosure for another purpose without consent"
+text = "Written notice sets out the purposes and classes of third parties; without consent, data may not be disclosed for another purpose or to parties outside those classes."
+cite = "PDPA ss. 7, 8"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "my-pdpa"
+text = "Notice & Choice fixes the purpose set; Disclosure Principle bars other-purpose disclosure without consent. P2. Tag: `PROCEDURAL`."
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "my-pdpa"
+value = "prohibitive-list"
+cite = "PDPA ss. 4, 40"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "my-pdpa"
+value = ["health", "political-opinions", "religious-beliefs", "criminal-data", "biometric"]
+text = "Physical or mental health or condition; political opinions; religious beliefs or other beliefs of a similar nature; the commission or alleged commission of an offence; biometric data, added by the 2024 amendment; and any other category the Minister prescribes."
+cite = "PDPA s. 4 'sensitive personal data' (as amended by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "my-pdpa"
+text = "`sensitive_model:` prohibitive-list (consent-escalation form): physical/mental health; political opinions; religious or similar beliefs; commission/alleged commission of an offence; **+ biometric data (added by A1727, web-verified — \"personal data resulting from technical processing of physical, physiological or behavioural characteristics\")**. Explicit consent required. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "my-pdpa"
+value = ["access", "rectification", "portability", "objection"]
+text = "Access and a copy (ss. 30-31); correction (ss. 34-35); withdrawal of consent (s. 38); to stop processing likely to cause unwarranted substantial damage or distress (s. 42) and to stop direct marketing (s. 43), recorded together as objection; transmission of one's data to another controller where technically feasible (s. 43A, added in 2024)."
+cite = "PDPA ss. 30-35, 38, 42, 43, 43A"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "my-pdpa"
+value = 21
+text = "Access and correction requests: not later than twenty-one days from receipt; where that is not possible, notice before the deadline and full compliance within fourteen further days."
+cite = "PDPA ss. 31, 35"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "my-pdpa"
+text = "Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Response clocks: *not located*. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "my-pdpa"
+value = "self-executing"
+text = "Personal data may not be kept longer than necessary for its purpose, and the controller must take all reasonable steps to destroy or permanently delete it once no longer required."
+cite = "PDPA s. 10"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "my-pdpa"
+text = "Retention Principle: no longer than necessary; reasonable steps to destroy or permanently delete thereafter. P4. Tag: `ARCH-SATISFIES`."
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "my-pdpa"
+value = "fixed-clock"
+text = "Commissioner: as soon as practicable and no later than 72 hours; missing items may follow in phases within 30 days; a late notice must give reasons with evidence (timeline, internal communications). Affected data subjects: without unnecessary delay and no later than 7 days after the Commissioner notification. A notification counts only once the Commissioner confirms receipt. The duty is the controller's; processors must be bound by contract to tell the controller promptly and help."
+cite = "PDPA s. 12B; DBN Guideline paras. 6.1, 7.3, 7.5, 7.7, 9.1, 12"
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "my-pdpa"
+value = 72
+text = "72 hours. Para 6.1 runs it from the occurrence of the breach, but the worked examples in para 6.2 start it when the controller is informed, realises the mistake or confirms the compromise. Design to the earlier reading."
+cite = "DBN Guideline paras. 6.1-6.2"
+doubt = "The 72 hours is set by the Commissioner's guideline, not the Act (s. 12B: as soon as practicable). Para 6.1 runs it from the occurrence of the breach (selepas berlakunya); the para 6.2 examples run it from awareness or confirmation."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "my-pdpa"
+text = "`clock_model:` **fixed-clock (web-verified, from June 1 2025):** notify the Commissioner as soon as practicable and **no later than 72 hours** from becoming aware of the breach; notify affected individuals **without unnecessary delay where significant harm is likely** (Commissioner's Guidelines, 2025). Pre-2024 the Act had no breach duty. Tag: duty `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "my-pdpa"
+value = "statutory"
+text = "The Act's definition of 'relevant person' sets the age at which a parent or guardian acts for a data subject."
+cite = "PDPA s. 4 'relevant person'"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "my-pdpa"
+value = 18
+text = "For a data subject below eighteen, the relevant person is the parent, guardian or person with parental responsibility."
+cite = "PDPA s. 4 'relevant person'"
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "my-pdpa"
+text = "No statutory age threshold or child-consent regime — *not located*. Tag: —."
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "my-pdpa"
+value = "adequacy+mechanisms"
+text = "Since the 2024 amendment, the Minister's whitelist is gone: a controller may transfer where the destination has a law substantially similar to the Act or ensures an adequate level of protection, or under an exception such as consent, contract necessity, legal proceedings, vital interests, or reasonable precautions and due diligence."
+cite = "PDPA s. 129(2)-(3), as amended by Act A1727 s. 12"
+doubt = "The amending Act was read as amending instructions; the consolidated s. 129 after amendment was not read. Commencement on 2025-04-01 comes from a secondary source."
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "my-pdpa"
+text = "`transfer_model:` **receiving-jurisdiction assessment (whitelist removed)** — A1727 removed the s. 129 ministerial whitelist `[UNVERIFIED at section level]`. **CBPDT Guidelines No. 3/2025 (Apr 29 2025; contents web-verified 2026-07-17):** transfer permitted where the destination has law **substantially similar** to the PDPA, or ensures protection **at least equivalent**, or under enumerated exceptions — a risk-based assessment model replacing the whitelist. Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "my-pdpa"
+value = "principles"
+text = "Practical steps to protect personal data from loss, misuse, modification and unauthorised access or disclosure. Since the 2024 amendment the Security Principle binds data processors directly."
+cite = "PDPA ss. 5(1A), 9"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "my-pdpa"
+text = "Security Principle: practical protective steps; A1727 extends security obligations **directly to data processors** (web-verified). **P7**. Tag: `ARCH-SATISFIES`."
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "my-pdpa"
+value = "none"
+text = "Neither the Act nor the 2024 amendment requires an impact assessment."
+cite = "PDPA (Act 709); Act A1727"
+doubt = "The Commissioner issued a DPIA guideline on 2026-04-30 (reported in a secondary source); whether it binds was not checked."
+evidence = "primary"
+source = "https://aipalync.org/document/view/103"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "my-pdpa"
+text = "`dpia_model:` none in the Act. **DPO mandatory from June 1 2025 (web-verified)** for controllers *and* processors meeting thresholds: **>20,000 data subjects; or >10,000 sensitive-data subjects; or regular and systematic monitoring** — Commissioner notified of appointments. (Governance-roles fact — parked for the v1.1 A1 field.) Tag: `PROCEDURAL`."
+tags = [{mode = "PROCEDURAL"}]
+evidence = "suite"
+source = ".fable/reconciliation-log.md"
+checked = 2026-07-17
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "my-pdpa"
+text = "Since 2026-04-30 there is a Commissioner's **DPIA Guideline** (with a template; review after significant change or at least every two years), alongside guidelines on Data Protection by Design (voluntary) and Automated Decision-Making and Profiling. The Act itself still mandates no DPIA; whether the DPIA Guideline binds was not confirmed."
+evidence = "secondary"
+source = "https://hlc.com/en/publications/malaysia-issues-three-data-protection-risk-management-guides"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "my-pdpa"
+text = "The Act requires a controller to notify the Commissioner of a personal data breach as soon as practicable, and affected data subjects without unnecessary delay where significant harm is likely. It states no number of hours; the 72-hour figure comes from the Commissioner's guideline, read on 2026-11-14 (see the A8 clock cells)."
+cite = "PDPA s. 12B (inserted by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "my-pdpa"
+text = "Controllers and processors must appoint one or more data protection officers and notify the Commissioner of the appointment."
+cite = "PDPA s. 12A (inserted by Act A1727)"
+evidence = "primary"
+source = "https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+instrument = "my-pdpa"
+value = "Significant harm (five listed tests, including more than 1,000 data subjects); individuals on the same tests without the scale limb"
+text = "Commissioner: breaches that cause or are likely to cause significant harm, meaning the data could cause physical harm, financial loss, credit damage or loss of property; be misused for illegal purposes; is sensitive personal data; could enable identity fraud with other information; or affects more than 1,000 data subjects. Individuals: the same tests without the scale limb; encrypted, unintelligible data needs no individual notice. Keep a register of every breach, notified or not, for at least two years."
+cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+instrument = "my-pdpa"
+value = "risk-or-scale"
+text = "A harm or risk test with a headcount limb among the alternatives, so the clock reaches serious breaches whatever their size."
+cite = "DBN Guideline paras. 5.1-5.4, 8.1-8.3, 14.1"
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14

@@ -1,0 +1,453 @@
+schema = "2.0"
+id = "th-pdpa"
+title = "Thailand - PDPA"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-04. Each axis's original prose is kept verbatim as a note; the typed cells above it are the normalized reading. Inline `[UNVERIFIED]` markers inside the notes are the original author's and still stand."
+
+[[instrument]]
+id = "th-pdpa"
+name = "Personal Data Protection Act B.E. 2562 (2019); full force June 1 2022"
+in_force = 2022-06-01
+checked = 2026-11-14
+note = "Read in Thai, the only authentic text: Royal Gazette vol. 136, part 69 Kor, 27 May 2019, pp. 52 ff., from a copy of the Gazette PDF (T_0052) hosted by Mahidol University; ratchakitcha.soc.go.th could not be reached. No English translation is official. Not amended as of 2026-11-14."
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+
+[[instrument]]
+id = "th-dsar-2026"
+name = "PDPC Notification on rules for access requests B.E. 2569 (2026)"
+in_force = 2026-09-14
+checked = 2026-11-14
+source = "https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests"
+note = "Published in the Government Gazette on 2026-07-16, in force 60 days later. Read in law-firm summaries; the Thai Gazette text was not read."
+
+[[watch]]
+id = "amendment-bill"
+question = "Bill to amend the PDPA"
+finding = "A draft amending bill went to public consultation from 2026-07-16 to 2026-08-15. It would restructure s. 24 so consent becomes one of seven equal lawful bases, and widen exemptions for anticorruption bodies. Not enacted; takes effect the day after Gazette publication if passed."
+checked = 2026-11-14
+source = "https://www.mondaq.com/data-protection/1826470/thailand-proposes-significant-amendments-to-the-personal-data-protection-act"
+
+[[watch]]
+id = "enforcement"
+question = "PDPC enforcement and sub-regulations"
+finding = "First reported fines in August 2025: eight fines across five cases, about THB 21.5M in total"
+checked = 2026-11-12
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "th-pdpa"
+value = true
+text = "Covers controllers and processors in Thailand wherever processing occurs, and those abroad that offer goods or services to people in Thailand (payment or not) or monitor their behaviour in Thailand; such overseas controllers appoint a representative in Thailand."
+cite = "ss. 5, 37(5)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ในกรณีที่ผู้ควบคุมข้อมูลส่วนบุคคลหรือผู้ประมวลผลข้อมูลส่วนบุคคลอยู่นอกราชอาณาจักร …", cite = "มาตรา ๕ วรรคสอง", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "th-pdpa"
+value = "Processing of personal data of individuals in Thailand"
+cite = "s. 5"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "th-pdpa"
+text = "Territorial and extraterritorial scope at s. 5; overseas controllers caught by s. 5(2) appoint a Thai representative (s. 37(5)), subject to s. 38 exemptions."
+cite = "ss. 5, 37(5), 38"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "th-pdpa"
+value = true
+text = "Controllers and processors compensate damage from non-compliance, intentional or negligent, with limited defences; courts may add punitive damages up to twice actual compensation; claims within three years of knowledge or ten years of the act."
+cite = "ss. 77-78"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ผู้ควบคุมข้อมูลส่วนบุคคลหรือผู้ประมวลผลข้อมูลส่วนบุคคลซึ่งดำเนินการใด ๆ … ต้องชดใช้ค่าสินไหมทดแทนเพื่อการนั้นแก่เจ้าของข้อมูลส่วนบุคคล", cite = "มาตรา ๗๗ วรรคหนึ่ง", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "th-pdpa"
+value = "Personal Data Protection Committee (PDPC)"
+cite = "ss. 8, 16"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "th-pdpa"
+value = "Administrative fines up to THB 5M (sensitive-data violations), 3M (principles, bases, transfers, security, breach) or 1M (notice, records, DPO); criminal up to 1 year and THB 1M; punitive damages up to twice actual"
+text = "Tiered administrative fines (ss. 82-90); criminal penalties for unlawful sensitive-data processing causing harm (s. 79) and disclosure by officials (s. 80), with directors liable where they instructed or failed to prevent (s. 81)."
+cite = "ss. 79-90"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "… ต้องระวางโทษปรับทางปกครองไม่เกินห้าล้านบาท", cite = "มาตรา ๘๔", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "th-pdpa"
+text = "Committee (s. 8) and expert committees enforce; tiered administrative fines (ss. 82-90), criminal penalties (ss. 79-81) and civil damages with punitive multiple (ss. 77-78). See the typed A1 cells."
+cite = "ss. 8, 71-90"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "th-pdpa"
+value = "consent-centric"
+text = "Collection without consent is prohibited unless one of six exceptions applies: research or statistics with safeguards; danger to life, body or health; contract; public task; legitimate interests not overridden by the data subject's rights; legal compliance (s. 24). Consent is the rule and the bases are exceptions to it. A bill put to consultation in 2026 would make consent one of seven equal bases; not enacted."
+cite = "ss. 19, 24"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ห้ามมิให้ผู้ควบคุมข้อมูลส่วนบุคคลทำการเก็บรวบรวมข้อมูลส่วนบุคคลโดยไม่ได้รับความยินยอมจากเจ้าของข้อมูลส่วนบุคคล เว้นแต่ …", cite = "มาตรา ๒๔", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "th-pdpa"
+value = "opt-in"
+text = "Consent before or at collection, explicit, in writing or electronically where feasible, separate from other matters, not tied to unnecessary data; withdrawal as easy as giving it."
+cite = "s. 19"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "th-pdpa"
+value = "opt-in-explicit"
+cite = "s. 26"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ห้ามมิให้เก็บรวบรวมข้อมูลส่วนบุคคลเกี่ยวกับเชื้อชาติ เผ่าพันธุ์ ความคิดเห็นทางการเมือง … โดยไม่ได้รับความยินยอมโดยชัดแจ้งจากเจ้าของข้อมูลส่วนบุคคล", cite = "มาตรา ๒๖ วรรคหนึ่ง", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "PROCEDURAL"}]
+text = "Six non-consent bases including legitimate interests (s. 24); consent standard at s. 19; explicit consent for sensitive data unless an s. 26 exception applies."
+cite = "ss. 19, 24, 26"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "th-pdpa"
+value = "necessity"
+text = "Collection limited to what is necessary for the controller's lawful purpose."
+cite = "s. 22"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "th-pdpa"
+p = ["P1"]
+tags = [{mode = "ARCH-DISSOLVES"}]
+text = "Necessity limit on collection (s. 22), backed by a 3M administrative fine (s. 83)."
+cite = "ss. 22, 83"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "th-pdpa"
+value = "Use only for notified purposes; a new purpose needs prior notice and consent unless the Act or another law permits"
+cite = "s. 21"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "th-pdpa"
+p = ["P2"]
+tags = [{mode = "PROCEDURAL"}]
+text = "Purpose binding at s. 21, with notice at collection including retention period (s. 23)."
+cite = "ss. 21, 23"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "th-pdpa"
+value = "prohibitive-list"
+cite = "s. 26"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "th-pdpa"
+text = "Racial or ethnic origin, political opinions, religious or philosophical beliefs (no slug for philosophical), sexual behaviour, criminal records, health, disability, trade union information, genetic and biometric data, and data the Committee designates. Adds trade union membership to the earlier list."
+cite = "s. 26"
+value = ["health", "racial-ethnic-origin", "religious-beliefs", "political-opinions", "criminal-data", "biometric", "genetic", "sexual-orientation", "disability", "trade-union-membership"]
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "ARCH-DISSOLVES"}, {mode = "PROCEDURAL"}]
+text = "Prohibited without explicit consent unless an s. 26 exception applies (vital interests, not-for-profit members, manifestly public, legal claims, specified legal obligations with safeguards)."
+cite = "s. 26"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "th-pdpa"
+value = ["access", "rectification", "erasure", "restriction", "portability", "objection"]
+cite = "ss. 30-34"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "th-pdpa"
+value = 30
+text = "Access requests are fulfilled without delay and within 30 days of receipt; the Committee may set rules for extending the period (s. 30). The 2026 notification made under that power is recorded separately."
+cite = "s. 30"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ให้ผู้ควบคุมข้อมูลส่วนบุคคลดำเนินการตามคำขอโดยไม่ชักช้า แต่ต้องไม่เกินสามสิบวัน …", cite = "มาตรา ๓๐ วรรคสี่", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "PROCEDURAL"}]
+text = "Access and copy, including the source of data obtained without consent (s. 30); portability where technically feasible (s. 31); objection with a compelling-grounds test (s. 32); erasure, destruction or anonymisation on listed grounds (s. 33); restriction (s. 34)."
+cite = "ss. 30-34"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "th-pdpa"
+value = "self-executing"
+text = "Controllers must run a system that erases data when the retention period ends, the data is no longer relevant, consent is withdrawn or the data subject asks (s. 37(3)); erasure is also a right (s. 33). Corrects 'on-request'."
+cite = "ss. 33, 37(3)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "จัดให้มีระบบการตรวจสอบเพื่อดำเนินการลบหรือทำลายข้อมูลส่วนบุคคลเมื่อพ้นกำหนด …", cite = "มาตรา ๓๗ (๓)", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "th-pdpa"
+p = ["P4"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Self-executing erasure system (s. 37(3)); retention period disclosed at collection (s. 23)."
+cite = "ss. 23, 37(3)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "th-pdpa"
+value = "fixed-clock"
+text = "Notify the Office within 72 hours of becoming aware, where feasible, unless the breach is unlikely to risk rights and freedoms; notify data subjects without delay where the risk is high."
+cite = "s. 37(4)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "แจ้งเหตุการละเมิดข้อมูลส่วนบุคคลแก่สำนักงานโดยไม่ชักช้าภายในเจ็ดสิบสองชั่วโมง …", cite = "มาตรา ๓๗ (๔)", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "th-pdpa"
+value = 72
+cite = "s. 37(4)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "แจ้งเหตุการละเมิดข้อมูลส่วนบุคคลแก่สำนักงานโดยไม่ชักช้าภายในเจ็ดสิบสองชั่วโมง …", cite = "มาตรา ๓๗ (๔)", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "PROCEDURAL"}]
+text = "72-hour report to the Office unless risk is unlikely; individuals without delay where high risk (s. 37(4)); processors notify controllers (s. 40)."
+cite = "ss. 37(4), 40"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "th-pdpa"
+value = "statutory"
+text = "A minor is under 20 (unless married). Under 10: parental consent always. From 10 to under 20: parental consent unless the minor is competent to do the act alone."
+cite = "PDPA s. 20"
+evidence = "primary"
+source = "https://pdpathailand.com/pdpa/content_eng/article20_eng.php"
+checked = 2026-11-13
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "th-pdpa"
+value = 20
+text = "Section 20 turns on minority, not a stated number: a minor who is not sui juris needs the consent of the holder of parental responsibility as well, unless the act is one a minor may do alone under ss. 22-24 of the Civil and Commercial Code; below 10, consent comes from that person only. Minority ends on completing 20 years (Civil and Commercial Code s. 19) or earlier by marriage (s. 20). Both texts were read in English translations; Thailand publishes no official English version. A 2026 law-journal article confirms the threshold is still 20."
+cite = "PDPA s. 20; Civil and Commercial Code ss. 19-20"
+evidence = "primary"
+source = "https://pdpathailand.com/pdpa/content_eng/article20_eng.php"
+native = { lang = "th", text = "ในกรณีที่เจ้าของข้อมูลส่วนบุคคลเป็นผู้เยาว์ซึ่งยังไม่บรรลุนิติภาวะโดยการสมรส …", cite = "มาตรา ๒๐ วรรคหนึ่ง", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "PROCEDURAL"}]
+text = "Consent for a minor not sui juris comes from the holder of parental responsibility for acts the minor cannot do alone, and always for children under 10 (s. 20); majority is 20 under the Civil and Commercial Code."
+cite = "s. 20"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "th-pdpa"
+value = "adequacy+mechanisms"
+text = "Adequate destination per Committee standards, or an exception (legal compliance, informed explicit consent, contract, vital interests, public interest) (s. 28); certified intra-group policies (s. 29(1)) or suitable safeguards with enforceable rights and remedies (s. 29(3))."
+cite = "ss. 28-29"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+native = { lang = "th", text = "ในกรณีที่ผู้ควบคุมข้อมูลส่วนบุคคลส่งหรือโอนข้อมูลส่วนบุคคลไปยังต่างประเทศ …", cite = "มาตรา ๒๘ วรรคหนึ่ง", source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf" }
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "th-pdpa"
+tags = [{mode = "PROCEDURAL"}]
+text = "See the typed A10 cell; Committee notifications set the adequacy and safeguard standards."
+cite = "ss. 28-29"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "th-pdpa"
+value = "principles"
+cite = "s. 37(1)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "th-pdpa"
+p = ["P7"]
+tags = [{mode = "ARCH-SATISFIES"}]
+text = "Appropriate security measures reviewed as needed, meeting Committee minimum standards (s. 37(1)); processors bound likewise under written agreement (s. 40)."
+cite = "ss. 37(1), 40"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "th-pdpa"
+value = "none"
+text = "The Act mandates no impact assessment; it requires records of processing (s. 39) and a DPO for public authorities, large-scale monitoring and core sensitive-data processing (s. 41)."
+cite = "ss. 39, 41"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "th-pdpa"
+text = "No statutory DPIA; records (s. 39) and DPO (ss. 41-42)."
+cite = "ss. 39, 41-42"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "th-pdpa"
+text = "Administrative fines run up to THB 5M, and the Committee has begun using them: eight fines in five cases in August 2025 (about THB 21.5M). This confirms the administrative tier the prose record flagged as unverified."
+evidence = "secondary"
+source = "https://www.complyjet.com/blog/data-privacy-laws-by-country"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A1"
+field = "admin_penalties"
+instrument = "th-pdpa"
+value = true
+text = "Expert committees impose administrative fines in three tiers up to THB 1M, 3M and 5M, for controllers, processors and representatives."
+cite = "ss. 82-90"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "th-dsar-2026"
+text = "From 2026-09-14 the PDPC's access-request notification sets the procedure under s. 30: the controller verifies a request within 15 days, gives at least 15 days to fix an incomplete one, complies within 30 days of a complete and valid request, and may extend once by up to 30 more days with notice and reasons, for example for large volumes. It also covers who may request (the data subject, a parent, custodian, curator or authorised representative), access methods, fees and record retention."
+cite = "PDPC Notification on access requests B.E. 2569 (2026)"
+evidence = "secondary"
+source = "https://www.bakermckenzie.com/en/insight/publications/2026/08/thailand-notification-on-data-subject-access-requests"
+checked = 2026-11-14

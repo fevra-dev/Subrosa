@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fevra-dev/Subrosa/taxonomy/export.schema.json",
+  "title": "Subrosa taxonomy export",
+  "description": "Output of `tools/subrosa.py export`. Every derived value (state, verification, depth, currency, floor) is resolved for the `as_of` date. Not legal advice.",
+  "type": "object",
+  "required": ["format", "format_version", "schema_version", "as_of", "notice", "fields", "records", "floor", "conflicts", "code", "places"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "subrosa-taxonomy"},
+    "format_version": {"type": "string"},
+    "schema_version": {"type": "string"},
+    "as_of": {"type": "string"},
+    "notice": {"type": "string"},
+    "fields": {"type": "object", "additionalProperties": {"$ref": "#/$defs/fieldSpec"}},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "places": {"type": "object", "additionalProperties": {"type": "object", "required": ["name", "country", "regimes"]}},
+    "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}},
+    "code": {"type": "array", "items": {"type": "object", "required": ["crate", "serves", "denies"]}},
+    "floor": {
+      "type": "object",
+      "required": ["omnibus", "all_overlays", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "omnibus": {"$ref": "#/$defs/floor"},
+        "all_overlays": {"$ref": "#/$defs/floor"},
+        "provenance": {"type": "object", "additionalProperties": {"$ref": "#/$defs/provenance"}}
+      }
+    }
+  },
+  "$defs": {
+    "conflict": {
+      "type": "object",
+      "required": ["id", "title", "kind", "modes", "principles", "crates", "data", "sides"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "kind": {"enum": ["incompatible", "tension"]},
+        "modes": {"type": "array", "items": {"type": "string"}},
+        "principles": {"type": "array", "items": {"type": "string"}},
+        "crates": {"type": "array", "items": {"type": "string"}},
+        "data": {"type": "array", "items": {"type": "string"}},
+        "sides": {"type": "array", "items": {"type": "object", "required": ["label", "design", "parties"]}}
+      }
+    },
+    "grade": {"enum": ["primary", "secondary", "suite", "VERIFY", "UNVERIFIED", "not-located"]},
+    "fieldSpec": {
+      "type": "object",
+      "required": ["type", "join"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["bool", "int", "text", "enum", "set"]},
+        "join": {"enum": ["rank", "min", "max", "any", "union", "none"]},
+        "values": {"type": "array", "items": {"type": "string"}},
+        "required": {"type": "boolean"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "title", "kind", "depth", "required_answered", "required_total", "current_as_of", "regimes", "instruments", "watches", "cells"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "kind": {"enum": ["omnibus", "sectoral"]},
+        "depth": {"enum": ["FULL", "SCAFFOLD", "STUB", "OVERLAY"]},
+        "required_answered": {"type": "integer"},
+        "required_total": {"type": "integer"},
+        "current_as_of": {"type": ["string", "null"]},
+        "regimes": {"type": "array", "items": {"type": "string"}},
+        "live_regimes": {"type": "array", "items": {"type": "string"}},
+        "instruments": {"type": "array", "items": {"$ref": "#/$defs/instrument"}},
+        "watches": {"type": "array", "items": {"type": "object"}},
+        "cells": {"type": "array", "items": {"$ref": "#/$defs/cell"}},
+        "trigger": {"type": "object"},
+        "interactions": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "required": ["id", "name", "state"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "state": {"enum": ["bill", "enacted", "in-force", "dead", "superseded"]}
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": ["regime", "axis", "field", "state", "verification", "instrument"],
+      "additionalProperties": false,
+      "properties": {
+        "regime": {"type": "string"},
+        "axis": {"type": "string"},
+        "field": {"type": "string"},
+        "instrument": {"type": "string"},
+        "state": {"enum": ["proposed", "pending", "in-force", "expired", "dead"]},
+        "verification": {"$ref": "#/$defs/grade"},
+        "value": {"type": ["boolean", "integer", "string", "array"]},
+        "absent": {"type": "boolean"},
+        "text": {"type": "string"},
+        "cite": {"type": "string"},
+        "evidence": {"enum": ["primary", "secondary", "suite", "none"]},
+        "source": {"type": "string"},
+        "checked": {"type": "string"},
+        "doubt": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "object"}},
+        "p": {"type": "array", "items": {"type": "string"}},
+        "from": {"type": "string"},
+        "from_by": {"type": "string"},
+        "until": {"type": "string"},
+        "condition": {"type": "string"},
+        "native": {"type": "object", "required": ["lang", "text", "cite", "source"], "additionalProperties": false,
+                   "properties": {"lang": {"type": "string"}, "text": {"type": "string"}, "cite": {"type": "string"}, "source": {"type": "string"}}}
+      }
+    },
+    "floor": {
+      "type": "object",
+      "required": ["as_of", "regimes", "overlays", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {"type": "string"},
+        "regimes": {"type": "array", "items": {"type": "string"}},
+        "overlays": {"type": "array", "items": {"type": "object"}},
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["floor", "set_by", "join", "regimes_with_value", "setter_not_verified"],
+            "additionalProperties": false,
+            "properties": {
+              "floor": {"type": ["boolean", "integer", "string", "array"]},
+              "set_by": {"type": "array", "items": {"type": "string"}},
+              "join": {"type": "string"},
+              "regimes_with_value": {"type": "integer"},
+              "setter_not_verified": {"type": "array", "items": {"type": "string"}},
+              "conditional": {
+                "type": "object",
+                "required": ["floor", "set_by", "when"],
+                "additionalProperties": false,
+                "properties": {
+                  "floor": {"type": ["boolean", "integer", "string", "array"]},
+                  "set_by": {"type": "array", "items": {"type": "string"}},
+                  "when": {"type": "object", "additionalProperties": {"type": "string"}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["best", "setters"],
+      "additionalProperties": false,
+      "properties": {
+        "best": {"$ref": "#/$defs/grade"},
+        "weakest_element": {"type": "string"},
+        "elements": {"type": "object"},
+        "setters": {"type": "array", "items": {"type": "object", "required": ["regime", "grade", "cite", "source", "checked"]}}
+      }
+    }
+  }
+}

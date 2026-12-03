@@ -1,0 +1,410 @@
+schema = "2.0"
+id = "ng-ndpa"
+title = "Nigeria - NDPA"
+summary = "**Migrated 2026-11-12** from the prose record stamped 2026-07-04. On 2026-11-14 the Act was read in the Official Gazette and every axis note rewritten from it; the migrated prose and its `[UNVERIFIED]` markers are in git history."
+
+[[instrument]]
+id = "ng-ndpa"
+name = "Nigeria Data Protection Act 2023 (signed June 2023; replaces NDPR 2019)"
+in_force = 2023-06-13
+checked = 2026-11-14
+source = "https://ncc.gov.ng/media/801/view"
+note = "Read in the Official Gazette: Federal Republic of Nigeria Official Gazette No. 119, Vol. 110, 1 July 2023, Act No. 37, pp. A717-758, as hosted by the Nigerian Communications Commission. The NDPC's General Application and Implementation Directive (GAID) 2025 read on the Commission's site."
+
+[[watch]]
+id = "implementation"
+question = "NDPC implementing directives and enforcement"
+finding = "The NDPC issued the General Application and Implementation Directive (GAID) on 2025-03-20, reported as taking effect in September 2025. The exact effective date was not confirmed."
+checked = 2026-11-12
+source = "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+
+[[cell]]
+axis = "A0"
+field = "extraterritorial"
+instrument = "ng-ndpa"
+value = true
+text = "Applies where the controller or processor is not domiciled, resident or operating in Nigeria but processes personal data of a data subject in Nigeria."
+cite = "NDPA s. 2"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A0"
+field = "scope"
+instrument = "ng-ndpa"
+value = "Processing of personal data of persons in Nigeria, regardless of where the controller is"
+text = "Automated or manual processing where the controller or processor is domiciled, resident or operating in Nigeria, where processing occurs in Nigeria, or where a controller or processor outside Nigeria processes personal data of a data subject in Nigeria."
+cite = "NDPA s. 2"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A0"
+field = "note"
+instrument = "ng-ndpa"
+text = "Applies where the controller or processor is domiciled, resident or operating in Nigeria, where processing occurs in Nigeria, or where a controller or processor outside Nigeria processes personal data of a data subject in Nigeria (s. 2(2)). Purely personal or household processing is exempt; processing for crime, a national public health emergency, national security, journalism, education, art or literature, and legal claims is exempt from most of Part V except ss. 24, 25, 32 and 40 (s. 3)."
+cite = "NDPA ss. 2-3"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "private_right_of_action"
+instrument = "ng-ndpa"
+value = true
+text = "A data subject who suffers injury, loss or harm from a violation may recover damages in civil proceedings; the section sets no further condition."
+cite = "NDPA s. 51"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "authority"
+instrument = "ng-ndpa"
+value = "Nigeria Data Protection Commission (NDPC)"
+text = "Data subjects may complain to the Commission, which investigates complaints that are not frivolous and may act on its own initiative; it issues compliance orders and then enforcement orders (remedy, compensation, disgorgement of profits or a penalty). Judicial review within 30 days of an order."
+cite = "NDPA ss. 46-48, 50"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "penalty_ceiling"
+instrument = "ng-ndpa"
+value = "Data controllers or processors of major importance: the greater of NGN 10M or 2% of annual gross revenue; others: the greater of NGN 2M or 2%. Failing to obey a compliance order is also an offence: the same fine, up to one year in prison, or both"
+text = "Weighed on nature, gravity, duration, number of data subjects, damage and mitigation, intent or negligence, cooperation and data types. Corrects the suite, which carried only the higher tier."
+cite = "NDPA ss. 48(4)-(6), 49(1)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A1"
+field = "note"
+instrument = "ng-ndpa"
+text = "The Commission takes complaints and may investigate on its own initiative (s. 46), issues compliance orders (s. 47) and enforcement orders requiring a remedy, compensation, an account of profits or a penalty (s. 48), with judicial review within 30 days (s. 50). Failing to obey an order is an offence (s. 49). Data subjects may sue for damages (s. 51)."
+cite = "NDPA ss. 46-51"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "basis_model"
+instrument = "ng-ndpa"
+value = "enumerated-bases"
+text = "Consent for a specific purpose not withdrawn, or necessity for a contract, legal obligation, vital interests, public task or legitimate interests. Legitimate interests fail where they override the data subject's rights or the processing would not reasonably be expected."
+cite = "NDPA s. 25"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "default_posture"
+instrument = "ng-ndpa"
+value = "opt-in"
+text = "Consent must be affirmative: silence, inactivity and pre-ticked boxes are not consent; the controller proves it; it cannot be a condition of a contract for unnecessary data; the right to withdraw is stated first and withdrawal must be as easy as giving it."
+cite = "NDPA ss. 26, 35"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "sensitive_consent"
+instrument = "ng-ndpa"
+value = "opt-in-explicit"
+text = "Prohibited unless one of nine grounds applies, the first being the data subject's consent for the specific purpose or purposes; the Act does not say 'explicit' here, but consent must be affirmative (s. 26). Other grounds: employment and social-security law, vital interests, non-profit members, legal claims, substantial public interest under law, medical care, public health, and archiving or research under law."
+cite = "NDPA s. 30(1)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A2"
+field = "note"
+instrument = "ng-ndpa"
+text = "Six lawful bases, consent being one (s. 25(1)); legitimate interests fail where they override the data subject's rights or the processing would not reasonably be expected (s. 25(2)). The controller proves consent; silence, inactivity and pre-selected confirmations are not consent; the right to withdraw is stated before consent is given (s. 26). Sensitive data: s. 30."
+cite = "NDPA ss. 25-26, 30"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "test_type"
+instrument = "ng-ndpa"
+value = "necessity"
+text = "Adequate, relevant and limited to the minimum necessary for the purposes."
+cite = "NDPA s. 24(1)(c)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A3"
+field = "note"
+instrument = "ng-ndpa"
+text = "Personal data must be adequate, relevant and limited to the minimum necessary for the purposes."
+cite = "NDPA s. 24(1)(c)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "purpose_binding"
+instrument = "ng-ndpa"
+value = "Specified, explicit and legitimate purposes; no further processing incompatible with them"
+cite = "NDPA s. 24(1)(b)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A4"
+field = "note"
+instrument = "ng-ndpa"
+text = "Collected for specified, explicit and legitimate purposes and not further processed in a way incompatible with them."
+cite = "NDPA s. 24(1)(b)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "sensitive_model"
+instrument = "ng-ndpa"
+value = "prohibitive-list"
+text = "Processing is prohibited unless a listed ground applies; the Commission may prescribe further categories and grounds."
+cite = "NDPA ss. 30, 65"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "categories"
+instrument = "ng-ndpa"
+value = ["genetic", "biometric", "racial-ethnic-origin", "religious-beliefs", "health", "political-opinions", "trade-union-membership"]
+text = "Genetic and biometric data used to identify, race or ethnic origin, religious or similar beliefs, health status, sex life (no slug), political opinions or affiliations, trade union membership, and categories the Commission prescribes."
+cite = "NDPA s. 65"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A5"
+field = "note"
+instrument = "ng-ndpa"
+text = "Genetic and biometric data used to uniquely identify a person, race or ethnic origin, religious or similar beliefs including conscience or philosophy, health status, sex life, political opinions or affiliations, trade union membership, and other information the Commission prescribes (s. 65). Criminal records are not in the list. Processing is prohibited unless one of nine grounds in s. 30(1) applies."
+cite = "NDPA ss. 30, 65"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "rights"
+instrument = "ng-ndpa"
+value = ["access", "rectification", "erasure", "restriction", "objection", "adm", "portability"]
+text = "Access to information and a copy in a commonly used electronic format; correction; erasure without undue delay; restriction pending a request, objection or legal claim; withdrawal of consent; objection, absolute for direct marketing; no solely automated decisions with significant effects, with human intervention. Portability: s. 38 lets the Commission establish it, and GAID 2025 art. 37 does, for data given on consent or under a contract."
+cite = "NDPA ss. 34-38; GAID 2025 art. 37"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "response_days"
+instrument = "ng-ndpa"
+absent = true
+text = "No fixed period. The Act asks for responses without constraint or unreasonable delay; the GAID sets none for rights requests, says untimed obligations are discharged timeously, and expects inaccuracy complaints resolved in practice within 21 days. The 30-day figure in secondary sources was not found."
+cite = "NDPA s. 34(1); GAID 2025 art. 49(2), Sch. 2"
+evidence = "primary"
+source = "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A6"
+field = "note"
+instrument = "ng-ndpa"
+text = "Access and a copy in a commonly used electronic format, rectification, erasure and restriction (s. 34); withdrawal of consent at any time, as easy as giving it (s. 35); objection, absolute for direct marketing and related profiling (s. 36); no solely automated decisions with significant effects, with human intervention (s. 37). Portability exists where the Commission's regulations establish it (s. 38); GAID 2025 art. 37 does so for data given on consent or under a contract."
+cite = "NDPA ss. 34-38; GAID 2025 art. 37"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "deletion_duty"
+instrument = "ng-ndpa"
+value = "self-executing"
+text = "Erase without undue delay where the data is no longer needed or no other lawful basis remains, and on request; storage limited to what the lawful basis needs. The GAID sets an outer limit of six months after the purpose is accomplished where no law sets a period."
+cite = "NDPA ss. 24(1)(d), 34(1)(d), 34(2); GAID 2025 art. 49(3)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A7"
+field = "note"
+instrument = "ng-ndpa"
+text = "Kept no longer than necessary for the lawful basis (s. 24(1)(d)); erasure without undue delay on request, and mandatory where the data is no longer necessary or no lawful basis remains (s. 34(1)(d), (2)). Where no law sets a period, storage lapses within six months of the purpose being accomplished, save for legal claims and due diligence (GAID 2025 art. 49(3)-(4))."
+cite = "NDPA ss. 24(1)(d), 34; GAID 2025 art. 49(3)-(4)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+instrument = "ng-ndpa"
+value = "fixed-clock"
+text = "Processor tells the controller on becoming aware. Controller tells the Commission within 72 hours of becoming aware where the breach is likely to risk individuals' rights, and data subjects immediately where the risk is high; information may follow in phases; every breach is recorded. The GAID treats a breach as high-risk where it may enable fraud, identity theft or exposure of sensitive data."
+cite = "NDPA s. 40(1)-(3), (8)-(9); GAID 2025 art. 33"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+instrument = "ng-ndpa"
+value = 72
+text = "Within 72 hours of becoming aware of a breach likely to result in a risk to individuals' rights and freedoms."
+cite = "NDPA s. 40(2)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "note"
+instrument = "ng-ndpa"
+text = "Processors tell the controller on becoming aware (s. 40(1)); controllers tell the Commission within 72 hours of becoming aware of a breach likely to risk individuals' rights and freedoms (s. 40(2)), and data subjects immediately where the risk is high (s. 40(3)); information may follow in phases (s. 40(9)); every breach is recorded (s. 40(8)). High risk includes possible fraud, identity theft or exposure of sensitive data (GAID 2025 art. 33(2))."
+cite = "NDPA s. 40; GAID 2025 art. 33(2)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "age_source"
+instrument = "ng-ndpa"
+value = "statutory"
+text = "A parent's or legal guardian's consent for a child or a person lacking legal capacity, checked by age and consent verification (a government-approved ID is appropriate), with exceptions for vital interests, care by a bound professional and court proceedings. The Commission is to regulate children aged 13 and above using services at their own request."
+cite = "NDPA s. 31"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "child_age"
+instrument = "ng-ndpa"
+value = 18
+text = "'Child' takes its meaning from the Child's Rights Act 2003 (NDPA s. 65), which defines a child as a person under the age of eighteen years and the age of majority as eighteen (CRA s. 277); the CRA prevails over inconsistent enactments on children (s. 274). States apply it through their own Child's Rights Laws, and a few set a different age; the NDPA's reference is to the federal Act. NDPA s. 31(5) contemplates regulations for children 13 and over."
+cite = "NDPA ss. 31, 65; Child's Rights Act 2003 (Act No. 26) ss. 274, 277"
+evidence = "primary"
+source = "https://www.refworld.org/sites/default/files/attachments/556820554.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A9"
+field = "note"
+instrument = "ng-ndpa"
+text = "A parent's or legal guardian's consent, with appropriate age and consent verification; government-approved identification is an appropriate mechanism (s. 31(1)-(3)). The Commission is to make regulations for children 13 and over using electronic services at their own request (s. 31(5)). 'Child' takes its meaning from the Child's Rights Act 2003 (s. 65)."
+cite = "NDPA ss. 31, 65"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "transfer_model"
+instrument = "ng-ndpa"
+value = "adequacy+mechanisms"
+text = "Part VIII: adequacy of protection plus other bases; the Commission determines whether countries, binding corporate rules, contractual clauses, codes or certifications are adequate."
+cite = "NDPA ss. 41-43"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "ng-ndpa"
+text = "No transfer abroad unless the recipient is subject to adequate protection (a law, binding corporate rules, contractual clauses, a code of conduct or certification) or a s. 43 condition applies; the basis is recorded (s. 41). The Commission decides adequacy and approves instruments, may rely on other jurisdictions' adequacy decisions, and the absence of a decision does not imply adequacy (s. 42). Without adequacy: informed consent, contract, the data subject's sole benefit, important public interest, legal claims or vital interests (s. 43)."
+cite = "NDPA ss. 41-43"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "standard"
+instrument = "ng-ndpa"
+value = "principles"
+text = "Appropriate measures weighed on sensitivity, potential harm, extent, retention and cost relative to size, including pseudonymisation, encryption, resilience, timely restoration, periodic risk assessment, regular testing and updates."
+cite = "NDPA ss. 24(1)(f), 39"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A11"
+field = "note"
+instrument = "ng-ndpa"
+text = "Appropriate technical and organisational measures weighed on the amount and sensitivity of data, the likely harm, the extent of processing, retention and cost relative to size, including pseudonymisation, encryption, resilience, timely restoration and regular testing."
+cite = "NDPA s. 39"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "dpia_model"
+instrument = "ng-ndpa"
+value = "mandatory-triggered"
+text = "Before processing that may result in high risk; consult the Commission if high risk remains. The GAID lists fifteen triggers, among them profiling, systematic monitoring, sensitive data, vulnerable subjects, health care, digital financial services, e-commerce, education records, surveillance cameras and cross-border transfers."
+cite = "NDPA s. 28; GAID 2025 art. 28(3)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "ng-ndpa"
+text = "A data privacy impact assessment before processing likely to result in high risk, consulting the Commission first if high risk remains (s. 28). Controllers of major importance designate a DPO (s. 32) and, with processors of major importance, register with the Commission (s. 44). GAID 2025 art. 28(3) makes an assessment mandatory, and filed with the Commission, in fifteen listed cases."
+cite = "NDPA ss. 28, 32, 44; GAID 2025 art. 28(3)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A10"
+field = "note"
+instrument = "ng-ndpa"
+text = "Nigeria joined the Global CBPR Forum as an Associate in 2025 - a signal on its transfer posture, not a transfer mechanism in the Act."
+evidence = "secondary"
+source = "https://nhimg.org/global-privacy-regulatory-map"
+checked = 2026-11-12
+
+[[cell]]
+axis = "A12"
+field = "note"
+instrument = "ng-ndpa"
+text = "Controllers and processors of major importance register with the Commission (NDPA s. 44). The GAID sets three tiers by data subjects processed in six months: over 5,000 (Ultra-High), over 1,000 (Extra-High) and over 200 (Ordinary-High). Compliance audits within 15 months of starting business and annually after; Ultra- and Extra-High file returns by 31 March each year."
+cite = "NDPA s. 44; GAID 2025 arts. 7-10, Sch. 7"
+tags = [{mode = "PROCEDURAL"}]
+evidence = "primary"
+source = "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+checked = 2026-11-14

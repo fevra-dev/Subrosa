@@ -15,7 +15,8 @@
 //!
 //! The key is a [`TokenKey`] — a typed secret (grill finding F1): no `Debug`,
 //! `Display`, or `Clone`, bytes reachable only via [`TokenKey::expose`], zeroized
-//! on drop. Bare key bytes never appear as a public-API type.
+//! on drop. The only way in is [`TokenKey::take_from`], which wipes the caller's
+//! buffer, so no un-zeroized copy of the key is left behind.
 //!
 //! # Preconditions
 //!
@@ -29,7 +30,9 @@
 //!
 //! ```
 //! use subrosa_tokenize::{TokenKey, Domain, Tokenizer};
-//! let key = TokenKey::from_bytes([7u8; 32]);
+//! let mut raw = [7u8; 32]; // e.g. unwrapped from a KMS
+//! let key = TokenKey::take_from(&mut raw);
+//! assert_eq!(raw, [0u8; 32]); // the source buffer is wiped
 //! let analytics = Tokenizer::new(&key, Domain::new("analytics"));
 //! let billing = Tokenizer::new(&key, Domain::new("billing"));
 //! let a = analytics.token(b"user@example.test");
@@ -52,9 +55,14 @@ type HmacSha256 = Hmac<Sha256>;
 pub struct TokenKey([u8; 32]);
 
 impl TokenKey {
-    /// Wrap 32 bytes of key material.
-    pub fn from_bytes(bytes: [u8; 32]) -> Self {
-        Self(bytes)
+    /// Take 32 bytes of key material out of the caller's buffer, **wiping the
+    /// buffer** before returning. There is deliberately no by-value constructor:
+    /// `[u8; 32]` is `Copy`, so passing it by value would leave an un-zeroized
+    /// duplicate of the key in the caller's frame (ADR-0002 rule 5).
+    pub fn take_from(bytes: &mut [u8; 32]) -> Self {
+        let key = Self(*bytes);
+        bytes.zeroize();
+        key
     }
 
     /// Borrow the raw key bytes. Kept deliberately narrow — do not log, format,
@@ -141,7 +149,7 @@ mod tests {
     use super::*;
 
     fn key() -> TokenKey {
-        TokenKey::from_bytes([42u8; 32])
+        TokenKey::take_from(&mut [42u8; 32])
     }
 
     #[test]
@@ -160,7 +168,16 @@ mod tests {
         assert_ne!(t.token(b"c"), u.token(b"bc"));
     }
 
-    // --- negative test: the property the primitive must DENY ---
+    // --- negative tests: the properties the primitive must DENY ---
+
+    #[test]
+    fn deny_key_copy_left_in_caller_buffer() {
+        // ADR-0002 rule 5: constructing a key must not leave the raw bytes
+        // behind in the buffer they came from.
+        let mut raw = [0xA5u8; 32];
+        let _key = TokenKey::take_from(&mut raw);
+        assert_eq!(raw, [0u8; 32], "source buffer still holds key material");
+    }
 
     #[test]
     fn deny_cross_context_linkage() {

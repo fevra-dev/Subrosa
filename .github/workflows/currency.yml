@@ -1,0 +1,44 @@
+name: currency
+
+# Weekly: build the currency-sweep agenda from the structured records and, if
+# anything is overdue, open (or refresh) one tracking issue. No LLM, no network
+# beyond GitHub, no dependencies. The issue is closed by a PR that updates
+# `checked`, `source` and `finding` - see .fable/04-currency-sweep.md.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the sweep agenda
+        id: agenda
+        run: |
+          python3 tools/subrosa.py sweep --md > agenda.md
+          if python3 tools/subrosa.py sweep --quiet --fail-if-due; then
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or refresh the tracking issue
+        if: steps.agenda.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Currency sweep due"' --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file agenda.md
+          else
+            gh issue create --title "Currency sweep due" --body-file agenda.md
+          fi

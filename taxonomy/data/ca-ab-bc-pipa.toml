@@ -61,12 +61,11 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "ab-pipa"
 value = true
-text = "Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, such as offering services there or collecting residents' information, whatever the server location. BC: Clearview AI Inc. v. British Columbia (IPC), 2024 BCSC 2311, appeal dismissed 2026 BCCA 67 (2026-02-18): a 'sufficient' or 'real and substantial' connection, the terms being interchangeable (paras. 21, 24), found on Clearview's collection of BC residents' facial data (paras. 52-57), so PIPA applies to it (para. 62) (leave to the Supreme Court of Canada sought April 2026, pending as of June 2026). Alberta: Clearview AI v. Alberta (IPC), 2025 ABKB 287. Corrects the earlier 'none asserted'."
-cite = "2026 BCCA 67; 2025 ABKB 287"
-evidence = "secondary"
-source = "https://www.blg.com/en/insights/2026/03/court-of-appeal-upholds-broad-reach-of-provincial-privacy-laws"
-checked = 2026-11-14
-doubt = "2026 BCCA 67 was read on bccourts.ca (2026-12-05); 2025 ABKB 287 was not (CanLII blocks automated reads), so the Alberta holding still rests on a law-firm summary, and the Supreme Court of Canada leave status was last seen as pending in June 2026."
+text = "Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, whatever the server location. BC: Clearview AI Inc. v. British Columbia (IPC), 2024 BCSC 2311, appeal dismissed 2026 BCCA 67 (2026-02-18): a 'sufficient' or 'real and substantial' connection, the terms being interchangeable (paras. 21, 24), found on Clearview's collection of BC residents' facial data (paras. 52-57), so PIPA applies to it (para. 62). Alberta: Clearview AI Inc v Alberta (IPC), 2025 ABKB 287 (2025-05-08): same test (para. 44); the Commissioner has jurisdiction because Clearview chose to do business in Alberta and collects, uses and discloses Albertans' personal information, some of it on servers in Alberta (para. 61). Clearview's application for leave to appeal 2026 BCCA 67 to the Supreme Court of Canada (docket 42312, filed 2026-04-20) shows no decision on the docket as last updated 2026-06-16. Corrects the earlier 'none asserted'."
+cite = "2026 BCCA 67, paras. 21-62; 2025 ABKB 287, paras. 44, 61; SCC docket 42312"
+evidence = "primary"
+source = "https://www.bccourts.ca/jdb-txt/ca/26/00/2026BCCA0067.htm"
+checked = 2026-12-05
 
 [[cell]]
 axis = "A1"
@@ -131,11 +130,12 @@ instrument = "ab-pipa"
 value = "consent-centric"
 p = ["P1", "P2"]
 tags = [{mode = "PROCEDURAL"}]
-text = "Consent is the rule (AB s. 7; BC s. 6), with listed exceptions for collection, use and disclosure without consent (AB ss. 14, 17, 20; BC ss. 12, 15, 18) and a separate employee-information regime allowing processing without consent where reasonable for the employment relationship, with notice (AB ss. 15, 18, 21; BC ss. 13, 16, 19)."
-cite = "AB ss. 7, 14-21; BC ss. 6, 12-19"
+text = "Consent is the rule (AB s. 7; BC s. 6), with listed exceptions for collection, use and disclosure without consent (AB ss. 14, 17, 20; BC ss. 12, 15, 18) and a separate employee-information regime allowing processing without consent where reasonable for the employment relationship, with notice (AB ss. 15, 18, 21; BC ss. 13, 16, 19). Publicly available information diverges. Alberta: 2025 ABKB 287 declared AB ss. 12, 17 and 20 and Reg. s. 7(e) unconstitutional and struck 'including, but not limited to, a magazine, book or newspaper' from Reg. s. 7(e), leaving 'publication' to mean something intentionally made public, so personal information posted online without privacy settings may be collected, used and disclosed without consent (paras. 149, 183); purposes must still be reasonable (para. 184). The King's Printer consolidation of AR 366/2003 (current as of 2026-06-25) still prints the struck words. BC: the same illustrative words in BC Reg. s. 6(1)(d) stand, and the Court of Appeal upheld as reasonable the Commissioner's reading that 'publication' means material of the same kind as magazines, books and newspapers, which does not cover social media content Clearview collected (2026 BCCA 67, paras. 86-91)."
+cite = "AB ss. 7, 14-21, AR 366/2003 s. 7(e); BC ss. 6, 12-19; 2025 ABKB 287, paras. 149, 183-184; 2026 BCCA 67, paras. 86-91"
 evidence = "primary"
 source = "https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf"
-checked = 2026-11-14
+checked = 2026-12-05
+doubt = "Whether 2025 ABKB 287 was appealed to the Alberta Court of Appeal, and if so whether the remedy is stayed, was not checked."
 
 [[cell]]
 axis = "A2"

@@ -858,6 +858,20 @@ class FeedTests(unittest.TestCase):
         earlier = subrosa.feed_entries(recs, subrosa.load_changes(), dt.date(2026, 11, 14))
         self.assertFalse(any(e["date"] > dt.date(2026, 11, 14) for e in earlier))
 
+    def test_feeds_name_their_own_url_and_the_site(self):
+        # Readers need the feed's own URL to resubscribe and dedupe, and "home" is the site.
+        import xml.etree.ElementTree as ET
+        today = dt.date(2026, 11, 15)
+        _, _, recs, _ = subrosa.check_all(today)
+        ents = subrosa.feed_entries(recs, subrosa.load_changes(), today)
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        links = {l.get("rel"): l.get("href") for l in ET.fromstring(subrosa.feed_atom(ents, today)).findall("a:link", ns)}
+        self.assertEqual(links.get("self"), "https://fevra-dev.github.io/Subrosa/feed.xml")
+        self.assertEqual(links.get("alternate"), "https://fevra-dev.github.io/Subrosa/")
+        doc = json.loads(subrosa.feed_json(ents, today))
+        self.assertEqual(doc["feed_url"], "https://fevra-dev.github.io/Subrosa/feed.json")
+        self.assertEqual(doc["home_page_url"], "https://fevra-dev.github.io/Subrosa/")
+
     def test_bad_change_entries_are_refused(self):
         today = dt.date(2026, 11, 15)
         _, _, recs, _ = subrosa.check_all(today)

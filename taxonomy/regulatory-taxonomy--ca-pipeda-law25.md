@@ -16,13 +16,13 @@
 | `law25` | Quebec Law 25, S.Q. 2021, c. 25 (amending PPIPS) - substantive obligations in force 2023-09-22 | enacted 2021-09-22 · in force 2023-09-22 | 2026-11-14 ([source](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf)) |
 | `c-15` | Budget 2025 Implementation Act, No. 1 (Bill C-15), S.C. 2026, c. 3 - Div. 23 of Part 5 adds a data-mobility framework to PIPEDA (ss. 10.4-10.6); assented 2026-03-26; not in force, and operative only once regulations prescribe a framework | introduced 2025-11-18 · enacted 2026-03-26 | 2026-11-14 ([source](https://www.parl.ca/LegisInfo/en/bill/45-1/C-15)) |
 | `c-27` | Bill C-27 (Consumer Privacy Protection Act / AIDA) | died 2025-01-06 | - |
-| `c-36` | Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA) - would repeal PIPEDA Part 1; first reading 2026-06-15, at second reading; commencement by Order in Council, not before Part 3, which depends on Bill C-34 | introduced 2026-06-15 | 2026-11-14 ([source](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading)) |
+| `c-36` | Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA) - would repeal PIPEDA Part 1; first reading 2026-06-15, at second reading; commencement by Order in Council, not before Part 3, which depends on Bill C-34 | introduced 2026-06-15 | 2026-12-05 ([source](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading)) |
 
 ## Standing watches
 
 | watch | finding | checked |
 |---|---|---|
-| Bill C-36 stage in Parliament | Second reading in the House of Commons as of October 2026; PIPEDA remains the law in force | 2026-11-12 ([source](https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa)) |
+| Bill C-36 stage in Parliament | At second reading in the House of Commons; last debated 2026-11-30 (sitting 175), no committee stage, no recorded votes. PIPEDA remains the law in force | 2026-12-05 ([source](https://www.parl.ca/LegisInfo/en/bill/45-1/C-36)) |
 | Regulations prescribing a data-mobility framework under PIPEDA s. 10.4 (C-15) | Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No regulations located in this check - re-check Canada Gazette | 2026-11-12 ([source](https://www.jdsupra.com/legalnews/blakes-data-governor-spring-2026-2294656/)) |
 
 **Design rule (sourced):** design to Law 25 standard for any Quebec data subjects - stricter than PIPEDA on all counts and materially aligned with GDPR.
@@ -75,8 +75,8 @@
   <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 - [qc] `sensitive_consent:` **opt-in-explicit** - Consent to use sensitive information for a secondary purpose must be express. Sensitive means information that, by its nature (medical, biometric or otherwise intimate) or by context, carries a high reasonable expectation of privacy. Commercial or philanthropic prospection is not a consistent purpose. (PPIPS s. 12)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- Consent stays central with higher validity standards; purposes stated and recorded before collection; narrow legitimate-interest exceptions; mandatory privacy management program producible to the regulator on request.  
-  <sub>**proposed** (c-36, not law) · `PROCEDURAL` · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
+- Consent stays the default (s. 15(1)) and is valid only if the purposes, manner, foreseeable consequences, types of information and third parties are explained in plain language at or before it is sought (s. 15(3)-(4)); express unless implied consent is appropriate (s. 15(5)). Purposes must be determined and recorded at or before collection (s. 12(3)). Two consent exceptions: listed business activities a reasonable person would expect (s. 18(1)-(2)), and a legitimate interest that outweighs foreseeable adverse effects, only after a privacy impact assessment and a recorded description the Commission can obtain (s. 18(3)-(5)); neither may be used to influence the individual's behaviour or decisions. A privacy management program is mandatory (s. 9) and must be made available to the Commission on request (s. 10(1)). (Bill C-36 (first reading), PPCDA ss. 9, 10, 12, 15, 18)  
+  <sub>**proposed** (c-36, not law) · `PROCEDURAL` · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-12-05</sub>
 
 ## A3 - Collection limitation
 
@@ -145,8 +145,8 @@
   <sub>from 2001-01-01 · P6 · `PROCEDURAL` · `ARCH-DISSOLVES` when processing is local-only or data is non-personal before transfer · [primary](https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html), 2026-11-14</sub>
 - [qc] Before communicating personal information outside Quebec, or entrusting it to someone outside Quebec, conduct a privacy impact assessment weighing sensitivity, purposes, protection measures including contractual ones, and the destination's legal framework. Communicate only if the assessment shows adequate protection, under a written agreement. (PPIPS s. 17)  
   <sub>from 2023-09-22 · `PROCEDURAL` · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
-- Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain.  
-  <sub>**proposed** (c-36, not law) · [secondary](https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36), 2026-11-12</sub>
+- The bill sets no rule specific to transfers outside Canada. An organization stays accountable for personal information under its control, including information a service provider handles for it (s. 7), may transfer it to a service provider without consent (s. 19), and must ensure by contract or otherwise that the service provider gives equivalent protection (s. 11(1)). A service provider that uses the information for any other purpose takes on all of the Part 1 obligations (s. 11(2)). (Bill C-36 (first reading), PPCDA ss. 7, 11, 19)  
+  <sub>**proposed** (c-36, not law) · [primary](https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading), 2026-12-05</sub>
 - [qc] `transfer_assessment:` **yes** - A privacy impact assessment before communicating or entrusting personal information outside Quebec; communication only if it shows adequate protection, under a written agreement. (PPIPS s. 17)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - `transfer_assessment:` **no** - No statutory assessment before transfer: the organisation stays accountable and uses contractual or other means for comparable protection. (PIPEDA Sch. 1, cl. 4.1.3)  

@@ -841,7 +841,7 @@ class Questions(unittest.TestCase):
 class FeedTests(unittest.TestCase):
     def test_feed_is_well_formed_and_graded(self):
         import xml.etree.ElementTree as ET
-        today = dt.date(2026, 11, 15)
+        today = dt.date.today()  # the committed corpus is checked as of now, like `check`; a pinned past date rejects every fresh `checked`
         errs, _, recs, _ = subrosa.check_all(today)
         self.assertEqual(errs, [])
         ents = subrosa.feed_entries(recs, subrosa.load_changes(), today)
@@ -861,7 +861,7 @@ class FeedTests(unittest.TestCase):
     def test_feeds_name_their_own_url_and_the_site(self):
         # Readers need the feed's own URL to resubscribe and dedupe, and "home" is the site.
         import xml.etree.ElementTree as ET
-        today = dt.date(2026, 11, 15)
+        today = dt.date.today()  # the committed corpus is checked as of now, like `check`; a pinned past date rejects every fresh `checked`
         _, _, recs, _ = subrosa.check_all(today)
         ents = subrosa.feed_entries(recs, subrosa.load_changes(), today)
         ns = {"a": "http://www.w3.org/2005/Atom"}
@@ -873,7 +873,7 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(doc["home_page_url"], "https://fevra-dev.github.io/Subrosa/")
 
     def test_bad_change_entries_are_refused(self):
-        today = dt.date(2026, 11, 15)
+        today = dt.date.today()  # the committed corpus is checked as of now, like `check`; a pinned past date rejects every fresh `checked`
         _, _, recs, _ = subrosa.check_all(today)
         bad = {"change": [{"id": "x", "date": dt.date(2027, 1, 1), "regime": "nowhere", "kind": "rumour",
                            "title": "t", "summary": "s", "evidence": "VERIFY", "checked": dt.date(2026, 1, 1), "source": "ftp://x"}]}

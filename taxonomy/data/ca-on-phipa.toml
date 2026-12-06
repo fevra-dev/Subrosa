@@ -26,11 +26,11 @@ source = "https://www.ontario.ca/laws/statute/04p03"
 
 [[instrument]]
 id = "2020-c5-unproclaimed"
-name = "S.O. 2020, c. 5, Sched. 6 - provisions awaiting proclamation (s. 10.1 electronic audit log; s. 54.1 consumer electronic service providers; amended de-identify definition)"
-note = "still unproclaimed per sources dated Sept-Oct 2026"
+name = "S.O. 2020, c. 5, Sched. 6 - provisions awaiting proclamation (s. 10.1 electronic audit log; s. 54.1 consumer electronic service providers and its regulation power s. 73(1)(m.1); amended de-identify definition, s. 1(2))"
+note = "still 'on a day to be named by proclamation' in the e-Laws consolidation, currency date 2026-11-27"
 enacted = 2020-03-25
-checked = 2026-11-12
-source = "https://fusioncomputing.ca/ipc-ai-healthcare-checklist-clinic-walkthrough/"
+checked = 2026-12-05
+source = "https://www.ontario.ca/laws/statute/04p03"
 
 [[instrument]]
 id = "2025-c7-dhi"
@@ -137,11 +137,11 @@ axis = "S2"
 field = "note"
 instrument = "2020-c5-unproclaimed"
 tags = [{mode = "ARCH-MANDATES"}]
-text = "**Electronic audit log** - on proclamation, custodians handling PHI electronically must maintain, audit and monitor a log recording, for every viewing, handling or modification, the type of information, the date and time, everyone who dealt with it and whose PHI it was, and give the Commissioner a copy on request. Shown as not in force in the consolidation from 2026-01-01. Build it now: all three penalty decisions to date were only possible because an access trail existed."
+text = "**Electronic audit log** - on proclamation, custodians handling PHI electronically must maintain, audit and monitor a log recording, for every viewing, handling or modification, the type of information, the date and time, everyone who dealt with it and whose PHI it was, and give the Commissioner a copy on request. Shown as not in force on e-Laws (currency date 2026-11-27). Build it now: all three penalty decisions to date were only possible because an access trail existed."
 cite = "s. 10.1 (2020, c. 5, Sched. 6, s. 3)"
 evidence = "primary"
 source = "https://www.ontario.ca/laws/statute/04p03"
-checked = 2026-11-14
+checked = 2026-12-05
 
 [[cell]]
 axis = "A2"

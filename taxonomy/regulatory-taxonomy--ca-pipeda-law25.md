@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Record** | `ca-pipeda-law25` · **Schema:** v2.0 (structured cells, ADR-0004) |
-| **Current as of** | 2026-11-12 (derived: oldest instrument/watch check) |
+| **Current as of** | 2026-11-14 (derived: oldest instrument/watch check) |
 | **Variants** | `qc` Quebec Law 25 (PPIPS as amended) - overlay for Quebec data subjects |
 
 ## Instruments
@@ -23,7 +23,7 @@
 | watch | finding | checked |
 |---|---|---|
 | Bill C-36 stage in Parliament | At second reading in the House of Commons; last debated 2026-11-30 (sitting 175), no committee stage, no recorded votes. PIPEDA remains the law in force | 2026-12-05 ([source](https://www.parl.ca/LegisInfo/en/bill/45-1/C-36)) |
-| Regulations prescribing a data-mobility framework under PIPEDA s. 10.4 (C-15) | Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No regulations located in this check - re-check Canada Gazette | 2026-11-12 ([source](https://www.jdsupra.com/legalnews/blakes-data-governor-spring-2026-2294656/)) |
+| Regulations prescribing a data-mobility framework under PIPEDA s. 10.4 (C-15) | Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No data-mobility regulation in the Canada Gazette Part II consolidated index to 2026-06-30 (the PIPEDA entry lists only SOR/2018-64 and older orders) nor among proposed regulations in the Part I indexes through 2026-09-26; later issues are not yet indexed and were not read | 2026-12-05 ([source](https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/p-eng.html)) |
 
 **Design rule (sourced):** design to Law 25 standard for any Quebec data subjects - stricter than PIPEDA on all counts and materially aligned with GDPR.
 

@@ -34,15 +34,15 @@ source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legisl
 [[watch]]
 id = "ab-amendment-bill"
 question = "Alberta PIPA amendment bill following the Feb 2025 committee report (administrative penalties, children's provisions, de-identification definitions)"
-finding = "Government consultation survey closed 2026-02-17; no amendment bill located in this check"
-checked = 2026-11-12
-source = "https://www.alberta.ca/modernizing-albertas-personal-information-protection-act-private-sector-organization-representative-survey"
+finding = "No PIPA amendment bill in Legislature 31, Session 2 (2025-2026): no bill title names the Act, and the two omnibus statutes given Royal Assent 2026-12-03 (Bill 34, SA 2026 c24; Bill 37, SA 2026 c23) amend 25 Acts between them, none of them SA 2003 c P-6.5. Consultation survey closed 2026-02-17"
+checked = 2026-12-05
+source = "https://www.assembly.ab.ca/assembly-business/bills/bills-by-legislature?legl=31&session=2"
 
 [[watch]]
 id = "bc-breach-duty"
 question = "BC private-sector mandatory breach notification (recommended by the 2021 Special Committee)"
-finding = "Still none: a 2026 survey of Canadian breach law confirms BC PIPA has no mandatory reporting. Bill 9 (2026-02-26) amends public-sector FIPPA only"
-checked = 2026-11-12
+finding = "Still none: a 2026 survey of Canadian breach law confirms BC PIPA has no mandatory reporting. Bill 9 (2026-02-26) amends public-sector FIPPA only. The Legislature was dissolved for the 2026-10-24 general election and is not in session; the 44th Parliament is expected to sit in early 2027, so any reform needs a new bill (leg.bc.ca, read 2026-12-05). The BC Laws consolidation was unreachable (HTTP 502) in this check"
+checked = 2026-12-05
 source = "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"
 
 [[cell]]
@@ -61,12 +61,12 @@ axis = "A0"
 field = "extraterritorial"
 instrument = "ab-pipa"
 value = true
-text = "Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, such as offering services there or collecting residents' information, whatever the server location. BC: Clearview AI v. BC (IPC), 2024 BCSC 2311, upheld 2026 BCCA 67 (leave to the Supreme Court of Canada sought April 2026, pending as of June 2026). Alberta: Clearview AI v. Alberta (IPC), 2025 ABKB 287. Corrects the earlier 'none asserted'."
+text = "Neither statute states a territorial reach, but the courts apply both to out-of-province organisations with a real and substantial connection to the province, such as offering services there or collecting residents' information, whatever the server location. BC: Clearview AI Inc. v. British Columbia (IPC), 2024 BCSC 2311, appeal dismissed 2026 BCCA 67 (2026-02-18): a 'sufficient' or 'real and substantial' connection, the terms being interchangeable (paras. 21, 24), found on Clearview's collection of BC residents' facial data (paras. 52-57), so PIPA applies to it (para. 62) (leave to the Supreme Court of Canada sought April 2026, pending as of June 2026). Alberta: Clearview AI v. Alberta (IPC), 2025 ABKB 287. Corrects the earlier 'none asserted'."
 cite = "2026 BCCA 67; 2025 ABKB 287"
 evidence = "secondary"
 source = "https://www.blg.com/en/insights/2026/03/court-of-appeal-upholds-broad-reach-of-provincial-privacy-laws"
 checked = 2026-11-14
-doubt = "The decisions themselves were not read; the holdings are taken from law-firm summaries, and the Supreme Court of Canada leave status was last seen as pending in June 2026."
+doubt = "2026 BCCA 67 was read on bccourts.ca (2026-12-05); 2025 ABKB 287 was not (CanLII blocks automated reads), so the Alberta holding still rests on a law-firm summary, and the Supreme Court of Canada leave status was last seen as pending in June 2026."
 
 [[cell]]
 axis = "A1"

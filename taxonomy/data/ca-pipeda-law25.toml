@@ -52,7 +52,7 @@ id = "c-36"
 name = "Bill C-36, Protecting Privacy and Consumer Data Act (PPCDA)"
 note = "would repeal PIPEDA Part 1; first reading 2026-06-15, at second reading; commencement by Order in Council, not before Part 3, which depends on Bill C-34"
 introduced = 2026-06-15
-checked = 2026-11-14
+checked = 2026-12-05
 source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
 
 # ---------------- watches ----------------
@@ -60,16 +60,16 @@ source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
 [[watch]]
 id = "c-36-progress"
 question = "Bill C-36 stage in Parliament"
-finding = "Second reading in the House of Commons as of October 2026; PIPEDA remains the law in force"
-checked = 2026-11-12
-source = "https://kukie.io/blog/preparing-for-canadas-privacy-law-reform-pipeda-to-cppa"
+finding = "At second reading in the House of Commons; last debated 2026-11-30 (sitting 175), no committee stage, no recorded votes. PIPEDA remains the law in force"
+checked = 2026-12-05
+source = "https://www.parl.ca/LegisInfo/en/bill/45-1/C-36"
 
 [[watch]]
 id = "c-15-mobility-regs"
 question = "Regulations prescribing a data-mobility framework under PIPEDA s. 10.4 (C-15)"
-finding = "Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No regulations located in this check - re-check Canada Gazette"
-checked = 2026-11-12
-source = "https://www.jdsupra.com/legalnews/blakes-data-governor-spring-2026-2294656/"
+finding = "Statute enacted 2026-03-26; the right applies only between organizations subject to a prescribed framework. No data-mobility regulation in the Canada Gazette Part II consolidated index to 2026-06-30 (the PIPEDA entry lists only SOR/2018-64 and older orders) nor among proposed regulations in the Part I indexes through 2026-09-26; later issues are not yet indexed and were not read"
+checked = 2026-12-05
+source = "https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/p-eng.html"
 
 # ---------------- A0 ----------------
 
@@ -290,11 +290,12 @@ checked = 2026-11-14
 axis = "A2"
 field = "note"
 instrument = "c-36"
-text = "Consent stays central with higher validity standards; purposes stated and recorded before collection; narrow legitimate-interest exceptions; mandatory privacy management program producible to the regulator on request."
+text = "Consent stays the default (s. 15(1)) and is valid only if the purposes, manner, foreseeable consequences, types of information and third parties are explained in plain language at or before it is sought (s. 15(3)-(4)); express unless implied consent is appropriate (s. 15(5)). Purposes must be determined and recorded at or before collection (s. 12(3)). Two consent exceptions: listed business activities a reasonable person would expect (s. 18(1)-(2)), and a legitimate interest that outweighs foreseeable adverse effects, only after a privacy impact assessment and a recorded description the Commission can obtain (s. 18(3)-(5)); neither may be used to influence the individual's behaviour or decisions. A privacy management program is mandatory (s. 9) and must be made available to the Commission on request (s. 10(1))."
 tags = [{mode = "PROCEDURAL"}]
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+cite = "Bill C-36 (first reading), PPCDA ss. 9, 10, 12, 15, 18"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-12-05
 
 # ---------------- A3 / A4 ----------------
 
@@ -581,10 +582,11 @@ checked = 2026-11-14
 axis = "A10"
 field = "note"
 instrument = "c-36"
-text = "Transfers outside Canada stay permitted; the transferring organization stays accountable for equivalent protection down the service-provider chain."
-evidence = "secondary"
-source = "https://www.lawsonlundell.com/publication/canada-rewriting-privacy-rule-book-bill-c-36"
-checked = 2026-11-12
+text = "The bill sets no rule specific to transfers outside Canada. An organization stays accountable for personal information under its control, including information a service provider handles for it (s. 7), may transfer it to a service provider without consent (s. 19), and must ensure by contract or otherwise that the service provider gives equivalent protection (s. 11(1)). A service provider that uses the information for any other purpose takes on all of the Part 1 obligations (s. 11(2))."
+cite = "Bill C-36 (first reading), PPCDA ss. 7, 11, 19"
+evidence = "primary"
+source = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-36/first-reading"
+checked = 2026-12-05
 
 # ---------------- A11 ----------------
 

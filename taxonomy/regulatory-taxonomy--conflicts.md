@@ -6,7 +6,7 @@
 
 **Derived 2026-07-04 from schema v1.0 records + suite prose.** Obligations that are mutually incompatible — or in structural tension — across regimes. Each entry: the colliding obligations, why they collide, the suite's recommended resolution, residual risk, and the enforcement-mode reading (which side architecture dissolves). Not legal advice.
 
-**Computed as of 2026-11-14**: the "Parties in the data" lines are derived from record cells in force on that date, so a new record joins a conflict by its cells.
+**Computed as of 2026-12-05**: the "Parties in the data" lines are derived from record cells in force on that date, so a new record joins a conflict by its cells.
 
 ---
 
@@ -16,7 +16,7 @@
 **Resolution (sourced):** personal data fully off-chain; only content-addressed commitments on-chain; where on-chain payloads are unavoidable, encrypt-before-write and treat key destruction as practical erasure; the suite's blockchain caveat clause (`skills/consent-language/references/rights-language.md`) discloses the residue.
 **Residual risk:** encryption-as-erasure is not settled law (EDPB Guidelines 05/2019 acknowledge without resolving); consult the competent DPA before relying on it in a regulated context.
 **Arch reading:** `ARCH-DISSOLVES` — PII that never touches the chain never conflicts.
-**Parties in the data — Erasure duty:** ae-pdpl, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl, za-popia
+**Parties in the data — Erasure duty:** ae-pdpl, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl, za-popia
 **Parties in the data — Immutable storage:** none modelled · design condition: any append-only or public-chain design
 **Reference code:** `subrosa-crypto-erase` (a primitive a compliant system must wrap; not a discharge)
 
@@ -27,7 +27,7 @@
 **Residual risk:** TTL choices are judgment calls a regulator can second-guess; the exception record is the defense.
 **Arch reading:** `ARCH-SATISFIES` — the conflict is dissolved at field granularity, not log granularity.
 **Parties in the data — Mandated logging:** eu-ai-act, eu-dora, eu-nis2, us-glba
-**Parties in the data — Storage limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
+**Parties in the data — Storage limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-glba, us-il-bipa, us-states/mn, vn-pdpl, za-popia
 
 ## C3 — Localization regimes vs global service architecture and portability
 **Collides:** PIPL Arts. 38–43 (CAC assessment/contract/certification; Art. 43 reciprocity) + **VN PDPL 91/2025 (DPIA + Transfer Impact Assessment dossiers filed with A05; 5%-of-revenue penalty tier — note: the PDPL text reviewed carries no localization mandate; Vietnam's separate Cybersecurity Law/Decree 53 regime may still, `[UNVERIFIED]`)** ↔ GDPR Art. 20 portability, global processing topologies, Law 25 Art. 17 outbound assessments.
@@ -36,7 +36,7 @@
 **Residual risk:** CAC discretion and reciprocity countermeasures are policy-driven and can shift without statutory change.
 **Arch reading:** `ARCH-DISSOLVES` under local-only/edge processing; PSI/MPC/HE let global functions run without the data crossing (`skills/privacy-architecture/SKILL.md`).
 **Parties in the data — Transfer control:** cn-pipl, vn-pdpl
-**Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl · design condition: global processing topologies
+**Parties in the data — Global processing and portability:** ae-pdpl, br-lgpd, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, kr-pipa, my-pdpa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl · design condition: global processing topologies
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 
 ## C4 — Outbound transfer assessments (Quebec, China, Vietnam) vs cloud defaults
@@ -55,7 +55,7 @@
 **Arch reading:** the flagship `ARCH-DISSOLVES` use case for anonymous credentials.
 **2025–26 age-assurance escalation (sourced, web-verified 2026-07-17):** the paradox is no longer hypothetical — it is a mandate with revenue-percentage fines. The **UK Online Safety Act's highly-effective age assurance** became enforceable **25 July 2025** (record `regulatory-taxonomy--uk-osa.md`; Ofcom; passive self-declaration now *prohibited*), and in the US ***Free Speech Coalition v. Paxton*, 606 U.S. 461 (June 27 2025)** upheld Texas HB 1181's age-verification mandate (6–3), with ~two dozen states holding similar laws. Both regimes force the C5 collision at scale: the compliant *gate* is required, but the naive *method* (collect and retain government ID / face scans from every visitor) manufactures exactly the special-category honeypot minimization forbids. The architecture split is now the whole ballgame — **retention-based ID checks vs ZK age/attribute predicates that prove "over 18" and discard everything else.** This is the suite's most concrete "floor vs ceiling" demonstration: one legal duty, two implementations, opposite privacy outcomes.
 **Parties in the data — Verification or age-assurance mandate:** uk-osa, us-coppa
-**Parties in the data — Collection limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-on-phipa, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-hipaa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/tn, us-states/tx, vn-pdpl, za-popia
+**Parties in the data — Collection limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-on-phipa, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-hipaa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/tn, us-states/tx, vn-pdpl, za-popia
 **Reference code:** `subrosa-commit` (a primitive a compliant system must wrap; not a discharge)
 
 ## C6 — Detection fidelity vs minimization
@@ -64,7 +64,7 @@
 **Residual risk:** the retained identifier remains a breach asset for its TTL window.
 **Arch reading:** partial — HMAC/tokenized equality checks (`P7`) shrink the retained surface where detection needs matching, not raw values.
 **Parties in the data — Detection fidelity:** none modelled · design condition: fraud and intrusion detection that needs full-fidelity identifiers
-**Parties in the data — Collection limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-on-phipa, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-hipaa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/tn, us-states/tx, vn-pdpl, za-popia
+**Parties in the data — Collection limitation:** ae-pdpl, au-apps, br-lgpd, ca-ab-bc-pipa, ca-ab-bc-pipa/ab, ca-ab-bc-pipa/bc, ca-on-phipa, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-eprivacy, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, my-pdpa, ng-ndpa, sg-pdpa, th-pdpa, us-ca-ccpa, us-coppa, us-hipaa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/tn, us-states/tx, vn-pdpl, za-popia
 **Reference code:** `subrosa-tokenize` (a primitive a compliant system must wrap; not a discharge)
 
 ## C7 — Erasure rights vs statutory retention duties *(resolved-by-design exemplar)*
@@ -72,7 +72,7 @@
 **Resolution:** already built into the statutes — Art. 17(3)(b) exception, CCPA deletion exceptions; restrict processing to what the exception permits and disclose the exception in the notice (`skills/consent-language/references/rights-language.md` retention-exceptions clause).
 **Residual risk:** minimal in one jurisdiction; edge cases where jurisdiction A mandates retention of what jurisdiction B orders erased — segregate holdings per legal basis so the conflict never shares a record.
 **Arch reading:** `SEPARATE` (P6) is the control: retention-mandated data lives apart from erasable data.
-**Parties in the data — Erasure on request:** ae-pdpl, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl, za-popia
+**Parties in the data — Erasure on request:** ae-pdpl, br-lgpd, ca-pipeda-law25, ca-pipeda-law25/qc, ch-nfadp, cl-pdpl, cn-pipl, eu-gdpr-uk, eu-gdpr-uk/uk, jp-appi, kr-pipa, ng-ndpa, th-pdpa, us-ca-ccpa, us-states, us-states/co, us-states/ct, us-states/de, us-states/fl, us-states/ia, us-states/in, us-states/ky, us-states/md, us-states/mn, us-states/mt, us-states/ne, us-states/nh, us-states/nj, us-states/or, us-states/ri, us-states/tn, us-states/tx, us-states/ut, vn-pdpl, za-popia
 **Parties in the data — Statutory retention:** none modelled · design condition: financial, tax and AML record-keeping mandates
 
 ## C8 — Identification mandates vs anonymous transaction systems *(the open-combat entry)*

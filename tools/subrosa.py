@@ -1021,7 +1021,8 @@ def horizon_rows(recs: list[dict], today: dt.date) -> list[dict]:
 # ---------- change feed ----------
 
 CHANGES_PATH = ROOT / "taxonomy" / "changes.toml"
-FEED_HOME = "https://github.com/fevra-dev/Subrosa"
+FEED_HOME = "https://fevra-dev.github.io/Subrosa/"  # the published site (.github/workflows/pages.yml)
+FEED_REPO = "https://github.com/fevra-dev/Subrosa"
 CHANGE_KINDS = ("correction", "reading", "new-record", "takes-effect", "watch")
 FEED_DAYS = 400
 
@@ -1086,7 +1087,7 @@ def feed_entries(recs: list[dict], changes: dict, today: dt.date) -> list[dict]:
                         "summary": (f"Scheduled to take effect on {d.isoformat()}." if ahead else f"In force since {d.isoformat()}.")
                                    + (f" {i['note']}" if i.get("note") else ""),
                         "evidence": "primary" if i.get("source") else "suite", "checked": i.get("checked", today),
-                        "source": i.get("source", FEED_HOME), "effective": d})
+                        "source": i.get("source", FEED_REPO), "effective": d})
         for w in r.get("watch", []):
             if not isinstance(w, dict) or "checked" not in w or w["checked"] > today:
                 continue
@@ -1094,7 +1095,7 @@ def feed_entries(recs: list[dict], changes: dict, today: dt.date) -> list[dict]:
                         "regime": r["id"], "place": titles[r["id"]], "kind": "watch",
                         "title": f"Watching: {w.get('question', '')}", "summary": w.get("finding", ""),
                         "evidence": "secondary", "checked": w["checked"],
-                        "source": w.get("source", FEED_HOME)})
+                        "source": w.get("source", FEED_REPO)})
     out.sort(key=lambda e: (e["date"], e["id"]), reverse=True)
     return out
 
@@ -1111,7 +1112,9 @@ def feed_atom(entries: list[dict], today: dt.date) -> str:
             "  <title>Subrosa: privacy-law changes</title>",
             "  <subtitle>What changed in the readings, what takes effect, and what is being watched. Each entry carries its evidence grade and checked date. Information, not legal advice.</subtitle>",
             "  <id>tag:subrosa.fevra.dev,2026:feed</id>",
+            f'  <link rel="self" href="{FEED_HOME}feed.xml"/>',
             f'  <link rel="alternate" href="{FEED_HOME}"/>',
+            f'  <link rel="related" href="{FEED_REPO}"/>',
             f"  <updated>{stamp(today)}</updated>",
             "  <author><name>Subrosa</name></author>",
             "  <rights>CC BY 4.0</rights>"]
@@ -1141,7 +1144,7 @@ def feed_json(entries: list[dict], today: dt.date) -> str:
                            **({"effective": e["effective"].isoformat()} if e.get("effective") else {})}}
              for e in entries]
     doc = {"version": "https://jsonfeed.org/version/1.1", "title": "Subrosa: privacy-law changes",
-           "home_page_url": FEED_HOME, "description": "Information, not legal advice. CC BY 4.0.",
+           "home_page_url": FEED_HOME, "feed_url": f"{FEED_HOME}feed.json", "description": "Information, not legal advice. CC BY 4.0.",
            "_subrosa": {"as_of": today.isoformat()}, "items": items}
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 

@@ -13,3 +13,7 @@ __pycache__/
 
 # Built browsing site (python3 tools/subrosa.py site)
 /site/
+
+# Local research and browser-tool output (not repo content)
+RESEARCH/
+.playwright-mcp/

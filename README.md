@@ -6,7 +6,7 @@
 
 *Sub rosa — "under the rose." The rose hung over a Roman council table meant: what is said here stays here. Confidentiality by mutual understanding; selective disclosure by architecture.*
 
-Subrosa is a privacy engineering suite that takes both halves of the privacy problem seriously: the **cypherpunk half** (privacy must be structural — built from cryptographic primitives that make over-disclosure impossible) and the **regulatory half** (statute-precise compliance mapping across 29 jurisdictional and sectoral records). Its thesis, enforced rather than asserted:
+Subrosa is a privacy engineering suite that takes both halves of the privacy problem seriously: the **cypherpunk half** (privacy must be structural — built from cryptographic primitives that make over-disclosure impossible) and the **regulatory half** (statute-precise compliance mapping across 31 jurisdictional and sectoral records). Its thesis, enforced rather than asserted:
 
 > **Compliance is a floor. Selective disclosure is the ceiling.**
 
@@ -32,7 +32,7 @@ code/                            Reference primitives (Rust) — tokenize, crypt
                                  with a negative test. Unaudited; teaching/scaffolding
 taxonomy/                        The normalized regulatory layer
   regulatory-taxonomy.md         Frozen axis set (A0–A12) + sectoral profile (S0–S5)
-  regulatory-taxonomy--*.md      29 jurisdiction/sectoral records, citation-backed
+  regulatory-taxonomy--*.md      31 jurisdiction/sectoral records (+ superseded vn-pdpd), citation-backed
   --floor.md                     Strictest-regime-wins: build to this, comply everywhere
   --conflicts.md                 C1–C8: where regimes collide (incl. AML vs anonymity)
   --arch-rollup.md               Which obligations dissolve under selective disclosure

@@ -1,0 +1,27 @@
+[package]
+name = "subrosa-enf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Detect and remove the mains-hum (electrical network frequency) trace that can date and place an audio recording."
+
+[package.metadata.subrosa]
+denies = "a recoverable grid-frequency trace after scrubbing"
+conflicts = []
+
+[[package.metadata.subrosa.serves]]
+axis = "A3"
+principle = "P1"
+claim = "Finds the mains-hum trace an audio file carries, and removes it with notch filters on the grid frequency and its harmonics, so a published recording no longer carries an incidental time-and-grid signal."
+system_must = "Record on battery away from mains where the source needs protecting, strip container metadata and timestamps too, treat video separately (lighting flicker carries the same trace), keep the unscrubbed original under the same controls as the source, and accept that removing the trace also removes a way to prove the recording authentic."
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[[bin]]
+name = "subrosa-enf"
+path = "src/main.rs"

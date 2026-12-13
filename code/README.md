@@ -30,6 +30,7 @@ condemn.
 | `subrosa-crypto-erase` | A7 / erasure (GDPR 17, PIPEDA 4.5.3, AB s. 35(2)) | recovery after key destruction |
 | `subrosa-commit` | A8 breach-trigger-surface | reversible construction over enumerable domains (short blinding) |
 | `subrosa-aggregate` | P4 / P7 statistical release | sub-k cell in output (floor enforced in constructor) |
+| `subrosa-enf` | A3 / P1 incidental collection: the mains-hum trace in audio (ADR-0013) | a recoverable grid-frequency trace after scrubbing |
 
 ## Declared links to the taxonomy
 

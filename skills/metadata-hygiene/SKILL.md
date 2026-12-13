@@ -22,6 +22,7 @@ Audit and cleaning guidance for embedded metadata in files before external shari
 | DOCX / XLSX / PPTX (Office) | Author, last modified by, company, revision history, tracked changes, comments, template path | `references/document-metadata.md` |
 | Audio (MP3, FLAC, M4A, WAV) | GPS (phone recordings), device ID, recording software, embedded artwork with its own EXIF | `references/av-metadata.md` |
 | Video (MP4, MOV, MKV) | GPS coordinates, device model, recording software, creation timestamp, chapter markers | `references/av-metadata.md` |
+| Audio/video *content* recorded near mains power | The grid's hum, whose frequency wander can date the recording and indicate the grid; untouched by tag stripping | `references/enf-trace.md` |
 | Archives (ZIP, TAR, 7z) | Internal file paths revealing directory structure, creation timestamps, OS identifiers | `references/archive-metadata.md` |
 | Git repositories | Real name in commit history, email in commits, internal branch names, accidentally committed secrets | `references/git-metadata.md` |
 | AI coding assistants (Claude Code, Codex, Cursor, Copilot, Gemini CLI, …) | Full transcripts incl. file contents and secrets, prompt history, cloud-synced copies | `references/ai-tool-residue.md` |
@@ -306,4 +307,5 @@ cd /tmp/staging && zip archive.zip file.txt
 - `references/av-metadata.md` — Audio/video metadata schemas including mobile-specific fields
 - `references/archive-metadata.md` — Archive format metadata and path sanitization
 - `references/git-metadata.md` — Git identity hygiene, history rewriting, and secret removal
+- `references/enf-trace.md` — The mains-hum (ENF) trace in the signal itself: when it is captured, the authenticity trade-off, check/scrub with `subrosa-enf`
 - `references/ai-tool-residue.md` — Where AI coding assistants keep transcripts locally, retention defaults, audit and purge procedure

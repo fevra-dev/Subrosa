@@ -9,7 +9,7 @@ Your role under PHIPA decides who may choose the tool.
 - **You are a custodian** if you work for yourself and keep your own patient records. You choose the tool and you are accountable for it.
 - **You are an agent** if you work in someone else's clinic and the clinic keeps the records. The clinic, as custodian, decides which tools may touch its patients' information. Do not bring your own scribe.
 
-CMTO's record-keeping standard requires RMTs to identify which role they hold and to reflect it in their agreements (Requirement 2). Other colleges have similar rules.
+Some colleges require you to state your role in writing. For example, CMTO's record-keeping standard requires RMTs to identify which role they hold and to reflect it in their agreements (Requirement 2). If you work in someone else's clinic, CNO also expects nurses to use only tools the employer has approved. Document 7 has your college.
 
 **Why this matters:** using a scribe the custodian has not authorized is a privacy breach in itself. In a reported 2024 case, a former hospital physician's personal AI note-taker joined a virtual rounds meeting through an old calendar invite. It recorded seven patients' names, diagnoses and treatment information and emailed the transcript to attendees. The hospital had to notify the patients and report to the Commissioner.
 

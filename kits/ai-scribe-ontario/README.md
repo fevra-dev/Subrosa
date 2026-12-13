@@ -2,12 +2,12 @@
 
 **Free. CC BY 4.0. Not legal advice.**
 
-A short, practical kit for a health practitioner in Ontario who works alone, or nearly alone, and wants to use an AI scribe: an app that listens to a session and drafts the clinical note. It is written for registered massage therapists, physiotherapists, chiropractors, psychotherapists, dietitians and others with no privacy officer and no IT department. Where a rule is specific to massage therapy it says so.
+A short, practical kit for a health practitioner in Ontario who works alone, or nearly alone, and wants to use an AI scribe: an app that listens to a session and drafts the clinical note. It is written for any regulated health professional in Ontario with no privacy officer and no IT department: physiotherapists, psychotherapists, chiropractors, dietitians, nurses in private practice, massage therapists and the rest. Document 7 sets out what each of the 26 health colleges adds. Examples from massage therapy are marked as such.
 
 It turns three sources into steps you can follow in an afternoon:
 - Ontario's health privacy law (PHIPA), from Subrosa's graded record `taxonomy/data/ca-on-phipa.toml`;
 - the Information and Privacy Commissioner of Ontario's guidance *AI Scribes: Key Considerations for the Health Sector* (28 January 2026) and its checklist;
-- your college's record-keeping rules (for RMTs, CMTO's Standard of Practice: Record Keeping, approved 8 September 2026).
+- your college's AI guidance and record-keeping rules, college by college, in document 7.
 
 ## The kit
 
@@ -19,8 +19,9 @@ It turns three sources into steps you can follow in an afternoon:
 | 4 | [Patient notice and consent](04-patient-notice-and-consent.md) | A plain-language notice, a script, the opt-out, and how to record the answer | 15 min to adapt |
 | 5 | [Every session](05-every-session.md) | The before, during and after routine, including deleting the audio | A one-page routine |
 | 6 | [If something goes wrong](06-if-something-goes-wrong.md) | What PHIPA requires after a breach, in order, including the annual report | Keep it handy |
+| 7 | [What your college says](07-your-college.md) | Each Ontario health college's AI guidance, what it adds to this kit, and a link | 5 min for your row |
 
-Work through them in order the first time. After that, the routine in document 5 is the part you use daily, and documents 2 and 3 get a fresh look once a year or whenever the vendor changes its terms.
+Start by reading your row in document 7, then work through 1 to 6 in order. After that, the routine in document 5 is the part you use daily, and documents 2 and 3 get a fresh look once a year or whenever the vendor changes its terms.
 
 ## What the kit stands on
 

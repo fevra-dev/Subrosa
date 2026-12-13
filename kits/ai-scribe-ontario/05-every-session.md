@@ -23,8 +23,9 @@ Print this page. It is the part of the kit you use every day.
   - negations ("no pain on flexion" turned into "pain on flexion");
   - things a model adds that sound plausible;
   - mistakes with accents, cross-talk or a second language.
+- [ ] Note that the draft was AI-assisted: one line in the note, such as "Drafted with [scribe], reviewed by me". CRPO, RCDSO and CDHO require this, and it costs nothing elsewhere (document 7).
 - [ ] Save the reviewed note to the record. **It is my note: I sign for its accuracy.**
-- [ ] **Delete the audio and transcript**, in the app and, if the vendor keeps a copy, there too, unless I have a written reason to keep them. Anything I keep is part of the patient's record: it is subject to access requests and to the 10-year retention period for RMTs.
+- [ ] **Delete the audio and transcript**, in the app and, if the vendor keeps a copy, there too, unless I have a written reason to keep them. Anything I keep is part of the patient's record: it is subject to access requests and to my college's retention period (10 years for RMTs).
 
 ## Monthly, about 10 minutes
 
@@ -51,4 +52,4 @@ Print this page. It is the part of the kit you use every day.
 | Safeguards on devices | Reasonable steps against theft, loss and unauthorized use, copying or disposal | PHIPA ss. 12(1), 13 (A11) | primary |
 | Ongoing monitoring | Monitor performance on an ongoing basis | [Norton Rose Fulbright summary](https://www.nortonrosefulbright.com/en/insights/publications/2026/02/ontario-ipc-releases-new-guidance-on-ai-scribes-what-health-organizations-need-to-know) | secondary |
 
-Other professions: check your own college's record-keeping standard for the retention period and the signing rules.
+Other professions: check your own college's record-keeping standard for the retention period and the signing rules. Document 7 links each college's AI guidance.

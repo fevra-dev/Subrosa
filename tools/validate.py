@@ -14,6 +14,9 @@ Checks (stdlib only, no dependencies):
   4. [UNVERIFIED] census: per-file counts, reported for drift tracking.
   5. Structured cells (ADR-0004): taxonomy/data/*.toml validates against
      taxonomy/schema.toml and each generated record page matches its data.
+  6. ADR index (ADR-0000): every adr/NNNN-*.md is listed under "Written"
+     with its own title, every number appears once, reserved and planned
+     numbers have no file, and "Next free number" is above all of them.
 
 Exit 1 on structural failures (broken refs, bad frontmatter, missing
 Current-as-of). Staleness and the census are informational.
@@ -193,6 +196,74 @@ def check_data() -> int:
     return len(recs)
 
 
+ADR_FILE = re.compile(r"^(\d{4})-[a-z0-9-]+\.md$")
+ADR_ENTRY = re.compile(r"^- (\d{4}) — (.+?)\s*$")
+ADR_H1 = re.compile(r"^# ADR-(\d{4}) — (.+?)\s*$")
+
+
+def adr_index_errors(adr_dir: Path) -> list[str]:
+    """ADR-0000: the index lists every number exactly once and matches the files."""
+    errs: list[str] = []
+    index_path = adr_dir / "0000-adr-instructions-for-agents.md"
+    lines = index_path.read_text().splitlines()
+    try:
+        start = lines.index("## Index")
+    except ValueError:
+        return ["adr: ADR-0000 has no '## Index' section"]
+    section, entries, next_free = None, [], None
+    for line in lines[start + 1:]:
+        if line.startswith("## "):
+            break
+        if line.startswith("### "):
+            head = line[4:].lower()
+            section = next((k for k in ("written", "reserved", "planned") if head.startswith(k)), None)
+            continue
+        m = re.match(r"^Next free number: (\d{4})\s*$", line)
+        if m:
+            next_free = int(m.group(1))
+        m = ADR_ENTRY.match(line)
+        if m and section:
+            entries.append((section, m.group(1), m.group(2)))
+    seen: dict[str, str] = {}
+    for section, num, _ in entries:
+        if num in seen:
+            errs.append(f"adr: {num} is listed twice in the ADR-0000 index ({seen[num]} and {section})")
+        seen[num] = section
+    files: dict[str, Path] = {}
+    for f in sorted(adr_dir.glob("*.md")):
+        m = ADR_FILE.match(f.name)
+        if not m or m.group(1) == "0000":
+            continue
+        if m.group(1) in files:
+            errs.append(f"adr: two files share number {m.group(1)}")
+        files[m.group(1)] = f
+    written = {num: title for section, num, title in entries if section == "written"}
+    for num, f in files.items():
+        h1 = next((ADR_H1.match(l) for l in f.read_text().splitlines() if l.startswith("# ")), None)
+        if not h1 or h1.group(1) != num:
+            errs.append(f"adr: {f.name} does not start with '# ADR-{num} — <title>'")
+            continue
+        if num not in written:
+            where = seen.get(num)
+            errs.append(f"adr: {f.name} is not under 'Written' in the ADR-0000 index"
+                        + (f" (it is listed as {where})" if where else ""))
+        elif written[num] != h1.group(2):
+            errs.append(f"adr: index title for {num} is '{written[num]}' but the file says '{h1.group(2)}'")
+    for num in written:
+        if num not in files:
+            errs.append(f"adr: index lists {num} as written but there is no adr/{num}-*.md")
+    if next_free is None:
+        errs.append("adr: ADR-0000 index has no 'Next free number: NNNN' line")
+    elif seen and next_free <= max(int(n) for n in seen):
+        errs.append(f"adr: next free number {next_free:04d} is already taken")
+    return errs
+
+
+def check_adrs() -> int:
+    failures.extend(adr_index_errors(ROOT / "adr"))
+    return len(list((ROOT / "adr").glob("[0-9][0-9][0-9][0-9]-*.md")))
+
+
 def census() -> None:
     total = 0
     rows = []
@@ -212,6 +283,7 @@ def main() -> int:
     print(f"records checked:    {check_currency()}")
     print(f"code crates checked:{check_code()}")
     print(f"structured records: {check_data()}")
+    print(f"ADRs checked:       {check_adrs()}")
     census()
     for w in warnings:
         print(f"WARN: {w}")

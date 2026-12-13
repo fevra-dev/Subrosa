@@ -1,0 +1,2899 @@
+schema = "2.0"
+id = "us-breach"
+title = "United States - state data breach notification statutes"
+summary = """
+Every state and the District of Columbia has a breach-notification statute; this record holds one **variant per jurisdiction** (select it by its two-letter code, e.g. `tx`). The base holds nothing: which states apply depends on where the affected people live.
+
+**What is typed:** the deadline for notifying individuals where the statute fixes one (a `stage`), the regulator, its headcount threshold and its deadline where one is fixed - counted from the trigger (`authority_deadline_hours`, conditional on the headcount) or from the notice to individuals (a chained `stage`). Where a deadline is 'without unreasonable delay' or tied to an unnumbered deadline, it is text only and `breach` prints no date for it.
+
+**Limits (2026-12-13):** built from one secondary source, the Privacy Rights Clearinghouse 2026 survey (statutes as of 2026-01-01, verbatim statutory quotes and citations), plus Delaware HB 381 (2026-09-02). Every cell is graded `secondary`: read the statute before relying on it. Puerto Rico, Guam and the US Virgin Islands are not recorded. Sector rules that displace these statutes for some entities (HIPAA, GLBA, state insurance codes) are not modelled here.
+"""
+
+[[variant]]
+id = "ak"
+name = "Alaska - Alaska Stat. § 45.48.010"
+
+[[variant]]
+id = "al"
+name = "Alabama - Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+
+[[variant]]
+id = "ar"
+name = "Arkansas - Ark. Code Ann. § 4-110-105(a)(2), (b)(2)"
+
+[[variant]]
+id = "az"
+name = "Arizona - A.R.S. § 18-552(B), (J)"
+
+[[variant]]
+id = "ca"
+name = "California - Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+
+[[variant]]
+id = "co"
+name = "Colorado - Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+
+[[variant]]
+id = "ct"
+name = "Connecticut - Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+
+[[variant]]
+id = "dc"
+name = "District of Columbia - D.C. Code § 28-3852"
+
+[[variant]]
+id = "de"
+name = "Delaware - 6 Del. C. § 12B-102(c), (d)"
+
+[[variant]]
+id = "fl"
+name = "Florida - Fla. Stat. § 501.171(3)(a), (4)(a)"
+
+[[variant]]
+id = "ga"
+name = "Georgia - O.C.G.A. § 10-1-912(a)"
+
+[[variant]]
+id = "hi"
+name = "Hawaii - Haw. Rev. Stat. § 487N-2(a), (f)"
+
+[[variant]]
+id = "ia"
+name = "Iowa - Iowa Code § 715C.2(8)"
+
+[[variant]]
+id = "id"
+name = "Idaho - Idaho Code § 28-51-105(1)"
+
+[[variant]]
+id = "il"
+name = "Illinois - 815 ILCS 530/10(e)(2), 530/12(e)"
+
+[[variant]]
+id = "in"
+name = "Indiana - Ind. Code § 24-4.9-3-1"
+
+[[variant]]
+id = "ks"
+name = "Kansas - K.S.A. § 50-7a02"
+
+[[variant]]
+id = "ky"
+name = "Kentucky - KRS 365.732; KRS 61.933"
+
+[[variant]]
+id = "la"
+name = "Louisiana - La. R.S. 51:3074(C), (E), (I)"
+
+[[variant]]
+id = "ma"
+name = "Massachusetts - M.G.L. c. 93H § 3(b)"
+
+[[variant]]
+id = "md"
+name = "Maryland - Md. Code, Com. Law § 14-3504(b)(3), (h)"
+
+[[variant]]
+id = "me"
+name = "Maine - 10 M.R.S. § 1348(1), (5)"
+
+[[variant]]
+id = "mi"
+name = "Michigan - MCL § 445.72(4)"
+
+[[variant]]
+id = "mn"
+name = "Minnesota - Minn. Stat. § 325E.61 subd. 1(a)"
+
+[[variant]]
+id = "mo"
+name = "Missouri - Mo. Rev. Stat. § 407.1500.2(1)(a), (8)"
+
+[[variant]]
+id = "ms"
+name = "Mississippi - Miss. Code § 75-24-29(3)"
+
+[[variant]]
+id = "mt"
+name = "Montana - Mont. Code § 30-14-1704(8)"
+
+[[variant]]
+id = "nc"
+name = "North Carolina - N.C. Gen. Stat. § 75-65(a), (e1)"
+
+[[variant]]
+id = "nd"
+name = "North Dakota - N.D. Cent. Code § 51-30-02"
+
+[[variant]]
+id = "ne"
+name = "Nebraska - Neb. Rev. Stat. § 87-803(1)-(2)"
+
+[[variant]]
+id = "nh"
+name = "New Hampshire - N.H. RSA 359-C:20"
+
+[[variant]]
+id = "nj"
+name = "New Jersey - N.J.S.A. § 56:8-163(a), (c)(1)"
+
+[[variant]]
+id = "nm"
+name = "New Mexico - N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+
+[[variant]]
+id = "nv"
+name = "Nevada - NRS 603A.220(1)"
+
+[[variant]]
+id = "ny"
+name = "New York - N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+
+[[variant]]
+id = "oh"
+name = "Ohio - Ohio Rev. Code § 1349.19(B)(2)"
+
+[[variant]]
+id = "ok"
+name = "Oklahoma - 24 Okla. Stat. § 163(A), (E)(1)-(2)"
+
+[[variant]]
+id = "or"
+name = "Oregon - ORS 646A.604(1)(b), (3)(a), (10)"
+
+[[variant]]
+id = "pa"
+name = "Pennsylvania - 73 P.S. § 2303(a), (a.1)-(a.2), (c.1)"
+
+[[variant]]
+id = "ri"
+name = "Rhode Island - R.I. Gen. Laws § 11-49.3-4(a)(2)"
+
+[[variant]]
+id = "sc"
+name = "South Carolina - S.C. Code § 39-1-90(A), (K)"
+
+[[variant]]
+id = "sd"
+name = "South Dakota - S.D. Codified Laws § 22-40-20"
+
+[[variant]]
+id = "tn"
+name = "Tennessee - Tenn. Code § 47-18-2107(b)"
+
+[[variant]]
+id = "tx"
+name = "Texas - Tex. Bus. & Com. Code § 521.053"
+
+[[variant]]
+id = "ut"
+name = "Utah - Utah Code § 13-44-202(1)(c), (2)"
+
+[[variant]]
+id = "va"
+name = "Virginia - Va. Code § 18.2-186.6(B), (E)"
+
+[[variant]]
+id = "vt"
+name = "Vermont - 9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+
+[[variant]]
+id = "wa"
+name = "Washington - RCW 19.255.010(7)-(8)"
+
+[[variant]]
+id = "wi"
+name = "Wisconsin - Wis. Stat. § 134.98(3)(a)"
+
+[[variant]]
+id = "wv"
+name = "West Virginia - W. Va. Code § 46A-2A-102(a)"
+
+[[variant]]
+id = "wy"
+name = "Wyoming - Wyo. Stat. § 40-12-502(a)"
+
+[[instrument]]
+id = "state-statutes"
+name = "State and DC breach-notification statutes, as in force on 2026-01-01 (survey baseline)"
+note = "one instrument for the 51 statutes; cells start at the survey baseline (2026-01-01), so earlier history is not recorded"
+enacted = 2002-09-25
+in_force = 2003-07-01
+checked = 2026-12-13
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+
+[[instrument]]
+id = "de-hb381"
+name = "Delaware HB 381 (2026), amending 6 Del. C. ch. 12B"
+note = "AG notice within 60 days of determination; commentary differs on whether it reaches breaches of 500 or fewer residents"
+enacted = 2026-09-02
+in_force = 2026-09-02
+checked = 2026-12-13
+source = "https://natlawreview.com/article/delaware-consumer-privacy-and-data-breach-law-updates"
+
+[[watch]]
+id = "ct-2026-amendment"
+question = "Connecticut amendment to § 36a-701b offered in the 2026 session (LCO 4539, effective 2026-10-01 if passed): was it enacted, and does it change AG timing?"
+finding = "Amendment text seen; enactment not confirmed"
+checked = 2026-12-13
+source = "https://prdext3.cga.ct.gov/2026/lcoamd/pdf/2026LCO04539-R00-AMD.pdf"
+
+[[watch]]
+id = "vt-act-138"
+question = "Vermont Act 138 (H.211): Data Broker Security Breach Notice Act, in effect 2027-01-01 - any change to AG timing?"
+finding = "Creates a separate breach regime for data brokers; no AG-timing change reported"
+checked = 2026-12-13
+source = "https://www.ashurstperkinscoie.com/en/insights/2026-us-data-security-law-recap/"
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ak"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expeditious time possible and without unreasonable delay. Regulator (Attorney General, only where the entity decides after investigation that notice is not required): No routine regulator notice: the AG is told in writing only when the entity concludes there is no reasonable likelihood of harm and skips notice."
+cite = "Alaska Stat. § 45.48.010"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ak"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: only when notice to residents is skipped"
+text = "Who is notified: Attorney General, only where the entity decides after investigation that notice is not required."
+cite = "Alaska Stat. § 45.48.010"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "al"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days of determining that a breach is reasonably likely to cause substantial harm. Regulator (Attorney General): Within 45 days."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "al"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "al"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 individuals"
+text = "Who is notified: Attorney General."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "al"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "al"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days of determining that a breach is reasonably likely to cause substantial harm."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "al"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days."
+cite = "Ala. Code §§ 8-38-5(b), 8-38-6(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ar"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Attorney General): At the same time as notice to individuals or within 45 days, whichever is first - so sooner than 45 days if individuals are told sooner."
+cite = "Ark. Code Ann. § 4-110-105(a)(2), (b)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ar"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 individuals"
+text = "Who is notified: Attorney General."
+cite = "Ark. Code Ann. § 4-110-105(a)(2), (b)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ar"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Ark. Code Ann. § 4-110-105(a)(2), (b)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "ar"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "At the same time as notice to individuals or within 45 days, whichever is first - so sooner than 45 days if individuals are told sooner."
+cite = "Ark. Code Ann. § 4-110-105(a)(2), (b)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "az"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days after determining that a breach occurred. Regulator (Attorney General and Director of the Arizona Department of Homeland Security): Timing of regulator notice not stated in the survey; read § 18-552(B)(2)(b)."
+cite = "A.R.S. § 18-552(B), (J)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "az"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "A.R.S. § 18-552(B), (J)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "az"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 individuals"
+text = "Who is notified: Attorney General and Director of the Arizona Department of Homeland Security."
+cite = "A.R.S. § 18-552(B), (J)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "az"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "A.R.S. § 18-552(B), (J)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "az"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days after determining that a breach occurred."
+cite = "A.R.S. § 18-552(B), (J)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ca"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 30 calendar days of discovering or being notified of the breach (SB 446, from 2026-01-01). Regulator (Attorney General): Within 15 calendar days of notifying consumers."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "ca"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ca"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 California residents"
+text = "Who is notified: Attorney General."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ca"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ca"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 calendar days of discovering or being notified of the breach (SB 446, from 2026-01-01)."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ca"
+stage = "notification"
+audience = "authority"
+after = "individuals:notification"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 360
+text = "Within 15 calendar days of notifying consumers. Applies to: more than 500 California residents."
+cite = "Cal. Civ. Code § 1798.82(a)(2)(A), (f); § 1798.29(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "co"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 30 days after determining that a breach occurred. Regulator (Attorney General): Within 30 days; the survey does not state the start point."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "co"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "co"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 500 or more Colorado residents"
+text = "Who is notified: Attorney General."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "co"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "co"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "No later than 30 days after determining that a breach occurred."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "co"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 days; the survey does not state the start point."
+cite = "Colo. Rev. Stat. § 6-1-716(2)(a), (2)(f)(I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ct"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Without unreasonable delay, no later than 60 days after discovery. Regulator (Attorney General): No later than the time notice is provided to residents."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "ct"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ct"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice to residents"
+text = "Who is notified: Attorney General."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ct"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ct"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1440
+text = "Without unreasonable delay, no later than 60 days after discovery."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ct"
+stage = "notification"
+audience = "authority"
+after = "individuals:notification"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 0
+text = "No later than the time notice is provided to residents. Applies to: every breach that requires notice to residents."
+cite = "Conn. Gen. Stat. § 36a-701b(b)(1), (b)(2)(A)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "dc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Attorney General): No later than when notice to residents is provided (not computable: the residents' deadline has no number)."
+cite = "D.C. Code § 28-3852"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "dc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 50 or more District residents"
+text = "Who is notified: Attorney General."
+cite = "D.C. Code § 28-3852"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "dc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "D.C. Code § 28-3852"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "de"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 60 days after determining that the breach occurred. Regulator (Attorney General): Concurrent with notice to individuals (until HB 381)."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "de"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "de"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 Delaware residents (see the 2026 change)"
+text = "Who is notified: Attorney General."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "de"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "de"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1440
+text = "No later than 60 days after determining that the breach occurred."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "de"
+stage = "notification"
+audience = "authority"
+after = "individuals:notification"
+instrument = "state-statutes"
+from = 2026-01-01
+until = 2026-09-02
+value = 0
+text = "Concurrent with notice to individuals (until HB 381). Applies to: more than 500 Delaware residents (see the 2026 change)."
+cite = "6 Del. C. § 12B-102(c), (d)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "fl"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 30 days after determining a breach occurred; 15 more days for good cause shown in writing to the Department within the 30 days. Regulator (Department of Legal Affairs (Attorney General)): Within 30 days after determining the breach occurred."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "fl"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "fl"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 500 or more individuals in Florida"
+text = "Who is notified: Department of Legal Affairs (Attorney General)."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "fl"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "fl"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "No later than 30 days after determining a breach occurred; 15 more days for good cause shown in writing to the Department within the 30 days."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "fl"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 days after determining the breach occurred."
+cite = "Fla. Stat. § 501.171(3)(a), (4)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ga"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (none (consumer reporting agencies only, above 10,000 residents)): No regulator notice."
+cite = "O.C.G.A. § 10-1-912(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ga"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none (consumer reporting agencies only, above 10,000 residents)."
+cite = "O.C.G.A. § 10-1-912(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "hi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Office of Consumer Protection): Timing of regulator notice not stated in the survey."
+cite = "Haw. Rev. Stat. § 487N-2(a), (f)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "hi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 persons at one time"
+text = "Who is notified: Office of Consumer Protection."
+cite = "Haw. Rev. Stat. § 487N-2(a), (f)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "hi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Haw. Rev. Stat. § 487N-2(a), (f)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ia"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expeditious manner possible and without unreasonable delay. Regulator (Attorney General (Consumer Protection Division)): Within 5 business days after notice to consumers (not computable: the consumers' deadline has no number)."
+cite = "Iowa Code § 715C.2(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ia"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 Iowa residents"
+text = "Who is notified: Attorney General (Consumer Protection Division)."
+cite = "Iowa Code § 715C.2(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ia"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Iowa Code § 715C.2(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "id"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Attorney General, for government agencies only): Commercial entities: no regulator notice. State agencies: AG within 24 hours of discovery."
+cite = "Idaho Code § 28-51-105(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "id"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: agencies only; no notice from commercial entities"
+text = "Who is notified: Attorney General, for government agencies only."
+cite = "Idaho Code § 28-51-105(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "il"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Attorney General): Timing of regulator notice not stated in the survey; read 530/10(e)(2)."
+cite = "815 ILCS 530/10(e)(2), 530/12(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "il"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 500 or more Illinois residents (data collectors)"
+text = "Who is notified: Attorney General."
+cite = "815 ILCS 530/10(e)(2), 530/12(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "il"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "815 ILCS 530/10(e)(2), 530/12(e)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "in"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days after discovery. Regulator (Attorney General): Timing of regulator notice not stated in the survey."
+cite = "Ind. Code § 24-4.9-3-1"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "in"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Ind. Code § 24-4.9-3-1"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "in"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice to residents"
+text = "Who is notified: Attorney General."
+cite = "Ind. Code § 24-4.9-3-1"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "in"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Ind. Code § 24-4.9-3-1"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "in"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days after discovery."
+cite = "Ind. Code § 24-4.9-3-1"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ks"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (none): No regulator notice."
+cite = "K.S.A. § 50-7a02"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ks"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "K.S.A. § 50-7a02"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ky"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay (private sector). Regulator (none for the private sector (agencies notify state officials within 72 hours of determination)): No private-sector regulator notice."
+cite = "KRS 365.732; KRS 61.933"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ky"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no private-sector regulator notice"
+text = "Who is notified: none for the private sector (agencies notify state officials within 72 hours of determination)."
+cite = "KRS 365.732; KRS 61.933"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "la"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 60 days from discovery of the breach. Regulator (none routinely (the AG is told only to request a delay, or on request for a no-harm determination)): No routine regulator notice."
+cite = "La. R.S. 51:3074(C), (E), (I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "la"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "La. R.S. 51:3074(C), (E), (I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "la"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no routine regulator notice"
+text = "Who is notified: none routinely (the AG is told only to request a delay, or on request for a no-harm determination)."
+cite = "La. R.S. 51:3074(C), (E), (I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "la"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1440
+text = "No later than 60 days from discovery of the breach."
+cite = "La. R.S. 51:3074(C), (E), (I)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ma"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: As soon as practicable and without unreasonable delay. Regulator (Attorney General and Director of Consumer Affairs and Business Regulation): Timing of regulator notice not stated in the survey."
+cite = "M.G.L. c. 93H § 3(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ma"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach"
+text = "Who is notified: Attorney General and Director of Consumer Affairs and Business Regulation."
+cite = "M.G.L. c. 93H § 3(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ma"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "M.G.L. c. 93H § 3(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "md"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 45 days after discovering or being notified of the breach. Regulator (Attorney General): Before notifying affected individuals."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "md"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "md"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach"
+text = "Who is notified: Attorney General."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "md"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "md"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "No later than 45 days after discovering or being notified of the breach."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "md"
+stage = "notification"
+audience = "authority"
+after = "individuals:notification"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 0
+text = "Before notifying affected individuals. Applies to: every breach."
+cite = "Md. Code, Com. Law § 14-3504(b)(3), (h)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "me"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 30 days of becoming aware of the breach and identifying its scope. Regulator (the entity's state regulator, or the Attorney General for unregulated entities): Timing of regulator notice not stated in the survey."
+cite = "10 M.R.S. § 1348(1), (5)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "me"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "awareness"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "10 M.R.S. § 1348(1), (5)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "me"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice to residents"
+text = "Who is notified: the entity's state regulator, or the Attorney General for unregulated entities."
+cite = "10 M.R.S. § 1348(1), (5)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "me"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "10 M.R.S. § 1348(1), (5)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "me"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 days of becoming aware of the breach and identifying its scope."
+cite = "10 M.R.S. § 1348(1), (5)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "mi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (none): No regulator notice."
+cite = "MCL § 445.72(4)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "mi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "MCL § 445.72(4)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "mn"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (none): No regulator notice."
+cite = "Minn. Stat. § 325E.61 subd. 1(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "mn"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Minn. Stat. § 325E.61 subd. 1(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "mo"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Attorney General): Without unreasonable delay."
+cite = "Mo. Rev. Stat. § 407.1500.2(1)(a), (8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "mo"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 consumers at one time"
+text = "Who is notified: Attorney General."
+cite = "Mo. Rev. Stat. § 407.1500.2(1)(a), (8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "mo"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Mo. Rev. Stat. § 407.1500.2(1)(a), (8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ms"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (none): No regulator notice."
+cite = "Miss. Code § 75-24-29(3)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ms"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Miss. Code § 75-24-29(3)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "mt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Attorney General (insurers also the Insurance Commissioner)): Simultaneously with notice to individuals (not computable: their deadline has no number)."
+cite = "Mont. Code § 30-14-1704(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "mt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach"
+text = "Who is notified: Attorney General (insurers also the Insurance Commissioner)."
+cite = "Mont. Code § 30-14-1704(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "mt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Mont. Code § 30-14-1704(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Attorney General, Consumer Protection Division): No numeric deadline; tied to notice to individuals."
+cite = "N.C. Gen. Stat. § 75-65(a), (e1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice to residents"
+text = "Who is notified: Attorney General, Consumer Protection Division."
+cite = "N.C. Gen. Stat. § 75-65(a), (e1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "nc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "N.C. Gen. Stat. § 75-65(a), (e1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Attorney General): No numeric deadline."
+cite = "N.D. Cent. Code § 51-30-02"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 250 individuals"
+text = "Who is notified: Attorney General."
+cite = "N.D. Cent. Code § 51-30-02"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "nd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "N.D. Cent. Code § 51-30-02"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ne"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: As soon as possible and without unreasonable delay. Regulator (Attorney General): Concurrent with notice to residents (not computable: their deadline has no number)."
+cite = "Neb. Rev. Stat. § 87-803(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ne"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice to residents"
+text = "Who is notified: Attorney General."
+cite = "Neb. Rev. Stat. § 87-803(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ne"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Neb. Rev. Stat. § 87-803(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: As soon as possible after determining misuse has occurred or is reasonably likely. Regulator (the primary regulator, or the Attorney General): No numeric deadline."
+cite = "N.H. RSA 359-C:20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach"
+text = "Who is notified: the primary regulator, or the Attorney General."
+cite = "N.H. RSA 359-C:20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "nh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "N.H. RSA 359-C:20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nj"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Division of State Police): Before disclosing to customers (not computable: their deadline has no number)."
+cite = "N.J.S.A. § 56:8-163(a), (c)(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nj"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach that requires notice"
+text = "Who is notified: Division of State Police."
+cite = "N.J.S.A. § 56:8-163(a), (c)(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "nj"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "N.J.S.A. § 56:8-163(a), (c)(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nm"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 calendar days of discovery. Regulator (Attorney General): Within 45 calendar days of discovery."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "nm"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nm"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 New Mexico residents"
+text = "Who is notified: Attorney General."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "nm"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "nm"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 calendar days of discovery."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "nm"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 calendar days of discovery."
+cite = "N.M. Stat. §§ 57-12C-6(A), 57-12C-10"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "nv"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (none): No regulator notice."
+cite = "NRS 603A.220(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "nv"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "NRS 603A.220(1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ny"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 30 days after discovery (2024 amendment). Regulator (Attorney General, Department of State, Division of State Police (and DFS for covered financial entities)): Timing of regulator notice not stated in the survey."
+cite = "N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "ny"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ny"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: any breach affecting New York residents"
+text = "Who is notified: Attorney General, Department of State, Division of State Police (and DFS for covered financial entities)."
+cite = "N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ny"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ny"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 days after discovery (2024 amendment)."
+cite = "N.Y. Gen. Bus. Law § 899-aa(2), (8)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "oh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days of discovery. Regulator (none): No regulator notice."
+cite = "Ohio Rev. Code § 1349.19(B)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "oh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Ohio Rev. Code § 1349.19(B)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "oh"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Ohio Rev. Code § 1349.19(B)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "oh"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days of discovery."
+cite = "Ohio Rev. Code § 1349.19(B)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ok"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Attorney General (private sector)): Within 60 days of notice to residents (SB 626, from 2026-01-01; not computable: the residents' deadline has no number)."
+cite = "24 Okla. Stat. § 163(A), (E)(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ok"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 500 or more Oklahoma residents"
+text = "Who is notified: Attorney General (private sector)."
+cite = "24 Okla. Stat. § 163(A), (E)(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ok"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "24 Okla. Stat. § 163(A), (E)(1)-(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "or"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days of discovering or being notified of the breach. Regulator (Attorney General): Timing of regulator notice not stated in the survey."
+cite = "ORS 646A.604(1)(b), (3)(a), (10)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "or"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "ORS 646A.604(1)(b), (3)(a), (10)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "or"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 250 consumers"
+text = "Who is notified: Attorney General."
+cite = "ORS 646A.604(1)(b), (3)(a), (10)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "or"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "ORS 646A.604(1)(b), (3)(a), (10)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "or"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days of discovering or being notified of the breach."
+cite = "ORS 646A.604(1)(b), (3)(a), (10)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "pa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay (businesses). Regulator (Attorney General): Concurrent with notice to individuals; no separate deadline for businesses."
+cite = "73 P.S. § 2303(a), (a.1)-(a.2), (c.1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "pa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 individuals in Pennsylvania"
+text = "Who is notified: Attorney General."
+cite = "73 P.S. § 2303(a), (a.1)-(a.2), (c.1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "pa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "73 P.S. § 2303(a), (a.1)-(a.2), (c.1)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ri"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: No later than 45 calendar days after confirmation of the breach. Regulator (Attorney General): Timing of regulator notice not stated in the survey."
+cite = "R.I. Gen. Laws § 11-49.3-4(a)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "ri"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "R.I. Gen. Laws § 11-49.3-4(a)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ri"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 Rhode Island residents"
+text = "Who is notified: Attorney General."
+cite = "R.I. Gen. Laws § 11-49.3-4(a)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ri"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "R.I. Gen. Laws § 11-49.3-4(a)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "ri"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "No later than 45 calendar days after confirmation of the breach."
+cite = "R.I. Gen. Laws § 11-49.3-4(a)(2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "sc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (Consumer Protection Division of the Department of Consumer Affairs): Timing of regulator notice not stated in the survey."
+cite = "S.C. Code § 39-1-90(A), (K)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "sc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 1,000 persons at one time"
+text = "Who is notified: Consumer Protection Division of the Department of Consumer Affairs."
+cite = "S.C. Code § 39-1-90(A), (K)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "sc"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "S.C. Code § 39-1-90(A), (K)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "sd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 60 days from discovery or notification of the breach. Regulator (Attorney General): Timing of regulator notice not stated in the survey."
+cite = "S.D. Codified Laws § 22-40-20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "sd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "S.D. Codified Laws § 22-40-20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "sd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 250 South Dakota residents"
+text = "Who is notified: Attorney General."
+cite = "S.D. Codified Laws § 22-40-20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "sd"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "S.D. Codified Laws § 22-40-20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "sd"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1440
+text = "Within 60 days from discovery or notification of the breach."
+cite = "S.D. Codified Laws § 22-40-20"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "tn"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 45 days from discovery or notification. Regulator (none): No regulator notice."
+cite = "Tenn. Code § 47-18-2107(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "tn"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Tenn. Code § 47-18-2107(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "tn"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Tenn. Code § 47-18-2107(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "tn"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within 45 days from discovery or notification."
+cite = "Tenn. Code § 47-18-2107(b)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "tx"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Without unreasonable delay, no later than 60 days after determining the breach occurred. Regulator (Attorney General): No later than 30 days after determining the breach occurred."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "tx"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "determination"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "tx"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: at least 250 Texas residents"
+text = "Who is notified: Attorney General."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "tx"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "tx"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1440
+text = "Without unreasonable delay, no later than 60 days after determining the breach occurred."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "tx"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "No later than 30 days after determining the breach occurred."
+cite = "Tex. Bus. & Com. Code § 521.053"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "ut"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible without unreasonable delay. Regulator (Attorney General and Utah Cyber Center): Timing of regulator notice not stated in the survey."
+cite = "Utah Code § 13-44-202(1)(c), (2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "ut"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: 500 or more Utah residents where misuse occurred or is reasonably likely"
+text = "Who is notified: Attorney General and Utah Cyber Center."
+cite = "Utah Code § 13-44-202(1)(c), (2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "ut"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "Utah Code § 13-44-202(1)(c), (2)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "va"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (Office of the Attorney General): Timing of regulator notice not stated in the survey."
+cite = "Va. Code § 18.2-186.6(B), (E)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "va"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach (more rules above 1,000 persons)"
+text = "Who is notified: Office of the Attorney General."
+cite = "Va. Code § 18.2-186.6(B), (E)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "va"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "Va. Code § 18.2-186.6(B), (E)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "vt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Most expedient time possible, no later than 45 days after discovery or notification. Regulator (Attorney General, or the Department of Financial Regulation for regulated entities): Preliminary notice within 14 business days of discovery or of notice to consumers, whichever is sooner. Recorded as 14 calendar days (336 hours), which is never later than 14 business days."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "vt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "vt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: every breach"
+text = "Who is notified: Attorney General, or the Department of Financial Regulation for regulated entities."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "vt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "any"
+text = "Regulator notice for every breach that requires notice to individuals (or every breach)."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "vt"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Most expedient time possible, no later than 45 days after discovery or notification."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "vt"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 336
+text = "Preliminary notice within 14 business days of discovery or of notice to consumers, whichever is sooner. Recorded as 14 calendar days (336 hours), which is never later than 14 business days."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "vt"
+stage = "preliminary"
+audience = "authority"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 336
+text = "Preliminary notice within 14 business days of discovery or of notice to consumers, whichever is sooner. Recorded as 14 calendar days (336 hours), which is never later than 14 business days."
+cite = "9 V.S.A. § 2435(b)(1), (b)(3)(A)-(B)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "wa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within 30 calendar days of discovery. Regulator (Attorney General): No more than 30 days after discovery."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "wa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "wa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: more than 500 Washington residents"
+text = "Who is notified: Attorney General."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold_kind"
+scope = "wa"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "scale"
+text = "Regulator notice turns on a headcount; the regulator clock is recorded as conditional."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "wa"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "Within 30 calendar days of discovery."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "wa"
+condition = "scale"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 720
+text = "No more than 30 days after discovery."
+cite = "RCW 19.255.010(7)-(8)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "wi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "fixed-clock"
+text = "Individuals: Within a reasonable time, not exceeding 45 days after learning of the breach. Regulator (none): No regulator notice."
+cite = "Wis. Stat. § 134.98(3)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+scope = "wi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "discovery"
+text = "Recorded from the statute's wording for the individuals' deadline."
+cite = "Wis. Stat. § 134.98(3)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "wi"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Wis. Stat. § 134.98(3)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "wi"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "state-statutes"
+from = 2026-01-01
+value = 1080
+text = "Within a reasonable time, not exceeding 45 days after learning of the breach."
+cite = "Wis. Stat. § 134.98(3)(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "wv"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Without unreasonable delay. Regulator (none): No regulator notice."
+cite = "W. Va. Code § 46A-2A-102(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "wv"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "W. Va. Code § 46A-2A-102(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "clock_model"
+scope = "wy"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "promptness-standard"
+text = "Individuals: Most expedient time possible and without unreasonable delay. Regulator (none): No regulator notice."
+cite = "Wyo. Stat. § 40-12-502(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "threshold"
+scope = "wy"
+instrument = "state-statutes"
+from = 2026-01-01
+value = "Regulator notice: no regulator notice"
+text = "Who is notified: none."
+cite = "Wyo. Stat. § 40-12-502(a)"
+evidence = "secondary"
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "authority_deadline_hours"
+scope = "de"
+instrument = "de-hb381"
+from = 2026-09-02
+value = 1440
+text = "Within 60 days after determining the breach occurred (HB 381). Commentary differs on whether this reaches breaches of 500 or fewer residents; recorded for every breach, the reading that is never later."
+cite = "6 Del. C. § 12B-102 as amended by HB 381"
+evidence = "secondary"
+source = "https://natlawreview.com/article/delaware-consumer-privacy-and-data-breach-law-updates"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+scope = "de"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+instrument = "de-hb381"
+from = 2026-09-02
+value = 1440
+text = "Within 60 days after determining the breach occurred (HB 381). Commentary differs on whether this reaches breaches of 500 or fewer residents; recorded for every breach, the reading that is never later."
+cite = "6 Del. C. § 12B-102 as amended by HB 381"
+evidence = "secondary"
+source = "https://natlawreview.com/article/delaware-consumer-privacy-and-data-breach-law-updates"
+checked = 2026-12-13

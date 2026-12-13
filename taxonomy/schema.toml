@@ -183,6 +183,28 @@ join = "none"
 type = "enum"
 values = ["any", "risk", "risk-or-scale", "scale"]
 join = "none"
+[axis.A8.field.clock_start]
+type = "enum"
+values = ["awareness", "discovery", "constructive-discovery", "classification", "determination"]
+join = "none"
+# What starts the authority clock (ADR-0012, approved by the operator 2026-12-13):
+#   awareness              - the controller becomes aware (GDPR Art. 33(1))
+#   discovery              - the event is known to the entity (GLBA 16 CFR 314.4(j)(2))
+#   constructive-discovery - known, OR would have been known with reasonable diligence
+#                            (HIPAA 45 CFR 164.404(a)(2)): can start before anyone knew
+#   classification         - the incident is classified as major (DORA)
+#   determination          - the entity determines that a breach occurred (PIPEDA s. 10.1)
+[axis.A8.field.stage]
+type = "int"
+join = "none"
+# One report the law requires, in hours (ADR-0012, approved by the operator 2026-12-13).
+# Repeatable: each stage cell carries
+#   stage    = early-warning | preliminary | notification | intermediate | final
+#   audience = authority | individuals | media | controller
+#   after    = "trigger" (the clock_start event) or the `stage` name it counts from
+#              (same audience unless prefixed "<audience>:", e.g. "individuals:notification")
+# Stages are shown, never folded. Where a regime has authority stages, its
+# authority_deadline_hours must equal one of them counted from the trigger.
 
 [axis.A9]
 name = "Children"

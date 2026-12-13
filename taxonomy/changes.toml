@@ -94,3 +94,36 @@ summary = "Basis model consent-centric (Arts. 9, 19(1)); explicit consent for se
 evidence = "primary"
 checked = 2026-11-14
 source = "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf"
+
+[[change]]
+id = "2026-12-13-us-breach"
+date = 2026-12-13
+regime = "us-breach"
+kind = "new-record"
+title = "US state breach-notification statutes: one variant per state and DC"
+summary = "Regulator, headcount threshold and deadline, and the individuals' deadline where fixed, for 50 states and DC, from the Privacy Rights Clearinghouse 2026 survey; Delaware HB 381 (AG within 60 days, from 2026-09-02) added. All cells secondary."
+evidence = "secondary"
+checked = 2026-12-13
+source = "https://privacyrights.org/sites/default/files/2026-01/PrivacyRightsClearinghouse_DataBreachNotificationLaws_2026.pdf"
+
+[[change]]
+id = "2026-12-13-appi-preliminary"
+date = 2026-12-13
+regime = "jp-appi"
+kind = "reading"
+title = "Japan: the preliminary breach report is now a stage, at roughly 3 to 5 days"
+summary = "The PPC guideline puts 'promptly' at roughly 3 to 5 days from becoming aware; recorded at its early end (72 hours) as a preliminary stage ahead of the 30-day complete report."
+evidence = "primary"
+checked = 2026-12-13
+source = "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+
+[[change]]
+id = "2026-12-13-hipaa-discovery"
+date = 2026-12-13
+regime = "us-hipaa"
+kind = "reading"
+title = "HIPAA: the breach clock can start before anyone knew"
+summary = "Recorded as constructive discovery (45 CFR 164.404(a)(2)): a breach counts as discovered when it would have been known with reasonable diligence. Individuals, the Secretary and media are now separate stages."
+evidence = "primary"
+checked = 2026-12-13
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"

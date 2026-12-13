@@ -105,7 +105,7 @@ class DerivedState(unittest.TestCase):
         self.assertNotIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2026, 11, 13))["regimes"])
         self.assertIn("us-states/ok", subrosa.floor(recs, SCHEMA, D(2027, 1, 1))["regimes"])
         self.assertNotIn("us-states/vt", subrosa.floor(recs, SCHEMA, D(2027, 12, 31))["regimes"])
-        rep = subrosa.scope_report(recs, SCHEMA, D(2026, 11, 13), {"ok"}, set())
+        rep = subrosa.scope_report(recs, SCHEMA, D(2026, 11, 13), {"us-states/ok"}, set())
         self.assertEqual((rep["regimes_not_yet_in_force"], rep["floor"]), (["us-states/ok"], {}))
         bad = copy.deepcopy(us); bad["variant"][-1]["instrument"] = "nope"
         self.assertTrue(any("does not exist" in e for e in subrosa.validate(bad, SCHEMA, TODAY)[0]))
@@ -895,8 +895,7 @@ class BreachClock(unittest.TestCase):
         return subrosa.breach_report(recs, SCHEMA, today, set(markets), set(data), set(overlays), when)
 
     def synthetic(self, *cells):
-        return record(id="xx-test", cell=[cell("A0", "regime_kind", "omnibus", evidence="primary",
-                                               source=URL, checked=D(2026, 11, 1))] + list(cells))
+        return record(id="xx-test", cell=list(cells))
 
     def test_due_at_takes_wall_clock_across_daylight_saving(self):
         # 60 days from 09:00 EST lands at 09:00 EDT; 1,440 elapsed hours would say 10:00 EDT.
@@ -925,7 +924,7 @@ class BreachClock(unittest.TestCase):
     def test_conditional_clock_carries_its_threshold_and_sorts_by_date(self):
         recs = subrosa.load_records()
         rows = self.report(recs, {"us"}, self.at(2026, 12, 13, 9), data={"health", "financial"})["rows"]
-        dated = [r for r in rows if "due_utc" in r]
+        dated = [r for r in rows if "due_utc" in r and r["audience"] == "authority"]
         self.assertEqual([r["regime"] for r in dated], ["us-glba", "us-hipaa"])
         self.assertEqual(dated[0]["kind"], "conditional")
         self.assertIn("500", dated[0]["only_if"])
@@ -939,8 +938,8 @@ class BreachClock(unittest.TestCase):
 
     def test_law_is_read_as_of_the_discovery_date(self):
         recs = subrosa.load_records()
-        before = self.report(recs, {"in"}, self.at(2026, 12, 13, 9))
-        after = self.report(recs, {"in"}, self.at(2027, 6, 1, 9))
+        before = self.report(recs, {"in-dpdpa"}, self.at(2026, 12, 13, 9))
+        after = self.report(recs, {"in-dpdpa"}, self.at(2027, 6, 1, 9))
         self.assertFalse([r for r in before["rows"] if "due_utc" in r])
         self.assertEqual([r["hours"] for r in after["rows"] if "due_utc" in r], [72])
 
@@ -956,3 +955,60 @@ class BreachClock(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(subrosa.main(argv), 3)
             self.assertEqual(subrosa.main(argv + ["--allow-stale"]), 0)
+
+    def stage(self, value, stage="notification", audience="authority", after="trigger", **kw):
+        return cell("A8", "stage", value, stage=stage, audience=audience, after=after, evidence="primary",
+                    source=URL, checked=D(2026, 11, 1), **kw)
+
+    def test_deny_stage_chain_that_does_not_reach_the_trigger(self):
+        rec = self.synthetic(self.stage(360, after="individuals:notification"))
+        self.assertTrue(any("does not lead back to the trigger" in e for e in errors(rec)))
+
+    def test_deny_authority_clock_that_is_not_one_of_its_stages(self):
+        rec = self.synthetic(self.stage(24, stage="early-warning"),
+                             cell("A8", "authority_deadline_hours", 72, evidence="primary", source=URL,
+                                  checked=D(2026, 11, 1)))
+        self.assertTrue(any("is not one of this regime's authority stages" in e for e in errors(rec)))
+        ok = self.synthetic(self.stage(24, stage="early-warning"), self.stage(72),
+                            cell("A8", "authority_deadline_hours", 72, evidence="primary", source=URL,
+                                 checked=D(2026, 11, 1)))
+        self.assertEqual(errors(ok), [])
+
+    def test_deny_unknown_stage_or_audience(self):
+        rec = self.synthetic(self.stage(24, stage="sometime", audience="press"))
+        msgs = " ".join(errors(rec))
+        self.assertIn("stage 'sometime'", msgs)
+        self.assertIn("audience 'press'", msgs)
+
+    def test_chained_stage_counts_from_the_earlier_notice(self):
+        # California: individuals within 30 days; the AG within 15 days of that notice -> day 45 at the latest.
+        rows = self.report(subrosa.load_records(), {"us-ca"}, self.at(2026, 12, 13, 9))["rows"]
+        ag = next(r for r in rows if r["regime"] == "us-breach/ca" and r["audience"] == "authority")
+        self.assertTrue(ag["chained"])
+        self.assertEqual(ag["due_local"][:10], "2027-01-27")
+
+    def test_constructive_discovery_is_flagged_on_every_row(self):
+        rows = self.report(subrosa.load_records(), {"us"}, self.at(2026, 12, 13, 9), data={"health"})["rows"]
+        hipaa = [r for r in rows if r["regime"] == "us-hipaa" and "due_utc" in r]
+        self.assertEqual(len(hipaa), 3)
+        self.assertTrue(all("BEFORE" in r["start_note"] for r in hipaa))
+
+    def test_appi_preliminary_report_comes_first(self):
+        rows = self.report(subrosa.load_records(), {"jp"}, self.at(2026, 12, 13, 9))["rows"]
+        jp = [(r["stage"], r["hours"]) for r in rows if r["regime"] == "jp-appi" and "due_utc" in r]
+        self.assertEqual(jp, [("preliminary", 72), ("notification", 720)])
+
+    def test_deny_country_code_selecting_a_same_letter_state(self):
+        recs = subrosa.load_records()
+        ca, *_ = subrosa.resolve_markets(recs, {"ca"}, SCHEMA)
+        self.assertFalse({"us-breach/ca"} & ca)
+        india, *_ = subrosa.resolve_markets(recs, {"in"}, SCHEMA)
+        self.assertFalse({"us-breach/in", "us-states/in"} & india)
+        states, *_ = subrosa.resolve_markets(recs, {"us-ca", "us-in", "tx"}, SCHEMA)
+        self.assertTrue({"us-breach/ca", "us-breach/in", "us-states/in", "us-breach/tx", "us-states/tx"} <= states)
+
+    def test_state_regulator_clock_is_conditional_on_its_headcount(self):
+        rows = self.report(subrosa.load_records(), {"tx"}, self.at(2026, 12, 13, 9))["rows"]
+        ag = next(r for r in rows if r["regime"] == "us-breach/tx" and r["audience"] == "authority")
+        self.assertEqual((ag["kind"], ag["hours"]), ("conditional", 720))
+        self.assertIn("250", ag["only_if"])

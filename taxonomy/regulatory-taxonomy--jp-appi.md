@@ -109,6 +109,12 @@
   <sub>from 2005-04-01 · [primary](https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en), 2026-11-14</sub>
 - Individual notice may be replaced by alternative protective measures not only where notice is difficult but also where PPC rules designate cases in which skipping it is unlikely to harm the person's rights. (Art. 26(2) as amended)  
   <sub>**enacted, in force by 2028-07-17** (date not yet fixed) · [primary](https://www.ppc.go.jp/news/press/2026/260407/), 2026-11-14</sub>
+- `clock_start:` **awareness** - Both reports count from when the business becomes aware of the situation; for a company, from when any of its departments knows (PPC guideline 3-5-3-3). (Enforcement Rules Art. 8(1)-(2); PPC Guidelines (General Rules) 3-5-3-3)  
+  <sub>from 2022-04-01 · [primary](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/), 2026-12-13</sub>
+- `stage preliminary -> authority` (trigger + **72 h**) - Preliminary report (sokuho) 'promptly'. The statute sets no number; the PPC's guideline gives roughly 3 to 5 days from becoming aware as the yardstick, case by case. 72 hours is the early end of that range: guidance, not statute. (Enforcement Rules Art. 8(1); PPC Guidelines (General Rules) 3-5-3-3)  
+  <sub>from 2022-04-01 · [primary](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/), 2026-12-13</sub>
+- `stage notification -> authority` (trigger + **720 h**) - Complete report (kakuho) within 30 days of becoming aware; 60 days where the leak may have come from an act done for wrongful purposes. (Enforcement Rules Art. 8(2))  
+  <sub>from 2022-04-01 · [primary](https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en), 2026-11-14</sub>
 
 ## A9 - Children
 

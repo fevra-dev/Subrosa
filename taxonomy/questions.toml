@@ -109,11 +109,11 @@ id = "breach"
 group = "wrong"
 text = "How fast must I report a breach to the regulator?"
 field = "A8.authority_deadline_hours"
-deeper = ["absent", "none", "720", "promptness-standard", "fixed-clock", "72", "4"]
+deeper = ["absent", "none", "1440", "1080", "720", "336", "promptness-standard", "fixed-clock", "72", "4"]
 fallback = "A8.clock_model"
 labels = { "promptness-standard" = "as soon as possible", "fixed-clock" = "fixed deadline", "none" = "no duty in this law" }
 summary = "Usually within 72 hours. China asks for 4 hours when about a million people are affected; Japan wants a prompt first notice and the full report within 30 days. Canada, Australia and Switzerland set no number: as soon as possible."
-foot = "Most laws count only breaches likely to harm people. US state breach laws sit outside these privacy laws."
+foot = "Most laws count only breaches likely to harm people. US state breach laws have their own record, one variant per state: their regulator clocks run 14 to 60 days, most only above a headcount."
 
 [[question]]
 id = "fine"

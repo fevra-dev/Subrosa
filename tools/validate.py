@@ -44,6 +44,7 @@ def check_references() -> int:
     files = [ROOT / "README.md", ROOT / "NAMING.md"]
     files += sorted(ROOT.glob("skills/**/*.md")) + sorted(ROOT.glob("taxonomy/*.md"))
     files += sorted(ROOT.glob("examples/*.md"))
+    files += sorted(ROOT.glob("kits/**/*.md"))
     for md in files:
         rel = md.relative_to(ROOT)
         for m in REF.finditer(md.read_text()):

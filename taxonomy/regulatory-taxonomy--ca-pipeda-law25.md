@@ -127,6 +127,8 @@
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
 - [qc] `threshold_kind:` **risk** - The test is harm or risk; no headcount limb decides whether a breach is notifiable. (PPIPS ss. 3.5, 3.7, 3.8)  
   <sub>from 2023-09-22 · [primary](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/P-39.1.pdf), 2026-11-14</sub>
+- `clock_start:` **determination** - The report is due as soon as feasible after the organization determines that the breach occurred and poses a real risk of significant harm. (PIPEDA s. 10.1(2))  
+  <sub>from 2001-01-01 · [primary](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html), 2026-11-14</sub>
 
 ## A9 - Children
 

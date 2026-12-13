@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "taxonomy" / "schema.toml"
 DATA_DIR = ROOT / "taxonomy" / "data"
 NOTE = "note"
+STAGES = ["early-warning", "preliminary", "notification", "intermediate", "final"]
+AUDIENCES = ["authority", "individuals", "media", "controller"]
 
 
 # ---------- loading ----------
@@ -154,7 +156,7 @@ def view(rec: dict, scope: str, today: dt.date, state: str = "in-force", conditi
         return out
     for layer in ([""] if not scope else ["", scope]):
         for c in rec.get("cell", []):
-            if c.get("scope", "") != layer or c["field"] == NOTE:
+            if c.get("scope", "") != layer or c["field"] in (NOTE, "stage"):
                 continue
             if bool(c.get("condition")) != conditional:
                 continue
@@ -274,6 +276,43 @@ def _evidence_errors(where: str, obj: dict, schema: dict, root: Path, today: dt.
     return errs
 
 
+def stage_key(c: dict) -> str:
+    return f'{c.get("audience")}:{c.get("stage")}'
+
+
+def stage_errors(where: str, c: dict, rec: dict) -> list[str]:
+    """ADR-0012: a stage names what it is, who receives it and what it counts from; the chain
+    of `after` links must end at the trigger; an authority clock must be one of its stages."""
+    errs = []
+    if c.get("stage") not in STAGES:
+        errs.append(f"{where}: stage {c.get('stage')!r} not in {STAGES}")
+    if c.get("audience") not in AUDIENCES:
+        errs.append(f"{where}: audience {c.get('audience')!r} not in {AUDIENCES}")
+    if errs:
+        return errs
+    peers = {stage_key(o): o for o in rec.get("cell", [])
+             if o.get("field") == "stage" and o.get("scope", "") in ("", c.get("scope", ""))}
+    seen, cur = set(), c
+    while cur.get("after", "trigger") != "trigger":
+        ref = cur["after"] if ":" in cur["after"] else f'{cur["audience"]}:{cur["after"]}'
+        if ref in seen or ref not in peers:
+            return errs + [f"{where}: after {c.get('after')!r} does not lead back to the trigger"]
+        seen.add(ref)
+        cur = peers[ref]
+    first = next((o for o in rec.get("cell", []) if o.get("field") == "stage" and o.get("audience") == "authority"
+                  and o.get("scope", "") == c.get("scope", "")), None)
+    if c is first:
+        dl = [o for o in rec.get("cell", []) if o.get("axis") == "A8" and o.get("field") == "authority_deadline_hours"
+              and o.get("scope", "") == c.get("scope", "") and not o.get("condition") and o.get("instrument") == c.get("instrument")]
+        firsts = {o["value"] for o in peers.values() if o["audience"] == "authority"
+                  and o.get("after", "trigger") == "trigger" and o.get("instrument") == c.get("instrument")}
+        for o in dl:
+            if "value" in o and o["value"] not in firsts:
+                errs.append(f"{where}: authority_deadline_hours {o['value']} is not one of this regime's authority "
+                            f"stages counted from the trigger {sorted(firsts)}")
+    return errs
+
+
 def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tuple[list[str], list[str]]:
     errs: list[str] = []
     warns: list[str] = []
@@ -369,6 +408,8 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
             errs.append(f"{where}: no value (not located) cannot carry evidence")
         errs += _evidence_errors(where, c, schema, root, today)
         errs += native_errors(where, c)
+        if c["field"] == "stage":
+            errs += stage_errors(where, c, rec)
         if c.get("condition") is not None:
             kind_key = f'{c["axis"]}.threshold_kind'
             if c["condition"] not in schema["conditions"]:
@@ -411,7 +452,8 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
             if start is not None or ist == "in-force":
                 lo = start or dt.date.min
                 hi = c.get("until") or dt.date.max
-                slot = intervals.setdefault((c.get("scope", ""), key, c.get("condition")), [])
+                slot = intervals.setdefault((c.get("scope", ""), key, c.get("condition"),
+                                             c.get("stage"), c.get("audience")), [])
                 for (a, b, m) in slot:
                     if lo < b and a < hi:
                         errs.append(f"{where}: in-force interval overlaps cell #{m} - close the earlier one with `until`")
@@ -573,7 +615,9 @@ def _flag(c: dict) -> str:
 def _cell_line(c: dict, insts: dict, show_axis: bool = False) -> str:
     scope = f"[{c['scope']}] " if c.get("scope") else ""
     head = f"- {scope}" + (f"**{c['axis']}** " if show_axis else "")
-    if c["field"] != NOTE:
+    if c["field"] == "stage":
+        head += f"`stage {c['stage']} -> {c['audience']}` ({c.get('after', 'trigger')} + **{c['value']} h**)"
+    elif c["field"] != NOTE:
         head += f"`{c['field']}:` " + (f"**{_fmt_value(c['value'])}**" if "value" in c
                                          else "**none**" if c.get("absent") else "")
     bits = [head.rstrip()]
@@ -817,11 +861,15 @@ def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = N
     that share a selected record, places)."""
     all_rg = {regime_id(r, s): r for r in recs if not is_sectoral(r) for s in scopes(r)}
     place = (schema or {}).get("place", {})
+    # A bare code that is also a country prefix means the country (`ca` is Canada, `in` is India);
+    # the state or province of the same letters is reached as `<country>-<code>` (`us-ca`, `us-in`).
+    countries = {rg.split("-")[0] for rg in all_rg if "/" not in rg}
     picked, unknown, places = set(), [], set()
     for m in sorted(markets):
         hit = {rg for rg in all_rg if rg == m
                or ("/" not in rg and rg.split("-")[0] == m)
-               or ("/" in rg and rg.split("/")[1] == m)}
+               or ("/" in rg and rg.split("/")[1] == m and m not in countries)
+               or ("/" in rg and m == f'{rg.split("-")[0]}-{rg.split("/")[1]}')}
         if m in place:
             places.add(m)
             hit |= set(place[m]["regimes"])
@@ -954,6 +1002,24 @@ EXPORT_FORMAT = "1.2"  # 1.1 adds `conflicts`, `code` and `places`; 1.2 adds the
 
 # ---------- breach clock (ADR-0012) ----------
 
+CLOCK_START_NOTE = {
+    "constructive-discovery": "this clock may have started BEFORE the time you gave: it runs from when the breach "
+                              "would have been known with reasonable diligence",
+    "classification": "this clock runs from classifying the incident (a later start, so the date shown is early)",
+    "determination": "this clock runs from determining that a breach occurred (a later start, so the date shown is early)",
+}
+
+
+def stage_view(rec: dict, scope: str, today: dt.date) -> dict:
+    """audience:stage -> in-force stage cell, base overlaid by `scope`."""
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    out = {}
+    for layer in ([""] if not scope else ["", scope]):
+        for c in rec.get("cell", []):
+            if c.get("field") == "stage" and c.get("scope", "") == layer and cell_state(c, insts, today) == "in-force":
+                out[stage_key(c)] = c
+    return out
+
 BREACH_ORDER = {"fixed": 0, "conditional": 0, "promptness": 2, "none": 3, "not-recorded": 4, "not-in-force": 5}
 
 
@@ -1014,13 +1080,39 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             return {"grade": verification(c), "flagged": is_flagged(c), "cite": c.get("cite", ""),
                     "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", "")}
 
+        start = (v.get("A8.clock_start") or {}).get("value")
+        base["clock_start"] = start
+        if start in CLOCK_START_NOTE:
+            base["start_note"] = CLOCK_START_NOTE[start]
+        stages = stage_view(rec, s, law)
+        due = {}
+
+        def resolve(k):
+            if k not in due:
+                c = stages[k]
+                ref = c.get("after", "trigger")
+                if ref == "trigger":
+                    due[k] = due_at(discovered, int(c["value"]))
+                else:
+                    ref = ref if ":" in ref else f'{c["audience"]}:{ref}'
+                    due[k] = due_at(resolve(ref), int(c["value"]))
+            return due[k]
+
         made = False
+        for k, c in stages.items():
+            d = resolve(k)
+            rows.append(dict(base, kind="fixed", stage=c["stage"], audience=c["audience"],
+                             after=c.get("after", "trigger"), chained=c.get("after", "trigger") != "trigger",
+                             hours=int(c["value"]), due_utc=d.isoformat(),
+                             due_local=d.astimezone(discovered.tzinfo).isoformat(), **evidence(c)))
+            made = made or c["audience"] == "authority"
         for key_view, conditional in ((v, False), (cv, True)):
             c = key_view.get("A8.authority_deadline_hours")
-            if not c:
+            if not c or (made and not conditional):
                 continue
             due = due_at(discovered, int(c["value"]))
             row = dict(base, kind="conditional" if conditional else "fixed", hours=int(c["value"]),
+                       audience="authority", stage=None, chained=False,
                        due_utc=due.isoformat(), due_local=due.astimezone(discovered.tzinfo).isoformat(),
                        **evidence(c))
             if conditional:
@@ -1029,6 +1121,8 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             made = True
         if made:
             continue
+        if any(r["regime"] == rg and r.get("audience") != "authority" for r in rows):
+            pass  # individuals' clocks only: still say what the regulator side is, below
         if model is None:
             split = sorted(x["id"] for x in rec.get("variant", []) if not s and any(
                 c["axis"] == "A8" and c.get("scope") == x["id"] for c in rec.get("cell", [])))
@@ -1045,8 +1139,8 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             "changes_ahead": sorted(ahead, key=lambda x: (x["regime"], x["field"])), "stale": stale,
             "disclaimer": "Not legal advice. Each clock runs from its own trigger (awareness, discovery, "
                           "classification, determination): read its text. A date is the earliest reading of "
-                          "the recorded hours from the time you gave. Only the regulator clock is computed; "
-                          "notice to individuals is in the text. Overlays fire on data class and place only - "
+                          "the recorded hours from the time you gave. Regulator clocks are computed, and the "
+                          "individuals' and media clocks where the law fixes a number. Overlays fire on data class and place only - "
                           "confirm the entity test yourself."}
 
 
@@ -1061,25 +1155,37 @@ def breach_text(rep: dict, md: bool = False) -> str:
     for o in rep["overlays_fired"]:
         out.append(f"OVERLAY {o['id']} fired ({o['why']}). Confirm the entity class first.")
     if rep["variants_not_selected"]:
-        out.append(f"NOT SELECTED: {', '.join(rep['variants_not_selected'])} - add their codes if you operate there")
-    groups = [("Regulator deadlines, soonest first", ("fixed", "conditional")),
-              ("No fixed number of hours", ("promptness",)),
-              ("No breach clock recorded", ("none", "not-recorded", "not-in-force"))]
-    for title, kinds in groups:
-        sel = [r for r in rep["rows"] if r["kind"] in kinds]
+        hint = (" (a state whose code is also a country, like ca or in, is us-ca, us-in)"
+                if any(v.startswith("us-") for v in rep["variants_not_selected"]) else "")
+        out.append(f"NOT SELECTED: {', '.join(rep['variants_not_selected'])} - add the codes where affected people live{hint}")
+    groups = [("Regulator deadlines, soonest first", ("fixed", "conditional"), True),
+              ("Individuals, media and others, soonest first", ("fixed",), False),
+              ("No fixed number of hours (regulator)", ("promptness",), None),
+              ("No breach clock recorded", ("none", "not-recorded", "not-in-force"), None)]
+    for title, kinds, to_authority in groups:
+        sel = [r for r in rep["rows"] if r["kind"] in kinds
+               and (to_authority is None or (r.get("audience") == "authority") == to_authority)]
         if not sel:
             continue
         out.append(h(title))
         for r in sel:
             flag = f" [{r['grade']}]" if r.get("grade") else ""
             if r["kind"] in ("fixed", "conditional"):
-                out.append(f"- {fmt(r['due_local'])} ({fmt(r['due_utc'])})  {r['regime']}  {r['hours']} h{flag}  "
+                what = f"{r['stage']} -> {r['audience']}" if r.get("stage") else "report"
+                after = (f"{r['hours']} h after {r['after']}, at the latest" if r.get("chained")
+                         else f"{r['hours']} h from {r.get('clock_start') or 'the trigger'}")
+                out.append(f"- {fmt(r['due_local'])} ({fmt(r['due_utc'])})  {r['regime']}  {what}, {after}{flag}  "
                            f"{r['cite']}, checked {r['checked']}")
+                if r.get("start_note"):
+                    out.append(f"    NOTE: {r['start_note']}")
+                if r.get("chained"):
+                    out.append(f"    counted from the date shown for {r['after']}; sooner if you send that sooner")
                 if r["kind"] == "conditional":
                     out.append(f"    only if: {wrap(r['only_if'], 200)}")
                 out.append(f"    {wrap(r['text'])}")
             elif r["kind"] == "promptness":
-                out.append(f"- {r['regime']}  {r['clock_model']}{flag}  {r['cite']}, checked {r['checked']}")
+                label = r["clock_model"] if r["clock_model"] != "fixed-clock" else "no regulator clock (other clocks fixed)"
+                out.append(f"- {r['regime']}  {label}{flag}  {r['cite']}, checked {r['checked']}")
                 out.append(f"    {wrap(r['text'])}")
             elif r["kind"] == "none":
                 out.append(f"- {r['regime']}: none in this record{flag} ({r['cite']}). Another law may still apply.")

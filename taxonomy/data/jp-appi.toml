@@ -465,3 +465,46 @@ cite = "Arts. 2(8), 30-3, 31-2, 58-2, 148, 148-2 as amended"
 evidence = "primary"
 source = "https://www.ppc.go.jp/news/press/2026/260407/"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+instrument = "appi"
+from = 2022-04-01
+value = "awareness"
+text = "Both reports count from when the business becomes aware of the situation; for a company, from when any of its departments knows (PPC guideline 3-5-3-3)."
+cite = "Enforcement Rules Art. 8(1)-(2); PPC Guidelines (General Rules) 3-5-3-3"
+evidence = "primary"
+source = "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "preliminary"
+audience = "authority"
+after = "trigger"
+instrument = "appi"
+from = 2022-04-01
+value = 72
+text = "Preliminary report (sokuho) 'promptly'. The statute sets no number; the PPC's guideline gives roughly 3 to 5 days from becoming aware as the yardstick, case by case. 72 hours is the early end of that range: guidance, not statute."
+cite = "Enforcement Rules Art. 8(1); PPC Guidelines (General Rules) 3-5-3-3"
+evidence = "primary"
+source = "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+checked = 2026-12-13
+native = { lang = "ja", text = "「速やか」の日数の目安については、個別の事案によるものの、個人情報取扱事業者が当該事態を知った時点から概ね3～5日以内である。", cite = "ガイドライン（通則編）3-5-3-3", source = "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/" }
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+instrument = "appi"
+from = 2022-04-01
+value = 720
+text = "Complete report (kakuho) within 30 days of becoming aware; 60 days where the leak may have come from an act done for wrongful purposes."
+cite = "Enforcement Rules Art. 8(2)"
+evidence = "primary"
+source = "https://www.japaneselawtranslation.go.jp/ja/laws/view/5226/en"
+checked = 2026-11-14

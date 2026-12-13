@@ -114,6 +114,8 @@
   <sub>from 2018-05-25 · [primary](https://bip.uodo.gov.pl/en/file/750), 2026-11-14</sub>
 - `authority_deadline_hours:` **96** - Commission proposal and Council mandate (2026-10-21) agree on two changes: notify the authority only where a breach is likely to result in high risk, and within 96 hours instead of 72. They differ on routing: a single EU entry point (Commission) or national entry points (Council). Would move the suite's A8 floor if adopted. Parliament has no position.  
   <sub>**proposed** (digital-omnibus, not law) · [secondary](https://legal247.no/en/insights/digital-omnibus-gdpr/), 2026-11-13</sub>
+- `clock_start:` **awareness** - 72 hours from becoming aware of the breach; awareness is not certainty. (Art. 33(1))  
+  <sub>from 2018-05-25 · [primary](https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf), 2026-11-13</sub>
 
 ## A9 - Children
 

@@ -115,7 +115,11 @@ Prints the regimes in scope, the sectoral overlays that fire (and the ones that 
 python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toronto --markets eu,uk,ca,jp,us --data health,financial
 ```
 
-Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. US state breach laws are selected per state (`tx`, `wa`; `us-ca` and `us-in` for California and Indiana, since `ca` and `in` mean Canada and India). Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+
+## Free kits
+
+- [AI Scribe Kit for Ontario Sole Practitioners](kits/ai-scribe-ontario/README.md): vendor questions, a one-person PIA, patient notice and consent, a per-session routine and a breach checklist for a practitioner using an AI scribe under PHIPA. CC BY 4.0, free, not legal advice.
 
 ## Machine-readable taxonomy
 

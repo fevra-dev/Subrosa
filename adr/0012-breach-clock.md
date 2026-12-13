@@ -1,6 +1,6 @@
 # ADR-0012 — The Breach Clock
 
-**Status:** Proposed (v0 shipped on branch `breach-clock`; the schema fields in Decision 3 await approval) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; an independent `grill-with-threat-model` pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; an independent `grill-with-threat-model` pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived), ADR-0011 (read-only views over cells; no invented numbers)
 
@@ -26,6 +26,8 @@ Building v0 over the 31 structured records turned up six things a single number 
 4. **Only the regulator clock is a number.** Deadlines for notifying individuals, the media, and the covered entity (HIPAA business associates) live in `text`.
 5. **"None" is sometimes a coverage gap, not an absence.** `us-ca-ccpa` and `us-states` record `clock_model = "none"` correctly *for those statutes*. But every US state has a breach-notification statute (California's is Civ. Code § 1798.82), and none of them is in the taxonomy. Read alone, "none" would be the most dangerous line the tool prints.
 6. **Province-split regimes have no base cell.** `ca-ab-bc-pipa` records A8 only on its `ab` and `bc` variants, so selecting `ca` shows nothing for it unless the tool points to the variants.
+7. **Two-letter codes collide.** `ca` is Canada and California; `in` is India and Indiana. Before this ADR, `--markets in` already selected Indiana's privacy law (`us-states/in`) along with India's. Adding a variant per state would have made `ca` pull in California's breach law for a Canadian product.
+8. **Some clocks count from another notice.** California's AG notice is due 15 days after notice to individuals; Connecticut's and Maryland's AG notices come no later than, or before, it. Such a deadline can only be computed when the earlier notice has a fixed deadline of its own.
 
 ## Decision
 
@@ -47,13 +49,20 @@ Building v0 over the 31 structured records turned up six things a single number 
    - `A8.stage`: repeatable cells, one per report the law requires. Each has `value` (the deadline, in `deadline_unit`), `stage` (`early-warning` / `preliminary` / `notification` / `intermediate` / `final`), `audience` (`authority` / `individuals` / `media` / `controller`) and `after` (`trigger` or the stage it counts from). `join = "none"`: stages are shown, never folded.
 
    With stages recorded, APPI's preliminary report sorts first, NIS2 shows all three deadlines, and individual-notice clocks can be computed where the law fixes one.
-4. **Coverage debt is printed, not hidden.** A `none` row always carries "Another law may still apply". US state breach statutes become a tracked gap: a future `us-breach` record, one variant per state, counted by `sweep` until it exists. The CLI's `none` line names the record that holds it, so no one reads it as "the US has no duty".
-5. **Fail closed.**
+
+   **Implemented 2026-12-13:** `clock_start` and `stage` (with `after` able to name another audience's stage, as `individuals:notification`, for Context 8). The validator checks the stage and audience names, that every `after` chain ends at the trigger, and that a regime's unconditional `authority_deadline_hours` equals one of its authority stages counted from the trigger. A chained deadline is printed as "at the latest", counted from the date shown for the earlier notice. Recorded so far:
+   - `clock_start` for GDPR, NIS2, DORA, APPI, HIPAA (`constructive-discovery`), PIPEDA, GLBA and the states with a fixed deadline;
+   - stages for APPI (preliminary 72 h from the PPC guideline's "roughly 3 to 5 days", and complete at 30 days), HIPAA (Secretary, individuals and media at 60 days), NIS2 (24 h and 72 h), DORA (4 h, then 72 h after the initial notification) and the states.
+
+   **Deferred:** `deadline_unit`. `due_at` already gives the never-later reading for whole days, and Vermont's 14 business days is recorded as 14 calendar days.
+4. **Coverage debt is printed, not hidden.** A `none` row always carries "Another law may still apply". **Done 2026-12-13:** the `us-breach` record has one variant per state and DC, from the Privacy Rights Clearinghouse 2026 survey (statutes as of 2026-01-01) plus Delaware HB 381 (2026-09-02). Every cell is graded `secondary`. It records the individuals' deadline where fixed (a stage), the regulator, its headcount threshold and its deadline where fixed: conditional on the headcount, or chained to the individuals' notice. Puerto Rico, Guam and the US Virgin Islands are not recorded. Connecticut's 2026 amendment and Vermont's data-broker breach act are watches.
+5. **A bare code that is also a country prefix means the country** (Context 7). A same-letter state is reached as `<country>-<code>` (`us-ca`, `us-in`). This also fixes the existing `in` collision.
+6. **Fail closed.**
    - A time with no zone is refused (exit 2). The tool will not guess a timezone for a legal deadline.
    - An unknown market or data class is refused (exit 2).
    - A stale record in scope stops the command (exit 3) unless `--allow-stale` is passed, and then every stale regime is named at the top.
-6. **No "overdue" verdict.** The tool prints deadlines and does not compare them with the current time, so the same inputs always give the same output. Whether a deadline has passed is the reader's call. That also keeps the output safe to paste into an incident ticket.
-7. **Out of scope:** reminders, notifications or a running timer (that would be state, and a network surface); drafting the notification itself; deciding whether a breach is notifiable. The threshold is printed for the reader to apply.
+7. **No "overdue" verdict.** The tool prints deadlines and does not compare them with the current time, so the same inputs always give the same output. Whether a deadline has passed is the reader's call. That also keeps the output safe to paste into an incident ticket.
+8. **Out of scope:** reminders, notifications or a running timer (that would be state, and a network surface); drafting the notification itself; deciding whether a breach is notifiable. The threshold is printed for the reader to apply.
 
 ## Considered Options
 
@@ -80,7 +89,7 @@ Harder: date arithmetic is now a maintained surface. Stage records add cells to 
 
 ## Enforcement
 
-`tools/tests/test_subrosa.py`, class `BreachClock` (10 tests):
+`tools/tests/test_subrosa.py`, class `BreachClock` (18 tests):
 
 | Test | What it checks |
 |---|---|
@@ -94,8 +103,16 @@ Harder: date arithmetic is now a maintained surface. Stage records add cells to 
 | `test_law_is_read_as_of_the_discovery_date` | India's 72 hours appears only for discoveries after 2027-05-13 |
 | `test_split_regime_points_to_its_variants` | Selecting `ca` points to the `ab` and `bc` variants |
 | `test_deny_stale_record_without_override` | A stale record stops the command (exit 3) unless `--allow-stale` |
+| `test_deny_stage_chain_that_does_not_reach_the_trigger` | An `after` chain must end at the trigger |
+| `test_deny_authority_clock_that_is_not_one_of_its_stages` | An authority clock must be one of its stages |
+| `test_deny_unknown_stage_or_audience` | Stage and audience names come from the schema |
+| `test_chained_stage_counts_from_the_earlier_notice` | California's AG notice: day 30 + 15 = day 45, at the latest |
+| `test_constructive_discovery_is_flagged_on_every_row` | Every HIPAA row warns that its clock may have started earlier |
+| `test_appi_preliminary_report_comes_first` | APPI shows 72 h (preliminary) before 720 h (complete) |
+| `test_deny_country_code_selecting_a_same_letter_state` | `ca` and `in` select no state; `us-ca` and `us-in` do |
+| `test_state_regulator_clock_is_conditional_on_its_headcount` | Texas's 30 days carries its 250-resident threshold |
 
-When Decision 3 is approved: `validate.py` gains checks that `deadline_unit` is present wherever there is a deadline, that `stage.after` names a stage in the same regime, and that the floor did not move.
+The stage checks are in `stage_errors` (run by `check`). When `deadline_unit` lands, the validator also checks that it is present wherever there is a deadline and that the floor did not move.
 
 ## Dogfood (run 2026-12-13)
 
@@ -110,7 +127,8 @@ python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toron
 | Dec 14, 09:00 | NIS2 | 24 h | primary |
 | Dec 16, 09:00 | GDPR | 72 h | primary |
 | Dec 16, 09:00 | UK GDPR | 72 h | primary |
-| Jan 12, 09:00 | APPI | 30 days | primary |
+| Dec 16, 09:00 | APPI preliminary (added with Decision 3) | 72 h | primary (PPC guideline) |
+| Jan 12, 09:00 | APPI complete | 30 days | primary |
 | Jan 12, 09:00 | GLBA | 30 days, only at 500+ consumers | primary |
 | Feb 11, 09:00 | HIPAA | 60 days | primary |
 
@@ -118,7 +136,7 @@ python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toron
 - No clock in the record: CCPA and `us-states` (with the "another law may apply" warning); `ca-ab-bc-pipa` points to its `ab` and `bc` variants.
 - Changes ahead: the GDPR Digital Omnibus's proposed 96 hours.
 
-The APPI row shows Context 3: its preliminary report, due "promptly", is the real first duty, and only Decision 3 can sort it there.
+In the first run, APPI showed only its 30-day complete report (Context 3). With Decision 3 in place, its preliminary report now sorts at 72 hours.
 
 ## Output Schema Impact
 

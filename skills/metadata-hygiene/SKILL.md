@@ -24,6 +24,7 @@ Audit and cleaning guidance for embedded metadata in files before external shari
 | Video (MP4, MOV, MKV) | GPS coordinates, device model, recording software, creation timestamp, chapter markers | `references/av-metadata.md` |
 | Archives (ZIP, TAR, 7z) | Internal file paths revealing directory structure, creation timestamps, OS identifiers | `references/archive-metadata.md` |
 | Git repositories | Real name in commit history, email in commits, internal branch names, accidentally committed secrets | `references/git-metadata.md` |
+| AI coding assistants (Claude Code, Codex, Cursor, Copilot, Gemini CLI, …) | Full transcripts incl. file contents and secrets, prompt history, cloud-synced copies | `references/ai-tool-residue.md` |
 | Code files | Author in file headers, internal paths in stack traces, debug build artifacts | Inline guidance below |
 | Compiled binaries | Compilation paths revealing developer username and directory structure, debug symbols | Inline guidance below |
 
@@ -305,3 +306,4 @@ cd /tmp/staging && zip archive.zip file.txt
 - `references/av-metadata.md` — Audio/video metadata schemas including mobile-specific fields
 - `references/archive-metadata.md` — Archive format metadata and path sanitization
 - `references/git-metadata.md` — Git identity hygiene, history rewriting, and secret removal
+- `references/ai-tool-residue.md` — Where AI coding assistants keep transcripts locally, retention defaults, audit and purge procedure

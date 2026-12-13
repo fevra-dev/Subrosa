@@ -881,3 +881,78 @@ class FeedTests(unittest.TestCase):
         for frag in ("unknown regime", "kind must be", "evidence must be", "checked is before", "http(s)"):
             self.assertIn(frag, msgs)
 
+
+
+class BreachClock(unittest.TestCase):
+    """ADR-0012: `subrosa.py breach`. A date is never later than the law's; no number is invented."""
+
+    TZ = __import__("zoneinfo").ZoneInfo("America/Toronto")
+
+    def at(self, *a):
+        return dt.datetime(*a, tzinfo=self.TZ)
+
+    def report(self, recs, markets, when, data=(), overlays=(), today=TODAY):
+        return subrosa.breach_report(recs, SCHEMA, today, set(markets), set(data), set(overlays), when)
+
+    def synthetic(self, *cells):
+        return record(id="xx-test", cell=[cell("A0", "regime_kind", "omnibus", evidence="primary",
+                                               source=URL, checked=D(2026, 11, 1))] + list(cells))
+
+    def test_due_at_takes_wall_clock_across_daylight_saving(self):
+        # 60 days from 09:00 EST lands at 09:00 EDT; 1,440 elapsed hours would say 10:00 EDT.
+        due = subrosa.due_at(self.at(2027, 3, 1, 9), 1440)
+        self.assertEqual(due, dt.datetime(2027, 4, 30, 13, tzinfo=dt.timezone.utc))
+
+    def test_due_at_uses_elapsed_hours_for_a_part_day(self):
+        due = subrosa.due_at(self.at(2026, 12, 13, 9), 4)
+        self.assertEqual(due, dt.datetime(2026, 12, 13, 18, tzinfo=dt.timezone.utc))
+
+    def test_deny_discovery_time_without_a_zone(self):
+        with self.assertRaisesRegex(ValueError, "no zone"):
+            self.report(subrosa.load_records(), {"eu"}, dt.datetime(2026, 12, 13, 9))
+
+    def test_deny_date_from_a_promptness_standard(self):
+        rec = self.synthetic(cell("A8", "clock_model", "promptness-standard", evidence="primary",
+                                  source=URL, checked=D(2026, 11, 1), text="as soon as feasible"))
+        rows = self.report([rec], {"xx"}, self.at(2026, 12, 13, 9))["rows"]
+        self.assertEqual([r["kind"] for r in rows], ["promptness"])
+        self.assertNotIn("due_utc", rows[0])
+
+    def test_deny_no_cell_read_as_no_duty(self):
+        rows = self.report([self.synthetic()], {"xx"}, self.at(2026, 12, 13, 9))["rows"]
+        self.assertEqual(rows[0]["kind"], "not-recorded")
+
+    def test_conditional_clock_carries_its_threshold_and_sorts_by_date(self):
+        recs = subrosa.load_records()
+        rows = self.report(recs, {"us"}, self.at(2026, 12, 13, 9), data={"health", "financial"})["rows"]
+        dated = [r for r in rows if "due_utc" in r]
+        self.assertEqual([r["regime"] for r in dated], ["us-glba", "us-hipaa"])
+        self.assertEqual(dated[0]["kind"], "conditional")
+        self.assertIn("500", dated[0]["only_if"])
+
+    def test_deny_unflagged_verify_cell(self):
+        rows = self.report(subrosa.load_records(), {"br"}, self.at(2026, 12, 13, 9))["rows"]
+        lgpd = next(r for r in rows if r["regime"] == "br-lgpd")
+        self.assertEqual(lgpd["grade"], "VERIFY")
+        self.assertTrue(lgpd["flagged"])
+        self.assertTrue(json.loads(json.dumps(subrosa._plain(lgpd)))["flagged"])
+
+    def test_law_is_read_as_of_the_discovery_date(self):
+        recs = subrosa.load_records()
+        before = self.report(recs, {"in"}, self.at(2026, 12, 13, 9))
+        after = self.report(recs, {"in"}, self.at(2027, 6, 1, 9))
+        self.assertFalse([r for r in before["rows"] if "due_utc" in r])
+        self.assertEqual([r["hours"] for r in after["rows"] if "due_utc" in r], [72])
+
+    def test_split_regime_points_to_its_variants(self):
+        rows = self.report(subrosa.load_records(), {"ca"}, self.at(2026, 12, 13, 9))["rows"]
+        split = next(r for r in rows if r["regime"] == "ca-ab-bc-pipa")
+        self.assertEqual(split["per_variant"], ["ab", "bc"])
+
+    def test_deny_stale_record_without_override(self):
+        import contextlib
+        import io
+        argv = ["breach", "--discovered", "2026-12-13T09:00-05:00", "--markets", "jp", "--as-of", "2027-12-01"]
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(subrosa.main(argv), 3)
+            self.assertEqual(subrosa.main(argv + ["--allow-stale"]), 0)

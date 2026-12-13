@@ -109,6 +109,14 @@ python3 tools/subrosa.py scope --markets jp,eu,uk,qc,us-ca-ccpa --data health,ch
 
 Prints the regimes in scope, the sectoral overlays that fire (and the ones that would with other data classes), the design floor with the evidence grade and statutory anchor behind each value, and the changes already enacted or proposed for those regimes. `--md` for a table, `--json` for tooling. Market codes are country prefixes (`jp`, `eu`, `us`), variant codes (`uk`, `qc`, `tx`) or full regime ids. Not legal advice: an overlay fires on data class and place only, and the entity test is yours to confirm.
 
+## When is each regulator's breach deadline?
+
+```
+python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toronto --markets eu,uk,ca,jp,us --data health,financial
+```
+
+Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+
 ## Machine-readable taxonomy
 
 ```

@@ -2,10 +2,10 @@
 
 Where AI coding assistants keep conversations on your own machine, what those files contain, how long they last, and how to audit and purge them.
 
-**Current as of 2026-12-13.** These paths change with releases, often monthly. Each row carries a grade:
+**Current as of 2026-12-13** (claude-exit rows added 2026-12-23). These paths change with releases, often monthly. Each row carries a grade:
 - **primary**: the vendor's own documentation
 - **secondary**: vendor staff on an official forum or issue tracker, or a third-party tool's source code
-- **`[UNVERIFIED]`**: seen only in one extractor's search list
+- **`[UNVERIFIED]`**: seen only in one third-party tool's list of paths
 
 Re-check this file at every Currency Protocol sweep. If a vendor doc contradicts a row, the doc wins and the row gets a dated correction in `.fable/reconciliation-log.md`.
 
@@ -46,6 +46,8 @@ Paths use macOS/Linux notation. On Windows, `~` is `%USERPROFILE%` unless the ro
 | Claude Code | `~/.claude/backups/`, `~/.claude.json` | Config copies holding per-project entries and MCP servers | Five newest kept | primary | 2026-12-13 |
 | Claude Code | `/tmp/claude-<uid>/` (Linux), `/private/tmp/claude-<uid>/` (macOS), `%TEMP%\claude\` | Session scratchpad and pasted/attached images | With the transcript; OS may clear on restart | primary | 2026-12-13 |
 | Claude Code | `*.heapsnapshot` wherever `/heapdump` wrote them | Full conversation plus credentials held in memory | **Never swept or purged** | primary | 2026-12-13 |
+| Claude Code | `~/.claude/session-env/`, `~/.claude/todos/`, `~/.claude.json.backup*`, `~/.config/anthropic`, `~/.cache/claude`, `~/.cache/claude-code` | Environment snapshots, to-do lists, account and per-project state, caches | `[UNVERIFIED]` | `[UNVERIFIED]` | 2026-12-23 |
+| Claude Desktop | macOS: `~/Library/Application Support/Claude`, `~/Library/Caches/Claude`, `~/Library/Saved Application Support/com.anthropic.claude`; Windows: `%APPDATA%\Claude`, `%LOCALAPPDATA%\AnthropicClaude` | App data and caches | `[UNVERIFIED]` | `[UNVERIFIED]` | 2026-12-23 |
 | Codex (CLI, IDE extension, desktop) | `~/.codex/sessions/YYYY/MM/DD/rollout-<ts>-<uuid>.jsonl` (some builds `.jsonl.zst`) | Full session event log: messages, tool calls, approvals, token counts | No automatic cleanup documented | secondary | 2026-12-13 |
 | Codex | `~/.codex/history.jsonl` | Prompt history ("if history persistence is enabled") | Not documented | primary | 2026-12-13 |
 | Codex | `~/.codex/state_*.sqlite`, `~/.codex/log/` | Thread metadata index; TUI logs | Not documented | secondary | 2026-12-13 |
@@ -68,7 +70,7 @@ Paths use macOS/Linux notation. On Windows, `~` is `%USERPROFILE%` unless the ro
 
 `<UserData>` is `~/Library/Application Support/<App>` on macOS, `~/.config/<App>` on Linux and `%APPDATA%\<App>` on Windows. `<App>` is `Cursor`, `Code` or `Code - Insiders`.
 
-The `[UNVERIFIED]` rows come only from the `sybil-solutions/ai-data-extraction` search lists (commit `9176c2d`, 2026-10-07). An extractor searches wide on purpose, so a path in its list is a place to look, not a finding.
+The `[UNVERIFIED]` rows come only from two tools' path lists: `sybil-solutions/ai-data-extraction` (commit `9176c2d`, 2026-10-07) and, for the two Claude rows, `0xSero/claude-exit` (commit `48e5121`, 2026-12-10). Such lists are wide on purpose, so a path in one is a place to look, not a finding.
 
 ---
 
@@ -82,6 +84,12 @@ The `[UNVERIFIED]` rows come only from the `sybil-solutions/ai-data-extraction` 
 - `cleanupPeriodDays: 0` now fails validation (current docs). Older versions treated `0` differently: an issue reports that it stopped transcripts being written at all. To write nothing, use the environment variable `CLAUDE_CODE_SKIP_PROMPT_HISTORY` instead, or `--no-session-persistence` with `-p`.
 - **A repo can shorten your retention everywhere.** An open issue (reported on v2.1.246, Aug 2026, secondary) says a `cleanupPeriodDays` in a project's `.claude/settings.json` drives the machine-wide sweep, so a cloned repo can delete transcripts from every other project. That is a deletion risk, not a leak, but it is the same pattern as ADR-0007: repo-shipped agent config acting outside the repo.
 - **Purge:** `claude purge <path> --dry-run`, then `claude purge <path>`. `--all` deletes `history.jsonl` outright. It leaves `shell-snapshots/`, `backups/`, the temp directory and heap snapshots alone, and says so in its plan. Before v2.1.288 the command was `claude project purge`.
+- **Leaving altogether:** [claude-exit](https://github.com/0xSero/claude-exit) (MIT) archives the data, checks the archive, then removes the data and the software. The order is right: keep what you need, verify it, then purge. From reading its scripts at `48e5121` (not run), know this before using it:
+  - **The purge deletes more than the archive holds.** `purge.sh` removes all of `~/.claude`, but `salvage.sh` copies a fixed list. That list leaves out `plans/`, `tasks/`, `uploads/`, `debug/` and `usage-data/`, and any other folder you added, such as your own `agents/`, `commands/`, `hooks/` or `rules/`. The file count it checks covers only the list, so it still passes. Copy the whole directory instead.
+  - **It ends with "No Claude software or data remains", which is too strong.** It does not touch the temp directory, heap snapshots, machine backups or the vendor's copy (see *Residue that outlives deletion*).
+  - **`salvage.sh` sets `cleanupPeriodDays` to 9999.** If you then keep using Claude Code, transcripts are no longer swept.
+  - **The archive is the whole residue in one file,** secrets included, and is unencrypted unless you pass `-g`. Do Steps 2 and 3 below first.
+  - `--dry-run` also needs `--yes` and a backup option, although its README shows it alone.
 
 ### Codex
 
@@ -171,7 +179,7 @@ Open SQLite stores read-only, and never while the app is running:
 
 **Step 3: Rotate before you delete.** A secret found in a transcript has also been sent to the model provider, and possibly synced. Deleting the transcript does not un-leak it. Revoke and reissue first, then purge. This is the step people skip.
 
-**Step 4: Purge.** Use the vendor command where one exists: `claude purge`, `gemini --delete-session`, `opencode session delete`, Copilot's "Delete Session Sync Data". Otherwise quit the app and delete the files. Then work through *Residue that outlives deletion*.
+**Step 4: Purge.** First copy out anything you want to keep, encrypted, and check that the copy opens: a purge cannot be undone. Then use the vendor command where one exists: `claude purge`, `gemini --delete-session`, `opencode session delete`, Copilot's "Delete Session Sync Data". Otherwise quit the app and delete the files. Then work through *Residue that outlives deletion*.
 
 **Step 5: Verify.** Re-run Step 1 and expect empty or absent paths. Re-run the secret sweep on what remains. Check the cloud side for synced tools.
 
@@ -225,3 +233,4 @@ Not implemented. A sketch for a later decision (it adds a filesystem-reading sur
 | OpenCode data directory and contents | [OpenCode troubleshooting](https://opencode.ai/v1/docs/troubleshooting/) | primary | 2026-12-13 |
 | OpenCode no cleanup; snapshot and session_diff contents | [anomalyco/opencode #22110](https://github.com/anomalyco/opencode/issues/22110); [ocgc](https://pypi.org/project/ocgc/) | secondary | 2026-12-13 |
 | Continue, Trae, Droid, Pi/OMP paths | [sybil-solutions/ai-data-extraction](https://github.com/sybil-solutions/ai-data-extraction) @ `9176c2d` | `[UNVERIFIED]` | 2026-12-13 |
+| Claude Desktop paths; extra Claude Code paths; what claude-exit archives and removes | [0xSero/claude-exit](https://github.com/0xSero/claude-exit) @ `48e5121` | paths `[UNVERIFIED]`; its behaviour read from the scripts, not run | 2026-12-23 |

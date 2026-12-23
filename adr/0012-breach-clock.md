@@ -1,6 +1,6 @@
 # ADR-0012 — The Breach Clock
 
-**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; an independent `grill-with-threat-model` pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived), ADR-0011 (read-only views over cells; no invented numbers)
 
@@ -86,6 +86,18 @@ Harder: date arithmetic is now a maintained surface. Stage records add cells to 
 4. **Unverified numbers in the heat of an incident (F4).** Every row carries its grade. `VERIFY` cells are flagged in the text and in the JSON (`test_deny_unflagged_verify_cell`). Brazil's 72 hours is `VERIFY` today, and it shows.
 5. **Incident data in the tool (F5).** Inputs are a timestamp, market codes and data classes. No incident details, no file output by default, no network.
 6. **Overlay misfire (F6).** Overlays fire on data class and place only, as in `scope`. Every fired overlay is named at the top with "Confirm the entity class first".
+
+## Independent Grill 2026-12-23
+
+**Verdict: not ready to accept.** G1 to G4 break Decision 2, Decision 6 or F2 in shipped code. Findings only, no fixes (the grill and the fix are separate passes). Run against `71c516d`.
+
+1. **G1 — A mistyped overlay is silently ignored.** `breach --markets us --overlays us-hippa` exits 0 with no HIPAA row and no warning. Unknown markets and data classes are refused; unknown overlays are not.
+2. **G2 — Leaving out `--data` hides whole laws.** `breach --markets us,eu` prints nothing about HIPAA, GLBA, NIS2 or DORA, and does not say that no data class was given.
+3. **G3 — China breaks the never-later rule and hides a duty.** The only row is 4 h, but operators of critical infrastructure owe a report in 1 h and state organs in 2 h (in `text` only). Because a conditional row exists, the base `promptness-standard` duty that applies below the threshold is not printed at all.
+4. **G4 — A fixed offset gives a later date than a zone.** HIPAA from `2027-03-01T09:00 --tz America/Toronto` is due 13:00 UTC on 30 April; the same instant as `09:00-05:00` or `14:00Z` gives 14:00 UTC. An offset cannot show the daylight-saving change, so `due_at`'s earlier reading is lost.
+5. **G5 — The export carries stages without their names.** All 37 `stage` cells are exported as bare numbers: `stage`, `audience` and `after` are missing, and `format_version` stayed 1.2 despite the bump promised under Output Schema Impact.
+6. **G6 — The text claims more than the data.** Decision 3 says NIS2 "shows all three deadlines"; two are recorded. The one-month final reports for NIS2 and DORA are in `text` only. Output Schema Impact still says "Awaiting operator approval" where Status says approved.
+7. **G7 — Nine regimes with a deadline have no `clock_start`** (`br-lgpd`, `cn-pipl`, `kr-pipa`, `my-pdpa`, `ng-ndpa`, `sg-pdpa`, `th-pdpa`, `vn-pdpl`, `us-breach/ar`). They print "from the trigger", so a constructive-discovery rule among them would carry no warning.
 
 ## Enforcement
 

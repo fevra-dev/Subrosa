@@ -1,6 +1,6 @@
 # ADR-0013 — subrosa-enf: the mains-hum trace
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; an independent `grill-with-threat-model` pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (no dependencies), ADR-0002 (code layer: one primitive, `# Preconditions`, `deny_*` tests)
 
@@ -48,6 +48,21 @@ Harder: DSP code now needs maintaining. The crate reads WAV only, and video flic
 3. **False assurance on silence (F3).** Documented, and the CLI exits 3 rather than declaring the file clean.
 4. **Metadata left behind (F4).** Non-audio chunks are dropped on rewrite. Tested by `deny_metadata_chunks_surviving_a_rewrite`.
 5. **Dual use (F5).** Removal can also hide where a doctored recording came from. No decoy injection (Decision 6), and the authenticity trade-off is stated wherever the tool is described.
+
+## Independent Grill 2026-12-23
+
+**Verdict: not ready to accept, and the tool should not be relied on until G1 to G4 are fixed.** `scrub` exits 0 on files that still carry the full trace. Findings only, no fixes (the grill and the fix are separate passes). Reproduce with `enf_attacks.py` and `enf_seeds.py` in `.fable/grill-2026-12-23/`. "Intact" means the output still correlates above 0.9 with the known hum, by an independent tracker, on synthetic audio. The control (ordinary mono hum) was scrubbed properly in 12 of 12 runs.
+
+1. **G1 — When the hum is not detected, the grid is guessed from noise.** `scrub` takes the grid from the first analysis even when that analysis found nothing. A wrong guess notches the wrong frequencies, and the re-check then looks only at the wrong grid. Every run exited 0. The trace was intact in exactly the runs that guessed wrong, and in none with `--grid 60` given. Two ordinary recordings trigger it:
+   - out-of-phase stereo, because the mono mix cancels the hum: intact in 5 of 12;
+   - phone-band audio with hum only at harmonics 6, 8 and 10, because `analyse` examines four: intact in 4 of 12.
+2. **G2 — Hum outside ±0.2 Hz is invisible.** A 50.6 Hz supply (a generator or a weak grid) is reported "not found", nothing useful is notched, and the trace was intact in 12 of 12, with or without `--grid`. Sources in such places are part of the audience.
+3. **G3 — `check` gives a false "not found" on both G1 recordings**, whichever grid is guessed, for the same two reasons.
+4. **G4 — "Could not check" is reported as "not found".** A 6 s file is shorter than the 8 s window, so no measurement is possible, yet `check` and `scrub` both exit 0. This contradicts Decision 4, "Fail closed".
+5. **G5 — Hum in part of a recording is missed.** Scores are medians over the whole file. Hum in 30 s of an 80 s file read "not found", and `scrub` notched two of its three harmonics.
+6. **G6 — Only one grid is scrubbed.** A file with 50 and 60 Hz hum exited 0 after the 60 Hz scrub, while `check --grid 50` on the output still found a trace.
+7. **G7 — One NaN sample destroys the file.** A float WAV with a single NaN came out as 320,000 NaN samples of 320,000, with exit 0.
+8. **G8 — The notches are themselves a mark (by design, not run).** Gaps at multiples of 50 or 60 Hz show that the file was scrubbed and on which grid it was made. The ADR does not say so.
 
 ## Enforcement
 

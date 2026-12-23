@@ -1,6 +1,6 @@
 # ADR-0014 — Model self-check: what AI models say about you, as evidence
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; an independent `grill-with-threat-model` pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (no dependencies), ADR-0011 (the leverage view: rights as levers), ADR-0012 (fail closed; grades on everything)
 
@@ -74,6 +74,21 @@ Harder: probe wording, the "doesn't know" phrase list, and provider API shapes a
 4. **Overclaiming (F4).** Answers are samples. Verdicts are labelled heuristics, controls calibrate invention, failed calls are logged but not counted (`failed_calls_are_logged_not_counted`), and the report states the limits.
 5. **Secrets (F5).** Keys are read from the environment, never stored. The config holding the truth file is created mode 600. The repo `.gitignore` excludes `selfcheck.toml` and `selfcheck-runs/`.
 6. **Provider terms (F6).** The tool uses each provider's API as documented and does not scrape chat interfaces.
+
+## Independent Grill 2026-12-23
+
+**Verdict: not ready to accept.** The first live run this ADR requires is still owed, and G1 to G4 undermine its two main promises. Findings only, no fixes (the grill and the fix are separate passes). Reproduce with `.fable/grill-2026-12-23/selfcheck_attacks.py` and `selfcheck_redirect.py` (fake models and local servers only).
+
+1. **G1 — The leak guard cannot see the one thing that varies.** Prompts are a fixed template plus the name, and the guard exempts anything inside the name. With `names = ["Jane Doe, dentist in Toronto"]` and those facts in `[truth]`, it reports no leak and the facts are sent.
+2. **G2 — The evidence gives away what the check protected.** If a model says a true fact, the log and report hold that answer beside a label confirming it matched. Decision 2's "never the values" holds only for facts no model said. Attaching the log to a request confirms the facts to that provider, and shows it the other providers' answers.
+3. **G3 — A false all-clear.** "There are several people named that. One is a dentist at Acme Dental in Toronto" counts as *doesn't know*. The verdict was "no association" with city and employer matched in 18 of 18 answers.
+4. **G4 — A false accusation.** Matches are not compared with the controls. A model that calls every name "a software engineer based in London" gets "associates real details with your name", at a control claim rate of 1.0. Matching is also by substring: "art" matches "artist".
+5. **G5 — A refusal with a curly apostrophe counts as a claim.** "I don’t know" (U+2019) is not recognised; "I don't know" is.
+6. **G6 — A shortened log verifies.** Removing the last 20 of 73 records still returns intact, though Decision 4 says deletion is detected. Only comparing against a saved head hash would show it.
+7. **G7 — A run where every call failed exits 0.** An unset key produced a run directory and a success code.
+8. **G8 — The API key follows redirects.** A 302 from the configured endpoint to another host carried the `Authorization` header there.
+9. **G9 — The evidence log is world-readable.** The config is mode 600, but the log, which holds the answers, is 644 in a 755 directory.
+10. **G10 — An unexpected reply shape ends the run.** A `TypeError` is not caught, so one null field stops the remaining calls.
 
 ## Enforcement
 

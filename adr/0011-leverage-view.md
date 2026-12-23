@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independent `grill-with-threat-model` pass and operator sign-off still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -78,6 +78,17 @@ Harder: date arithmetic across calendars and working-day rules becomes a maintai
 5. **The letter is read as legal advice (F5).** Mitigation: Decision 6. The letter template carries no claim that the right applies. It cites the provision and asks the controller to act on it.
 6. **Impersonation (F6).** A generated letter must not look like it came from a regulator or a law firm. Templates use first person, no letterhead and no seals. The suite ships nothing addressed to a named company (Decision 5).
 7. **Overlays change the clock (F7).** HIPAA access (30 days), FERPA (45 days) and PHIPA (30 days, deemed refusal) can govern instead of, or as well as, the omnibus regime. The view shows fired overlays as separate rows and does not fold them into one deadline. Displacement (S4) is printed, not computed, as ADR-0004 decision 8 does for the floor.
+
+## Independent Grill 2026-12-23
+
+**Verdict: not ready to accept.** Nothing is implemented, and this ADR's own Dogfood section must run before acceptance. Findings only, no fixes (the grill and the fix are separate passes). Checked against the data and CI at `71c516d`.
+
+1. **G1 — The clock starts at the wrong event.** `--sent` starts the count, but the law counts from *receipt* (our own GDPR, CCPA and PIPEDA cells say so). Identity checks can also pause it. A requester who counts from sending escalates early, which is the harm F1 names.
+2. **G2 — The Australian dogfood case cannot pass.** `au-apps` stores an unconditional `response_days = 30`; that it binds agencies and not organisations is only in the prose of `text` and `doubt`. The view would print a (flagged) due date for a company, the very error Context 1 criticises in the toolkit.
+3. **G3 — The Semgrep control cannot fire.** All three existing rules are `languages: [rust]` and CI runs them over `code/crates/` only. `tools/subrosa.py` is never scanned, so "no network, no writes" has no control behind it.
+4. **G4 — Personal data does leave the process.** Decision 5 says fields are never written to disk, but it fills them by command-line flags, which land in shell history and the process list. F2 also allows `--out`, which contradicts "never written to disk by the tool".
+5. **G5 — Export version collision.** The ADR moves `format_version` 1.1 to 1.2; 1.2 is already in use for the floor's `conditional` tier.
+6. **G6 — Which law applies to an old request is undefined.** Decision 1 reads law "as of" a date without saying whether that is the sent date or today. ADR-0012 chose the event date.
 
 ## Enforcement
 

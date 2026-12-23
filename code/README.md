@@ -32,6 +32,8 @@ condemn.
 | `subrosa-aggregate` | P4 / P7 statistical release | sub-k cell in output (floor enforced in constructor) |
 | `subrosa-enf` | A3 / P1 incidental collection: the mains-hum trace in audio (ADR-0013) | a recoverable grid-frequency trace after scrubbing |
 
+> **Do not rely on `scrub` to protect a source yet.** It removes the hum from an ordinary listen or a simple check, but with loud hum someone who looks inside the filtered band can still recover part of the trace, and the tool does not detect that (ADR-0013, finding G9). It is unaudited and tested mainly on synthetic audio.
+
 ## Declared links to the taxonomy
 
 Each crate's `Cargo.toml` carries `[package.metadata.subrosa]`: the axis and principle it `serves`, the `claim`, what the `system_must` still guarantee, the property it `denies`, and the conflict-register entries it bears on. `tools/subrosa.py check` fails if a crate declares nothing, omits `system_must`, or disagrees with `taxonomy/conflicts.toml`. The declarations surface in `scope`, in the export, and on the computed floor page. They do not flip a taxonomy tag.

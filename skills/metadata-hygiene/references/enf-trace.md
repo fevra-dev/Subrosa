@@ -2,6 +2,8 @@
 
 A signal inside the audio itself, not in its metadata, that can date a recording and narrow down where it was made. Stripping tags does nothing to it.
 
+> **Do not rely on `scrub` to protect a source yet.** It removes the hum from an ordinary listen or a simple check, but with loud hum someone who looks inside the filtered band can still recover part of the trace, and the tool does not detect that (ADR-0013, finding G9). It is unaudited and tested mainly on synthetic audio.
+
 **Composable with:**
 - `av-metadata.md`: strip the container metadata too. A WAV's `bext` chunk holds the origination date and time, and `LIST/INFO` can hold a name.
 - `opsec-review`: room sound, voices and background events identify places too.
@@ -49,19 +51,19 @@ The tool will not add a hum from a different time or place. Doing that would for
 **2. Check.**
 
 ```
-subrosa-enf check interview.wav            # exits 1 if a trace is found
+subrosa-enf check interview.wav            # 0 none found, 1 found, 4 could not check
 ```
 
-It reports each harmonic's strength above the local noise and the extracted trace's wander, in millihertz. That wander is what a match against grid logs would use.
+It examines every channel, their mix and their differences, on both grids. It reports the harmonics that stand out and the extracted trace's wander, in millihertz. **Exit 4 is not a pass:** it means the clip was too short, or held a steady tone that could be hum or a musical note. That wander is what a match against grid logs would use.
 
 **3. Scrub,** if you decided to remove it.
 
 ```
-subrosa-enf scrub interview.wav interview-clean.wav [--grid 50|60]
+subrosa-enf scrub interview.wav interview-clean.wav
 ```
 
 - It notches only the harmonics found carrying hum, up to the 20th, so the rest of the audio is untouched.
-- It re-checks every examined harmonic at a stricter bar and exits 3 if any trace remains.
+- It re-checks the bytes it writes. It exits 3 if a trace remains and 4 if it could not check; in both cases treat the file as unscrubbed.
 - It drops every WAV chunk except `fmt ` and `data`, which removes `LIST`, `bext`, `iXML` and similar chunks.
 - It never overwrites a file.
 
@@ -71,9 +73,14 @@ subrosa-enf scrub interview.wav interview-clean.wav [--grid 50|60]
 
 ## Limits
 
+- **Music.** Sustained notes often end in exit 4, because a note and a hum harmonic can look alike. The tool then leaves the audio alone. It is meant for speech and field recordings.
 - **Digital silence.** Over a near-silent background, even a heavily attenuated hum stays trackable, because there is no noise to bury it in. The tool will keep reporting a trace, correctly. Re-record, or accept the risk.
+- **Inside the notch.** With loud hum, part of the trace can still be recovered from the filtered band (ADR-0013, G9).
+- **The notches show.** Gaps at multiples of 50 or 60 Hz reveal that the file was scrubbed, and on which grid it was made.
+- **Supplies more than 1 Hz off nominal,** such as some generators, are not searched for.
+- **Hum lasting less than about 15 seconds** in a longer recording can be missed.
 - **Harmonics above the 20th, or above the scanned band,** are not examined (`--harmonics` raises the limit).
-- **Very short clips** (under about 10 seconds) give too few windows to measure. The scrub then notches the first three harmonics regardless.
+- **Clips under 8 seconds** cannot be measured. The scrub notches the first three harmonics of both grids and exits 4.
 - **WAV only** (PCM 16/24/32-bit integer, 32-bit float). Convert compressed formats first, and treat the compressed original as unscrubbed.
 - **A library is not a workflow.** Container metadata, voices, room acoustics, background sounds and file timestamps can each place a recording; see the crate's `# Preconditions`.
 

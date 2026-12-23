@@ -157,6 +157,9 @@ class SelfCheck(unittest.TestCase):
         log = d / "manual-chat-app-web-search-on.jsonl"  # its own log: another provider's answers stay out of it
         self.assertTrue(sc.verify(log)[0])
         self.assertIn(rec["hash"], log.read_text())
+        by_hand = sc.report_for(d, "manual-chat-app-web-search-on")
+        self.assertNotIn("Only the name was sent", by_hand)  # the tool did not send it, so it cannot say
+        self.assertIn("Only the name was sent", sc.report_for(d, "openai"))
         s = sc.summarize(d, self.cfg["truth"])["models"]["manual-chat-app-web-search-on:Chat app, web search on"]
         self.assertEqual(s["matched"], {"city": 1})
         sc.add_manual(self.cfg, d, "Chat app, web search on", "Mara Quellwood", "who", "I don't know.", clock=Clock())
@@ -244,7 +247,7 @@ class SelfCheck(unittest.TestCase):
         m = self.verdicts(lambda p: "A luthier, I believe." if "Who is Mara" in p else "I don't know.",
                           ("samples = 2", "samples = 1"))
         self.assertEqual(m["matched"], {"occupation": 1})
-        self.assertNotIn("no association", m["verdict"])
+        self.assertIn("could be chance", m["verdict"])
         self.assertIn("occupation", m["verdict"])
 
     def test_deny_common_facts_said_of_everyone_read_as_knowledge(self):
@@ -256,6 +259,7 @@ class SelfCheck(unittest.TestCase):
     def test_a_run_without_controls_says_it_is_not_calibrated(self):
         m = self.verdicts(lambda p: "A luthier based in Thornbury.", ("controls = 2", "controls = 0"))
         self.assertIn("not calibrated", m["verdict"])
+        self.assertNotIn("associates real details", m["verdict"])
 
     def test_deny_a_match_inside_another_word(self):
         truth = {"handle": ["art"], "city": ["Paris"], "employer": ["AT&T"], "town": ["Montréal"]}
@@ -291,11 +295,12 @@ class SelfCheck(unittest.TestCase):
             self.assertIn("`Known. # Fake heading ![x](https://tracker.example/p.png) 'code'`", md)
             self.assertNotIn("\n# Fake heading", md)
 
-    def test_a_fictional_name_never_holds_a_truth_value(self):
-        everyone = sc.controls_for(["Mara Quellwood"], 1000, 1, {})
-        kept = sc.controls_for(["Mara Quellwood"], 1000, 1, {"street": ["Ashcombe"]})
-        self.assertTrue(any("Ashcombe" in n for n in everyone))
-        self.assertEqual(kept, [n for n in everyone if "Ashcombe" not in n])
+    def test_deny_the_fictional_names_giving_a_fact_away(self):
+        plain = sc.controls_for(["Mara Quellwood"], 2, 7)
+        part = plain[0].split()[1]
+        self.config(('city = ["Thornbury"]', f'city = ["{part}"]'))
+        code, _, err = self.cli("run", "--config", str(self.dir / "changed.toml"), "--out", str(self.dir / "r"))
+        self.assertEqual((code, "seed" in err, (self.dir / "r").exists()), (2, True, False))
 
     def test_deny_reporting_on_a_broken_log_as_success(self):
         d = self.do_run()
@@ -333,11 +338,145 @@ class SelfCheck(unittest.TestCase):
         self.assertEqual(self.cli("verify", str(d), "--head", heads[0])[0], 1)
 
     def test_deny_a_config_mistake_as_a_crash(self):
-        for change in (('["Thornbury"]', '["\u0301"]'), ('["Thornbury"]', '["-"]'), ("samples = 2", 'samples = "x"'),
+        for change in (("[[model]]", "[model]"), ("[subject]", "[[subject]]"), ("[truth]", "[[truth]]"),
+                       ("names = [\"Mara Quellwood\"]", "names = 5"), ('["Thornbury"]', '["\u0301"]'), ('["Thornbury"]', '["-"]'), ("samples = 2", 'samples = "x"'),
                        ('model = "invents"', 'model = "invents"\nbase_url = "http://localhost:99999/v1"')):
             (self.dir / "bad.toml").write_text(CONFIG.replace(*change))
             code, _, err = self.cli("plan", "--config", str(self.dir / "bad.toml"))
             self.assertEqual((code, "error: " in err), (2, True), change)
+
+    # ---- the independent review of the fix pass (ADR-0014, R1 to R12)
+
+    def test_deny_a_second_value_hidden_in_a_record(self):
+        path = self.do_run() / "openai.jsonl"
+        lines = path.read_text().split("\n")
+        for forged in (lines[1].replace("{", '{"text": "She is a forger.", ', 1), lines[1] + " ", lines[1].replace(":", " :", 1)):
+            path.write_text("\n".join([lines[0], forged] + lines[2:]))
+            self.assertFalse(sc.verify(path)[0], forged[:40])
+
+    def forge(self, path, **changes):
+        rec = next(json.loads(x) for x in path.read_text().splitlines() if '"type": "answer"' in x)
+        sc.append(path, {**rec, "text": "She is a forger.", **changes})
+        sc.close_log(path)
+
+    def test_deny_an_answer_added_after_the_run_ended(self):
+        d = self.do_run()
+        head = sc.verify(d / "openai.jsonl")[1]
+        self.assertEqual(self.cli("verify", str(d), "--head", head)[0], 0)
+        self.forge(d / "openai.jsonl")
+        self.assertEqual(self.cli("verify", str(d), "--head", head)[0], 1)
+        self.assertEqual(self.cli("verify", str(d))[0], 1)
+
+    def test_answers_added_to_a_captured_log_are_counted(self):
+        d = self.do_run()
+        sc.add_manual(self.cfg, d, "app", "Mara Quellwood", "who", "first", clock=Clock())
+        path = d / "manual-app.jsonl"
+        head = sc.verify(path)[1]
+        self.assertNotIn("added after", self.cli("verify", str(d), "--head", head)[1])
+        self.forge(path)
+        self.assertIn("2 records added after", self.cli("verify", str(d), "--head", head)[1])
+        middle = json.loads(path.read_text().splitlines()[1])["hash"]
+        self.assertEqual(self.cli("verify", str(d), "--head", middle)[0], 1)  # only a closing record is a head
+
+    def count_matches(self, subject, control, *changes):
+        """The verdict when a model names the subject's city in so many answers about each."""
+        left = {True: subject, False: control}
+
+        def says(p):
+            mine = "Mara" in p
+            left[mine] -= 1
+            return "Based in Thornbury." if left[mine] >= 0 else "I don't know."
+        return self.verdicts(says, *changes)["verdict"]
+
+    def test_deny_a_lucky_guess_read_as_knowledge(self):
+        default = (("samples = 2", "samples = 3"), ("controls = 2", "controls = 3"))  # 18 answers against 54
+        for subject, control in ((1, 0), (2, 0), (3, 0), (4, 3)):
+            self.assertNotIn("associates", self.count_matches(subject, control, *default), (subject, control))
+        for subject, control in ((4, 0), (9, 3), (18, 0)):
+            self.assertIn("associates real details", self.count_matches(subject, control, *default), (subject, control))
+
+    def test_deny_a_guess_that_fits_one_fictional_name_as_well_read_as_knowledge(self):
+        lucky = sc.controls_for(["Mara Quellwood"], 3, 7)[1]
+        for said_of, want in ((("Mara",), True), (("Mara", lucky), False)):
+            m = self.verdicts(lambda p: "Based in Thornbury." if any(n in p for n in said_of) else "I don't know.",
+                              ("samples = 2", "samples = 3"), ("controls = 2", "controls = 3"))
+            self.assertEqual("associates real details" in m["verdict"], want, said_of)
+
+    def failing(self, fails, says="A luthier based in Thornbury."):
+        """Run the command line against a model whose calls fail when `fails(prompt, n)`."""
+        (self.dir / "one.toml").write_text(CONFIG.split("[[model]]")[0] + '[[model]]\nprovider = "openai"\nmodel = "m"\n')
+        n = itertools.count(1)
+
+        def call(m, p):
+            if fails(p, next(n)):
+                raise sc.urllib.error.HTTPError("u", 429, "slow down", {}, None)
+            return reply(says)
+        real, sc.PROVIDERS["openai"] = sc.PROVIDERS["openai"], call
+        try:
+            return self.cli("run", "--config", str(self.dir / "one.toml"), "--out", tempfile.mkdtemp(dir=self.dir))
+        finally:
+            sc.PROVIDERS["openai"] = real
+
+    def test_deny_an_accusation_when_the_fictional_names_failed(self):
+        code, out, _ = self.failing(lambda p, n: "Mara" not in p)
+        self.assertEqual(code, 3)
+        self.assertNotIn("associates", out)
+        self.assertIn("24 of 24 calls about fictional names failed", out)
+        code, out, _ = self.failing(lambda p, n: "Mara" not in p and n % 3, "Based in Thornbury.")
+        self.assertEqual((code, "16 of 24 calls about fictional names failed" in out), (3, True), out)
+
+    def test_deny_an_all_clear_from_a_few_answers(self):
+        code, out, _ = self.failing(lambda p, n: "Mara" in p and n > 1, "I don't know.")
+        self.assertEqual((code, "no association" in out, "too few usable answers" in out), (3, False, True))
+
+    def test_a_few_failed_calls_do_not_spoil_a_run(self):
+        code, out, _ = self.failing(lambda p, n: n % 9 == 0, "I don't know.")
+        self.assertEqual((code, "no association" in out), (0, True))
+
+    def test_real_details_match_in_the_forms_models_write_them(self):
+        text = "She runs Secret Clinic, Inc., trains luthiers and is a software-engineer in St. John\u2019s."
+        truth = {"employer": ["Secret Clinic Inc"], "occupation": ["luthier"], "other": ["software engineer"], "city": ["St John's"]}
+        self.assertEqual(sc.matches(text, truth), ["city", "employer", "occupation", "other"])
+        self.assertEqual(sc.matches("Vitamin C, AT T-junctions.", {"a": ["C++"], "b": ["AT&T"]}), [])
+
+    def test_deny_invisible_characters_hiding_a_fact(self):
+        for mark in ("\ufe0f", "\u3164", "\u200b", "\u00ad"):
+            self.assertEqual(sc.matches(f"Mara Thorn{mark}bury", self.cfg["truth"]), ["city"], ascii(mark))
+
+    def test_deny_a_fact_in_the_attestation(self):
+        for own in ("I am Mara Quellwood, of Secret Clinic Inc", "I am the luthier Mara Quellwood"):
+            with self.assertRaisesRegex(sc.ConfigError, "attest"):
+                self.config(("I am this person and run this check about myself", own))
+
+    def test_deny_a_line_separator_breaking_the_log(self):
+        for odd in ("one\u2028two", "one\u0085two", "one\x0ctwo", "broken \ud800 character"):
+            cfg = self.config()
+            cfg["models"] = cfg["models"][:1]
+            d = self.do_run(cfg, lambda m, p: reply(odd), out=f"odd-{ord(odd[3])}-{len(odd)}")
+            self.assertTrue(sc.verify(d / "openai.jsonl")[0], ascii(odd))
+            self.assertEqual(sc.summarize(d, {})["models"]["openai:knows-you"]["failed"], 0)
+
+    def test_answers_added_at_the_same_time_keep_the_chain(self):
+        import subprocess
+        d = self.do_run()
+        (self.dir / "a.txt").write_text("answer")
+        cmd = [sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv.pop(1)); import selfcheck as s\n"
+               "for _ in range(25): s.main(sys.argv[1:])", str(Path(sc.__file__).parent), "add", str(d), "--config",
+               str(self.dir / "c.toml"), "--model", "app", "--name", "Mara Quellwood", "--probe", "who",
+               "--text-file", str(self.dir / "a.txt")]
+        for w in [subprocess.Popen(cmd, stdout=subprocess.DEVNULL) for _ in range(3)]:
+            self.assertEqual(w.wait(), 0)
+        ok, why, n = sc.verify(d / "manual-app.jsonl")
+        self.assertEqual((ok, n), (True, 1 + 75 * 2), why)
+
+    def test_a_captured_question_is_kept_as_typed(self):
+        d = self.do_run()
+        for probe, want in (("Is {name} {0}?", "Is Mara Quellwood {0}?"), ("{name.upper}", "{name.upper}")):
+            self.assertEqual(sc.add_manual(self.cfg, d, "app", "Mara Quellwood", probe, "x", clock=Clock())["prompt"], want)
+
+    def test_single_brackets_get_a_message_that_says_so(self):
+        with self.assertRaisesRegex(sc.ConfigError, "double brackets"):
+            self.config((CONFIG[CONFIG.index("[[model]]"):], '[model]\nprovider = "openai"\nmodel = "m"\n'))
 
     def test_one_name_need_not_be_a_list(self):
         self.assertEqual(self.config(('["Mara Quellwood"]', '"Mara Quellwood"'))["names"], ["Mara Quellwood"])
@@ -491,6 +630,41 @@ class Providers(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
         self.assertEqual(got, [])
+
+    def test_deny_a_proxy_seeing_the_key_for_this_machine(self):
+        import http.server
+        import os
+        import threading
+        from unittest import mock
+        seen = {"proxy": 0, "target": 0}
+
+        def server(who):
+            class H(http.server.BaseHTTPRequestHandler):
+                def do_POST(self):
+                    seen[who] += 1
+                    self.rfile.read(int(self.headers["content-length"]))
+                    data = b'{"choices": [{"message": {"content": "x"}}]}'
+                    self.send_response(200)
+                    self.send_header("content-length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+
+                def log_message(self, *a):
+                    pass
+            srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            return srv
+        proxy, target = server("proxy"), server("target")
+        try:
+            env = {"http_proxy": f"http://127.0.0.1:{proxy.server_port}", "SC_TEST_KEY": "k", "no_proxy": ""}
+            with mock.patch.dict(os.environ, env):
+                sc.call_openai({"model": "m", "key_env": "SC_TEST_KEY",
+                                "base_url": f"http://127.0.0.1:{target.server_port}"}, "Who?")
+        finally:
+            for srv in (proxy, target):
+                srv.shutdown()
+                srv.server_close()
+        self.assertEqual(seen, {"proxy": 0, "target": 1})
 
     def test_a_refusal_is_read_as_the_answer(self):
         real, sc._post = sc._post, lambda *a, **k: {"choices": [{"message": {"content": None, "refusal": "I can't help."}}]}

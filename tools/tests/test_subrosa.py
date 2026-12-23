@@ -1007,6 +1007,180 @@ class BreachClock(unittest.TestCase):
         states, *_ = subrosa.resolve_markets(recs, {"us-ca", "us-in", "tx"}, SCHEMA)
         self.assertTrue({"us-breach/ca", "us-breach/in", "us-states/in", "us-breach/tx", "us-states/tx"} <= states)
 
+    def test_deny_a_chained_deadline_later_than_the_local_calendar(self):
+        # California's AG: 30 days, then 15 more. Checked on every start date in a year, so that each
+        # daylight-saving change falls inside each of the two steps.
+        recs = [r for r in subrosa.load_records() if r["id"] == "us-breach"]
+        for day in range(365):
+            start = self.at(2026, 6, 1, 9) + dt.timedelta(days=day)
+            ag = next(r for r in self.report(recs, {"us-ca"}, start)["rows"]
+                      if r["regime"] == "us-breach/ca" and r.get("chained"))
+            due, calendar = dt.datetime.fromisoformat(ag["due_utc"]), (start + dt.timedelta(days=45))
+            self.assertLessEqual(due, calendar.astimezone(dt.timezone.utc), start)
+            if start.utcoffset() == calendar.utcoffset() and day < 90:  # no change of clocks on the way
+                self.assertEqual(due, calendar.astimezone(dt.timezone.utc), start)
+
+    def test_deny_an_offset_giving_a_later_date_than_the_zone(self):
+        import zoneinfo
+        for day in range(365):
+            zoned = self.at(2026, 6, 1, 9) + dt.timedelta(days=day)
+            best = subrosa.due_at(zoned, 1440)
+            for tz in (dt.timezone(zoned.utcoffset()), dt.timezone.utc, zoneinfo.ZoneInfo("UTC"),
+                       zoneinfo.ZoneInfo("Etc/GMT+5")):
+                self.assertLessEqual(subrosa.due_at(zoned.astimezone(tz), 1440), best, (zoned, tz))
+
+    def test_an_offset_says_why_its_dates_are_early(self):
+        recs = subrosa.load_records()
+        start = self.at(2026, 12, 13, 9)
+        offset = self.report(recs, {"eu"}, start.astimezone(dt.timezone.utc))
+        self.assertIn("--tz", subrosa.breach_text(offset).split("==")[0])
+        self.assertIsNone(self.report(recs, {"eu"}, start)["zone_note"])
+
+    def test_deny_unknown_overlay(self):
+        recs = subrosa.load_records()
+        for wrong in ("us-hippa", "eu-gdpr-uk"):  # a typo, and a record that is not an overlay
+            with self.assertRaisesRegex(ValueError, f"unknown overlay.*{wrong}.*us-hipaa"):
+                self.report(recs, {"us"}, self.at(2026, 12, 13, 9), overlays={wrong})
+
+    def test_deny_unknown_overlay_in_the_floor_command(self):
+        import contextlib
+        import io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(subrosa.main(["floor", "--overlays", "us-hippa"]), 2)
+        self.assertIn("us-hippa", err.getvalue())
+
+    def test_deny_overlays_left_out_in_silence(self):
+        recs = subrosa.load_records()
+        rep = self.report(recs, {"us", "eu"}, self.at(2026, 12, 13, 9))
+        named = {o["id"] for o in rep["overlays_not_included"]}
+        self.assertTrue({"us-hipaa", "us-glba", "eu-nis2", "eu-dora"} <= named)
+        self.assertNotIn("uk-osa", named)
+        top = subrosa.breach_text(rep).split("==")[0]
+        self.assertIn("NOT INCLUDED", top)
+        self.assertIn("us-hipaa (health)", top)
+        rep = self.report(recs, {"us"}, self.at(2026, 12, 13, 9), data={"health"})
+        named = {o["id"] for o in rep["overlays_not_included"]}
+        self.assertIn("us-glba", named)
+        self.assertNotIn("us-hipaa", named)
+
+    def test_deny_a_conditional_clock_hiding_the_duty_below_its_threshold(self):
+        rows = self.report(subrosa.load_records(), {"cn"}, self.at(2026, 12, 13, 9))["rows"]
+        cn = {r["kind"]: r for r in rows if r["regime"] == "cn-pipl"}
+        self.assertEqual(set(cn), {"conditional", "promptness"})
+        self.assertIn("immediately", cn["promptness"]["text"])
+
+    def test_deny_a_dated_row_with_no_word_on_what_starts_it(self):
+        recs = subrosa.load_records()
+        overlays = {r["id"] for r in recs if subrosa.is_sectoral(r)}
+        rows = self.report(recs, subrosa.market_codes(recs, SCHEMA), self.at(2026, 12, 13, 9), overlays=overlays)["rows"]
+        dated = [r for r in rows if "due_utc" in r]
+        self.assertGreater(len(dated), 40)
+        unknown = {(r["regime"], r["audience"]) for r in dated if not r["clock_start"]}
+        self.assertEqual(unknown, {(rg, "authority") for rg in ("cn-pipl", "us-breach/al", "us-breach/ar", "us-breach/co")})
+        for r in dated:
+            if (r["regime"], r["audience"]) in unknown:
+                self.assertIn("BEFORE", r["start_note"])
+
+    def test_nis2_and_dora_show_every_report_they_require(self):
+        rows = self.report(subrosa.load_records(), {"eu"}, self.at(2026, 12, 13, 9),
+                           overlays={"eu-nis2", "eu-dora"})["rows"]
+        shown = {rg: [r["stage"] for r in rows if r["regime"] == rg and "due_utc" in r] for rg in ("eu-nis2", "eu-dora")}
+        self.assertEqual(shown, {"eu-nis2": ["early-warning", "notification", "final"],
+                                 "eu-dora": ["notification", "intermediate", "final"]})
+
+    def test_deny_an_exported_stage_without_its_name(self):
+        doc = subrosa.export_doc(subrosa.load_records(), SCHEMA, TODAY)
+        stages = [c for r in doc["records"] for c in r["cells"] if c["field"] == "stage"]
+        self.assertGreater(len(stages), 30)
+        for c in stages:
+            self.assertTrue({"stage", "audience", "after"} <= set(c), c["regime"])
+        self.assertEqual(doc["format_version"], "1.3")
+
+    def test_deny_a_date_later_than_the_regulators_own_calendar(self):
+        # The reader's clocks and the regulator's change on different dates, or only one changes.
+        import zoneinfo
+        recs = subrosa.load_records()
+        cases = [("Asia/Tokyo", {"us"}, {"us-hipaa"}, "America/New_York", 60),
+                 ("America/Phoenix", {"us"}, {"us-hipaa"}, "America/Los_Angeles", 60),
+                 ("America/Toronto", {"eu"}, {"eu-gdpr-uk"}, "Europe/Brussels", 3)]
+        for reader, markets, regimes, law, days in cases:
+            for day in range(0, 365, 3 if days > 3 else 1):
+                start = dt.datetime(2026, 6, 1, 9, tzinfo=zoneinfo.ZoneInfo(reader)) + dt.timedelta(days=day)
+                rows = self.report(recs, markets, start, data={"health"})["rows"]
+                row = next(r for r in rows if r["regime"] in regimes and r.get("audience") == "authority")
+                there = start.astimezone(zoneinfo.ZoneInfo(law)) + dt.timedelta(days=days)
+                self.assertLessEqual(dt.datetime.fromisoformat(row["due_utc"]), there.astimezone(dt.timezone.utc), (reader, start))
+
+    def test_every_record_has_its_regulators_clocks(self):
+        for rec in subrosa.load_records():
+            self.assertIn(rec["id"].split("-")[0], subrosa.LAW_ZONES)
+        self.assertEqual(len(subrosa.law_zones("xx-new")), len([z for v in subrosa.LAW_ZONES.values() for z in v]))
+
+    def test_deadline_in_a_skipped_hour_takes_the_earlier_reading(self):
+        # Toronto skips 02:00 to 03:00 on 2027-03-14.
+        due = subrosa.due_at(self.at(2027, 3, 13, 2, 30), 24)
+        self.assertEqual(due, dt.datetime(2027, 3, 14, 6, 30, tzinfo=dt.timezone.utc))
+
+    def cli(self, *argv):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            code = subrosa.main(list(argv))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_deny_a_time_that_never_happened(self):
+        argv = ("breach", "--markets", "eu", "--allow-stale", "--tz", "America/Toronto", "--discovered")
+        code, _, err = self.cli(*argv, "2027-03-14T02:30")
+        self.assertEqual(code, 2)
+        self.assertIn("did not happen", err)
+        self.assertEqual(self.cli(*argv, "2027-03-14T03:30")[0], 0)
+
+    def test_deny_an_empty_market_list(self):
+        for cmd in (("breach", "--discovered", "2026-12-13T09:00-05:00"), ("scope",), ("conflicts",)):
+            for empty in ("", ",", " "):
+                if cmd == ("conflicts",) and not empty:
+                    continue  # no --markets means every market there
+                code, _, err = self.cli(*cmd, "--markets", empty)
+                self.assertEqual((code, "no market" in err), (2, True), (cmd, empty))
+
+    def test_deny_an_unknown_data_class_in_the_floor_command(self):
+        code, _, err = self.cli("floor", "--data", "heath")
+        self.assertEqual((code, "heath" in err), (2, True))
+
+    def test_a_state_named_with_its_country_brings_its_own_overlays(self):
+        recs = subrosa.load_records()
+        for market in ("il", "us-il", "us-breach/il"):
+            rep = self.report(recs, {market}, self.at(2026, 12, 13, 9))
+            self.assertIn("us-il-bipa", {o["id"] for o in rep["overlays_not_included"]}, market)
+        rep = self.report(recs, {"us-tx"}, self.at(2026, 12, 13, 9))
+        self.assertNotIn("us-il-bipa", {o["id"] for o in rep["overlays_not_included"]})
+
+    def test_china_dates_the_shorter_clocks_of_some_operators(self):
+        rep = self.report(subrosa.load_records(), {"cn"}, self.at(2026, 12, 13, 9))
+        dated = [(r["hours"], r["entity"], r["kind"]) for r in rep["rows"] if "due_utc" in r]
+        self.assertEqual(dated, [(1, "critical-infrastructure-operator", "conditional"), (2, "state-organ", "conditional"),
+                                 (4, None, "conditional")])
+        text = subrosa.breach_text(rep)
+        self.assertIn("only for: operators of critical information infrastructure", text)
+        self.assertIn("within 30 days after handling ends", text)  # the cell's text is shown whole
+
+    def test_deny_unknown_entity(self):
+        rec = self.synthetic(self.stage(24, entity="somebody"))
+        self.assertTrue(any("entity 'somebody'" in e for e in errors(rec)))
+
+    def test_deny_unknown_audience_on_a_clock_start(self):
+        rec = self.synthetic(cell("A8", "clock_start", "discovery", audience="press", evidence="primary", source=URL,
+                                  checked=D(2026, 11, 1)))
+        self.assertTrue(any("audience 'press'" in e for e in errors(rec)))
+
+    def test_malaysia_warns_that_its_clock_runs_from_the_breach_itself(self):
+        rows = self.report(subrosa.load_records(), {"my"}, self.at(2026, 12, 13, 9))["rows"]
+        my = next(r for r in rows if "due_utc" in r)
+        self.assertEqual(my["clock_start"], "occurrence")
+        self.assertIn("BEFORE", my["start_note"])
+
     def test_state_regulator_clock_is_conditional_on_its_headcount(self):
         rows = self.report(subrosa.load_records(), {"tx"}, self.at(2026, 12, 13, 9))["rows"]
         ag = next(r for r in rows if r["regime"] == "us-breach/tx" and r["audience"] == "authority")

@@ -105,6 +105,8 @@
   <sub>from 2022-06-01 · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
 - `authority_deadline_hours:` **72** (s. 37(4))  
   <sub>from 2022-06-01 · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
+- `clock_start:` **awareness** - From becoming aware of the breach. (s. 37(4))  
+  <sub>from 2022-06-01 · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
 - 72-hour report to the Office unless risk is unlikely; individuals without delay where high risk (s. 37(4)); processors notify controllers (s. 40). (ss. 37(4), 40)  
   <sub>from 2022-06-01 · `PROCEDURAL` · [primary](https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf), 2026-11-14</sub>
 

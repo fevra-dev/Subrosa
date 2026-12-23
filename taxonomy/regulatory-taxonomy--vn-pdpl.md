@@ -97,6 +97,8 @@
   <sub>from 2026-01-01 · [primary](https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf), 2026-11-14</sub>
 - `authority_deadline_hours:` **72** - 72 hours from detection. (Law 91/2025/QH15 Art. 23)  
   <sub>from 2026-01-01 · [primary](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf), 2026-11-14</sub>
+- `clock_start:` **discovery** - From detection of the violation. (Law 91/2025/QH15 Art. 23)  
+  <sub>from 2026-01-01 · [primary](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf), 2026-11-14</sub>
 - `clock_model:` fixed-clock — **72 hours from detection to A05** (revised from Decree 13's "from occurrence"); **individual notice for biometric-data incidents and financial-services incidents** (an incident-class trigger, unique among modeled regimes). Tag: duty `PROCEDURAL`.  
   <sub>from 2026-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 

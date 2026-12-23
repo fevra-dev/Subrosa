@@ -313,6 +313,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "th-pdpa"
+value = "awareness"
+text = "From becoming aware of the breach."
+cite = "s. 37(4)"
+evidence = "primary"
+source = "https://stdassoc.mahidol.ac.th/th/LAW/law/T_0052.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "th-pdpa"
 tags = [{mode = "PROCEDURAL"}]

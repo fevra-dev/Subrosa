@@ -55,7 +55,9 @@ The 4-hour initial notification is the tightest clock in the suite. Minimized cl
   <sub>from 2025-01-17 · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
 - **A8** `stage notification -> authority` (trigger + **4 h**) - Initial notification within 4 hours of classification as major, no later than 24 hours after awareness. (Del. Reg. (EU) 2025/301 Art. 5(1))  
   <sub>from 2025-01-17 · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
-- **A8** `stage intermediate -> authority` (notification + **72 h**) - Intermediate report within 72 hours of the initial notification. A final report follows within one month of the latest intermediate report (not computed). Weekend and holiday deadlines move to noon of the next working day except for some entities; that extension is not applied. (Del. Reg. (EU) 2025/301 Art. 5(2)-(5))  
+- **A8** `stage intermediate -> authority` (notification + **72 h**) - Intermediate report within 72 hours of the initial notification. Weekend and holiday deadlines move to noon of the next working day except for some entities; that extension is not applied. (Del. Reg. (EU) 2025/301 Art. 5(2)-(5))  
+  <sub>from 2025-01-17 · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
+- **A8** `stage final -> authority` (intermediate + **672 h**) - Final report within one month of the latest intermediate report. Recorded as 28 days, the shortest a month can be, from the first intermediate report; an updated intermediate report moves it later. (Del. Reg. (EU) 2025/301 Art. 5(2)-(5))  
   <sub>from 2025-01-17 · [primary](https://fsc.bg/wp-content/uploads/2025/03/oj_l_202500301_en_txt.pdf), 2026-11-15</sub>
 - **A10** Contracts with ICT providers must state the locations (regions or countries) where functions and services are provided and data is processed and stored, and require advance notice of changes. (Art. 30(2)(b))  
   <sub>from 2025-01-17 · `PROCEDURAL` · [primary](https://www.mof.gov.cy/mof/iccs.nsf/D6FD273EF89759CEC2258948003621CA/$file/OJ_L_2022_333_FULL_EN_TXT.pdf), 2026-11-15</sub>

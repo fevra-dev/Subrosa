@@ -295,6 +295,18 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "my-pdpa"
+value = "occurrence"
+text = "Para 6.1 runs the 72 hours from the occurrence of the breach. The worked examples in para 6.2 start later, when the controller is informed, realises the mistake or confirms the compromise. The earlier reading is recorded."
+cite = "DBN Guideline paras. 6.1-6.2"
+doubt = "The 72 hours is set by the Commissioner's guideline, not the Act (s. 12B: as soon as practicable). Para 6.1 runs it from the occurrence of the breach (selepas berlakunya); the para 6.2 examples run it from awareness or confirmation."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "my-pdpa"
 text = "`clock_model:` **fixed-clock (web-verified, from June 1 2025):** notify the Commissioner as soon as practicable and **no later than 72 hours** from becoming aware of the breach; notify affected individuals **without unnecessary delay where significant harm is likely** (Commissioner's Guidelines, 2025). Pre-2024 the Act had no breach duty. Tag: duty `PROCEDURAL`."

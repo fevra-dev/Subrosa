@@ -287,6 +287,7 @@ checked = 2026-12-13
 [[cell]]
 axis = "A8"
 field = "clock_start"
+audience = "individuals"
 scope = "al"
 instrument = "state-statutes"
 from = 2026-01-01
@@ -574,6 +575,7 @@ checked = 2026-12-13
 [[cell]]
 axis = "A8"
 field = "clock_start"
+audience = "individuals"
 scope = "co"
 instrument = "state-statutes"
 from = 2026-01-01

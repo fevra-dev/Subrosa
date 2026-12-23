@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready; design corrected the same day (section below), nothing built. The build, its dogfood and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready; design corrected the same day and reviewed again, verdict: the data format is not ready to approve (sections below). Nothing is built. A decision on computed dates (R1), the build, its dogfood and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -123,6 +123,18 @@ Harder: date arithmetic across calendars and working-day rules becomes a maintai
 | G6 | Law as of the day of receipt (Decision 1) |
 
 Found while correcting it: **G7 — One period per law, but many laws set it per right.** The first design would have told someone in Vietnam to complain about a deletion request after 10 days, when the law gives 20. Corrected with `covers` (Decision 2).
+
+### Independent review of the corrected design
+
+**Verdict: the data format is not ready to approve.** The missing-key rule is safe, but the four keys cannot hold rules the records already contain. R1 to R4 were checked against the records and the EDPB text on 2026-12-23; the rest are as the reviewer reported them.
+
+1. **R1 — A complaint date computed from one period is wrong in several regimes.** Thailand counts from a complete and valid request, after up to 15 days to verify it (`th-pdpa`). In India the 90 days is the grievance period, and grievance comes before the Board (`in-dpdpa`). US state laws have an appeal stage, answered within 60 days (`us-states`). UK controllers must handle complaints themselves, and the month runs from the "relevant time" (`eu-gdpr-uk/uk`).
+2. **R2 — An extension is not always a number.** Alberta and British Columbia allow longer with the Commissioner's permission. In Singapore the organisation may name its own date.
+3. **R3 — `entity` duplicates `state-organ` and is not needed.** Leaving `covers` off `au-apps` gives the same safety.
+4. **R4 — C9's resolution goes beyond its source.** EDPB Guidelines 01/2022 para. 39 and Example 6 support "give access first and delete the data afterwards". They do not support waiting for the requester to confirm delivery, which could make the erasure late.
+5. **R5 — Where to complain must be read as of today,** not the day of receipt: a request made before a regulator was replaced goes to its successor.
+6. **R6 — Variants inherit the base's keys,** so a state whose act was not read would show Virginia's.
+7. **R7 — The audit hook** trips on Python's own cache files and misses SQLite; it needs a control per kind of event, and a test that no flag accepts personal data.
 
 ## Enforcement
 

@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready; design corrected the same day and reviewed again, verdict: the data format is not ready to approve (sections below). Nothing is built. A decision on computed dates (R1), the build, its dogfood and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready; design corrected the same day and reviewed again, verdict: the data format is not ready to approve (sections below). Nothing is built. Operator decision 2026-12-23: compute no dates and change no data format; Decisions 1, 2, 3, 5 and 10 are to be rewritten to match. That rewrite, the build, its dogfood and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 

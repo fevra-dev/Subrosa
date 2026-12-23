@@ -287,14 +287,79 @@ fn deny_mistaking_music_for_hum() {
 /// Mean power of `x` at the given distances either side of harmonic `k` of 60 Hz.
 fn power_near(x: &[f32], k: usize, distances: &[f64]) -> f64 {
     let at = |f: f64| {
-        let (re, im) = x.iter().enumerate().fold((0.0, 0.0), |(re, im), (i, &v)| {
-            let (s, c) = (2.0 * PI * f * i as f64 / RATE as f64).sin_cos();
-            (re + v as f64 * c, im + v as f64 * s)
-        });
+        let (s, c) = (2.0 * PI * f / RATE as f64).sin_cos();
+        let (mut re, mut im, mut turn) = (0.0, 0.0, (1.0, 0.0));
+        for &v in x {
+            re += v as f64 * turn.0;
+            im += v as f64 * turn.1;
+            turn = (turn.0 * c - turn.1 * s, turn.0 * s + turn.1 * c);
+        }
         re * re + im * im
     };
     let both = distances.iter().flat_map(|d| [-d, *d]);
     both.map(|d| at(60.0 * k as f64 + d)).sum::<f64>() / (2 * distances.len()) as f64
+}
+
+/// The first three harmonics of 60 Hz hold about as much sound as the band 12 Hz away.
+fn assert_filled(name: &str, x: &[f32]) {
+    for k in 1..=3 {
+        let steps = |from: f64| {
+            (0..24)
+                .map(|i| from + 0.0125 * i as f64)
+                .collect::<Vec<_>>()
+        };
+        let inside = power_near(x, k, &steps(0.0));
+        let beside = power_near(x, k, &steps(12.0));
+        let db = 10.0 * (inside / beside).log10();
+        println!("{name}, harmonic {k}: inside the notch is {db:.1} dB against beside it");
+        assert!(db.abs() < 6.0, "{name}, harmonic {k}: {db:.1} dB");
+    }
+}
+
+fn scrub_always(input: &Path) -> (i32, String, PathBuf) {
+    let out = input.with_extension("out.wav");
+    let _ = fs::remove_file(&out);
+    let run = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
+        .args(["scrub", "--always"])
+        .args([input, &out])
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&run.stdout).into_owned();
+    (run.status.code().unwrap(), text, out)
+}
+
+#[test]
+fn deny_noise_that_stands_out_between_channels() {
+    // Nearly mono, as most music is at these frequencies: left minus right is 40 dB down.
+    let (common, side) = (Rng(21).noise(60), Rng(22).noise(60));
+    let channels = vec![mix(&common, &side, 0.01), mix(&common, &side, -0.01)];
+    let path = write("between", channels, wav::Encoding::Float32);
+    let (code, text, out) = scrub_always(&path);
+    let after = read(&out);
+    let with = |sign: f32| -> Vec<f32> {
+        after[0]
+            .iter()
+            .zip(&after[1])
+            .map(|(l, r)| l + sign * r)
+            .collect()
+    };
+    assert_filled("left plus right", &with(1.0));
+    assert_filled("left minus right", &with(-1.0));
+    assert_eq!(code, 0, "{text}");
+}
+
+#[test]
+fn deny_noise_that_stands_out_in_quiet_parts() {
+    let half = 60 * RATE as usize;
+    let mut x = mix(&Rng(23).noise(120), &vec![0.0; 2 * half], 0.0);
+    x[half..].iter_mut().for_each(|v| *v *= 0.1);
+    let path = write("quiet-part", vec![x], wav::Encoding::Float32);
+    let (code, text, out) = scrub_always(&path);
+    let after = &read(&out)[0];
+    // Skip the 8 s around the change, which one measuring window cannot resolve.
+    assert_filled("loud part", &after[..half - 8 * RATE as usize]);
+    assert_filled("quiet part", &after[half + 8 * RATE as usize..]);
+    assert_eq!(code, 0, "{text}");
 }
 
 #[test]
@@ -305,19 +370,7 @@ fn deny_a_silent_gap_where_the_hum_was() {
     let path = write("gap", vec![x], wav::Encoding::Float32);
     let (code, text, out) = scrub(&path);
     assert_eq!(code, 0, "{text}");
-    let after = &read(&out)[0];
-    for k in 1..=3 {
-        let steps = |from: f64| {
-            (0..24)
-                .map(|i| from + 0.0125 * i as f64)
-                .collect::<Vec<_>>()
-        };
-        let inside = power_near(after, k, &steps(0.0));
-        let beside = power_near(after, k, &steps(12.0));
-        let db = 10.0 * (inside / beside).log10();
-        println!("harmonic {k}: inside the notch is {db:.1} dB against beside it");
-        assert!(db.abs() < 6.0, "harmonic {k}: {db:.1} dB");
-    }
+    assert_filled("mono", &read(&out)[0]);
 }
 
 #[test]
@@ -348,4 +401,26 @@ fn deny_digital_silence_wiping_the_recording() {
     );
     let beside = power_near(&after[0][..sound], 1, &[12.0, 12.1, 12.2, 12.3, 12.4, 12.5]);
     assert!(gap > 0.1 * beside, "the notch was left unfilled\n{text}");
+}
+
+#[test]
+fn deny_always_crashing_when_few_harmonics_are_examined() {
+    let path = write(
+        "few",
+        vec![mix(&Rng(24).noise(20), &hum(20, 60.0, &[1], 0.0), 0.0)],
+        wav::Encoding::Float32,
+    );
+    let out = path.with_extension("out.wav");
+    let _ = fs::remove_file(&out);
+    let run = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
+        .args(["scrub", "--always", "--harmonics", "1"])
+        .args([&path, &out])
+        .output()
+        .unwrap();
+    assert_eq!(
+        run.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
 }

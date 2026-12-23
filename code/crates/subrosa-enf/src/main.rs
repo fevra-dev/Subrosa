@@ -1,5 +1,5 @@
 //! `subrosa-enf check <in.wav> [--harmonics N]`
-//! `subrosa-enf scrub <in.wav> <out.wav> [--harmonics N]`
+//! `subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]`
 //!
 //! Exit codes: 0 no trace found; 1 (`check`) a trace is present; 2 usage or file error;
 //! 3 (`scrub`) a trace remains in the output; 4 could not check, which is not a pass.
@@ -7,11 +7,17 @@
 //! warning, and never overwrites an existing file.
 
 use std::{env, fs, io::Write, process::ExitCode};
-use subrosa_enf::{analyse, scrub, wav, Report, Settings, Verdict};
+use subrosa_enf::{
+    analyse, replace_always, scrub, wav, Report, Settings, Verdict, ALWAYS_HARMONICS,
+};
 
 const USAGE: &str = "usage:
   subrosa-enf check <in.wav> [--harmonics N]
-  subrosa-enf scrub <in.wav> <out.wav> [--harmonics N]
+  subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
+
+--always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
+because hum too quiet to notice can still date a recording. Use it to protect a source.
+Quiet hum above the 10th harmonic stays.
 
 exit codes: 0 no trace, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
 
@@ -25,7 +31,7 @@ fn print_report(label: &str, r: &Report, s: &Settings) {
     match &r.verdict {
         Verdict::Found => println!("{label}: trace FOUND, supply {:.2} Hz", r.centre_hz),
         Verdict::NotFound => println!(
-            "{label}: trace not found within {} Hz of 50 or 60 Hz, up to harmonic {}\n  hum too quiet to stand out can still date a recording (ADR-0013, G10)",
+            "{label}: trace not found within {} Hz of 50 or 60 Hz, up to harmonic {}\n  (hum too quiet to stand out can still date a recording: see scrub --always)",
             s.supply_hz,
             r.harmonics.len()
         ),
@@ -72,7 +78,7 @@ fn check(path: &str, s: &Settings) -> Result<u8, String> {
     })
 }
 
-fn scrub_file(input: &str, output: &str, s: &Settings) -> Result<u8, String> {
+fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u8, String> {
     if fs::symlink_metadata(output).is_ok() {
         return Err(format!("{output} exists; refusing to overwrite"));
     }
@@ -83,6 +89,10 @@ fn scrub_file(input: &str, output: &str, s: &Settings) -> Result<u8, String> {
             "replaced harmonics {:?} of {:.2} Hz",
             n.harmonics, n.centre_hz
         );
+    }
+    if always {
+        replace_always(&mut a.channels, a.rate, s).map_err(|e| e.to_string())?;
+        println!("replaced harmonics 1 to {ALWAYS_HARMONICS} of 50 and 60 Hz, hum or not");
     }
     let bytes = wav::encode(&a).map_err(|e| e.to_string())?;
     let written = wav::decode(&bytes).map_err(|e| e.to_string())?;
@@ -123,10 +133,13 @@ fn main() -> ExitCode {
         }
         args.drain(i.min(args.len())..(i + 2).min(args.len()));
     }
+    let given = args.len();
+    args.retain(|a| *a != "--always");
+    let always = args.len() < given;
     let result = match args[..] {
         [_, a] | [_, a, _] if a.starts_with("--") => Err(USAGE.into()),
-        ["check", input] => check(input, &s),
-        ["scrub", input, output] => scrub_file(input, output, &s),
+        ["check", input] if !always => check(input, &s),
+        ["scrub", input, output] => scrub_file(input, output, always, &s),
         _ => Err(USAGE.into()),
     };
     match result {

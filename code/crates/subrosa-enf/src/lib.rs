@@ -40,7 +40,7 @@
 //!
 //! **Known limit (ADR-0013, G10):** [`Verdict::NotFound`] means no hum stands out, not that there is
 //! none. Quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
-//! it alone.
+//! it alone. [`replace_always`] covers its first ten harmonics, not the ones above.
 //!
 //! There is deliberately **no** function to add a hum from another time or
 //! place: that would forge evidence (ADR-0013).
@@ -417,6 +417,12 @@ impl Spectra {
 
     /// One power spectrum per window, a window every `hop_s` seconds.
     fn windows(&self, hop_s: f64) -> impl Iterator<Item = Vec<f64>> + '_ {
+        self.transforms(hop_s)
+            .map(|bins| bins.iter().map(|(re, im)| re * re + im * im).collect())
+    }
+
+    /// One complex spectrum per window, a window every `hop_s` seconds.
+    fn transforms(&self, hop_s: f64) -> impl Iterator<Item = Vec<(f64, f64)>> + '_ {
         let hop = ((hop_s * self.rate).round() as usize).max(1);
         let half = self.twiddle.len();
         (0..=self.x.len() - self.hann.len())
@@ -427,7 +433,7 @@ impl Spectra {
                     re[i] = self.x[start + i] * h;
                 }
                 fft(&mut re, &mut im, &self.twiddle);
-                (0..half).map(|i| re[i] * re[i] + im[i] * im[i]).collect()
+                re.into_iter().zip(im).take(half).collect()
             })
     }
 }
@@ -615,7 +621,8 @@ const PASSES: usize = 6;
 /// are left alone, because notching them would only damage the content.
 ///
 /// A notch lowers the hum and the noise around it alike, which leaves the hum readable inside the
-/// notch. So each notch is filled with noise at the level of the sound beside it. The noise comes
+/// notch. So each notch is filled with noise like the sound beside it, as loud in every channel,
+/// sum and difference (separate noise per channel would stand out in their difference). It comes
 /// from the operating system's secure generator: predictable noise could be subtracted again.
 ///
 /// Audio too short to measure gets the first three harmonics of both grids notched, unfilled. Call
@@ -646,9 +653,7 @@ pub fn scrub(
                 track.sort_by(f64::total_cmp);
                 let at = |part: f64| track[((track.len() - 1) as f64 * part) as usize];
                 let supplies = [at(0.05), r.centre_hz, at(0.95)];
-                for c in channels.iter_mut() {
-                    replace_with_noise(c, rate, &line, &supplies, s)?;
-                }
+                replace_with_noise(channels, rate, &line, &supplies, s)?;
                 done.push(line);
             }
             Verdict::CouldNotCheck(_) if r.harmonics.is_empty() => {
@@ -674,6 +679,39 @@ pub fn scrub(
     Ok(done)
 }
 
+/// Highest harmonic replaced by [`replace_always`].
+pub const ALWAYS_HARMONICS: usize = 10;
+
+/// Replace the first [`ALWAYS_HARMONICS`] harmonics of both grids with noise in every channel,
+/// whether or not any hum was found.
+///
+/// Hum too quiet for [`analyse`] to notice can still be matched against a grid's log. This removes
+/// it unseen, at the cost of narrow bands of the recording. Hum on higher harmonics stays. It covers supplies within about 0.2 Hz
+/// of 50 or 60 Hz, which is where logged grids stay. Run [`scrub`] first, for hum that stands out.
+pub fn replace_always(
+    channels: &mut [Vec<f32>],
+    rate: u32,
+    s: &Settings,
+) -> Result<(), RngUnavailable> {
+    // Quiet hum needs less depth than loud hum, so half the width spares more of the recording.
+    let narrow = Settings {
+        notch_width_hz: 0.5 * s.notch_width_hz,
+        harmonics: s.harmonics.max(ALWAYS_HARMONICS),
+        ..s.clone()
+    };
+    for centre_hz in [50.0, 60.0] {
+        let line = Notched {
+            centre_hz,
+            harmonics: (1..=ALWAYS_HARMONICS)
+                .take_while(|&k| k as f64 * (centre_hz + 1.0) + 10.0 < 0.38 * rate as f64)
+                .collect(),
+        };
+        let supplies = [centre_hz - 0.1, centre_hz, centre_hz + 0.1];
+        replace_with_noise(channels, rate, &line, &supplies, &narrow)?;
+    }
+    Ok(())
+}
+
 /// Notch harmonic `k` at each of the supply frequencies the hum was seen at, so its whole wander
 /// falls inside the deep part.
 fn notch(x: &mut [f64], k: usize, supplies: &[f64], rate: u32, s: &Settings) {
@@ -685,61 +723,161 @@ fn notch(x: &mut [f64], k: usize, supplies: &[f64], rate: u32, s: &Settings) {
     }
 }
 
-/// Notch the harmonics in `line`, then fill each notch with noise as loud as the sound beside it.
+/// Row by row, how much of each independent noise signal goes into each channel.
+type Mix = Vec<Vec<f64>>;
+
+/// Notch the harmonics in `line`, then fill each notch with noise like the sound beside it: as loud
+/// in every channel, sum and difference, and following that sound as it gets louder and quieter.
 fn replace_with_noise(
-    samples: &mut [f32],
+    channels: &mut [Vec<f32>],
     rate: u32,
     line: &Notched,
     supplies: &[f64],
     s: &Settings,
 ) -> Result<(), RngUnavailable> {
-    let levels = noise_levels(samples, rate, line, s);
-    let mut x: Vec<f64> = samples.iter().map(|&v| v as f64).collect();
-    let white = white_noise(x.len())?;
-    for (&k, level) in line.harmonics.iter().zip(levels) {
-        notch(&mut x, k, supplies, rate, s);
-        let mut rest = white.clone();
-        notch(&mut rest, k, supplies, rate, s);
-        for ((v, w), r) in x.iter_mut().zip(&white).zip(&rest) {
-            *v += level * (w - r);
+    let mixes = noise_mixes(channels, rate, line, s);
+    let wide = |c: &Vec<f32>| c.iter().map(|&v| v as f64).collect::<Vec<f64>>();
+    let mut out: Vec<Vec<f64>> = channels.iter().map(wide).collect();
+    for x in &mut out {
+        for &k in &line.harmonics {
+            notch(x, k, supplies, rate, s);
         }
     }
-    samples.iter_mut().zip(x).for_each(|(o, v)| *o = v as f32);
+    // Clips too short to measure stay unfilled.
+    let sources = if mixes.is_ok() { channels.len() } else { 0 };
+    for source in 0..sources {
+        let white = white_noise(channels[0].len())?;
+        for (&k, mixes) in line.harmonics.iter().zip(mixes.iter().flatten()) {
+            let mut rest = white.clone();
+            notch(&mut rest, k, supplies, rate, s);
+            for (channel, x) in out.iter_mut().enumerate() {
+                for (n, ((v, w), r)) in x.iter_mut().zip(&white).zip(&rest).enumerate() {
+                    let (i, part) = window_at(n as f64 / rate as f64, mixes.len(), s);
+                    let gain = |i: usize| mixes[i][channel][source];
+                    let next = gain((i + 1).min(mixes.len() - 1));
+                    *v += (gain(i) + part * (next - gain(i))) * (w - r);
+                }
+            }
+        }
+    }
+    for (c, x) in channels.iter_mut().zip(out) {
+        c.iter_mut().zip(x).for_each(|(o, v)| *o = v as f32);
+    }
     Ok(())
 }
 
-/// For each harmonic in `line`, the rms of white noise as dense as the sound beside that harmonic.
-/// Medians over time and frequency, so a passing tone or a loud moment does not set the level.
-fn noise_levels(samples: &[f32], rate: u32, line: &Notched, s: &Settings) -> Vec<f64> {
-    let Ok(spectra) = Spectra::new(samples, rate, s) else {
-        return vec![0.0; line.harmonics.len()];
+/// Seconds between the windows that measure the sound beside the hum.
+fn level_hop(s: &Settings) -> f64 {
+    s.window_s / 4.0
+}
+
+/// The window centred at or before `t` seconds, and how far `t` is towards the next one.
+fn window_at(t: f64, windows: usize, s: &Settings) -> (usize, f64) {
+    let at = ((t - s.window_s / 2.0) / level_hop(s)).clamp(0.0, (windows - 1) as f64);
+    (at as usize, at.fract())
+}
+
+/// For each harmonic in `line` and each window, the mix that turns white noise into noise like the
+/// sound beside that harmonic.
+fn noise_mixes(
+    channels: &[Vec<f32>],
+    rate: u32,
+    line: &Notched,
+    s: &Settings,
+) -> Result<Vec<Vec<Mix>>, String> {
+    let spectra: Vec<Spectra> = channels
+        .iter()
+        .map(|c| Spectra::new(c, rate, s))
+        .collect::<Result<_, _>>()?;
+    let mut mixes = vec![Vec::new(); line.harmonics.len()];
+    let Some(first) = spectra.first() else {
+        return Ok(mixes);
     };
-    let mut beside = vec![Vec::new(); line.harmonics.len()];
-    for power in spectra.windows(s.window_s) {
-        if power.iter().all(|&p| p == 0.0) {
-            continue; // digital silence says nothing about how loud the sound is
-        }
-        for (seen, &k) in beside.iter_mut().zip(&line.harmonics) {
-            let (near, far) = neighbourhood(k, s);
-            let bin = |d: f64| ((k as f64 * line.centre_hz + d) / spectra.bin_hz) as usize;
-            seen.extend_from_slice(&power[bin(-far)..bin(-near)]);
-            seen.extend_from_slice(&power[bin(near)..bin(far)]);
-        }
-    }
     // White noise of rms 1 at the full rate gives this mean power per bin; the median of noise
     // power is ln 2 of its mean.
-    let energy: f64 = spectra.hann.iter().map(|h| h * h).sum();
-    let unit = energy * spectra.rate / rate as f64 * std::f64::consts::LN_2;
-    beside
-        .into_iter()
-        .map(|v| {
-            if v.is_empty() {
-                0.0
-            } else {
-                (median(v) / unit).sqrt()
+    let energy: f64 = first.hann.iter().map(|h| h * h).sum();
+    let unit = energy * first.rate / rate as f64 * std::f64::consts::LN_2;
+    let mut windows: Vec<_> = spectra.iter().map(|v| v.transforms(level_hop(s))).collect();
+    while let Some(window) = windows
+        .iter_mut()
+        .map(Iterator::next)
+        .collect::<Option<Vec<_>>>()
+    {
+        for (mixes, &k) in mixes.iter_mut().zip(&line.harmonics) {
+            let (near, far) = neighbourhood(k, s);
+            let bin = |d: f64| ((k as f64 * line.centre_hz + d) / first.bin_hz) as usize;
+            let beside: Vec<_> = window
+                .iter()
+                .map(|c| [&c[bin(-far)..bin(-near)], &c[bin(near)..bin(far)]].concat())
+                .collect();
+            mixes.push(noise_mix(&beside, unit));
+        }
+    }
+    Ok(mixes)
+}
+
+/// The mix for one window, from each channel's bins beside the hum. The level is measured along
+/// the principal axes of the channels (for near-mono sound: the sum and the difference), so what
+/// the channels share stays shared. Medians over frequency, so a tone does not set the level.
+fn noise_mix(beside: &[Vec<(f64, f64)>], unit: f64) -> Mix {
+    let n = beside.len();
+    let mut shape = vec![vec![0.0; n]; n];
+    for b in 0..beside[0].len() {
+        let total: f64 = beside.iter().map(|c| c[b].0.powi(2) + c[b].1.powi(2)).sum();
+        if total > 0.0 {
+            for (i, row) in shape.iter_mut().enumerate() {
+                for (j, v) in row.iter_mut().enumerate() {
+                    let (p, q) = (beside[i][b], beside[j][b]);
+                    *v += (p.0 * q.0 + p.1 * q.1) / total;
+                }
             }
-        })
-        .collect()
+        }
+    }
+    let mut mix = vec![vec![0.0; n]; n];
+    for axis in principal_axes(shape) {
+        let along = |b: usize| {
+            let (re, im) = axis
+                .iter()
+                .zip(beside)
+                .fold((0.0, 0.0), |(re, im), (a, c)| {
+                    (re + a * c[b].0, im + a * c[b].1)
+                });
+            re * re + im * im
+        };
+        let level = (median((0..beside[0].len()).map(along).collect()) / unit).sqrt();
+        for (row, a) in mix.iter_mut().zip(&axis) {
+            for (v, b) in row.iter_mut().zip(&axis) {
+                *v += level * a * b;
+            }
+        }
+    }
+    mix
+}
+
+/// Eigenvectors of a symmetric matrix, by Jacobi rotations.
+fn principal_axes(mut m: Vec<Vec<f64>>) -> Vec<Vec<f64>> {
+    let n = m.len();
+    let mut axes: Vec<Vec<f64>> = (0..n)
+        .map(|i| (0..n).map(|j| f64::from(i == j)).collect())
+        .collect();
+    for _ in 0..30 {
+        for p in 0..n {
+            for q in p + 1..n {
+                let angle = 0.5 * (2.0 * m[p][q]).atan2(m[q][q] - m[p][p]);
+                let (sin, cos) = angle.sin_cos();
+                let turn = |a: f64, b: f64| (cos * a - sin * b, sin * a + cos * b);
+                for row in &mut m {
+                    (row[p], row[q]) = turn(row[p], row[q]);
+                }
+                for matrix in [&mut m, &mut axes] {
+                    for i in 0..n {
+                        (matrix[p][i], matrix[q][i]) = turn(matrix[p][i], matrix[q][i]);
+                    }
+                }
+            }
+        }
+    }
+    axes
 }
 
 /// Uniform noise of rms 1 from the operating system's secure generator.
@@ -946,6 +1084,53 @@ mod tests {
         {
             assert!((x - y).abs() < 1e-4);
         }
+    }
+
+    #[test]
+    fn noise_keeps_how_the_channels_relate() {
+        // Channels 1 and 2 are nearly the same, 3 is separate and louder, 4 is silent.
+        let mut rng = Lcg(31);
+        let mut bins =
+            || -> Vec<(f64, f64)> { (0..4000).map(|_| (rng.gauss(), rng.gauss())).collect() };
+        let (common, side, other) = (bins(), bins(), bins());
+        let add = |a: &[(f64, f64)], b: &[(f64, f64)], g: f64| -> Vec<(f64, f64)> {
+            a.iter()
+                .zip(b)
+                .map(|(p, q)| (p.0 + g * q.0, p.1 + g * q.1))
+                .collect()
+        };
+        let none = vec![(0.0, 0.0); 4000];
+        let beside = [
+            add(&common, &side, 0.001),
+            add(&common, &side, -0.001),
+            add(&none, &other, 3.0),
+            none.clone(),
+        ];
+        let mix = noise_mix(&beside, std::f64::consts::LN_2);
+        // The rms of a weighted sum of the channels, when each noise source has rms 1.
+        let rms = |weights: [f64; 4]| -> f64 {
+            (0..4)
+                .map(|j| (0..4).map(|i| weights[i] * mix[i][j]).sum::<f64>().powi(2))
+                .sum::<f64>()
+                .sqrt()
+        };
+        for (weights, want) in [
+            ([1.0, 0.0, 0.0, 0.0], 1.0),
+            ([1.0, 1.0, 0.0, 0.0], 2.0),
+            ([1.0, -1.0, 0.0, 0.0], 0.002),
+            ([0.0, 0.0, 1.0, 0.0], 3.0),
+            ([1.0, 0.0, -1.0, 0.0], 10f64.sqrt()),
+        ] {
+            let got = rms(weights);
+            assert!(
+                (got / want - 1.0).abs() < 0.1,
+                "{weights:?}: {got} for {want}"
+            );
+        }
+        assert!(
+            rms([0.0, 0.0, 0.0, 1.0]) < 1e-9,
+            "noise in a silent channel"
+        );
     }
 
     #[test]

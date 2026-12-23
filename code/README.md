@@ -32,7 +32,7 @@ condemn.
 | `subrosa-aggregate` | P4 / P7 statistical release | sub-k cell in output (floor enforced in constructor) |
 | `subrosa-enf` | A3 / P1 incidental collection: the mains-hum trace in audio (ADR-0013) | a recoverable grid-frequency trace after scrubbing |
 
-> **Do not rely on `scrub` to protect a source yet.** It removes hum that stands out, but hum too quiet for it to notice can still be matched against a grid log, and the tool then changes nothing and reports no trace (ADR-0013, finding G10). It is unaudited and tested mainly on synthetic audio.
+> **Do not rely on `scrub` to protect a source yet.** Plain `scrub` removes only hum that stands out; quieter hum can still be matched against a grid log. `scrub --always` also covers quiet hum on the first ten harmonics, but not above them (ADR-0013, finding G10). It is unaudited and tested mainly on synthetic audio.
 
 ## Declared links to the taxonomy
 

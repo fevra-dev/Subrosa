@@ -1,6 +1,6 @@
 # ADR-0013 — subrosa-enf: the mains-hum trace
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 open (section below); a decision on G10 and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (dependency diet), ADR-0002 (code layer: one primitive, `# Preconditions`, `deny_*` tests)
 
@@ -32,10 +32,15 @@ A search on 2026-12-13 found open-source tools that *extract* ENF for authentica
 5. **Metadata goes too.** A rewrite keeps only the `fmt ` and `data` chunks and reports what it dropped, which includes `bext` origination timestamps and `LIST/INFO` names.
 6. **No decoy.** There is no function to add a hum from another time or place. Planting a false ENF trace would fabricate evidence of when and where a recording was made, and could make a doctored recording pass an authenticity check. The crate removes the trace; it does not forge one.
 7. **Authenticity is the reader's trade-off.** The crate docs and `skills/metadata-hygiene/references/enf-trace.md` say plainly that removing the trace also removes a way to prove the recording genuine, and advise keeping the original under the source's own protection.
-8. **Each notch is filled with noise (2026-12-23, awaiting operator sign-off).** A notch lowers the hum and the noise around it alike, so the hum stays readable inside it and undoing the filter brings it back (G9).
-   - `scrub` notches at the 5th, 50th and 95th percentile of the tracked frequency, so the whole wander falls in the deep part. It then adds noise as loud as the sound beside the harmonic, measured by medians over time and frequency.
+8. **Each notch is filled with noise (2026-12-23, approved by the operator the same day).** A notch lowers the hum and the noise around it alike, so the hum stays readable inside it and undoing the filter brings it back (G9).
+   - `scrub` notches at the 5th, 50th and 95th percentile of the tracked frequency, so the whole wander falls in the deep part. It then adds noise as loud as the sound beside the harmonic, measured by medians over frequency every 2 s, so it follows the recording as it gets louder and quieter.
+   - The noise keeps how the channels relate: it is mixed along the principal axes of the sound beside the harmonic (for near-mono sound, the sum and the difference). Separate noise per channel stood out in the difference.
    - The noise comes from the operating system's secure generator, because predictable noise could be subtracted. If the generator is unavailable, `scrub` stops and writes nothing.
    - Two runs on one file give different output. This is noise, not a decoy (Decision 6): it carries no time or place.
+9. **`scrub --always` replaces harmonics 1 to 10 of both 50 and 60 Hz, hum or not (2026-12-23, requested by the operator).** Hum too quiet to detect can still date a file (G10), so a scrub that waits for detection cannot cover it.
+   - It is an option, not the default, because it alters recordings that carry no hum.
+   - It notches at 0.1 Hz below, at and above nominal, at half the usual width, because quiet hum needs less depth. It covers supplies within about 0.2 Hz of nominal.
+   - It stops at the 10th harmonic. The replaced bands widen with each harmonic, so going higher would cost more of the speech range.
 
 ## Considered Options
 
@@ -52,7 +57,7 @@ Harder: DSP code now needs maintaining. The crate reads WAV only, and video flic
 
 ## Security Considerations & Mitigations
 
-1. **A trace survives (F1).** Mitigated by the search in Decision 2, the re-check of the written bytes, and exits 3 and 4. Tested by `deny_trace_survives_scrub` and `tests/cli.rs`. **Still open for hum too quiet to stand out (G10 below).**
+1. **A trace survives (F1).** Mitigated by the search in Decision 2, the re-check of the written bytes, and exits 3 and 4. Tested by `deny_trace_survives_scrub` and `tests/cli.rs`. **Hum too quiet to stand out needs Decision 9, and survives above the 10th harmonic (G10 below).**
 2. **Content damage (F2).** Only harmonics carrying hum are notched. Tested by `deny_scrub_damaging_content_outside_the_notches` (tones at 440 and 1,000 Hz within 0.5 dB) and `deny_notching_harmonics_without_hum`.
 3. **False assurance on silence (F3).** Documented, and the CLI exits 3 rather than declaring the file clean.
 4. **Metadata left behind (F4).** Non-audio chunks are dropped on rewrite. Tested by `deny_metadata_chunks_surviving_a_rewrite`.
@@ -60,7 +65,7 @@ Harder: DSP code now needs maintaining. The crate reads WAV only, and video flic
 
 ## Independent Grill 2026-12-23
 
-**Verdict: not ready to accept.** At `71c516d`, `scrub` exited 0 on files that still carried the full trace. G1 to G7 describe that version. G1 to G7 and G9 are fixed (table below), G8 is reduced, and G10 is open. Reproduce with `enf_attacks.py` and `enf_seeds.py` in `.fable/grill-2026-12-23/`. "Intact" means the output still correlates above 0.9 with the known hum, by an independent tracker, on synthetic audio. The control (ordinary mono hum) was scrubbed properly in 12 of 12 runs.
+**Verdict: not ready to accept.** At `71c516d`, `scrub` exited 0 on files that still carried the full trace. G1 to G7 describe that version. G1 to G7 and G9 are fixed (table below), G8 and G10 are reduced. Reproduce with `enf_attacks.py` and `enf_seeds.py` in `.fable/grill-2026-12-23/`. "Intact" means the output still correlates above 0.9 with the known hum, by an independent tracker, on synthetic audio. The control (ordinary mono hum) was scrubbed properly in 12 of 12 runs.
 
 1. **G1 — When the hum is not detected, the grid is guessed from noise.** `scrub` takes the grid from the first analysis even when that analysis found nothing. A wrong guess notches the wrong frequencies, and the re-check then looks only at the wrong grid. Every run exited 0. The trace was intact in exactly the runs that guessed wrong, and in none with `--grid 60` given. Two ordinary recordings trigger it:
    - out-of-phase stereo, because the mono mix cancels the hum: intact in 5 of 12;
@@ -79,7 +84,7 @@ Harder: DSP code now needs maintaining. The crate reads WAV only, and video flic
    | Loud (0.02 against 0.01 rms), 16-bit | 0.98 | 0.60 | 0.71 |
    | Quiet (0.002 against 0.01 rms), 16-bit | 0.98 | 0.25 | 0.40 |
 
-10. **G10 — Hum too quiet to notice can still date a file (open).** The tool sees hum that stands out in 8 s windows; matching a whole recording against a grid log reaches much lower. Below that point `scrub` changes nothing and exits 0. Two-minute synthetic files, noise at 0.01 rms, four per row; the score is the true log over the best of 100 wrong ones, and unrelated logs typically score 0.8 to 1.0:
+10. **G10 — Hum too quiet to notice can still date a file (reduced by Decision 9).** The tool sees hum that stands out in 8 s windows; matching a whole recording against a grid log reaches much lower. Below that point `scrub` changes nothing and exits 0. Two-minute synthetic files, noise at 0.01 rms, four per row; the score is the true log over the best of 100 wrong ones, and unrelated logs typically score 0.8 to 1.0:
 
     | Hum level | Changed by `scrub` | Score after |
     |---|---|---|
@@ -88,7 +93,15 @@ Harder: DSP code now needs maintaining. The crate reads WAV only, and video flic
     | 0.000125 | 0 of 4 | 1.62 to 2.19 |
     | 0.00006 | 0 of 4 | 1.22 to 1.55 |
 
-    Longer recordings would expose quieter hum still. The candidate fix is an option that replaces the lowest harmonics of both grids in every file, found or not. It alters recordings that carry no hum, so it waits for the operator.
+    Longer recordings would expose quieter hum still. The attack was then made stronger, combining ten harmonics, and run on files with hum on ten (five files per row, medians):
+
+    | Hum | Not scrubbed, or plain `scrub` | `scrub --always` |
+    |---|---|---|
+    | 0.00025 on harmonics 1 to 10 | 3.96 | 0.96 |
+    | 0.000125 on harmonics 1 to 10 | 2.92 | 1.11 |
+    | 0.00025 on harmonics 1 to 20 (attacker uses all 20) | 4.93 | 4.25 |
+
+    Pure noise scores a median of 0.98 and passes 1.10 one time in ten. **What remains:** quiet hum above the 10th harmonic, which buzzing equipment produces, still dates the file. So the warning in the docs stays.
 
 ### Fix pass 2026-12-23
 
@@ -104,9 +117,22 @@ Each test in `code/crates/subrosa-enf/tests/cli.rs` runs the real command and fa
 | G7 | Non-finite samples refused | `deny_a_non_finite_sample_destroying_the_audio` |
 | G9 | Notches follow the wander and are filled with noise (Decision 8) | `deny_a_silent_gap_where_the_hum_was` (-14 dB inside the notch without the fill), `tests/grid_log.rs` |
 
-`tests/grid_log.rs` undoes the notch, then matches the file against the true grid log and 100 wrong ones. Median score over five files after a scrub, `12dcf20` against now: loud hum 1.17 and 0.87, restless grid 2.25 and 0.95 (before any scrub: 2.35 and 3.47). It guards the wider notches; the silent-gap test guards the fill, since without the fill this attacker still failed.
+`tests/grid_log.rs` undoes the notch, then matches the file against the true grid log and 100 wrong ones. Median score over five files after a scrub, `12dcf20` against now: loud hum 1.17 and 0.87, restless grid 2.25 and 0.95 (before any scrub: 2.35 and 3.47). The silent-gap test guards the fill, since with the wider notches alone this attacker still failed.
 
 Building the fill briefly made `scrub` wipe a recording and exit 0: in digital silence the tracker reported 0 Hz, which broke the filter. A real file showed it, not a fixture, and it was never merged. `deny_digital_silence_wiping_the_recording` and `deny_writing_samples_that_are_not_numbers` pin it. Afterwards 60 more of the operator's files (8 to 45 s) were scrubbed: 9 were changed, by at most 0.6 dB overall, and the other 51 kept their level. Ten minutes of 44.1 kHz stereo takes about a minute.
+
+### `--always` pass 2026-12-23
+
+Real stereo files showed two faults in the fill that the mono fixtures did not. Both are also in plain `scrub` at `908b552`, and are fixed here.
+
+| Fault | Measured before the fix | Test |
+|---|---|---|
+| Separate noise per channel stood out in left minus right, and the tool then reported it as hum (exit 3) | 10 to 34 dB above the sound beside it in 11 of 12 real files; +30 dB in the test | `deny_noise_that_stands_out_between_channels`, `noise_keeps_how_the_channels_relate` |
+| One noise level for the whole file stood out in quiet parts | +14.6 dB in the test | `deny_noise_that_stands_out_in_quiet_parts` |
+
+The attack in `tests/grid_log.rs` now also combines all harmonics, so its scores are not comparable with the ones above, and its limit is 1.3 instead of 1.15 because more ways of attacking score higher by chance. Against a single notch without fill (the `12dcf20` design) it scores a median of 2.27 on loud hum and 3.10 on a restless grid, and fails; now it scores 0.78 and 1.01. With the fill in place, no test shows that the three-point notch is needed over a single point. It is kept as a margin.
+
+`scrub --always` exited 0 on 80 of 80 hum-free noise files, half of them stereo. On music it often exits 3 or 4, as plain `scrub` does. Over 24 of the operator's files, `--always` exited 3 on 2 (19 before the channel fix), 4 on 14 and 0 on 8, and changed overall loudness by at most 2 dB. Ten minutes of 44.1 kHz stereo took 3.7 minutes and 1.6 GB of memory.
 
 The wider search first mistook music for hum, which only real files showed. On a random 60 of the operator's own WAV files (10 to 240 s, mostly music by the notes found), `check` answered *found* on 24, most of them on notes such as B3 and G3. With the agreement rule in Decision 2 it answers *found* on 6, all near 50 or 60 Hz or twice that, *could not check* on 29 and *not found* on 25. Whether those 6 truly carry hum was not established. `deny_mistaking_music_for_hum` pins the rule. On synthetic noise, 112 of 112 files were *not found* before that rule, which only makes *found* harder to reach.
 
@@ -126,7 +152,7 @@ The wider search first mistook music for hum, which only real files showed. On a
 | `deny_metadata_chunks_surviving_a_rewrite` | `LIST` and `bext` are dropped |
 | `float_and_24_bit_round_trip` | Encodings survive a rewrite |
 
-The command itself is tested in `tests/cli.rs` (13 tests) and `tests/grid_log.rs` (3 tests; see *Fix pass 2026-12-23*).
+The command itself is tested in `tests/cli.rs` (16 tests) and `tests/grid_log.rs` (4 tests; see *Fix pass 2026-12-23*).
 
 Also: `tools/validate.py` checks the crate's citations, its `deny_*` test and its declarations, and `cargo clippy -D warnings` must pass.
 

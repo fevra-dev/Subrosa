@@ -277,7 +277,7 @@ def _evidence_errors(where: str, obj: dict, schema: dict, root: Path, today: dt.
 
 
 def stage_key(c: dict) -> str:
-    return f'{c.get("audience")}:{c.get("stage")}'
+    return f'{c.get("audience")}:{c.get("stage")}' + (f'@{c["entity"]}' if c.get("entity") else "")
 
 
 def stage_errors(where: str, c: dict, rec: dict) -> list[str]:
@@ -410,6 +410,12 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
         errs += native_errors(where, c)
         if c["field"] == "stage":
             errs += stage_errors(where, c, rec)
+            if "entity" in c and c["entity"] not in schema["entities"]:
+                errs.append(f"{where}: entity {c['entity']!r} not in {sorted(schema['entities'])}")
+        elif "entity" in c:
+            errs.append(f"{where}: only a stage can name an entity")
+        if c["field"] == "clock_start" and c.get("audience", AUDIENCES[0]) not in AUDIENCES:
+            errs.append(f"{where}: audience {c['audience']!r} not in {AUDIENCES}")
         if c.get("condition") is not None:
             kind_key = f'{c["axis"]}.threshold_kind'
             if c["condition"] not in schema["conditions"]:
@@ -453,7 +459,7 @@ def validate(rec: dict, schema: dict, today: dt.date, root: Path = ROOT) -> tupl
                 lo = start or dt.date.min
                 hi = c.get("until") or dt.date.max
                 slot = intervals.setdefault((c.get("scope", ""), key, c.get("condition"),
-                                             c.get("stage"), c.get("audience")), [])
+                                             c.get("stage"), c.get("audience"), c.get("entity")), [])
                 for (a, b, m) in slot:
                     if lo < b and a < hi:
                         errs.append(f"{where}: in-force interval overlaps cell #{m} - close the earlier one with `until`")
@@ -864,6 +870,8 @@ def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = N
     that share a selected record, places)."""
     all_rg = {regime_id(r, s): r for r in recs if not is_sectoral(r) for s in scopes(r)}
     place = (schema or {}).get("place", {})
+    if not markets:
+        raise ValueError(f"no market given; known: {', '.join(market_codes(recs, schema))}")
     # A bare code that is also a country prefix means the country (`ca` is Canada, `in` is India);
     # the state or province of the same letters is reached as `<country>-<code>` (`us-ca`, `us-in`).
     countries = {rg.split("-")[0] for rg in all_rg if "/" not in rg}
@@ -873,11 +881,14 @@ def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = N
                or ("/" not in rg and rg.split("-")[0] == m)
                or ("/" in rg and rg.split("/")[1] == m and m not in countries)
                or ("/" in rg and m == f'{rg.split("-")[0]}-{rg.split("/")[1]}')}
-        if m in place:
-            places.add(m)
-            hit |= set(place[m]["regimes"])
+        for p, spec in place.items():
+            if m in (p, f'{spec["country"]}-{p}'):
+                hit |= set(spec["regimes"])
+                places.add(p)
+            elif any("/" in rg and rg == m and rg.split("-")[0] == spec["country"] and rg.split("/")[1] == p for rg in hit):
+                places.add(p)
         places |= {p for p, spec in place.items() if spec["country"] == m}
-        if not hit and m not in place:
+        if not hit and m not in places:
             unknown.append(m)
         picked |= hit
     left = sorted(rg for rg in all_rg if "/" in rg and rg not in picked and rg.split("/")[0] in picked)
@@ -1001,7 +1012,7 @@ def scope_text(rep: dict, md: bool = False) -> str:
 
 
 EXPORT_FORMAT = "1.3"  # 1.1 adds `conflicts`, `code` and `places`; 1.2 adds the floor's `conditional` tier;
-                       # 1.3 adds `stage`, `audience` and `after` to stage cells
+                       # 1.3 adds `stage`, `audience`, `after` and `entity` to stage cells
 
 
 # ---------- breach clock (ADR-0012) ----------
@@ -1011,8 +1022,22 @@ CLOCK_START_NOTE = {
                               "would have been known with reasonable diligence",
     "classification": "this clock runs from classifying the incident (a later start, so the date shown is early)",
     "determination": "this clock runs from determining that a breach occurred (a later start, so the date shown is early)",
+    "occurrence": "this clock may have started BEFORE the time you gave: the law can count it from when the breach "
+                  "happened, not from when anyone noticed",
     None: "the record does not say what starts this clock, so it may have started BEFORE the time you gave: read the text",
 }
+
+
+def clock_starts(rec: dict, scope: str, today: dt.date) -> dict:
+    """audience (None: every audience) -> what starts its clock, base overlaid by `scope`."""
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    out = {}
+    for layer in ([""] if not scope else ["", scope]):
+        for c in rec.get("cell", []):
+            if c["field"] == "clock_start" and c.get("scope", "") == layer and "value" in c \
+                    and cell_state(c, insts, today) == "in-force":
+                out[c.get("audience")] = c["value"]
+    return out
 
 
 def stage_view(rec: dict, scope: str, today: dt.date) -> dict:
@@ -1028,27 +1053,63 @@ def stage_view(rec: dict, scope: str, today: dt.date) -> dict:
 BREACH_ORDER = {"fixed": 0, "conditional": 0, "promptness": 2, "none": 3, "not-recorded": 4, "not-in-force": 5}
 
 
+# Zones whose clocks a regulator may count calendar days on, by record prefix: one per rule for
+# changing the clocks. The EU changes everywhere at the same instant, so Brussels stands for it.
+LAW_ZONES = {
+    "ae": ["Asia/Dubai"], "au": ["Australia/Sydney", "Australia/Adelaide"], "br": ["America/Sao_Paulo"],
+    "ca": ["America/St_Johns", "America/Halifax", "America/Toronto", "America/Winnipeg", "America/Edmonton",
+           "America/Vancouver"],
+    "ch": ["Europe/Zurich"], "cl": ["America/Santiago", "America/Punta_Arenas"], "cn": ["Asia/Shanghai"],
+    "eu": ["Europe/Brussels"], "in": ["Asia/Kolkata"], "jp": ["Asia/Tokyo"], "kr": ["Asia/Seoul"],
+    "my": ["Asia/Kuala_Lumpur"], "ng": ["Africa/Lagos"], "sg": ["Asia/Singapore"], "th": ["Asia/Bangkok"],
+    "uk": ["Europe/London"],
+    "us": ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Anchorage"],
+    "vn": ["Asia/Ho_Chi_Minh"], "za": ["Africa/Johannesburg"],
+}
+
+
+def law_zones(record_id: str) -> list[dt.tzinfo]:
+    """The regulator's zones; every listed zone for a country not in the table, which only makes dates earlier."""
+    from zoneinfo import ZoneInfo
+    every = [z for zones in LAW_ZONES.values() for z in zones]
+    return [ZoneInfo(z) for z in LAW_ZONES.get(record_id.split("-")[0], every)]
+
+
+def at_place(naive: dt.datetime, zone: dt.tzinfo) -> dt.datetime:
+    """A local time in `zone`. An hour that happened twice means the first; one the clocks skipped is refused."""
+    when = naive.replace(tzinfo=zone)
+    if when.astimezone(dt.timezone.utc).astimezone(zone).replace(tzinfo=None) != naive:
+        raise ValueError(f"{naive.isoformat()} did not happen in {zone}: the clocks skipped that hour. "
+                         "Check the time, or give it with its UTC offset")
+    return when
+
+
 def observes_local_time(tz: dt.tzinfo | None) -> bool:
     """Whether `tz` is a place's zone, which knows its daylight-saving changes. An offset or UTC does not."""
     key = getattr(tz, "key", None) or ""
     return "/" in key and not key.startswith("Etc/")
 
 
-def due_at(start: dt.datetime, hours: int) -> dt.datetime:
+def due_at(start: dt.datetime, hours: int, zones: list[dt.tzinfo] = ()) -> dt.datetime:
     """The deadline `hours` after `start`, in UTC, on the reading that is never later than the law's.
 
     A cell records a clock in hours (A8.authority_deadline_hours) but not the unit the law uses:
     HIPAA's 60 calendar days is stored as 1,440 hours. Across a daylight-saving change, elapsed
-    hours and calendar days on the local clock differ by an hour. Where `hours` is a whole number
-    of days, both readings are computed and the earlier is returned (ADR-0012 F1). A start given
-    as an offset or UTC hides any daylight-saving change, so the date is taken an hour early."""
-    elapsed = start.astimezone(dt.timezone.utc) + dt.timedelta(hours=hours)
-    if hours % 24:
+    hours and calendar days on a local clock differ by an hour. Where `hours` is a whole number
+    of days, the earliest is returned of the elapsed hours and the calendar days on the clocks of
+    `start` and of `zones`, the regulator's (ADR-0012 F1). A start given as an offset or UTC hides
+    the reader's daylight-saving changes, so an hour is taken off for them."""
+    utc = dt.timezone.utc
+    elapsed = start.astimezone(utc) + dt.timedelta(hours=hours)
+    if hours % 24 or not hours:
         return elapsed
-    if not observes_local_time(start.tzinfo):
-        return elapsed - dt.timedelta(hours=1)
-    wall = (start + dt.timedelta(days=hours // 24)).astimezone(dt.timezone.utc)  # wall-clock arithmetic
-    return min(elapsed, wall)
+    known = observes_local_time(start.tzinfo)
+    readings = [elapsed if known else elapsed - dt.timedelta(hours=1)]
+    for zone in ([start.tzinfo] if known else []) + list(zones):
+        there = start.astimezone(zone) + dt.timedelta(days=hours // 24)
+        # Two folds: a deadline inside an hour the clocks skip or repeat has two readings.
+        readings += [there.replace(fold=fold).astimezone(utc) for fold in (0, 1)]
+    return min(readings)
 
 
 def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str], data: set[str],
@@ -1097,10 +1158,14 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             return {"grade": verification(c), "flagged": is_flagged(c), "cite": c.get("cite", ""),
                     "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", "")}
 
-        start = (v.get("A8.clock_start") or {}).get("value")
-        base["clock_start"] = start
-        if start in CLOCK_START_NOTE:
-            base["start_note"] = CLOCK_START_NOTE[start]
+        starts = clock_starts(rec, s, law)
+        zones = law_zones(rid)
+
+        def started(audience):
+            start = starts.get(audience, starts.get(None))
+            return {"clock_start": start, **({"start_note": CLOCK_START_NOTE[start]} if start in CLOCK_START_NOTE else {})}
+
+        base.update(started("authority"), entity=None)
         stages = stage_view(rec, s, law)
         due = {}
 
@@ -1109,25 +1174,32 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
                 c = stages[k]
                 ref = c.get("after", "trigger")
                 if ref == "trigger":
-                    due[k] = due_at(discovered, int(c["value"]))
+                    due[k] = due_at(discovered, int(c["value"]), zones), c["audience"]
                 else:
                     ref = ref if ":" in ref else f'{c["audience"]}:{ref}'
-                    due[k] = due_at(resolve(ref).astimezone(discovered.tzinfo), int(c["value"]))
+                    earlier, first = resolve(ref)
+                    due[k] = due_at(earlier.astimezone(discovered.tzinfo), int(c["value"]), zones), first
             return due[k]
 
         made = always = False  # an authority date; one that holds whatever the size of the breach
         for k, c in stages.items():
-            d = resolve(k)
-            rows.append(dict(base, kind="fixed", stage=c["stage"], audience=c["audience"],
+            d, first = resolve(k)
+            row = dict({k: x for k, x in base.items() if k != "start_note"}, **started(first))
+            if c.get("condition"):
+                row["only_if"] = _threshold_text(rec, s, c, schema)
+            if c.get("entity"):
+                row.update(entity=c["entity"], entity_label=schema["entities"][c["entity"]])
+            rows.append(dict(row, kind="conditional" if c.get("condition") else "fixed", stage=c["stage"], audience=c["audience"],
                              after=c.get("after", "trigger"), chained=c.get("after", "trigger") != "trigger",
                              hours=int(c["value"]), due_utc=d.isoformat(),
                              due_local=d.astimezone(discovered.tzinfo).isoformat(), **evidence(c)))
-            made = always = always or c["audience"] == "authority"
+            if c["audience"] == "authority":
+                made, always = True, always or not (c.get("condition") or c.get("entity"))
         for key_view, conditional in ((v, False), (cv, True)):
             c = key_view.get("A8.authority_deadline_hours")
-            if not c or (made and not conditional):
+            if not c or (always and not conditional):
                 continue
-            due = due_at(discovered, int(c["value"]))
+            due = due_at(discovered, int(c["value"]), zones)
             row = dict(base, kind="conditional" if conditional else "fixed", hours=int(c["value"]),
                        audience="authority", stage=None, chained=False,
                        due_utc=due.isoformat(), due_local=due.astimezone(discovered.tzinfo).isoformat(),
@@ -1152,8 +1224,8 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             "markets": sorted(markets), "data": sorted(data), "overlays_fired": fired,
             "overlays_not_included": left_out, "rows": rows,
             "zone_note": None if observes_local_time(discovered.tzinfo) else (
-                "deadlines of whole days are shown an hour or more early, because an offset or UTC does not show "
-                "daylight-saving changes; give your place with --tz (e.g. America/Toronto) for the exact time"),
+                "deadlines of whole days are shown an hour or more early, because the time zone given does not show "
+                "your daylight-saving changes; give your place with --tz (e.g. America/Toronto) for the exact time"),
             "variants_not_selected": left,
             "changes_ahead": sorted(ahead, key=lambda x: (x["regime"], x["field"])), "stale": stale,
             "disclaimer": "Not legal advice. Each clock runs from its own trigger (awareness, discovery, "
@@ -1165,7 +1237,6 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
 
 def breach_text(rep: dict, md: bool = False) -> str:
     h = (lambda t: f"\n## {t}\n") if md else (lambda t: f"\n== {t} ==")
-    wrap = lambda t, n=320: (t[:n] + "...") if len(t) > n else t
     fmt = lambda iso: dt.datetime.fromisoformat(iso).strftime("%Y-%m-%d %H:%M %Z").strip()
     out = [("# " if md else "") + f"Breach clock: discovered {rep['discovered']} (law as of {rep['law_as_of']})",
            rep["disclaimer"]]
@@ -1205,13 +1276,15 @@ def breach_text(rep: dict, md: bool = False) -> str:
                     out.append(f"    NOTE: {r['start_note']}")
                 if r.get("chained"):
                     out.append(f"    counted from the date shown for {r['after']}; sooner if you send that sooner")
+                if r["entity"]:
+                    out.append(f"    only for: {r['entity_label']}")
                 if r["kind"] == "conditional":
-                    out.append(f"    only if: {wrap(r['only_if'], 200)}")
-                out.append(f"    {wrap(r['text'])}")
+                    out.append(f"    only if: {r['only_if']}")
+                out.append(f"    {r['text']}")
             elif r["kind"] == "promptness":
                 label = r["clock_model"] if r["clock_model"] != "fixed-clock" else "no regulator clock (other clocks fixed)"
                 out.append(f"- {r['regime']}  {label}{flag}  {r['cite']}, checked {r['checked']}")
-                out.append(f"    {wrap(r['text'])}")
+                out.append(f"    {r['text']}")
             elif r["kind"] == "none":
                 out.append(f"- {r['regime']}: none in this record{flag} ({r['cite']}). Another law may still apply.")
             elif r["kind"] == "not-recorded" and r.get("per_variant"):
@@ -1223,7 +1296,7 @@ def breach_text(rep: dict, md: bool = False) -> str:
     if rep["changes_ahead"]:
         out.append(h("Changes ahead (not law yet)"))
         for a in rep["changes_ahead"]:
-            what = _fmt_value(a["value"]) if a["value"] is not None else wrap(a["text"], 160)
+            what = _fmt_value(a["value"]) if a["value"] is not None else a["text"]
             out.append(f"- {a['regime']} A8.{a['field']}: {what} ({a['state']}; {a['when']})")
     return "\n".join(out) + "\n"
 
@@ -1251,7 +1324,7 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
                    "state": cell_state(c, insts, today), "verification": verification(c),
                    "instrument": c["instrument"]}
             for k in ("value", "absent", "text", "cite", "evidence", "source", "checked", "doubt",
-                      "tags", "p", "from", "from_by", "until", "condition", "native", "stage", "audience", "after"):
+                      "tags", "p", "from", "from_by", "until", "condition", "native", "stage", "audience", "after", "entity"):
                 if k in c:
                     row[k] = _plain(c[k])
             cells.append(row)
@@ -2143,6 +2216,8 @@ def main(argv: list[str] | None = None) -> int:
         regimes = csv(args.regimes)
         places = (csv(args.places) or set()) if regimes is not None else csv(args.places)
         try:
+            if bad := sorted((csv(args.data) or set()) - set(schema["trigger_data"])):
+                raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
             res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays), places)
         except ValueError as e:
             print(f"error: {e}", file=sys.stderr)
@@ -2220,7 +2295,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.tz:
                 from zoneinfo import ZoneInfo
                 zone = ZoneInfo(args.tz)
-                when = when.replace(tzinfo=zone) if when.tzinfo is None else when.astimezone(zone)
+                when = at_place(when, zone) if when.tzinfo is None else when.astimezone(zone)
             rep = breach_report(recs, schema, today, csv(args.markets), csv(args.data), csv(args.overlays), when)
         except (ValueError, KeyError) as e:
             print(f"error: {e}", file=sys.stderr)
@@ -2255,7 +2330,11 @@ def main(argv: list[str] | None = None) -> int:
         csv = lambda v: {x.strip() for x in (v or "").split(",") if x.strip()}
         regimes = places = None
         if args.markets:
-            regimes, unknown, _, places = resolve_markets(recs, csv(args.markets), schema)
+            try:
+                regimes, unknown, _, places = resolve_markets(recs, csv(args.markets), schema)
+            except ValueError as e:
+                print(f"error: {e}", file=sys.stderr)
+                return 2
             if unknown:
                 print(f"error: unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs, schema))}", file=sys.stderr)
                 return 2

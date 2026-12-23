@@ -55,6 +55,12 @@ name = "Illinois"
 country = "us"
 regimes = []
 
+# Kinds of organisation a single report can be limited to (`entity` on A8.stage; ADR-0012,
+# approved by the operator 2026-12-23).
+[entities]
+critical-infrastructure-operator = "operators of critical information infrastructure"
+state-organ = "central and state organs"
+
 [axis.A0]
 name = "Scope & applicability"
 [axis.A0.field.scope]
@@ -185,15 +191,18 @@ values = ["any", "risk", "risk-or-scale", "scale"]
 join = "none"
 [axis.A8.field.clock_start]
 type = "enum"
-values = ["awareness", "discovery", "constructive-discovery", "classification", "determination"]
+values = ["awareness", "discovery", "constructive-discovery", "occurrence", "classification", "determination"]
 join = "none"
 # What starts the authority clock (ADR-0012, approved by the operator 2026-12-13):
 #   awareness              - the controller becomes aware (GDPR Art. 33(1))
 #   discovery              - the event is known to the entity (GLBA 16 CFR 314.4(j)(2))
 #   constructive-discovery - known, OR would have been known with reasonable diligence
 #                            (HIPAA 45 CFR 164.404(a)(2)): can start before anyone knew
+#   occurrence             - the breach happened, whenever it was noticed (Malaysia's DBN
+#                            Guideline para. 6.1; approved by the operator 2026-12-23)
 #   classification         - the incident is classified as major (DORA)
 #   determination          - the entity determines that a breach occurred (PIPEDA s. 10.1)
+# `audience` on a clock_start cell limits it to the reports sent to that audience.
 [axis.A8.field.stage]
 type = "int"
 join = "none"
@@ -203,6 +212,8 @@ join = "none"
 #   audience = authority | individuals | media | controller
 #   after    = "trigger" (the clock_start event) or the `stage` name it counts from
 #              (same audience unless prefixed "<audience>:", e.g. "individuals:notification")
+#   entity   = optional: the kind of organisation it binds, from [entities]. The report is then
+#              dated for that kind only, and never hides the duty of everyone else.
 # Stages are shown, never folded. Where a regime has authority stages, its
 # authority_deadline_hours must equal one of them counted from the trigger.
 

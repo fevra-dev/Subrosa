@@ -437,6 +437,40 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+entity = "critical-infrastructure-operator"
+condition = "scale"
+instrument = "cn-incident-2025"
+from = 2025-11-01
+value = 1
+text = "Critical information infrastructure operators report incidents rated relatively major or above within 1 hour, to their protection department and the police."
+cite = "Measures Arts. 4, 7, 8"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+entity = "state-organ"
+condition = "scale"
+instrument = "cn-incident-2025"
+from = 2025-11-01
+value = 2
+text = "Central and state organs report incidents rated relatively major or above within 2 hours."
+cite = "Measures Arts. 4, 7, 8"
+evidence = "primary"
+source = "https://www.cac.gov.cn/2025-09/15/c_1759583017717009.htm"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "threshold"
 instrument = "cn-incident-2025"
 from = 2025-11-01

@@ -219,6 +219,9 @@ dependencies = [
 [[package]]
 name = "subrosa-enf"
 version = "0.1.0"
+dependencies = [
+ "getrandom",
+]
 
 [[package]]
 name = "subrosa-tokenize"

@@ -2,7 +2,7 @@
 
 A signal inside the audio itself, not in its metadata, that can date a recording and narrow down where it was made. Stripping tags does nothing to it.
 
-> **Do not rely on `scrub` to protect a source yet.** It removes the hum from an ordinary listen or a simple check, but with loud hum someone who looks inside the filtered band can still recover part of the trace, and the tool does not detect that (ADR-0013, finding G9). It is unaudited and tested mainly on synthetic audio.
+> **Do not rely on `scrub` to protect a source yet.** It removes hum that stands out, but hum too quiet for it to notice can still be matched against a grid log, and the tool then changes nothing and reports no trace (ADR-0013, finding G10). It is unaudited and tested mainly on synthetic audio.
 
 **Composable with:**
 - `av-metadata.md`: strip the container metadata too. A WAV's `bext` chunk holds the origination date and time, and `LIST/INFO` can hold a name.
@@ -62,7 +62,7 @@ It examines every channel, their mix and their differences, on both grids. It re
 subrosa-enf scrub interview.wav interview-clean.wav
 ```
 
-- It notches only the harmonics found carrying hum, up to the 20th, so the rest of the audio is untouched.
+- It replaces only the harmonics found carrying hum, up to the 20th, with noise as loud as the sound beside them. The noise is random, so two runs differ slightly.
 - It re-checks the bytes it writes. It exits 3 if a trace remains and 4 if it could not check; in both cases treat the file as unscrubbed.
 - It drops every WAV chunk except `fmt ` and `data`, which removes `LIST`, `bext`, `iXML` and similar chunks.
 - It never overwrites a file.
@@ -75,8 +75,8 @@ subrosa-enf scrub interview.wav interview-clean.wav
 
 - **Music.** Sustained notes often end in exit 4, because a note and a hum harmonic can look alike. The tool then leaves the audio alone. It is meant for speech and field recordings.
 - **Digital silence.** Over a near-silent background, even a heavily attenuated hum stays trackable, because there is no noise to bury it in. The tool will keep reporting a trace, correctly. Re-record, or accept the risk.
-- **Inside the notch.** With loud hum, part of the trace can still be recovered from the filtered band (ADR-0013, G9).
-- **The notches show.** Gaps at multiples of 50 or 60 Hz reveal that the file was scrubbed, and on which grid it was made.
+- **Quiet hum.** "Not found" means no hum stands out. Hum below that can still date a recording for someone who holds the grid's log (ADR-0013, G10).
+- **The edit may show.** Each hum line is replaced by a narrow band of steady noise. That is less obvious than a gap, but a close look may still reveal it, and with it the grid.
 - **Supplies more than 1 Hz off nominal,** such as some generators, are not searched for.
 - **Hum lasting less than about 15 seconds** in a longer recording can be missed.
 - **Harmonics above the 20th, or above the scanned band,** are not examined (`--harmonics` raises the limit).

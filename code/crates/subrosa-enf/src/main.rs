@@ -25,7 +25,7 @@ fn print_report(label: &str, r: &Report, s: &Settings) {
     match &r.verdict {
         Verdict::Found => println!("{label}: trace FOUND, supply {:.2} Hz", r.centre_hz),
         Verdict::NotFound => println!(
-            "{label}: trace not found within {} Hz of 50 or 60 Hz, up to harmonic {}",
+            "{label}: trace not found within {} Hz of 50 or 60 Hz, up to harmonic {}\n  hum too quiet to stand out can still date a recording (ADR-0013, G10)",
             s.supply_hz,
             r.harmonics.len()
         ),
@@ -78,9 +78,9 @@ fn scrub_file(input: &str, output: &str, s: &Settings) -> Result<u8, String> {
     }
     let mut a = read(input)?;
     print_report("before", &analyse(&a.channels, a.rate, s), s);
-    for n in scrub(&mut a.channels, a.rate, s) {
+    for n in scrub(&mut a.channels, a.rate, s).map_err(|e| e.to_string())? {
         println!(
-            "notched harmonics {:?} of {:.2} Hz",
+            "replaced harmonics {:?} of {:.2} Hz",
             n.harmonics, n.centre_hz
         );
     }

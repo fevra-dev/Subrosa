@@ -21,7 +21,7 @@ Last reconciled against `Cargo.lock`: **2026-07-24**.
 | `chacha20poly1305` | 0.10.1 | crypto-erase | RustCrypto AEAD (XChaCha20-Poly1305); the envelope cipher. Rolling an AEAD is exactly the mistake ADR-0001 forbids. |
 | `subtle` | 2.6.1 | tokenize, commit | Constant-time equality for token/commitment comparison — avoids a timing side channel a naive `==` would introduce. |
 | `zeroize` | 1.8.2 | all secret-bearing | Zeroize-on-drop for typed secrets (grill F1). The `derive`/`zeroize_derive` feature provides the derive macro. |
-| `getrandom` | 0.2.16 | commit, crypto-erase | OS CSPRNG for blindings and nonces. Thin, widely deployed; avoids a userspace RNG. |
+| `getrandom` | 0.2.16 | commit, crypto-erase, enf | OS CSPRNG for blindings and nonces, and for the noise `enf` puts where hum was (predictable noise could be subtracted again). Thin, widely deployed; avoids a userspace RNG. |
 
 ## Transitive dependencies (pulled by the above; reviewed, not directly used)
 

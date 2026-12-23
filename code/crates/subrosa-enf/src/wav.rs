@@ -135,6 +135,9 @@ pub fn encode(a: &Audio) -> Result<Vec<u8>, WavError> {
     if nch == 0 || a.channels.iter().any(|c| c.len() != a.channels[0].len()) {
         return err("channels missing or of unequal length");
     }
+    if a.channels.iter().flatten().any(|v| !v.is_finite()) {
+        return err("a sample is not a finite number; it would be written as silence");
+    }
     let (tag, bits): (u16, u16) = match a.encoding {
         Encoding::Int(b) => (1, b),
         Encoding::Float32 => (3, 32),

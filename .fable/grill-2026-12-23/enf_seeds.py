@@ -1,4 +1,4 @@
-"""How often does the hum trace survive a scrub that exits 0? (ADR-0013 grill). Needs numpy.
+"""How often does the hum trace survive a scrub that exits 0? (ADR-0013 grill), written for the tool at 71c516d. Needs numpy.
 Run: python3 .fable/grill-2026-12-23/enf_seeds.py code/target/release/subrosa-enf EMPTY_DIR [SEEDS]
 About 35 s per seed on four cores; the ADR's figures used 12."""
 import concurrent.futures as cf, re, subprocess, sys

@@ -1,42 +1,45 @@
-//! `subrosa-enf check <in.wav> [--grid 50|60]`
-//! `subrosa-enf scrub <in.wav> <out.wav> [--grid 50|60] [--harmonics N]`
+//! `subrosa-enf check <in.wav> [--harmonics N]`
+//! `subrosa-enf scrub <in.wav> <out.wav> [--harmonics N]`
 //!
-//! `check` exits 0 when no trace is found and 1 when one is. `scrub` writes the
-//! filtered file, re-checks it, and exits 0 only when the trace is gone; it exits
-//! 3 (and keeps the file, clearly labelled) when a trace remains. Usage errors exit 2.
-//! It never overwrites an existing file and refuses to write over its input.
+//! Exit codes: 0 no trace found; 1 (`check`) a trace is present; 2 usage or file error;
+//! 3 (`scrub`) a trace remains in the output; 4 could not check, which is not a pass.
+//! `scrub` judges the bytes it is about to write, keeps the file on 3 and 4 with a
+//! warning, and never overwrites an existing file.
 
-use std::{env, fs, path::Path, process::ExitCode};
-use subrosa_enf::{analyse, mono, scrub, wav, Grid, Report, Settings};
+use std::{env, fs, io::Write, process::ExitCode};
+use subrosa_enf::{analyse, scrub, wav, Report, Settings, Verdict};
 
-fn usage() -> ExitCode {
-    eprintln!(
-        "usage:\n  subrosa-enf check <in.wav> [--grid 50|60]\n  subrosa-enf scrub <in.wav> <out.wav> [--grid 50|60] [--harmonics N]\n\n\
-         Not a guarantee of anonymity: see the crate docs (Preconditions) and ADR-0013."
-    );
-    ExitCode::from(2)
-}
+const USAGE: &str = "usage:
+  subrosa-enf check <in.wav> [--harmonics N]
+  subrosa-enf scrub <in.wav> <out.wav> [--harmonics N]
+
+exit codes: 0 no trace, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
+
+Not a guarantee of anonymity: see the crate docs (Preconditions) and ADR-0013.";
+
+const ERROR: u8 = 2;
+const TRACE_REMAINS: u8 = 3;
+const COULD_NOT_CHECK: u8 = 4;
 
 fn print_report(label: &str, r: &Report, s: &Settings) {
-    let hz = r.grid.nominal();
-    println!(
-        "{label}: grid {hz} Hz, trace {}",
-        if r.detected { "FOUND" } else { "not found" }
-    );
-    for h in &r.harmonics {
-        let mark = if h.snr_db > s.detect_db {
-            "  <- above threshold"
-        } else {
-            ""
-        };
+    match &r.verdict {
+        Verdict::Found => println!("{label}: trace FOUND, supply {:.2} Hz", r.centre_hz),
+        Verdict::NotFound => println!(
+            "{label}: trace not found within {} Hz of 50 or 60 Hz, up to harmonic {}",
+            s.supply_hz,
+            r.harmonics.len()
+        ),
+        Verdict::CouldNotCheck(why) => println!("{label}: COULD NOT CHECK: {why}"),
+    }
+    for h in r.harmonics.iter().filter(|h| h.snr_db > s.detect_db) {
         println!(
-            "  harmonic {:>2} ({:>5.0} Hz): {:>6.1} dB{mark}",
+            "  harmonic {:>2} ({:>5.0} Hz): {:>5.1} dB above its neighbourhood",
             h.k,
-            h.k as f64 * hz,
+            h.k as f64 * r.centre_hz,
             h.snr_db
         );
     }
-    if r.detected {
+    if r.verdict == Verdict::Found {
         println!(
             "  trace: {} points every {} s from harmonic {}, wander {:.1} mHz (what a match against grid logs would use)",
             r.track.len(),
@@ -47,113 +50,90 @@ fn print_report(label: &str, r: &Report, s: &Settings) {
     }
 }
 
+fn read(path: &str) -> Result<wav::Audio, String> {
+    let bytes = fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+    wav::decode(&bytes).map_err(|e| format!("{path}: {e}"))
+}
+
+fn check(path: &str, s: &Settings) -> Result<u8, String> {
+    let a = read(path)?;
+    let r = analyse(&a.channels, a.rate, s);
+    print_report(path, &r, s);
+    if !a.dropped_chunks.is_empty() {
+        println!(
+            "  metadata chunks present: {} (scrub drops them)",
+            a.dropped_chunks.join(", ")
+        );
+    }
+    Ok(match r.verdict {
+        Verdict::NotFound => 0,
+        Verdict::Found => 1,
+        Verdict::CouldNotCheck(_) => COULD_NOT_CHECK,
+    })
+}
+
+fn scrub_file(input: &str, output: &str, s: &Settings) -> Result<u8, String> {
+    if fs::symlink_metadata(output).is_ok() {
+        return Err(format!("{output} exists; refusing to overwrite"));
+    }
+    let mut a = read(input)?;
+    print_report("before", &analyse(&a.channels, a.rate, s), s);
+    for n in scrub(&mut a.channels, a.rate, s) {
+        println!(
+            "notched harmonics {:?} of {:.2} Hz",
+            n.harmonics, n.centre_hz
+        );
+    }
+    let bytes = wav::encode(&a).map_err(|e| e.to_string())?;
+    let written = wav::decode(&bytes).map_err(|e| e.to_string())?;
+    let after = analyse(&written.channels, written.rate, s);
+    print_report("after", &after, s);
+    fs::File::create_new(output)
+        .and_then(|mut f| f.write_all(&bytes))
+        .map_err(|e| format!("{output}: {e}"))?;
+    if !a.dropped_chunks.is_empty() {
+        println!("dropped metadata chunks: {}", a.dropped_chunks.join(", "));
+    }
+    println!("wrote {output}");
+    Ok(match after.verdict {
+        Verdict::NotFound => 0,
+        Verdict::Found => {
+            eprintln!("WARNING: a trace is still in {output}; do not treat it as scrubbed");
+            TRACE_REMAINS
+        }
+        Verdict::CouldNotCheck(why) => {
+            eprintln!("WARNING: could not check {output} ({why}); do not treat it as scrubbed");
+            COULD_NOT_CHECK
+        }
+    })
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
-    let mut pos = Vec::new();
-    let (mut grid, mut s) = (None, Settings::default());
-    let mut i = 0;
-    while i < args.len() {
-        match args[i].as_str() {
-            "--grid" => {
-                grid = match args.get(i + 1).map(String::as_str) {
-                    Some("50") => Some(Grid::Hz50),
-                    Some("60") => Some(Grid::Hz60),
-                    _ => return usage(),
-                };
-                i += 1;
-            }
-            "--harmonics" => {
-                s.scrub_harmonics = match args.get(i + 1).and_then(|v| v.parse().ok()) {
-                    Some(n) if n >= 1 => n,
-                    _ => return usage(),
-                };
-                i += 1;
-            }
-            a if a.starts_with("--") => return usage(),
-            a => pos.push(a.to_string()),
-        }
-        i += 1;
+    let mut args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let mut s = Settings::default();
+    if args.iter().any(|a| matches!(*a, "--help" | "-h")) {
+        println!("{USAGE}");
+        return ExitCode::SUCCESS;
     }
-    let read = |p: &str| -> Result<wav::Audio, String> {
-        let b = fs::read(p).map_err(|e| format!("{p}: {e}"))?;
-        wav::decode(&b).map_err(|e| format!("{p}: {e}"))
+    if let Some(i) = args.iter().position(|a| *a == "--harmonics") {
+        match args.get(i + 1).and_then(|v| v.parse().ok()) {
+            Some(n) if n >= 1 => s.harmonics = n,
+            _ => args.clear(),
+        }
+        args.drain(i.min(args.len())..(i + 2).min(args.len()));
+    }
+    let result = match args[..] {
+        [_, a] | [_, a, _] if a.starts_with("--") => Err(USAGE.into()),
+        ["check", input] => check(input, &s),
+        ["scrub", input, output] => scrub_file(input, output, &s),
+        _ => Err(USAGE.into()),
     };
-    match (pos.first().map(String::as_str), pos.len()) {
-        (Some("check"), 2) => {
-            let a = match read(&pos[1]) {
-                Ok(a) => a,
-                Err(e) => {
-                    eprintln!("error: {e}");
-                    return ExitCode::from(2);
-                }
-            };
-            let r = analyse(&mono(&a.channels), a.rate, grid, &s);
-            print_report(&pos[1], &r, &s);
-            if !a.dropped_chunks.is_empty() {
-                println!(
-                    "  metadata chunks present: {} (scrub drops them)",
-                    a.dropped_chunks.join(", ")
-                );
-            }
-            ExitCode::from(u8::from(r.detected))
+    match result {
+        Ok(code) => ExitCode::from(code),
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::from(ERROR)
         }
-        (Some("scrub"), 3) => {
-            let (inp, out) = (&pos[1], &pos[2]);
-            // An existing output is refused, so the input (which exists) can never be overwritten.
-            if Path::new(out).exists() {
-                eprintln!("error: {out} exists; refusing to overwrite");
-                return ExitCode::from(2);
-            }
-            let mut a = match read(inp) {
-                Ok(a) => a,
-                Err(e) => {
-                    eprintln!("error: {e}");
-                    return ExitCode::from(2);
-                }
-            };
-            let before = analyse(&mono(&a.channels), a.rate, grid, &s);
-            print_report("before", &before, &s);
-            let g = before.grid;
-            for (c, ch) in a.channels.iter_mut().enumerate() {
-                let done = scrub(ch, a.rate, g, &s);
-                println!(
-                    "channel {}: notched harmonics {:?} of {} examined",
-                    c + 1,
-                    done.notched,
-                    done.examined
-                );
-            }
-            // Re-check every harmonic that was examined, at a stricter bar than `check` uses.
-            let strict = Settings {
-                analyse_harmonics: s.scrub_harmonics,
-                detect_db: 6.0,
-                ..s.clone()
-            };
-            let after = analyse(&mono(&a.channels), a.rate, Some(g), &strict);
-            print_report("after (all harmonics, 6 dB bar)", &after, &strict);
-            let bytes = match wav::encode(&a) {
-                Ok(b) => b,
-                Err(e) => {
-                    eprintln!("error: {e}");
-                    return ExitCode::from(2);
-                }
-            };
-            if let Err(e) = fs::write(out, bytes) {
-                eprintln!("error: {out}: {e}");
-                return ExitCode::from(2);
-            }
-            if !a.dropped_chunks.is_empty() {
-                println!("dropped metadata chunks: {}", a.dropped_chunks.join(", "));
-            }
-            println!("wrote {out}");
-            if after.detected {
-                eprintln!(
-                    "WARNING: a trace is still detectable in {out}; do not treat it as scrubbed"
-                );
-                return ExitCode::from(3);
-            }
-            ExitCode::SUCCESS
-        }
-        _ => usage(),
     }
 }

@@ -115,6 +115,9 @@ pub fn decode(bytes: &[u8]) -> Result<Audio, WavError> {
                 }
                 Encoding::Float32 => f32::from_le_bytes([s[0], s[1], s[2], s[3]]),
             };
+            if !v.is_finite() {
+                return err("a sample is not a finite number; filtering would spread it");
+            }
             ch.push(v);
         }
     }

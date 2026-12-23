@@ -1,4 +1,4 @@
-"""Break attempts against subrosa-enf (ADR-0013 grill). Needs numpy; synthetic audio only.
+"""Break attempts against subrosa-enf (ADR-0013 grill), written for the tool at 71c516d. Needs numpy; synthetic audio only.
 Build: (cd code && cargo build --release -p subrosa-enf)
 Run: python3 .fable/grill-2026-12-23/enf_attacks.py code/target/release/subrosa-enf EMPTY_DIR"""
 import numpy as np, struct, subprocess, sys, concurrent.futures as cf

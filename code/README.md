@@ -32,7 +32,7 @@ condemn.
 | `subrosa-aggregate` | P4 / P7 statistical release | sub-k cell in output (floor enforced in constructor) |
 | `subrosa-enf` | A3 / P1 incidental collection: the mains-hum trace in audio (ADR-0013) | a recoverable grid-frequency trace after scrubbing |
 
-> **Do not rely on `scrub` yet.** A review on 2026-12-23 found that it can exit 0 while the full trace is still in the file: with out-of-phase stereo, phone-band audio, a supply more than 0.2 Hz off nominal, or clips under 8 seconds (ADR-0013, *Independent Grill*). Until this notice is removed, treat a scrubbed file as unscrubbed.
+> **Do not rely on `scrub` to protect a source yet.** It removes the hum from an ordinary listen or a simple check, but with loud hum someone who looks inside the filtered band can still recover part of the trace, and the tool does not detect that (ADR-0013, finding G9). It is unaudited and tested mainly on synthetic audio.
 
 ## Declared links to the taxonomy
 

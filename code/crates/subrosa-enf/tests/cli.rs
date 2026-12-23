@@ -1,0 +1,269 @@
+//! What a user of the command sees: exit codes, and whether the hum is really gone from the
+//! file it wrote. The hum is measured here by a separate matched filter, not by the crate.
+
+use std::{
+    f64::consts::PI,
+    fs,
+    path::{Path, PathBuf},
+    process::Command,
+};
+use subrosa_enf::wav;
+
+const RATE: u32 = 8000;
+const FOUND: i32 = 1;
+const ERROR: i32 = 2;
+const COULD_NOT_CHECK: i32 = 4;
+
+struct Rng(u64);
+impl Rng {
+    fn uniform(&mut self) -> f64 {
+        self.0 = self
+            .0
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        (self.0 >> 11) as f64 / (1u64 << 53) as f64
+    }
+    fn noise(&mut self, secs: usize) -> Vec<f64> {
+        (0..secs * RATE as usize)
+            .map(|_| 0.014 * ((0..6).map(|_| self.uniform()).sum::<f64>() - 3.0))
+            .collect()
+    }
+}
+
+/// Offset from the centre frequency, in Hz: the part a grid log would match.
+fn wander(t: f64) -> f64 {
+    0.03 * (2.0 * PI * t / 17.0).sin() + 0.015 * (2.0 * PI * t / 7.3).sin()
+}
+
+fn hum(secs: usize, f0: f64, harmonics: &[usize], level: f64) -> Vec<f64> {
+    let mut phase = 0.0;
+    (0..secs * RATE as usize)
+        .map(|i| {
+            phase += 2.0 * PI * (f0 + wander(i as f64 / RATE as f64)) / RATE as f64;
+            harmonics
+                .iter()
+                .map(|&k| level * (k as f64 * phase).sin())
+                .sum()
+        })
+        .collect()
+}
+
+fn mix(a: &[f64], b: &[f64], gain: f64) -> Vec<f32> {
+    a.iter()
+        .zip(b)
+        .map(|(x, y)| (x + gain * y) as f32)
+        .collect()
+}
+
+/// Amplitude of the known hum at harmonic `k`: what is left for someone who has the grid's log.
+fn hum_level(x: &[f32], f0: f64, k: usize) -> f64 {
+    let (mut phase, mut re, mut im) = (0.0, 0.0, 0.0);
+    for (i, &v) in x.iter().enumerate() {
+        phase += 2.0 * PI * (f0 + wander(i as f64 / RATE as f64)) / RATE as f64;
+        re += v as f64 * (k as f64 * phase).cos();
+        im += v as f64 * (k as f64 * phase).sin();
+    }
+    2.0 * re.hypot(im) / x.len() as f64
+}
+
+/// A hundredth of the hum's level, -40 dB, counts as removed.
+fn removed(before: &[f32], after: &[f32], f0: f64, k: usize) -> bool {
+    hum_level(after, f0, k) < 0.01 * hum_level(before, f0, k)
+}
+
+fn write(name: &str, channels: Vec<Vec<f32>>, encoding: wav::Encoding) -> PathBuf {
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR"));
+    let path = dir.join(format!("{name}.wav"));
+    let _ = fs::remove_file(dir.join(format!("{name}.out.wav")));
+    let audio = wav::Audio {
+        rate: RATE,
+        encoding,
+        channels,
+        dropped_chunks: vec![],
+    };
+    fs::write(&path, wav::encode(&audio).unwrap()).unwrap();
+    path
+}
+
+fn run(args: &[&str]) -> (i32, String) {
+    let o = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
+        .args(args)
+        .output()
+        .unwrap();
+    let text =
+        String::from_utf8_lossy(&o.stdout).into_owned() + &String::from_utf8_lossy(&o.stderr);
+    (o.status.code().unwrap(), text)
+}
+
+fn check(path: &Path) -> (i32, String) {
+    run(&["check", path.to_str().unwrap()])
+}
+
+fn scrub(path: &Path) -> (i32, String, PathBuf) {
+    let out = path.with_extension("out.wav");
+    let (code, text) = run(&["scrub", path.to_str().unwrap(), out.to_str().unwrap()]);
+    (code, text, out)
+}
+
+fn read(path: &Path) -> Vec<Vec<f32>> {
+    wav::decode(&fs::read(path).unwrap()).unwrap().channels
+}
+
+/// `check` finds the hum, `scrub` says it is gone, and the separate tracker agrees.
+fn assert_found_then_gone(name: &str, channels: Vec<Vec<f32>>, f0: f64, k: usize) {
+    let before = channels[0].clone();
+    let path = write(name, channels, wav::Encoding::Int(16));
+    let (code, text) = check(&path);
+    assert_eq!(code, FOUND, "{name}: check missed the hum\n{text}");
+    let (code, text, out) = scrub(&path);
+    assert!(
+        removed(&before, &read(&out)[0], f0, k),
+        "{name}: scrub exited {code} but the hum is still there\n{text}"
+    );
+    assert_eq!(code, 0, "{name}: {text}");
+}
+
+#[test]
+fn plain_mono_hum_is_found_and_removed() {
+    let x = mix(&Rng(1).noise(40), &hum(40, 60.0, &[1, 2, 3], 0.02), 1.0);
+    assert_found_then_gone("plain", vec![x], 60.0, 1);
+}
+
+#[test]
+fn deny_out_of_phase_stereo_hiding_the_hum() {
+    let h = hum(40, 60.0, &[1, 2, 3], 0.02);
+    let (l, r) = (
+        mix(&Rng(2).noise(40), &h, 1.0),
+        mix(&Rng(3).noise(40), &h, -1.0),
+    );
+    assert_found_then_gone("antiphase", vec![l, r], 60.0, 1);
+}
+
+#[test]
+fn deny_hum_hidden_under_content_common_to_both_channels() {
+    // Loud shared content masks the hum in each channel; subtracting them reveals it.
+    let shared: Vec<f64> = Rng(4).noise(40).iter().map(|v| v * 8.0).collect();
+    let h = hum(40, 60.0, &[1, 2, 3], 0.004);
+    let (l, r) = (mix(&shared, &h, 1.0), mix(&shared, &h, -1.0));
+    let side = |c: &[Vec<f32>]| {
+        c[0].iter()
+            .zip(&c[1])
+            .map(|(a, b)| a - b)
+            .collect::<Vec<f32>>()
+    };
+    let path = write("shared", vec![l, r], wav::Encoding::Float32);
+    assert_eq!(check(&path).0, FOUND);
+    let (code, text, out) = scrub(&path);
+    let c = read(&out);
+    assert!(
+        removed(&side(&read(&path)), &side(&c), 60.0, 1),
+        "hum still in the difference signal, exit {code}\n{text}"
+    );
+}
+
+#[test]
+fn deny_hum_only_in_the_phone_band_passing() {
+    let x = mix(&Rng(5).noise(40), &hum(40, 60.0, &[6, 8, 10], 0.02), 1.0);
+    assert_found_then_gone("phoneband", vec![x], 60.0, 6);
+}
+
+#[test]
+fn deny_hum_from_an_off_frequency_supply_passing() {
+    for (name, f0) in [("off50", 50.6), ("off60", 59.3)] {
+        let x = mix(&Rng(6).noise(40), &hum(40, f0, &[1, 2, 3], 0.02), 1.0);
+        assert_found_then_gone(name, vec![x], f0, 1);
+    }
+}
+
+#[test]
+fn deny_a_second_grid_left_behind() {
+    let both: Vec<f64> = hum(40, 50.0, &[1, 2, 3], 0.02)
+        .iter()
+        .zip(hum(40, 60.0, &[1, 2, 3], 0.03))
+        .map(|(a, b)| a + b)
+        .collect();
+    let x = mix(&Rng(7).noise(40), &both, 1.0);
+    assert_found_then_gone("bothgrids", vec![x], 50.0, 1);
+}
+
+#[test]
+fn deny_hum_in_part_of_a_recording_passing() {
+    let mut h = hum(40, 60.0, &[1, 2, 3], 0.02);
+    h.resize(120 * RATE as usize, 0.0);
+    let x = mix(&Rng(8).noise(120), &h, 1.0);
+    let path = write("partial", vec![x], wav::Encoding::Int(16));
+    assert_eq!(check(&path).0, FOUND);
+    let (code, text, out) = scrub(&path);
+    let head = 40 * RATE as usize;
+    for k in 1..=3 {
+        assert!(
+            removed(&read(&path)[0][..head], &read(&out)[0][..head], 60.0, k),
+            "harmonic {k} survived, exit {code}\n{text}"
+        );
+    }
+}
+
+#[test]
+fn deny_calling_an_unmeasurable_clip_clean() {
+    let x = mix(&Rng(9).noise(6), &hum(6, 60.0, &[1, 2, 3], 0.1), 1.0);
+    let path = write("short", vec![x], wav::Encoding::Int(16));
+    let (code, text) = check(&path);
+    assert_eq!(code, COULD_NOT_CHECK, "{text}");
+    assert!(!text.contains("not found"), "{text}");
+    assert_eq!(scrub(&path).0, COULD_NOT_CHECK);
+}
+
+#[test]
+fn deny_a_non_finite_sample_destroying_the_audio() {
+    let mut x = mix(&Rng(10).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.02), 1.0);
+    x[5000] = f32::NAN;
+    let path = write("nan", vec![x], wav::Encoding::Float32);
+    assert_eq!(check(&path).0, ERROR);
+    let (code, _, out) = scrub(&path);
+    assert_eq!(code, ERROR);
+    assert!(
+        !out.exists(),
+        "nothing may be written from a file that cannot be read safely"
+    );
+}
+
+#[test]
+fn a_recording_without_hum_passes_untouched() {
+    for seed in 20..26 {
+        let x: Vec<f32> = Rng(seed).noise(40).iter().map(|&v| v as f32).collect();
+        let path = write(&format!("clean{seed}"), vec![x], wav::Encoding::Float32);
+        let (code, text) = check(&path);
+        assert_eq!(code, 0, "seed {seed}\n{text}");
+        let (code, text, out) = scrub(&path);
+        assert_eq!(code, 0, "seed {seed}\n{text}");
+        assert_eq!(
+            read(&path),
+            read(&out),
+            "seed {seed}: nothing to remove, so nothing may change"
+        );
+    }
+}
+
+#[test]
+fn deny_mistaking_music_for_hum() {
+    // B3 and its overtones fall on every fifth harmonic of a 49.4 Hz supply, G3 on the fourth of
+    // 49 Hz, and C#5 with E5 on the 11th of 50.40 Hz and the 13th of 50.71 Hz: not one supply.
+    for (name, notes) in [
+        ("b3", &[246.94, 493.88, 740.82, 987.76][..]),
+        ("g3", &[196.0]),
+        ("chord", &[554.37, 659.26]),
+    ] {
+        let tone = |i: usize| {
+            let t = 2.0 * PI * i as f64 / RATE as f64;
+            notes.iter().map(|f| (f * t).sin()).sum::<f64>()
+        };
+        let tones: Vec<f64> = (0..40 * RATE as usize).map(tone).collect();
+        let x = mix(&Rng(11).noise(40), &tones, 0.02);
+        let path = write(name, vec![x], wav::Encoding::Float32);
+        let (code, text) = check(&path);
+        assert_eq!(code, COULD_NOT_CHECK, "{name}\n{text}");
+        let (code, text, out) = scrub(&path);
+        assert_eq!(code, COULD_NOT_CHECK, "{name}\n{text}");
+        assert_eq!(read(&path), read(&out), "{name}: the music must not be cut");
+    }
+}

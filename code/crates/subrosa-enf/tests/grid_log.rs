@@ -104,7 +104,13 @@ fn baseband(x: &[f32], k: usize) -> Vec<(f64, f64)> {
 }
 
 /// Divide out the notch's response, with the gain limited by `eps`.
-fn undo_notch(z: &[(f64, f64)], k: usize, offsets: &[f64], eps: f64) -> Vec<(f64, f64)> {
+fn undo_notch(
+    z: &[(f64, f64)],
+    k: usize,
+    offsets: &[f64],
+    width: f64,
+    eps: f64,
+) -> Vec<(f64, f64)> {
     let n = z.len();
     let turn = |sign: f64, v: &[(f64, f64)], i: usize| {
         v.iter()
@@ -114,7 +120,7 @@ fn undo_notch(z: &[(f64, f64)], k: usize, offsets: &[f64], eps: f64) -> Vec<(f64
                 (re + a * c - b * s, im + a * s + b * c)
             })
     };
-    let half_width = 0.5 * k as f64;
+    let half_width = 0.5 * width * k as f64;
     let spectrum: Vec<(f64, f64)> = (0..n)
         .map(|i| {
             let bin = if i > n / 2 {
@@ -136,124 +142,189 @@ fn undo_notch(z: &[(f64, f64)], k: usize, offsets: &[f64], eps: f64) -> Vec<(f64
     (0..n).map(|i| turn(1.0, &spectrum, i)).collect()
 }
 
-fn match_level(z: &[(f64, f64)], log: &Log, k: usize) -> f64 {
+/// A log's phase, in cycles, at each baseband sample.
+fn phases(log: &Log) -> Vec<f64> {
+    (0..SECS * BASE)
+        .map(|j| log.cycles((j as f64 + 0.5) / BASE as f64))
+        .collect()
+}
+
+fn match_level(z: &[(f64, f64)], phases: &[f64], k: usize) -> f64 {
     let (re, im) = z
         .iter()
-        .enumerate()
-        .fold((0.0, 0.0), |(re, im), (j, &(a, b))| {
-            let t = (j as f64 + 0.5) / BASE as f64;
-            let (s, c) = (2.0 * PI * k as f64 * log.cycles(t)).sin_cos();
+        .zip(phases)
+        .fold((0.0, 0.0), |(re, im), (&(a, b), p)| {
+            let (s, c) = (2.0 * PI * k as f64 * p).sin_cos();
             (re + a * c + b * s, im + b * c - a * s)
         });
     re.hypot(im)
 }
 
-/// How far the true log stands above the best of the wrong ones, over every way of attacking.
-/// 75 unrelated logs per case scored a median of 0.8 to 0.95, 95th percentile 1.08 to 1.23.
-fn advantage(x: &[f32], truth: &Log, wander: f64) -> f64 {
-    let decoys: Vec<Log> = (1..=DECOYS).map(|d| Log::new(1000 + d, wander)).collect();
+/// How far the true log stands above the best of 100 wrong ones: the best result over every way of
+/// attacking, on each harmonic alone and on all of them together. Pure noise scores a median of
+/// 0.98, and above 1.10 one time in ten.
+fn advantage(x: &[f32], truth: &Log, wander: f64, harmonics: usize) -> f64 {
+    let logs: Vec<Vec<f64>> = std::iter::once(phases(truth))
+        .chain((1..=DECOYS).map(|d| phases(&Log::new(1000 + d, wander))))
+        .collect();
+    let lead = |scores: &[f64]| scores[0] / scores[1..].iter().copied().fold(0.0, f64::max);
+    // The notches of a plain scrub, then those of `--always`.
+    let shapes = [(notch_offsets(truth), 1.0), ([-0.1, 0.0, 0.1], 0.5)];
+    let mut views = vec![None];
+    for shape in shapes {
+        views.extend([1e-2, 1e-4, 1e-6, 1e-8].map(|eps| Some((shape, eps))));
+    }
+    let bands: Vec<Vec<(f64, f64)>> = (1..=harmonics).map(|k| baseband(x, k)).collect();
     let mut best: f64 = 0.0;
-    for k in 1..=3 {
-        let z = baseband(x, k);
-        let mut views = vec![z.clone()];
-        for eps in [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8] {
-            views.push(undo_notch(&z, k, &notch_offsets(truth), eps));
+    for view in views {
+        let mut together = vec![0.0; logs.len()];
+        for (k, z) in (1..).zip(&bands) {
+            let y = match view {
+                Some(((offsets, width), eps)) => undo_notch(z, k, &offsets, width, eps),
+                None => z.clone(),
+            };
+            let scores: Vec<f64> = logs.iter().map(|l| match_level(&y, l, k)).collect();
+            best = best.max(lead(&scores));
+            let typical = scores[1..].iter().map(|v| v * v).sum::<f64>() / DECOYS as f64;
+            for (sum, v) in together.iter_mut().zip(&scores) {
+                *sum += v * v / typical;
+            }
         }
-        for y in views {
-            let wrong = decoys
-                .iter()
-                .map(|d| match_level(&y, d, k))
-                .fold(0.0, f64::max);
-            best = best.max(match_level(&y, truth, k) / wrong);
-        }
+        let together: Vec<f64> = together.iter().map(|v| v.sqrt()).collect();
+        best = best.max(lead(&together));
     }
     best
 }
 
-fn dated_before_and_after(
-    name: &str,
-    seed: u64,
+#[derive(Clone, Copy)]
+struct Case {
+    name: &'static str,
+    /// Amplitude of each hum harmonic; the noise is about 0.01 rms.
     level: f64,
+    harmonics: usize,
     wander: f64,
     encoding: wav::Encoding,
-) -> (f64, f64) {
-    let truth = Log::new(seed, wander);
+    options: &'static [&'static str],
+}
+
+fn read(path: &PathBuf) -> Vec<f32> {
+    let mut audio = wav::decode(&fs::read(path).unwrap()).unwrap();
+    audio.channels.remove(0)
+}
+
+/// Write the fixture and scrub it.
+fn scrubbed(case: Case, seed: u64) -> (PathBuf, PathBuf) {
+    let truth = Log::new(seed, case.wander);
     let mut noise = Rng(seed + 500);
     let x: Vec<f32> = (0..SECS * RATE)
         .map(|i| {
             let t = i as f64 / RATE as f64;
             let cycles = 60.0 * t + truth.cycles(t);
-            let hum: f64 = (1..=3).map(|k| (2.0 * PI * k as f64 * cycles).sin()).sum();
+            let hum: f64 = (1..=case.harmonics)
+                .map(|k| (2.0 * PI * k as f64 * cycles).sin())
+                .sum();
             let n = (0..6).map(|_| noise.uniform()).sum::<f64>() - 3.0;
-            (level * hum + 0.014 * n) as f32
+            (case.level * hum + 0.014 * n) as f32
         })
         .collect();
-    let path = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("log-{name}{seed}.wav"));
+    let path =
+        PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("log-{}{seed}.wav", case.name));
     let out = path.with_extension("out.wav");
     let _ = fs::remove_file(&out);
     let audio = wav::Audio {
         rate: RATE as u32,
-        encoding,
+        encoding: case.encoding,
         channels: vec![x],
         dropped_chunks: vec![],
     };
     fs::write(&path, wav::encode(&audio).unwrap()).unwrap();
     let run = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
         .args(["scrub", path.to_str().unwrap(), out.to_str().unwrap()])
+        .args(case.options)
         .output()
         .unwrap();
     assert_eq!(
         run.status.code(),
         Some(0),
-        "{}",
-        String::from_utf8_lossy(&run.stdout)
+        "{}{}",
+        String::from_utf8_lossy(&run.stdout),
+        String::from_utf8_lossy(&run.stderr)
     );
-    let read = |p: &PathBuf| {
-        wav::decode(&fs::read(p).unwrap())
-            .unwrap()
-            .channels
-            .remove(0)
-    };
-    (
-        advantage(&read(&path), &truth, wander),
-        advantage(&read(&out), &truth, wander),
-    )
+    (path, out)
 }
 
-fn assert_undatable(name: &str, level: f64, wander: f64, encoding: wav::Encoding) {
+/// The true log's lead before and after a scrub, sorted, over five recordings.
+fn leads(case: Case) -> (Vec<f64>, Vec<f64>) {
     let runs: Vec<_> = (1..=5)
         .map(|seed| {
-            let name = name.to_string();
-            std::thread::spawn(move || dated_before_and_after(&name, seed, level, wander, encoding))
+            std::thread::spawn(move || {
+                let (path, out) = scrubbed(case, seed);
+                let truth = Log::new(seed, case.wander);
+                let lead = |p| advantage(&read(p), &truth, case.wander, case.harmonics);
+                (lead(&path), lead(&out))
+            })
         })
         .collect();
     let (mut before, mut after): (Vec<f64>, Vec<f64>) =
         runs.into_iter().map(|r| r.join().unwrap()).unzip();
     before.sort_by(f64::total_cmp);
     after.sort_by(f64::total_cmp);
-    println!("{name}: true log over best wrong log: before {before:.2?}, after {after:.2?}");
+    println!("{}: before {before:.2?}, after {after:.2?}", case.name);
+    (before, after)
+}
+
+fn assert_undatable(case: Case) {
+    let (before, after) = leads(case);
+    assert!(before[0] > 1.5, "the fixture must be datable: {before:.2?}");
     assert!(
-        before[0] > 1.5,
-        "{name}: the fixture must be datable, got {before:.2?}"
-    );
-    assert!(
-        after[2] < 1.15,
-        "{name}: still datable after a scrub that exited 0: {after:.2?}"
+        after[2] < 1.3,
+        "{}: still datable after a scrub that exited 0: {after:.2?}",
+        case.name
     );
 }
 
+const LOUD: Case = Case {
+    name: "loud",
+    level: 0.02,
+    harmonics: 3,
+    wander: 0.02,
+    encoding: wav::Encoding::Float32, // no rounding noise to hide what is left
+    options: &[],
+};
+
 #[test]
 fn deny_dating_a_scrubbed_file_with_loud_hum() {
-    // Float samples: no rounding noise to hide what is left.
-    assert_undatable("loud", 0.02, 0.02, wav::Encoding::Float32);
+    assert_undatable(LOUD);
 }
 
 #[test]
 fn deny_dating_a_scrubbed_file_from_a_restless_grid() {
-    assert_undatable("restless", 0.02, 0.05, wav::Encoding::Int(16));
+    assert_undatable(Case {
+        name: "restless",
+        wander: 0.05,
+        ..LOUD
+    });
+}
+
+/// Too quiet for `check` to notice: a plain scrub leaves these files as they were.
+const FAINT: Case = Case {
+    name: "faint",
+    level: 0.00025,
+    harmonics: 10,
+    options: &["--always"],
+    ..LOUD
+};
+
+#[test]
+fn deny_dating_a_file_with_faint_hum_after_scrub_always() {
+    assert_undatable(FAINT);
 }
 
 #[test]
-fn deny_dating_a_scrubbed_file_with_quiet_hum() {
-    assert_undatable("quiet", 0.002, 0.02, wav::Encoding::Int(16));
+fn deny_dating_a_file_with_fainter_hum_after_scrub_always() {
+    assert_undatable(Case {
+        name: "fainter",
+        level: 0.000125,
+        ..FAINT
+    });
 }

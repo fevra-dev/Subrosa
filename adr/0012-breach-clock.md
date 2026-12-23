@@ -57,10 +57,10 @@ Building v0 over the 31 structured records turned up six things a single number 
    - `clock_start` for GDPR, NIS2, DORA, APPI, HIPAA (`constructive-discovery`), PIPEDA, GLBA and the states with a fixed deadline;
    - stages for APPI (preliminary 72 h from the PPC guideline's "roughly 3 to 5 days", and complete at 30 days), HIPAA (Secretary, individuals and media at 60 days), NIS2 (24 h, 72 h, then the final report), DORA (4 h, then 72 h after the initial notification, then the final report) and the states. A final report due in one month is recorded as 28 days, the shortest a month can be.
 
-   **Added 2026-12-23** (the first two approved by the operator the same day):
+   **Added 2026-12-23** (approved by the operator the same day):
    - `entity` on a stage: the kind of organisation it binds, from `[entities]` in the schema. China's 1-hour clock (operators of critical information infrastructure) and 2-hour clock (state organs) are recorded with it. Such a stage never hides the duty of everyone else.
    - `occurrence` as a `clock_start`: Malaysia's guideline can count the 72 hours from the breach itself.
-   - `audience` on a `clock_start`, which limits it to the reports sent to that audience. **Awaiting operator sign-off with this ADR.** It is needed because Alabama's and Colorado's start is recorded for the individuals' deadline only (R5).
+   - `audience` on a `clock_start`, which limits it to the reports sent to that audience. It is needed because Alabama's and Colorado's start is recorded for the individuals' deadline only (R5).
 
    **Deferred:** `deadline_unit`. `due_at` already gives the never-later reading for whole days, and Vermont's 14 business days is recorded as 14 calendar days.
 4. **Coverage debt is printed, not hidden.** A `none` row always carries "Another law may still apply". **Done 2026-12-13:** the `us-breach` record has one variant per state and DC, from the Privacy Rights Clearinghouse 2026 survey (statutes as of 2026-01-01) plus Delaware HB 381 (2026-09-02). Every cell is graded `secondary`. It records the individuals' deadline where fixed (a stage), the regulator, its headcount threshold and its deadline where fixed: conditional on the headcount, or chained to the individuals' notice. Puerto Rico, Guam and the US Virgin Islands are not recorded. Connecticut's 2026 amendment and Vermont's data-broker breach act are watches.

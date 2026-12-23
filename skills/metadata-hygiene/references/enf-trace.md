@@ -2,6 +2,8 @@
 
 A signal inside the audio itself, not in its metadata, that can date a recording and narrow down where it was made. Stripping tags does nothing to it.
 
+> **Do not rely on `scrub` yet.** A review on 2026-12-23 found that it can exit 0 while the full trace is still in the file: with out-of-phase stereo, phone-band audio, a supply more than 0.2 Hz off nominal, or clips under 8 seconds (ADR-0013, *Independent Grill*). Until this notice is removed, treat a scrubbed file as unscrubbed.
+
 **Composable with:**
 - `av-metadata.md`: strip the container metadata too. A WAV's `bext` chunk holds the origination date and time, and `LIST/INFO` can hold a name.
 - `opsec-review`: room sound, voices and background events identify places too.

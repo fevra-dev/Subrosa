@@ -52,6 +52,8 @@ The most prescriptive US security regulation outside HIPAA. Minimized holdings s
   <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A8** `threshold_kind:` **scale** - A size test only: 500 or more consumers. The clock is recorded as conditional. (16 CFR §§ 314.2, 314.4(j))  
   <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
+- **A8** `clock_start:` **discovery** - Treated as discovered on the first day the event is known to the institution; knowledge of any employee, officer or other agent, other than the person who committed it, counts. (16 CFR § 314.4(j)(2))  
+  <sub>from 2024-05-13 · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-12-13</sub>
 - **A11** `standard:` **prescriptive** - Named controls: access limits, data and system inventory, encryption in transit and at rest, secure development, multi-factor authentication, disposal, change management, and monitoring and logging, under a qualified individual. (16 CFR § 314.4(a), (c)(1)-(8))  
   <sub>from 2023-06-09 · P7 · `ARCH-SATISFIES` · [primary](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314), 2026-11-14</sub>
 - **A12** `dpia_model:` **risk-analysis-equivalent** - A written risk assessment, repeated periodically, and a written report to the board at least annually. Institutions holding data on fewer than 5,000 consumers are exempt from the written assessment, incident response plan and board report. (16 CFR §§ 314.4(b), (i), 314.6)  

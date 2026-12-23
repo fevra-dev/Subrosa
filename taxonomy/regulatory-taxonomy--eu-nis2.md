@@ -58,6 +58,12 @@
   <sub>from 2024-10-18 · [primary](https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf), 2026-11-15</sub>
 - **A8** Would route notifications through a single EU reporting channel operated by ENISA, which forwards them to the competent authority.  
   <sub>**proposed** (nis2-amendments, not law) · [secondary](https://www.reedsmith.com/our-insights/blogs/viewpoints/102mmrn/proposed-amendments-to-nis2-recently-implemented-and-already-subject-to-change/), 2026-11-12</sub>
+- **A8** `clock_start:` **awareness** - The early warning and the incident notification both count from becoming aware of the significant incident. (Art. 23(4)(a)-(b))  
+  <sub>from 2024-10-18 · [primary](https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf), 2026-11-15</sub>
+- **A8** `stage early-warning -> authority` (trigger + **24 h**) - Early warning to the CSIRT or competent authority, saying whether the incident is suspected to be unlawful or malicious, or could have a cross-border impact. (Art. 23(4)(a))  
+  <sub>from 2024-10-18 · [primary](https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf), 2026-11-15</sub>
+- **A8** `stage notification -> authority` (trigger + **72 h**) - Incident notification updating the early warning, with an initial assessment of severity and impact. A final report follows within one month of this notification (not computed). (Art. 23(4)(b), (d))  
+  <sub>from 2024-10-18 · [primary](https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf), 2026-11-15</sub>
 - **A11** `standard:` **prescriptive** - The Art. 21(2) list is a mandated minimum, including MFA where appropriate, cryptography policies and supply-chain security; Implementing Regulation (EU) 2024/2690 specifies technical requirements for digital-infrastructure and digital-provider entities (not read). (Art. 21(2))  
   <sub>from 2024-10-18 · P7 · `ARCH-SATISFIES` · [primary](https://nccert.pl/files/DPE_UE_2022_2555_14_12_2022r_en.pdf), 2026-11-15</sub>
 

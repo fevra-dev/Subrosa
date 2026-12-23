@@ -517,3 +517,14 @@ cite = "Reg. (EU) 2025/2518; EUR-Lex summary"
 evidence = "secondary"
 source = "https://eur-lex.europa.eu/en/legal-content/summary/general-data-protection-regulation-gdpr.html"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+instrument = "gdpr"
+value = "awareness"
+text = "72 hours from becoming aware of the breach; awareness is not certainty."
+cite = "Art. 33(1)"
+evidence = "primary"
+source = "https://www.efta.int/sites/default/files/uploads/2026-04/32016R0679-consolidated.pdf"
+checked = 2026-11-13

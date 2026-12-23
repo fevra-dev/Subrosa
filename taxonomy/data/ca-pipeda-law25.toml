@@ -652,3 +652,14 @@ cite = "PIPEDA Sch. 1, cl. 4.1.3"
 evidence = "primary"
 source = "https://laws-lois.justice.gc.ca/eng/acts/p-8.6/page-7.html"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+instrument = "pipeda"
+value = "determination"
+text = "The report is due as soon as feasible after the organization determines that the breach occurred and poses a real risk of significant harm."
+cite = "PIPEDA s. 10.1(2)"
+evidence = "primary"
+source = "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html"
+checked = 2026-11-14

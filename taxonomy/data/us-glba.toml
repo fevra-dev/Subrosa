@@ -186,3 +186,14 @@ cite = "15 U.S.C. § 6809(4)"
 evidence = "primary"
 source = "https://www.govinfo.gov/link/uscode/15/6808"
 checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+instrument = "safeguards-2023"
+value = "discovery"
+text = "Treated as discovered on the first day the event is known to the institution; knowledge of any employee, officer or other agent, other than the person who committed it, counts."
+cite = "16 CFR § 314.4(j)(2)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+checked = 2026-12-13

@@ -2,6 +2,8 @@
 
 Metadata schemas and risk ratings for: MP3, FLAC, M4A, WAV, AAC (audio); MP4, MOV, MKV, AVI, WebM (video); and platform-specific formats (iOS HEVC, Android MP4).
 
+
+**Not covered here:** the signal itself. A recording made near mains power carries the grid's hum, which can date it whatever the tags say. See `references/enf-trace.md`.
 ---
 
 ## Audio Metadata

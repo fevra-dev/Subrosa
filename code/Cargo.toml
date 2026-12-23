@@ -5,6 +5,7 @@ members = [
     "crates/subrosa-crypto-erase",
     "crates/subrosa-commit",
     "crates/subrosa-aggregate",
+    "crates/subrosa-enf",
 ]
 
 # Reference-implementation code layer for the Subrosa privacy suite (ADR-0002).
@@ -23,3 +24,7 @@ publish = false
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+# DSP is unusably slow unoptimised; tests and doctests of the ENF crate run optimised.
+[profile.dev.package.subrosa-enf]
+opt-level = 3

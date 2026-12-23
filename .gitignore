@@ -17,3 +17,7 @@ __pycache__/
 # Local research and browser-tool output (not repo content)
 RESEARCH/
 .playwright-mcp/
+
+# Model self-check (tools/selfcheck.py): private config and evidence runs
+selfcheck.toml
+selfcheck-runs/

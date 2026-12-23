@@ -109,6 +109,29 @@ python3 tools/subrosa.py scope --markets jp,eu,uk,qc,us-ca-ccpa --data health,ch
 
 Prints the regimes in scope, the sectoral overlays that fire (and the ones that would with other data classes), the design floor with the evidence grade and statutory anchor behind each value, and the changes already enacted or proposed for those regimes. `--md` for a table, `--json` for tooling. Market codes are country prefixes (`jp`, `eu`, `us`), variant codes (`uk`, `qc`, `tx`) or full regime ids. Not legal advice: an overlay fires on data class and place only, and the entity test is yours to confirm.
 
+## When is each regulator's breach deadline?
+
+```
+python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toronto --markets eu,uk,ca,jp,us --data health,financial
+```
+
+Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. US state breach laws are selected per state (`tx`, `wa`; `us-ca` and `us-in` for California and Indiana, since `ca` and `in` mean Canada and India). Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+
+## What do AI models say about me?
+
+```
+python3 tools/selfcheck.py init        # private config: your name, facts to compare locally, models
+python3 tools/selfcheck.py plan        # every prompt that would be sent; sends nothing
+python3 tools/selfcheck.py run         # query the models; writes a hash-chained evidence log
+python3 tools/selfcheck.py report selfcheck-runs/run-...   # Markdown for a rectification or erasure request
+```
+
+Asks OpenAI-compatible, Anthropic and Gemini models open questions about your name, next to fictional control names, and keeps a dated, tamper-evident log. Only your name is sent: the facts you list are compared on your machine, and the log records only which kinds matched. Answers from chat apps with web search can be added by hand (`add`), and `diff` compares runs before and after a request. One person per config, with a stated basis. ADR-0014.
+
+## Free kits
+
+- [AI Scribe Kit for Ontario Sole Practitioners](kits/ai-scribe-ontario/README.md): vendor questions, a one-person PIA, patient notice and consent, a per-session routine and a breach checklist for a practitioner using an AI scribe under PHIPA. CC BY 4.0, free, not legal advice.
+
 ## Machine-readable taxonomy
 
 ```

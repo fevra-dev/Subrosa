@@ -271,3 +271,56 @@ evidence = "primary"
 source = "https://www.govinfo.gov/content/pkg/CFR-2018-title45-vol1/pdf/CFR-2018-title45-vol1-part164-subpartE.pdf"
 checked = 2026-11-14
 doubt = "Read in the official annual edition revised as of 2018-10-01; the current eCFR page for Subpart E could not be fetched, and later amendments to the subpart were not checked."
+
+[[cell]]
+axis = "A8"
+field = "clock_start"
+instrument = "hipaa"
+value = "constructive-discovery"
+text = "A breach is treated as discovered on the first day it is known, or by exercising reasonable diligence would have been known. The clock can therefore start before anyone actually knew."
+cite = "45 CFR § 164.404(a)(2)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+instrument = "hipaa"
+value = 1440
+text = "The Secretary, at the same time as individuals, for breaches affecting 500 or more people; within 60 days after the end of the calendar year for smaller ones."
+cite = "45 CFR § 164.408(b)-(c)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "hipaa"
+value = 1440
+text = "Without unreasonable delay and no later than 60 calendar days after discovery; a law-enforcement delay under § 164.412 can override this."
+cite = "45 CFR § 164.404(b)"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-12-13
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "media"
+after = "trigger"
+instrument = "hipaa"
+value = 1440
+text = "Prominent media outlets, for breaches of more than 500 residents of a state or jurisdiction, on the same timing as individuals."
+cite = "45 CFR § 164.406"
+evidence = "primary"
+source = "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+checked = 2026-12-13

@@ -104,6 +104,8 @@
   <sub>from 2011-09-30 · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
 - `authority_deadline_hours:` **72** - Report to the PIPC or KISA within 72 hours of learning of the leak; immediately after force majeure ends; no report needed where the data was retrieved or deleted and the risk became markedly low. (Enforcement Decree Art. 40(1)-(3))  
   <sub>from 2011-09-30 · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
+- `clock_start:` **awareness** - From learning of the leak. (Enforcement Decree Art. 40(1)-(3))  
+  <sub>from 2011-09-30 · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
 - 72-hour clocks to individuals and, on triggers, the PIPC or KISA; possible-leak notices since 2026-09-10. The older 'without delay / 5-day guidance' reading in this note is superseded. (Enforcement Decree Arts. 39-40)  
   <sub>from 2011-09-30 · `PROCEDURAL` · [primary](https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073), 2026-11-14</sub>
 - The Act requires notice to data subjects and a report to the Commission 'without delay'; the 72-hour figures are in the Enforcement Decree, which was not read. (PIPA Art. 34(1), (3))  

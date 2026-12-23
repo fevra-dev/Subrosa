@@ -1,6 +1,6 @@
 # ADR-0012 — The Breach Clock
 
-**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; G1, G2 and G4 to G6 and G8 fixed the same day, G3 and G7 in part (sections below); two schema decisions and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived), ADR-0011 (read-only views over cells; no invented numbers)
 
@@ -39,9 +39,11 @@ Building v0 over the 31 structured records turned up six things a single number 
 2. **Never later than the law.** Every computed date takes the earliest reasonable reading:
    - the clock runs from the time given, whatever the real trigger (Context 1);
    - where the hours are a whole number of days, the date is the earlier of elapsed hours and calendar days on the local clock (Context 2, `due_at`);
+   - in a chain, each step takes the earlier reading on the local clock;
+   - a start given as an offset or UTC does not show daylight-saving changes, so whole-day deadlines are taken an hour early per step, and the output says so;
    - weekend and holiday extensions are not applied.
 
-   The one known case where this can still be too late is constructive discovery (Context 1). v0 prints the cell text, which says so for HIPAA. Decision 3 makes it structural.
+   The one known case where this can still be too late is constructive discovery (Context 1). v0 prints the cell text, which says so for HIPAA. Decision 3 makes it structural. A clock whose start is not recorded carries the same warning. China's shorter clocks for some operators are still only in the text (G3).
 
 3. **Additive A8 fields** (operator approval required, as for ADR-0004's approvals):
    - `A8.clock_start`: enum `awareness` / `discovery` / `constructive-discovery` / `classification` / `determination`; `join = "none"`. Where it is `constructive-discovery`, the view prints, before the date: "this clock may have started before the time you gave".
@@ -52,14 +54,15 @@ Building v0 over the 31 structured records turned up six things a single number 
 
    **Implemented 2026-12-13:** `clock_start` and `stage` (with `after` able to name another audience's stage, as `individuals:notification`, for Context 8). The validator checks the stage and audience names, that every `after` chain ends at the trigger, and that a regime's unconditional `authority_deadline_hours` equals one of its authority stages counted from the trigger. A chained deadline is printed as "at the latest", counted from the date shown for the earlier notice. Recorded so far:
    - `clock_start` for GDPR, NIS2, DORA, APPI, HIPAA (`constructive-discovery`), PIPEDA, GLBA and the states with a fixed deadline;
-   - stages for APPI (preliminary 72 h from the PPC guideline's "roughly 3 to 5 days", and complete at 30 days), HIPAA (Secretary, individuals and media at 60 days), NIS2 (24 h and 72 h), DORA (4 h, then 72 h after the initial notification) and the states.
+   - stages for APPI (preliminary 72 h from the PPC guideline's "roughly 3 to 5 days", and complete at 30 days), HIPAA (Secretary, individuals and media at 60 days), NIS2 (24 h, 72 h, then the final report), DORA (4 h, then 72 h after the initial notification, then the final report) and the states. A final report due in one month is recorded as 28 days, the shortest a month can be.
 
    **Deferred:** `deadline_unit`. `due_at` already gives the never-later reading for whole days, and Vermont's 14 business days is recorded as 14 calendar days.
 4. **Coverage debt is printed, not hidden.** A `none` row always carries "Another law may still apply". **Done 2026-12-13:** the `us-breach` record has one variant per state and DC, from the Privacy Rights Clearinghouse 2026 survey (statutes as of 2026-01-01) plus Delaware HB 381 (2026-09-02). Every cell is graded `secondary`. It records the individuals' deadline where fixed (a stage), the regulator, its headcount threshold and its deadline where fixed: conditional on the headcount, or chained to the individuals' notice. Puerto Rico, Guam and the US Virgin Islands are not recorded. Connecticut's 2026 amendment and Vermont's data-broker breach act are watches.
 5. **A bare code that is also a country prefix means the country** (Context 7). A same-letter state is reached as `<country>-<code>` (`us-ca`, `us-in`). This also fixes the existing `in` collision.
 6. **Fail closed.**
    - A time with no zone is refused (exit 2). The tool will not guess a timezone for a legal deadline.
-   - An unknown market or data class is refused (exit 2).
+   - An unknown market, data class or overlay is refused (exit 2). `floor` refuses an unknown overlay too.
+   - Overlays that cover the places given but were not selected are named at the top, with the data classes that bring them in.
    - A stale record in scope stops the command (exit 3) unless `--allow-stale` is passed, and then every stale regime is named at the top.
 7. **No "overdue" verdict.** The tool prints deadlines and does not compare them with the current time, so the same inputs always give the same output. Whether a deadline has passed is the reader's call. That also keeps the output safe to paste into an incident ticket.
 8. **Out of scope:** reminders, notifications or a running timer (that would be state, and a network surface); drafting the notification itself; deciding whether a breach is notifiable. The threshold is printed for the reader to apply.
@@ -99,9 +102,30 @@ Harder: date arithmetic is now a maintained surface. Stage records add cells to 
 6. **G6 — The text claims more than the data.** Decision 3 says NIS2 "shows all three deadlines"; two are recorded. The one-month final reports for NIS2 and DORA are in `text` only. Output Schema Impact still says "Awaiting operator approval" where Status says approved.
 7. **G7 — Nine regimes with a deadline have no `clock_start`** (`br-lgpd`, `cn-pipl`, `kr-pipa`, `my-pdpa`, `ng-ndpa`, `sg-pdpa`, `th-pdpa`, `vn-pdpl`, `us-breach/ar`). They print "from the trigger", so a constructive-discovery rule among them would carry no warning.
 
+8. **G8 — A deadline counted from another notice can be an hour late (found during the fix pass).** The earlier date had already been converted to UTC, so the later step lost the local clock. California's AG date (30 days, then 15) was an hour later than the calendar reading for 15 of 365 start dates in Toronto.
+
+### Fix pass 2026-12-23
+
+Each test failed first.
+
+| Finding | Fix | Test |
+|---|---|---|
+| G1 | An unknown overlay is refused, in `breach` and `floor` | `test_deny_unknown_overlay`, `test_deny_unknown_overlay_in_the_floor_command` |
+| G2 | Overlays that were not selected are named at the top | `test_deny_overlays_left_out_in_silence` |
+| G3, in part | The duty below the threshold is printed beside the conditional clock | `test_deny_a_conditional_clock_hiding_the_duty_below_its_threshold` |
+| G4 | An offset or UTC gives the hour-early reading, and says why | `test_deny_an_offset_giving_a_later_date_than_the_zone`, `test_an_offset_says_why_its_dates_are_early` |
+| G5 | `stage`, `audience` and `after` are exported; format 1.3 | `test_deny_an_exported_stage_without_its_name` |
+| G6 | Final reports recorded for NIS2 and DORA; this ADR's text corrected | `test_nis2_and_dora_show_every_report_they_require` |
+| G7, in part | Six of the nine have a `clock_start`, from text already in their records. The other three warn that the clock may have started earlier | `test_deny_a_dated_row_with_no_word_on_what_starts_it` |
+| G8 | Every step of a chain is counted on the local clock | `test_deny_a_chained_deadline_later_than_the_local_calendar` |
+
+**Still open, because each needs a schema change (operator approval, ADR-0004):**
+- **G3:** China's 1-hour clock for critical infrastructure operators and 2-hour clock for state organs are in the text only. A stage cannot say which kind of entity it binds.
+- **G7:** Malaysia's guideline runs the 72 hours from the *occurrence* of the breach, which `clock_start` has no value for. China's and Arkansas's records do not say what starts the clock.
+
 ## Enforcement
 
-`tools/tests/test_subrosa.py`, class `BreachClock` (18 tests):
+`tools/tests/test_subrosa.py`, class `BreachClock` (28 tests: these 18 and the 10 in the fix pass table):
 
 | Test | What it checks |
 |---|---|
@@ -153,4 +177,4 @@ In the first run, APPI showed only its 30-day complete report (Context 3). With 
 ## Output Schema Impact
 
 **v0:** none. A `--json` shape for `breach` only; `export` is unchanged.
-**Decision 3:** additive. Three A8 fields (`clock_start`, `deadline_unit`, `stage`) and a validator extension for `stage`; the A0–A12 axes are unchanged. Export `format_version` gets a minor bump. **Awaiting operator approval.**
+**Decision 3:** additive. Three A8 fields (`clock_start`, `deadline_unit`, `stage`) and a validator extension for `stage`; the A0–A12 axes are unchanged. Export `format_version` is 1.3, which adds `stage`, `audience` and `after` to stage cells. Approved by the operator 2026-12-13; `deadline_unit` is deferred.

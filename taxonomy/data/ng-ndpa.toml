@@ -286,6 +286,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "ng-ndpa"
+value = "awareness"
+text = "From becoming aware of the breach."
+cite = "NDPA s. 40(2)"
+evidence = "primary"
+source = "https://ncc.gov.ng/media/801/view"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "ng-ndpa"
 text = "Processors tell the controller on becoming aware (s. 40(1)); controllers tell the Commission within 72 hours of becoming aware of a breach likely to risk individuals' rights and freedoms (s. 40(2)), and data subjects immediately where the risk is high (s. 40(3)); information may follow in phases (s. 40(9)); every breach is recorded (s. 40(8)). High risk includes possible fraud, identity theft or exposure of sensitive data (GAID 2025 art. 33(2))."

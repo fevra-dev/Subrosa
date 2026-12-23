@@ -314,6 +314,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "kr-pipa"
+value = "awareness"
+text = "From learning of the leak."
+cite = "Enforcement Decree Art. 40(1)-(3)"
+evidence = "primary"
+source = "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "kr-pipa"
 tags = [{mode = "PROCEDURAL"}]

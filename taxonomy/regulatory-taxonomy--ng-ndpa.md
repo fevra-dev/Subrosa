@@ -97,6 +97,8 @@
   <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
 - `authority_deadline_hours:` **72** - Within 72 hours of becoming aware of a breach likely to result in a risk to individuals' rights and freedoms. (NDPA s. 40(2))  
   <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
+- `clock_start:` **awareness** - From becoming aware of the breach. (NDPA s. 40(2))  
+  <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
 - Processors tell the controller on becoming aware (s. 40(1)); controllers tell the Commission within 72 hours of becoming aware of a breach likely to risk individuals' rights and freedoms (s. 40(2)), and data subjects immediately where the risk is high (s. 40(3)); information may follow in phases (s. 40(9)); every breach is recorded (s. 40(8)). High risk includes possible fraud, identity theft or exposure of sensitive data (GAID 2025 art. 33(2)). (NDPA s. 40; GAID 2025 art. 33(2))  
   <sub>from 2023-06-13 · [primary](https://ncc.gov.ng/media/801/view), 2026-11-14</sub>
 

@@ -115,7 +115,7 @@ Prints the regimes in scope, the sectoral overlays that fire (and the ones that 
 python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toronto --markets eu,uk,ca,jp,us --data health,financial
 ```
 
-Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. US state breach laws are selected per state (`tx`, `wa`; `us-ca` and `us-in` for California and Indiana, since `ca` and `in` mean Canada and India). Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. Give your place with `--tz`: from a bare offset or UTC, whole-day deadlines are shown an hour or more early. Laws that cover only some kinds of data (health, financial and so on) are named at the top until you select them with `--data`. US state breach laws are selected per state (`tx`, `wa`; `us-ca` and `us-in` for California and Indiana, since `ca` and `in` mean Canada and India). Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
 
 ## What do AI models say about me?
 

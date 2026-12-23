@@ -503,6 +503,9 @@ def fired_overlays(recs: list[dict], regimes: set[str], data: set[str], overlays
     means the caller made no place selection (a whole-suite fold), so nothing is filtered.
     The entity-class half of S0 cannot be decided by a tool - the caller must confirm it
     from the trigger text."""
+    known = sorted(r["id"] for r in recs if is_sectoral(r))
+    if unknown := sorted(set(overlays) - set(known)):
+        raise ValueError(f"unknown overlay(s) {', '.join(unknown)}; known: {', '.join(known)}")
     codes = (set().union(*(where_codes(r) for r in regimes)) if regimes else set()) | set(place_countries)
     out = []
     for rec in recs:
@@ -997,7 +1000,8 @@ def scope_text(rep: dict, md: bool = False) -> str:
     return "\n".join(L) + "\n"
 
 
-EXPORT_FORMAT = "1.2"  # 1.1 adds `conflicts`, `code` and `places`; 1.2 adds the floor's `conditional` tier
+EXPORT_FORMAT = "1.3"  # 1.1 adds `conflicts`, `code` and `places`; 1.2 adds the floor's `conditional` tier;
+                       # 1.3 adds `stage`, `audience` and `after` to stage cells
 
 
 # ---------- breach clock (ADR-0012) ----------
@@ -1007,6 +1011,7 @@ CLOCK_START_NOTE = {
                               "would have been known with reasonable diligence",
     "classification": "this clock runs from classifying the incident (a later start, so the date shown is early)",
     "determination": "this clock runs from determining that a breach occurred (a later start, so the date shown is early)",
+    None: "the record does not say what starts this clock, so it may have started BEFORE the time you gave: read the text",
 }
 
 
@@ -1023,16 +1028,25 @@ def stage_view(rec: dict, scope: str, today: dt.date) -> dict:
 BREACH_ORDER = {"fixed": 0, "conditional": 0, "promptness": 2, "none": 3, "not-recorded": 4, "not-in-force": 5}
 
 
+def observes_local_time(tz: dt.tzinfo | None) -> bool:
+    """Whether `tz` is a place's zone, which knows its daylight-saving changes. An offset or UTC does not."""
+    key = getattr(tz, "key", None) or ""
+    return "/" in key and not key.startswith("Etc/")
+
+
 def due_at(start: dt.datetime, hours: int) -> dt.datetime:
     """The deadline `hours` after `start`, in UTC, on the reading that is never later than the law's.
 
     A cell records a clock in hours (A8.authority_deadline_hours) but not the unit the law uses:
     HIPAA's 60 calendar days is stored as 1,440 hours. Across a daylight-saving change, elapsed
     hours and calendar days on the local clock differ by an hour. Where `hours` is a whole number
-    of days, both readings are computed and the earlier is returned (ADR-0012 F1)."""
+    of days, both readings are computed and the earlier is returned (ADR-0012 F1). A start given
+    as an offset or UTC hides any daylight-saving change, so the date is taken an hour early."""
     elapsed = start.astimezone(dt.timezone.utc) + dt.timedelta(hours=hours)
     if hours % 24:
         return elapsed
+    if not observes_local_time(start.tzinfo):
+        return elapsed - dt.timedelta(hours=1)
     wall = (start + dt.timedelta(days=hours // 24)).astimezone(dt.timezone.utc)  # wall-clock arithmetic
     return min(elapsed, wall)
 
@@ -1052,7 +1066,10 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
         raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
     law = discovered.date()
     fired = floor(recs, schema, law, regimes, data, overlays, places)["overlays"]
+    every = floor(recs, schema, law, regimes, set(schema["trigger_data"]), overlays, places)["overlays"]
     by_id = {r["id"]: r for r in recs}
+    left_out = [{"id": o["id"], "data": by_id[o["id"]]["trigger"]["data"]}
+                for o in every if o["id"] not in {x["id"] for x in fired}]
     rows, ahead, stale = [], [], []
     for rg in sorted(regimes | {o["id"] for o in fired}):
         rid, _, s = rg.partition("/")
@@ -1095,17 +1112,17 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
                     due[k] = due_at(discovered, int(c["value"]))
                 else:
                     ref = ref if ":" in ref else f'{c["audience"]}:{ref}'
-                    due[k] = due_at(resolve(ref), int(c["value"]))
+                    due[k] = due_at(resolve(ref).astimezone(discovered.tzinfo), int(c["value"]))
             return due[k]
 
-        made = False
+        made = always = False  # an authority date; one that holds whatever the size of the breach
         for k, c in stages.items():
             d = resolve(k)
             rows.append(dict(base, kind="fixed", stage=c["stage"], audience=c["audience"],
                              after=c.get("after", "trigger"), chained=c.get("after", "trigger") != "trigger",
                              hours=int(c["value"]), due_utc=d.isoformat(),
                              due_local=d.astimezone(discovered.tzinfo).isoformat(), **evidence(c)))
-            made = made or c["audience"] == "authority"
+            made = always = always or c["audience"] == "authority"
         for key_view, conditional in ((v, False), (cv, True)):
             c = key_view.get("A8.authority_deadline_hours")
             if not c or (made and not conditional):
@@ -1118,11 +1135,9 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             if conditional:
                 row["only_if"] = _threshold_text(rec, s, c, schema)
             rows.append(row)
-            made = True
-        if made:
+            made, always = True, always or not conditional
+        if always or (made and base["clock_model"] != "promptness-standard"):
             continue
-        if any(r["regime"] == rg and r.get("audience") != "authority" for r in rows):
-            pass  # individuals' clocks only: still say what the regulator side is, below
         if model is None:
             split = sorted(x["id"] for x in rec.get("variant", []) if not s and any(
                 c["axis"] == "A8" and c.get("scope") == x["id"] for c in rec.get("cell", [])))
@@ -1134,7 +1149,11 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
             rows.append(dict(base, kind="promptness", **evidence(model)))
     rows.sort(key=lambda r: (BREACH_ORDER[r["kind"]], r.get("due_utc", ""), r["regime"]))
     return {"discovered": discovered.isoformat(), "law_as_of": law.isoformat(), "as_of": today.isoformat(),
-            "markets": sorted(markets), "data": sorted(data), "overlays_fired": fired, "rows": rows,
+            "markets": sorted(markets), "data": sorted(data), "overlays_fired": fired,
+            "overlays_not_included": left_out, "rows": rows,
+            "zone_note": None if observes_local_time(discovered.tzinfo) else (
+                "deadlines of whole days are shown an hour or more early, because an offset or UTC does not show "
+                "daylight-saving changes; give your place with --tz (e.g. America/Toronto) for the exact time"),
             "variants_not_selected": left,
             "changes_ahead": sorted(ahead, key=lambda x: (x["regime"], x["field"])), "stale": stale,
             "disclaimer": "Not legal advice. Each clock runs from its own trigger (awareness, discovery, "
@@ -1154,6 +1173,12 @@ def breach_text(rep: dict, md: bool = False) -> str:
         out.append(f"STALE: {s['regime']} last checked {s['current_as_of']} - re-check before relying on it")
     for o in rep["overlays_fired"]:
         out.append(f"OVERLAY {o['id']} fired ({o['why']}). Confirm the entity class first.")
+    if rep["overlays_not_included"]:
+        out.append("NOT INCLUDED: " + ", ".join(f"{o['id']} ({', '.join(o['data'])})" for o in rep["overlays_not_included"])
+                   + " - laws for these kinds of data in the places you gave. If the breach involved any, "
+                     "add the kind with --data")
+    if rep["zone_note"]:
+        out.append(f"NOTE: {rep['zone_note']}")
     if rep["variants_not_selected"]:
         hint = (" (a state whose code is also a country, like ca or in, is us-ca, us-in)"
                 if any(v.startswith("us-") for v in rep["variants_not_selected"]) else "")
@@ -1226,7 +1251,7 @@ def export_doc(recs: list[dict], schema: dict, today: dt.date) -> dict:
                    "state": cell_state(c, insts, today), "verification": verification(c),
                    "instrument": c["instrument"]}
             for k in ("value", "absent", "text", "cite", "evidence", "source", "checked", "doubt",
-                      "tags", "p", "from", "from_by", "until", "condition", "native"):
+                      "tags", "p", "from", "from_by", "until", "condition", "native", "stage", "audience", "after"):
                 if k in c:
                     row[k] = _plain(c[k])
             cells.append(row)
@@ -2117,7 +2142,11 @@ def main(argv: list[str] | None = None) -> int:
         csv = lambda v: set(v.split(",")) if v else None
         regimes = csv(args.regimes)
         places = (csv(args.places) or set()) if regimes is not None else csv(args.places)
-        res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays), places)
+        try:
+            res = floor(recs, schema, today, regimes, csv(args.data), csv(args.overlays), places)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
         derived = DERIVED_PAGES
         total = sum(1 for p in (ROOT / "taxonomy").glob("regulatory-taxonomy--*.md")
                     if p.stem.split("--", 1)[1] not in derived)

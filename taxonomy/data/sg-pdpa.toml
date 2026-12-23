@@ -288,6 +288,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "sg-pdpa"
+value = "determination"
+text = "From assessing the breach as notifiable, a step after becoming aware. The assessment must itself be reasonable and expeditious."
+cite = "PDPA s. 26D(1)"
+evidence = "primary"
+source = "https://sso.agc.gov.sg/Acts-Supp/40-2020"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "sg-pdpa"
 text = "`clock_model:` fixed-clock. ss. 26C–26H (2020 amendment): **3 calendar days to PDPC** from determining a breach notifiable; individuals \"as soon as practicable\" where significant harm likely (financial loss, physical/psychological harm, humiliation, reputational damage per PDPC guidance); **500+ affected individuals triggers PDPC notification regardless of harm assessment**. Tag: duty `PROCEDURAL`; the 500-person and significant-harm thresholds are direct functions of holdings — minimization shrinks both."

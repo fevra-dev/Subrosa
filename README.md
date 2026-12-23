@@ -122,11 +122,12 @@ Lists every regulator clock that one incident starts, soonest first, with the st
 ```
 python3 tools/selfcheck.py init        # private config: your name, facts to compare locally, models
 python3 tools/selfcheck.py plan        # every prompt that would be sent; sends nothing
-python3 tools/selfcheck.py run         # query the models; writes a hash-chained evidence log
-python3 tools/selfcheck.py report selfcheck-runs/run-...   # Markdown for a rectification or erasure request
+python3 tools/selfcheck.py run         # query the models; writes a hash-chained evidence log per provider
+python3 tools/selfcheck.py report selfcheck-runs/run-...                # private: which answers were right
+python3 tools/selfcheck.py report selfcheck-runs/run-... --for openai   # to send with a rectification or erasure request
 ```
 
-Asks OpenAI-compatible, Anthropic and Gemini models open questions about your name, next to fictional control names, and keeps a dated, tamper-evident log. Only your name is sent: the facts you list are compared on your machine, and the log records only which kinds matched. Answers from chat apps with web search can be added by hand (`add`), and `diff` compares runs before and after a request. One person per config, with a stated basis. ADR-0014.
+Asks OpenAI-compatible, Anthropic and Gemini models open questions about your name, next to fictional control names, and keeps a dated, tamper-evident log. Only your name is sent: the facts you list are compared on your machine and never logged. Keep the private report to yourself, since it says which answers were right; the `--for` report shows one provider its own answers and doesn't say which are true. Save the head hashes that `run` prints: `verify --head` then shows whether a log was replaced or added to. `run` exits 3 if too many calls failed to give a reading. A name can still give a fact away if you type one into it, so read what `plan` prints first. Answers from chat apps with web search can be added by hand (`add`), and `diff` compares runs before and after a request. One person per config, with a stated basis. ADR-0014.
 
 ## Free kits
 

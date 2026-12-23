@@ -1,6 +1,6 @@
 # ADR-0014 — Model self-check: what AI models say about you, as evidence
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; fix pass and independent review of it the same day (sections below). A first live run and operator sign-off, including the changes to Decisions 2, 3, 4 and 7, are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (no dependencies), ADR-0011 (the leverage view: rights as levers), ADR-0012 (fail closed; grades on everything)
 
@@ -30,23 +30,31 @@ People increasingly meet themselves in chatbot answers, and the rights that appl
 
    Keys come from environment variables named in the config. The config file is written mode 600.
 2. **Check without telling.** Prompts are built in one place (`plan`) from a fixed, versioned probe set (`PROBE_VERSION = "1"`) whose only variable is the name.
-   - The facts in `[truth]` are compared with answers locally. The log keeps only the labels that matched ("city"), never the values.
-   - Before anything is sent, every prompt is checked for `[truth]` values. One hit and the run refuses, writing nothing.
-   - `plan` prints every prompt and the call count, and sends nothing.
+   - The facts in `[truth]` are compared with answers locally, each time a report is asked for. The log holds nothing about which answers were right, not even a label (changed 2026-12-23, G2).
+   - Before anything is sent, every prompt is checked for `[truth]` values, the name included. One hit and the run refuses, writing nothing. The attestation is checked too, since every log holds it (R8). A name may hold only letters and name punctuation, at most six words (G1).
+   - `plan` prints every prompt and the call count, and sends nothing. It fails if the run would refuse.
+   - Keys go only to the configured address: redirects are refused, and addresses must be https, or http on this machine, where proxy settings are ignored (G8, R7).
 3. **Calibrate with fictional names.** Each probe also goes to control names built from uncommon parts, so a model that answers about anyone is read as inventing, not knowing.
    - Each prompt is sampled several times (default 3), because answers vary.
-   - Verdicts per model: *no association*; *associates real details* (labels matched in at least two answers); *answers about anyone* (claim rate on controls within 0.2 of the subject's); *claims that match nothing in your truth file*.
+   - Verdicts per model: *associates real details* (a detail said of the subject more often than of the fictional names, by more than chance would explain: one-sided Fisher exact test, p below 0.01, and at least twice as often as of any one fictional name); *a few answers matched, could be chance*; *says the same about fictional names*; *no association*; *answers about anyone* (claim rate on controls within 0.2 of the subject's); *claims that match nothing in your truth file*; *too few usable answers* (more than half the calls failed). With no fictional names to compare, no detail is called known (changed 2026-12-23, G3, G4, R3 to R5).
+   - An answer that holds a real detail is a claim even if it also hedges. A detail matches only as whole words, plurals included.
    - They are labelled heuristics in every output.
-4. **A hash-chained evidence log.** Each record (prompt, model, model version as reported by the provider, response id, time, answer, verdict inputs) carries the SHA-256 of its content and of the previous record. `verify` detects edited, deleted and reordered records.
+4. **A hash-chained evidence log, one file per provider.** Each record (prompt, model, model version as reported by the provider, response id, time, answer) carries the SHA-256 of its content and of the previous record. `verify` detects edited, deleted and reordered records, a log with no closing record, and anything added to a run's log after it ended.
+   - One file per provider means the log attached to a request shows that provider only its own answers (changed 2026-12-23, G2).
+   - Whoever can write the file can rebuild it or delete it. `run` and `add` print each head hash to save elsewhere, and `verify --head` checks a saved one (G6). For a hand-captured log, which can grow, it says how many records came after.
    - The report says plainly that a chain shows integrity, not time. For time, the head hash should be timestamped with a third party.
-5. **Memory and web are kept apart.** API calls measure the model without web search. Answers from chat apps that browse are captured by hand with `add`, labelled with the app and mode, and chained into the same log.
+5. **Memory and web are kept apart.** API calls measure the model without web search. Answers from chat apps that browse are captured by hand with `add`, labelled with the app and mode, and kept in a log of their own for that app.
 6. **One person, with a stated basis.**
    - At most three spellings of one name.
    - `attest` is required: "I am this person, or act for them with their written authority".
    - No batch mode, no list input, no search across names.
 
    This is friction, not enforcement (F1).
-7. **Shaped for rights, not reputation.** `report` gives a Markdown summary: models, claim rates, matched labels, excerpts, the chain's head hash, and which right fits which finding (rectification for inaccurate claims; objection and erasure for accurate but unwanted ones). `diff` compares runs before and after a request.
+7. **Shaped for rights, not reputation.** `report` writes one of two Markdown files (changed 2026-12-23, G2):
+   - The private one, for the subject: claim rates, matched details, excerpts, head hashes, and which right fits which finding (rectification for inaccurate claims; objection and erasure for accurate but unwanted ones).
+   - `report --for PROVIDER`, to send: that provider's answers only, every one about the subject, with a statement that quoting one doesn't confirm it.
+
+   `diff` compares runs before and after a request.
 8. **Out of scope:**
    - probing with the person's own PII (ProPILE's approach), because it discloses;
    - logprob-based membership inference;
@@ -69,10 +77,10 @@ Harder: probe wording, the "doesn't know" phrase list, and provider API shapes a
 ## Security Considerations & Mitigations
 
 1. **Used to profile someone else (F1).** A person could put another name in. Mitigations: one name with at most three spellings, a required attestation recorded in the log's first record, no batch mode, and documentation that names the misuse. A determined person can still fill in someone else's name. What the tool asks is what anyone could type into a chatbot; the uplift is the evidence trail, which is useful mainly to the person named.
-2. **The check discloses what it checks (F2).** Prompts carry only the name. Truth values are blocked before sending (`deny_run_that_would_send_a_truth_value`) and never logged (`deny_truth_values_in_the_log`, `report_names_the_head_hash_and_never_the_truth_file`).
-3. **A forged or edited log (F3).** Hash chain plus `verify` (`deny_edited_log_verifying`). The chain proves internal integrity only, and the report says so and recommends third-party timestamping.
+2. **The check discloses what it checks (F2).** Prompts carry only the name. Truth values are blocked before sending (`deny_run_that_would_send_a_truth_value`, `deny_a_truth_value_hidden_in_the_name`). The log and the report for a provider don't say which answers were right (`deny_a_log_that_says_which_facts_were_true`).
+3. **A forged or edited log (F3).** Hash chain plus `verify` (`deny_edited_log_verifying`, `deny_a_shortened_log_verifying`), and `--head` for a rebuilt log (`deny_a_rebuilt_log_matching_a_saved_head`). The chain proves internal integrity only, and the report says so and recommends third-party timestamping.
 4. **Overclaiming (F4).** Answers are samples. Verdicts are labelled heuristics, controls calibrate invention, failed calls are logged but not counted (`failed_calls_are_logged_not_counted`), and the report states the limits.
-5. **Secrets (F5).** Keys are read from the environment, never stored. The config holding the truth file is created mode 600. The repo `.gitignore` excludes `selfcheck.toml` and `selfcheck-runs/`.
+5. **Secrets (F5).** Keys are read from the environment, never stored. The config holding the truth file is created mode 600, and so is every log, in a 700 directory. Errors are logged by kind, without the exception's text, which can hold the key. The repo `.gitignore` excludes `selfcheck.toml` and `selfcheck-runs/`.
 6. **Provider terms (F6).** The tool uses each provider's API as documented and does not scrape chat interfaces.
 
 ## Independent Grill 2026-12-23
@@ -90,24 +98,88 @@ Harder: probe wording, the "doesn't know" phrase list, and provider API shapes a
 9. **G9 — The evidence log is world-readable.** The config is mode 600, but the log, which holds the answers, is 644 in a 755 directory.
 10. **G10 — An unexpected reply shape ends the run.** A `TypeError` is not caught, so one null field stops the remaining calls.
 
+The two attack scripts ran against the code as it was at commit `c8a0fc1`; check that out to reproduce.
+
+## Fix pass 2026-12-23
+
+Each fix has a test that fails without it, in `tools/tests/test_selfcheck.py`. Fake models and local servers only: nothing was sent to a provider.
+
+| Finding | Fix | Test |
+|---|---|---|
+| G1 | The guard checks the name too, and a name may hold only a name | `deny_a_truth_value_hidden_in_the_name`, `deny_a_name_that_carries_more_than_a_name` |
+| G2 | No match labels in the log; one log per provider; a separate report to send | `deny_a_log_that_says_which_facts_were_true`, `deny_showing_one_provider_the_others_answers` |
+| G3 | A hedge that states a real detail is a claim, and matches are read before "no association" | `deny_a_hedge_hiding_real_details`, `deny_a_single_match_reported_as_no_association`, `deny_a_claim_hidden_behind_a_hedge_going_unseen` |
+| G4 | Matches are compared with the fictional names', and match whole words only | `deny_common_facts_said_of_everyone_read_as_knowledge`, `deny_a_match_inside_another_word`, `deny_a_lucky_guess_read_as_knowledge` |
+| G5 | Typographic apostrophes and more refusal wordings are recognised | `deny_a_typographic_apostrophe_read_as_a_claim`, `deny_a_refusal_read_as_a_claim` |
+| G6 | A closing record, and `verify --head` | `deny_a_shortened_log_verifying`, `deny_a_rebuilt_log_matching_a_saved_head`, `deny_a_removed_capture_matching_the_head_add_printed` |
+| G7 | A missing key stops the run before it starts; a model with no usable answer gives exit code 3 | `deny_starting_without_a_key`, `deny_success_when_a_model_gave_no_usable_answer`, `deny_an_all_clear_from_a_few_answers` |
+| G8 | Redirects are refused | `deny_the_key_following_a_redirect` |
+| G9 | Logs are 600, in 700 directories | `deny_evidence_others_on_the_machine_can_read` |
+| G10 | Any failure in one call is logged and the run goes on | `deny_one_bad_reply_ending_the_run` |
+
+Found during the fix pass, and fixed:
+
+- **G11 — A blocked reply counted as "doesn't know".** A safety block or empty reply is now a failed call (`deny_a_blocked_or_empty_reply_read_as_ignorance`).
+- **G12 — The log could hold the API key.** A key with a stray newline raised an error whose text contains it (`deny_the_key_in_the_log`).
+- **G13 — The same model at two addresses was asked at only one**, twice, and logged as both (`same_model_at_two_addresses_is_asked_at_both`).
+
+### Independent review of the fix pass
+
+Verdict: not ready. Every finding below was reproduced as a failing test before it was fixed.
+
+| Finding | Fix | Test |
+|---|---|---|
+| R1 — A record with a second, hidden value for the same field verified | Each line must be byte for byte what the tool writes | `deny_a_second_value_hidden_in_a_record` |
+| R2 — A forged answer added after the saved head hash verified | A run's log is closed for good; additions to a hand-captured log are counted | `deny_an_answer_added_after_the_run_ended`, `answers_added_to_a_captured_log_are_counted` |
+| R3 — Guessing was read as knowledge up to 15 times in 40 with fictional names, and 39 in 40 without | The test in Decision 3 | `deny_a_lucky_guess_read_as_knowledge`, `deny_a_guess_that_fits_one_fictional_name_as_well_read_as_knowledge` |
+| R4 — If the calls about fictional names failed, the comparison was dropped and the run passed | No detail is called known, and the run exits 3 | `deny_an_accusation_when_the_fictional_names_failed` |
+| R5 — One usable answer in 18 gave "no association" | "Too few usable answers", exit 3 | `deny_an_all_clear_from_a_few_answers`, `a_few_failed_calls_do_not_spoil_a_run` |
+| R6 — "Secret Clinic, Inc." and "luthiers" did not match | Plurals, hyphens and end-of-word punctuation are ignored | `real_details_match_in_the_forms_models_write_them` |
+| R7 — A proxy setting sent the key for a local model to the proxy | Proxies are ignored for this machine | `deny_a_proxy_seeing_the_key_for_this_machine` |
+| R8 — A fact in the attestation reached every log | Refused | `deny_a_fact_in_the_attestation` |
+| R9 — Which fictional names were skipped hinted at a fact | None is skipped; the run refuses and asks for another seed | `deny_the_fictional_names_giving_a_fact_away` |
+| R10 — A test passed without its fix | It now checks the verdict it is named for | `deny_a_single_match_reported_as_no_association` |
+| R11 — Two `add` commands at once broke the chain | One writer at a time (not on Windows) | `answers_added_at_the_same_time_keep_the_chain` |
+| R12 — Some config mistakes crashed, and a question with braces was changed | A message, and the question is kept as typed | `deny_a_config_mistake_as_a_crash`, `single_brackets_get_a_message_that_says_so`, `a_captured_question_is_kept_as_typed` |
+
+Also fixed: invisible characters hid a fact from the guard (`deny_invisible_characters_hiding_a_fact`), and an answer with a Unicode line separator or a broken character made the log unreadable or ended the run (`deny_a_line_separator_breaking_the_log`).
+
+These second-round fixes have not had an independent review.
+
+**How often guessing is read as knowledge** (`.fable/grill-2026-12-23/selfcheck_rates.py`, 3,000 simulated runs per figure, default 3 samples). If each answer is a separate guess: 0.4% or less, with 3 or 10 fictional names. If the model makes the same guess for a name every time: up to 11% with 3 fictional names, and up to 4% with 10. A model that states a real detail in a third of its answers is recognised 89% of the time with 3 fictional names, and 99% with 10.
+
+What remains:
+
+- **A detail that is easy to guess from the name can still look like knowledge,** at the rates above. Set `controls = 10` for a result that will be relied on; it costs about 2.75 times as many calls as 3.
+- **Look-alike letters** (a Cyrillic "Т" in "Toronto") get past the leak guard.
+
+- **A name can still carry a fact that isn't in `[truth]`** ("Jane Doe Toronto", with no `city` listed). `plan` prints every prompt so it can be seen.
+- **Claims are recognised by phrase, in English.** An unrecognised refusal counts as a claim. An answer that says "I don't know" and also makes a false claim counts as "doesn't know", so the private report lists the longest of those to read.
+- **A captured answer can be removed from the end of a hand-captured log, and a whole log can be deleted,** without `verify` noticing, unless the head hash was saved and is given to `--head`.
+- **The provider already sees the questions.** Asking about a name tells it that someone is asking.
+
 ## Enforcement
 
-`tools/tests/test_selfcheck.py` (13 tests, no network):
+`tools/tests/test_selfcheck.py` (62 tests, no network). The tests for the grill's findings are in the fix table above; the rest are:
 
 | Test | What it checks |
 |---|---|
 | `test_every_prompt_carries_only_the_name` | Every prompt is the probe template with the name filled in, and no truth value |
 | `test_deny_run_that_would_send_a_truth_value` | A prompt containing a truth value stops the run before anything is written or sent |
-| `test_deny_truth_values_in_the_log` | A truth value no model said appears nowhere in the log |
+| `test_deny_truth_values_in_the_log` | A truth value no model said appears in no log |
 | `test_deny_edited_log_verifying` | An edited, a deleted and a reordered record are each detected |
 | `test_verdicts_separate_knowledge_invention_and_ignorance` | Three fake models produce the three verdicts |
 | `test_deny_list_of_people` | More than three names is refused |
 | `test_deny_missing_attestation` | A config without `attest` is refused |
-| `test_manual_capture_extends_the_chain` | A hand-captured answer joins the chain and is only accepted for the subject |
-| `test_report_names_the_head_hash_and_never_the_truth_file` | The report carries the head hash and no truth value |
+| `test_manual_capture_extends_the_chain` | A hand-captured answer gets a chained log of its own and is only accepted for the subject |
+| `test_report_names_the_head_hash_and_never_the_truth_file` | Both reports carry the head hash and no truth value that no model said |
 | `test_failed_calls_are_logged_not_counted` | Failed calls are kept in the log but left out of the verdicts |
 | `test_diff_shows_change_between_runs` | A model that stopped answering shows its claim rate falling |
 | `test_init_never_overwrites` | `init` refuses an existing file and writes mode 600 |
+| `test_deny_a_config_mistake_as_a_crash`, `test_deny_an_address_that_is_not_encrypted`, `test_deny_the_same_model_listed_twice`, `test_one_name_need_not_be_a_list` | Config mistakes are refused with a message |
+| `test_deny_plan_success_when_the_run_would_refuse`, `test_deny_reporting_on_a_broken_log_as_success` | Exit codes say when something is wrong |
+| `test_a_run_without_controls_says_it_is_not_calibrated`, `test_a_fictional_name_never_holds_a_truth_value`, `test_diff_says_when_the_runs_are_not_alike` | Comparisons that can't be trusted are avoided or labelled |
+| `test_deny_an_answer_that_acts_as_markup_in_a_report`, `test_a_refusal_is_read_as_the_answer` | Answers are quoted as plain text, and an OpenAI refusal is kept as the answer |
 | `test_adapters_send_the_prompt_and_parse_the_reply` | The OpenAI, Anthropic and Gemini adapters against a local server in each documented shape: paths, auth headers, prompt, parsed reply |
 
 ## Dogfood

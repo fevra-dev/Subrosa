@@ -37,7 +37,7 @@ A search on 2026-12-13 found open-source tools that *extract* ENF for authentica
    - The noise keeps how the channels relate: it is mixed along the principal axes of the sound beside the harmonic (for near-mono sound, the sum and the difference). Separate noise per channel stood out in the difference.
    - The noise comes from the operating system's secure generator, because predictable noise could be subtracted. If the generator is unavailable, `scrub` stops and writes nothing.
    - Two runs on one file give different output. This is noise, not a decoy (Decision 6): it carries no time or place.
-9. **`scrub --always` replaces harmonics 1 to 10 of both 50 and 60 Hz, hum or not (2026-12-23, requested by the operator).** Hum too quiet to detect can still date a file (G10), so a scrub that waits for detection cannot cover it.
+9. **`scrub --always` replaces harmonics 1 to 10 of both 50 and 60 Hz, hum or not (2026-12-23, approved by the operator the same day).** Hum too quiet to detect can still date a file (G10), so a scrub that waits for detection cannot cover it.
    - It is an option, not the default, because it alters recordings that carry no hum.
    - It notches at 0.1 Hz below, at and above nominal, at half the usual width, because quiet hum needs less depth. It covers supplies within about 0.2 Hz of nominal.
    - It stops at the 10th harmonic. The replaced bands widen with each harmonic, so going higher would cost more of the speech range.

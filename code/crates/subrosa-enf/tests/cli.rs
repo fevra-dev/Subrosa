@@ -66,6 +66,14 @@ fn hum_level(x: &[f32], f0: f64, k: usize) -> f64 {
     2.0 * re.hypot(im) / x.len() as f64
 }
 
+/// The known hum's level over the typical level at eight frequencies just beside it. Noise alone
+/// passes 3 about once in 8,000 tries.
+fn stands_out(x: &[f32], f0: f64, k: usize) -> f64 {
+    let beside = [-0.3, -0.25, -0.2, -0.15, 0.15, 0.2, 0.25, 0.3];
+    let power: f64 = beside.iter().map(|d| hum_level(x, f0 + d, k).powi(2)).sum();
+    hum_level(x, f0, k) / (power / beside.len() as f64).sqrt()
+}
+
 /// A hundredth of the hum's level, -40 dB, counts as removed.
 fn removed(before: &[f32], after: &[f32], f0: f64, k: usize) -> bool {
     hum_level(after, f0, k) < 0.01 * hum_level(before, f0, k)
@@ -143,7 +151,7 @@ fn deny_out_of_phase_stereo_hiding_the_hum() {
 fn deny_hum_hidden_under_content_common_to_both_channels() {
     // Loud shared content masks the hum in each channel; subtracting them reveals it.
     let shared: Vec<f64> = Rng(4).noise(40).iter().map(|v| v * 8.0).collect();
-    let h = hum(40, 60.0, &[1, 2, 3], 0.004);
+    let h = hum(40, 60.0, &[1, 2, 3], 0.001);
     let (l, r) = (mix(&shared, &h, 1.0), mix(&shared, &h, -1.0));
     let side = |c: &[Vec<f32>]| {
         c[0].iter()
@@ -155,9 +163,14 @@ fn deny_hum_hidden_under_content_common_to_both_channels() {
     assert_eq!(check(&path).0, FOUND);
     let (code, text, out) = scrub(&path);
     let c = read(&out);
+    let (before, after) = (
+        stands_out(&side(&read(&path)), 60.0, 1),
+        stands_out(&side(&c), 60.0, 1),
+    );
+    assert!(before > 20.0, "the fixture must carry hum, got {before:.1}");
     assert!(
-        removed(&side(&read(&path)), &side(&c), 60.0, 1),
-        "hum still in the difference signal, exit {code}\n{text}"
+        after < 3.0,
+        "hum still stands out {after:.1} times in the difference signal, exit {code}\n{text}"
     );
 }
 
@@ -215,9 +228,12 @@ fn deny_calling_an_unmeasurable_clip_clean() {
 
 #[test]
 fn deny_a_non_finite_sample_destroying_the_audio() {
-    let mut x = mix(&Rng(10).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.02), 1.0);
-    x[5000] = f32::NAN;
+    let x = mix(&Rng(10).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.02), 1.0);
     let path = write("nan", vec![x], wav::Encoding::Float32);
+    // The crate refuses to write such a file, so patch one sample after the 44-byte header.
+    let mut bytes = fs::read(&path).unwrap();
+    bytes[44 + 4 * 5000..][..4].copy_from_slice(&f32::NAN.to_le_bytes());
+    fs::write(&path, bytes).unwrap();
     assert_eq!(check(&path).0, ERROR);
     let (code, _, out) = scrub(&path);
     assert_eq!(code, ERROR);
@@ -266,4 +282,70 @@ fn deny_mistaking_music_for_hum() {
         assert_eq!(code, COULD_NOT_CHECK, "{name}\n{text}");
         assert_eq!(read(&path), read(&out), "{name}: the music must not be cut");
     }
+}
+
+/// Mean power of `x` at the given distances either side of harmonic `k` of 60 Hz.
+fn power_near(x: &[f32], k: usize, distances: &[f64]) -> f64 {
+    let at = |f: f64| {
+        let (re, im) = x.iter().enumerate().fold((0.0, 0.0), |(re, im), (i, &v)| {
+            let (s, c) = (2.0 * PI * f * i as f64 / RATE as f64).sin_cos();
+            (re + v as f64 * c, im + v as f64 * s)
+        });
+        re * re + im * im
+    };
+    let both = distances.iter().flat_map(|d| [-d, *d]);
+    both.map(|d| at(60.0 * k as f64 + d)).sum::<f64>() / (2 * distances.len()) as f64
+}
+
+#[test]
+fn deny_a_silent_gap_where_the_hum_was() {
+    // A notch alone lowers hum and noise alike, so undoing it brings the hum back. Noise as loud as
+    // the sound beside it leaves nothing to bring back.
+    let x = mix(&Rng(12).noise(120), &hum(120, 60.0, &[1, 2, 3], 0.02), 1.0);
+    let path = write("gap", vec![x], wav::Encoding::Float32);
+    let (code, text, out) = scrub(&path);
+    assert_eq!(code, 0, "{text}");
+    let after = &read(&out)[0];
+    for k in 1..=3 {
+        let steps = |from: f64| {
+            (0..24)
+                .map(|i| from + 0.0125 * i as f64)
+                .collect::<Vec<_>>()
+        };
+        let inside = power_near(after, k, &steps(0.0));
+        let beside = power_near(after, k, &steps(12.0));
+        let db = 10.0 * (inside / beside).log10();
+        println!("harmonic {k}: inside the notch is {db:.1} dB against beside it");
+        assert!(db.abs() < 6.0, "harmonic {k}: {db:.1} dB");
+    }
+}
+
+#[test]
+fn deny_digital_silence_wiping_the_recording() {
+    // A gated or edited file: 40 s of sound, then 60 s of exact zeros. The second channel is empty.
+    let mut x = mix(&Rng(13).noise(40), &hum(40, 60.0, &[1, 2, 3], 0.02), 1.0);
+    let sound = x.len();
+    x.resize(100 * RATE as usize, 0.0);
+    let silent = vec![0.0; x.len()];
+    let path = write("silence", vec![x, silent], wav::Encoding::Int(16));
+    let (code, text, out) = scrub(&path);
+    let (before, after) = (read(&path), read(&out));
+    let rms =
+        |v: &[f32]| (v.iter().map(|s| (*s as f64).powi(2)).sum::<f64>() / v.len() as f64).sqrt();
+    assert!(
+        rms(&after[0][..sound]) > 0.008,
+        "the recording was wiped: rms {}, exit {code}\n{text}",
+        rms(&after[0][..sound])
+    );
+    assert!(
+        removed(&before[0][..sound], &after[0][..sound], 60.0, 1),
+        "{text}"
+    );
+    let gap = power_near(
+        &after[0][..sound],
+        1,
+        &[0.0, 0.025, 0.05, 0.075, 0.1, 0.125],
+    );
+    let beside = power_near(&after[0][..sound], 1, &[12.0, 12.1, 12.2, 12.3, 12.4, 12.5]);
+    assert!(gap > 0.1 * beside, "the notch was left unfilled\n{text}");
 }

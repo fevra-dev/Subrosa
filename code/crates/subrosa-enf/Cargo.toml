@@ -21,6 +21,7 @@ system_must = "Record on battery away from mains where the source needs protecti
 workspace = true
 
 [dependencies]
+getrandom = "=0.2.16"
 
 [[bin]]
 name = "subrosa-enf"

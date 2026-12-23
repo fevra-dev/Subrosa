@@ -19,7 +19,7 @@
 //! PHIPA's necessity test in `taxonomy/regulatory-taxonomy--ca-on-phipa.md`.
 //!
 //! [`analyse`] reports whether a trace is present and extracts it.
-//! [`scrub`] removes it with zero-phase notch filters on the fundamental and
+//! [`scrub`] replaces it with noise, on the fundamental and
 //! its harmonics. A scrub is only done when [`analyse`] answers
 //! [`Verdict::NotFound`]; [`Verdict::CouldNotCheck`] is not a pass.
 //!
@@ -38,8 +38,9 @@
 //!   longer be checked against grid logs. Removing the trace also removes a way
 //!   to prove the recording is genuine.
 //!
-//! **Known limit (ADR-0013, G9):** a notch lowers the hum and the noise around it alike, so with loud
-//! hum part of the trace can still be read inside the notch. [`analyse`] does not detect that.
+//! **Known limit (ADR-0013, G10):** [`Verdict::NotFound`] means no hum stands out, not that there is
+//! none. Quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
+//! it alone.
 //!
 //! There is deliberately **no** function to add a hum from another time or
 //! place: that would forge evidence (ADR-0013).
@@ -64,7 +65,7 @@
 //!     .collect::<Vec<f32>>()];
 //! let s = Settings::default();
 //! assert_eq!(analyse(&x, rate, &s).verdict, Verdict::Found);
-//! scrub(&mut x, rate, &s);
+//! scrub(&mut x, rate, &s).unwrap();
 //! assert_eq!(analyse(&x, rate, &s).verdict, Verdict::NotFound);
 //! ```
 
@@ -288,7 +289,10 @@ fn peak(power: &[f64], bin_hz: f64, f0: f64, k: usize, s: &Settings) -> (f64, f6
         )
     };
     let (i, p) = top(kf * (f0 - s.wander_hz), kf * (f0 + s.wander_hz));
-    let (near, far) = (kf.sqrt().max(kf * s.wander_hz * 1.05), 3.0 * kf.sqrt());
+    if p == 0.0 {
+        return (f0, 0.0); // digital silence: no peak, so no frequency to report
+    }
+    let (near, far) = neighbourhood(k, s);
     let noise = top(kf * f0 - far, kf * f0 - near)
         .1
         .max(top(kf * f0 + near, kf * f0 + far).1);
@@ -371,43 +375,80 @@ fn is_hum(hits: &[usize], f0: f64, nominal: f64) -> bool {
     }
 }
 
-fn analyse_signal(x: &[f32], rate: u32, s: &Settings) -> Report {
-    let (x, r) = decimate(x, rate, target_rate(s.harmonics));
-    let w = (s.window_s * r).round() as usize;
-    let hop = ((s.hop_s * r).round() as usize).max(1);
-    if w < 16 || x.len() < w {
-        return could_not_check(format!("shorter than one {} s window", s.window_s), s);
-    }
-    let usable = |k: &usize| {
-        let kf = *k as f64;
-        kf * (60.0 + s.supply_hz) + 3.0 * kf.sqrt() < 0.38 * r
-    };
-    let ks: Vec<usize> = (1..=s.harmonics.max(1)).take_while(usable).collect();
-    if ks.is_empty() {
-        return could_not_check(format!("a {rate} Hz sample rate is too low"), s);
-    }
-    let n = (2 * w).next_power_of_two();
-    let bin_hz = r / n as f64;
-    let twiddle: Vec<(f64, f64)> = (0..n / 2)
-        .map(|i| {
-            let a = -2.0 * PI * i as f64 / n as f64;
-            (a.cos(), a.sin())
+/// Power spectra of windows of a signal, decimated to the band the harmonics need.
+struct Spectra {
+    x: Vec<f64>,
+    rate: f64,
+    hann: Vec<f64>,
+    twiddle: Vec<(f64, f64)>,
+    bin_hz: f64,
+    /// Harmonics that fit below the band limit.
+    ks: Vec<usize>,
+}
+
+impl Spectra {
+    fn new(x: &[f32], rate: u32, s: &Settings) -> Result<Self, String> {
+        let (x, r) = decimate(x, rate, target_rate(s.harmonics));
+        let w = (s.window_s * r).round() as usize;
+        if w < 16 || x.len() < w {
+            return Err(format!("shorter than one {} s window", s.window_s));
+        }
+        let usable = |k: &usize| {
+            let kf = *k as f64;
+            kf * (60.0 + s.supply_hz) + 3.0 * kf.sqrt() < 0.38 * r
+        };
+        let ks: Vec<usize> = (1..=s.harmonics.max(1)).take_while(usable).collect();
+        if ks.is_empty() {
+            return Err(format!("a {rate} Hz sample rate is too low"));
+        }
+        let n = (2 * w).next_power_of_two();
+        let turn = |i: usize, n: usize| 2.0 * PI * i as f64 / n as f64;
+        Ok(Spectra {
+            x,
+            rate: r,
+            hann: (0..w).map(|i| 0.5 - 0.5 * turn(i, w - 1).cos()).collect(),
+            twiddle: (0..n / 2)
+                .map(|i| (turn(i, n).cos(), -turn(i, n).sin()))
+                .collect(),
+            bin_hz: r / n as f64,
+            ks,
         })
-        .collect();
-    let hann: Vec<f64> = (0..w)
-        .map(|i| 0.5 - 0.5 * (2.0 * PI * i as f64 / (w - 1) as f64).cos())
-        .collect();
+    }
+
+    /// One power spectrum per window, a window every `hop_s` seconds.
+    fn windows(&self, hop_s: f64) -> impl Iterator<Item = Vec<f64>> + '_ {
+        let hop = ((hop_s * self.rate).round() as usize).max(1);
+        let half = self.twiddle.len();
+        (0..=self.x.len() - self.hann.len())
+            .step_by(hop)
+            .map(move |start| {
+                let (mut re, mut im) = (vec![0.0; 2 * half], vec![0.0; 2 * half]);
+                for (i, h) in self.hann.iter().enumerate() {
+                    re[i] = self.x[start + i] * h;
+                }
+                fft(&mut re, &mut im, &self.twiddle);
+                (0..half).map(|i| re[i] * re[i] + im[i] * im[i]).collect()
+            })
+    }
+}
+
+/// Inner and outer distance from harmonic `k` of the sound it is compared with, in Hz.
+fn neighbourhood(k: usize, s: &Settings) -> (f64, f64) {
+    let kf = k as f64;
+    (kf.sqrt().max(kf * s.wander_hz * 1.05), 3.0 * kf.sqrt())
+}
+
+fn analyse_signal(x: &[f32], rate: u32, s: &Settings) -> Report {
+    let spectra = match Spectra::new(x, rate, s) {
+        Ok(v) => v,
+        Err(why) => return could_not_check(why, s),
+    };
+    let (ks, bin_hz) = (&spectra.ks, spectra.bin_hz);
     let tried = supplies(s);
     let mut peaks = vec![vec![Vec::new(); ks.len()]; tried.len()];
-    for start in (0..=x.len() - w).step_by(hop) {
-        let (mut re, mut im) = (vec![0.0; n], vec![0.0; n]);
-        for i in 0..w {
-            re[i] = x[start + i] * hann[i];
-        }
-        fft(&mut re, &mut im, &twiddle);
-        let power: Vec<f64> = (0..n / 2).map(|i| re[i] * re[i] + im[i] * im[i]).collect();
+    for power in spectra.windows(s.hop_s) {
         for (rows, &(_, f0)) in peaks.iter_mut().zip(&tried) {
-            for (row, &k) in rows.iter_mut().zip(&ks) {
+            for (row, &k) in rows.iter_mut().zip(ks) {
                 row.push(peak(&power, bin_hz, f0, k, s));
             }
         }
@@ -552,6 +593,18 @@ pub struct Notched {
     pub harmonics: Vec<usize>,
 }
 
+/// The operating system gave no random numbers, so nothing could be filled in safely.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RngUnavailable;
+
+impl std::fmt::Display for RngUnavailable {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("the operating system's random number generator is unavailable")
+    }
+}
+
+impl std::error::Error for RngUnavailable {}
+
 /// Passes before giving up: one per supply or stretch that needs its own notches.
 const PASSES: usize = 6;
 
@@ -559,62 +612,144 @@ const PASSES: usize = 6;
 ///
 /// Finds the strongest trace, notches the harmonics that carry it in all channels alike (so no mix
 /// of them brings it back), and repeats until [`analyse`] finds nothing more. Harmonics without hum
-/// are left alone, because notching them would only damage the content. Harmonic `k` gets a notch
-/// `k * notch_width_hz` wide, applied twice, forward and backward, so it adds no phase shift.
+/// are left alone, because notching them would only damage the content.
 ///
-/// Audio too short to measure gets the first three harmonics of both grids notched. Call
-/// [`analyse`] on the result: only [`Verdict::NotFound`] means the trace is gone.
-pub fn scrub(channels: &mut [Vec<f32>], rate: u32, s: &Settings) -> Vec<Notched> {
+/// A notch lowers the hum and the noise around it alike, which leaves the hum readable inside the
+/// notch. So each notch is filled with noise at the level of the sound beside it. The noise comes
+/// from the operating system's secure generator: predictable noise could be subtracted again.
+///
+/// Audio too short to measure gets the first three harmonics of both grids notched, unfilled. Call
+/// [`analyse`] on the result: only [`Verdict::NotFound`] means no trace stands out.
+pub fn scrub(
+    channels: &mut [Vec<f32>],
+    rate: u32,
+    s: &Settings,
+) -> Result<Vec<Notched>, RngUnavailable> {
     let mut done = Vec::new();
     if channels.iter().flatten().any(|v| !v.is_finite()) {
-        return done;
+        return Ok(done);
     }
     for _ in 0..PASSES {
         let r = analyse(channels, rate, s);
-        let lines = match r.verdict {
-            Verdict::Found => vec![Notched {
-                centre_hz: r.centre_hz,
-                harmonics: r
-                    .harmonics
-                    .iter()
-                    .filter(|h| h.snr_db > s.presence_db)
-                    .map(|h| h.k)
-                    .collect(),
-            }],
-            Verdict::CouldNotCheck(_) if r.harmonics.is_empty() => [Grid::Hz50, Grid::Hz60]
-                .map(|g| Notched {
-                    centre_hz: g.nominal(),
-                    harmonics: vec![1, 2, 3],
-                })
-                .to_vec(),
+        match r.verdict {
+            Verdict::Found => {
+                let line = Notched {
+                    centre_hz: r.centre_hz,
+                    harmonics: r
+                        .harmonics
+                        .iter()
+                        .filter(|h| h.snr_db > s.presence_db)
+                        .map(|h| h.k)
+                        .collect(),
+                };
+                let mut track = r.track;
+                track.sort_by(f64::total_cmp);
+                let at = |part: f64| track[((track.len() - 1) as f64 * part) as usize];
+                let supplies = [at(0.05), r.centre_hz, at(0.95)];
+                for c in channels.iter_mut() {
+                    replace_with_noise(c, rate, &line, &supplies, s)?;
+                }
+                done.push(line);
+            }
+            Verdict::CouldNotCheck(_) if r.harmonics.is_empty() => {
+                for centre_hz in [50.0, 60.0] {
+                    let line = Notched {
+                        centre_hz,
+                        harmonics: vec![1, 2, 3],
+                    };
+                    for c in channels.iter_mut() {
+                        let mut x: Vec<f64> = c.iter().map(|&v| v as f64).collect();
+                        for &k in &line.harmonics {
+                            notch(&mut x, k, &[centre_hz; 3], rate, s);
+                        }
+                        c.iter_mut().zip(x).for_each(|(o, v)| *o = v as f32);
+                    }
+                    done.push(line);
+                }
+                break;
+            }
             _ => break,
-        };
-        for c in channels.iter_mut() {
-            notch(c, rate, &lines, s);
-        }
-        done.extend(lines);
-        if r.verdict != Verdict::Found {
-            break;
         }
     }
-    done
+    Ok(done)
 }
 
-fn notch(samples: &mut [f32], rate: u32, lines: &[Notched], s: &Settings) {
-    let rate = rate as f64;
-    let mut x: Vec<f64> = samples.iter().map(|&v| v as f64).collect();
-    for line in lines {
-        for k in line.harmonics.iter().map(|&k| k as f64) {
-            if k * (line.centre_hz + s.notch_width_hz) < 0.5 * rate {
-                for _ in 0..2 {
-                    notch_zero_phase(&mut x, k * line.centre_hz, k * s.notch_width_hz, rate);
-                }
-            }
+/// Notch harmonic `k` at each of the supply frequencies the hum was seen at, so its whole wander
+/// falls inside the deep part.
+fn notch(x: &mut [f64], k: usize, supplies: &[f64], rate: u32, s: &Settings) {
+    let kf = k as f64;
+    for f in supplies.iter().map(|f| kf * f) {
+        if f + kf * s.notch_width_hz < 0.5 * rate as f64 {
+            notch_zero_phase(x, f, kf * s.notch_width_hz, rate as f64);
         }
     }
-    for (o, v) in samples.iter_mut().zip(x) {
-        *o = v as f32;
+}
+
+/// Notch the harmonics in `line`, then fill each notch with noise as loud as the sound beside it.
+fn replace_with_noise(
+    samples: &mut [f32],
+    rate: u32,
+    line: &Notched,
+    supplies: &[f64],
+    s: &Settings,
+) -> Result<(), RngUnavailable> {
+    let levels = noise_levels(samples, rate, line, s);
+    let mut x: Vec<f64> = samples.iter().map(|&v| v as f64).collect();
+    let white = white_noise(x.len())?;
+    for (&k, level) in line.harmonics.iter().zip(levels) {
+        notch(&mut x, k, supplies, rate, s);
+        let mut rest = white.clone();
+        notch(&mut rest, k, supplies, rate, s);
+        for ((v, w), r) in x.iter_mut().zip(&white).zip(&rest) {
+            *v += level * (w - r);
+        }
     }
+    samples.iter_mut().zip(x).for_each(|(o, v)| *o = v as f32);
+    Ok(())
+}
+
+/// For each harmonic in `line`, the rms of white noise as dense as the sound beside that harmonic.
+/// Medians over time and frequency, so a passing tone or a loud moment does not set the level.
+fn noise_levels(samples: &[f32], rate: u32, line: &Notched, s: &Settings) -> Vec<f64> {
+    let Ok(spectra) = Spectra::new(samples, rate, s) else {
+        return vec![0.0; line.harmonics.len()];
+    };
+    let mut beside = vec![Vec::new(); line.harmonics.len()];
+    for power in spectra.windows(s.window_s) {
+        if power.iter().all(|&p| p == 0.0) {
+            continue; // digital silence says nothing about how loud the sound is
+        }
+        for (seen, &k) in beside.iter_mut().zip(&line.harmonics) {
+            let (near, far) = neighbourhood(k, s);
+            let bin = |d: f64| ((k as f64 * line.centre_hz + d) / spectra.bin_hz) as usize;
+            seen.extend_from_slice(&power[bin(-far)..bin(-near)]);
+            seen.extend_from_slice(&power[bin(near)..bin(far)]);
+        }
+    }
+    // White noise of rms 1 at the full rate gives this mean power per bin; the median of noise
+    // power is ln 2 of its mean.
+    let energy: f64 = spectra.hann.iter().map(|h| h * h).sum();
+    let unit = energy * spectra.rate / rate as f64 * std::f64::consts::LN_2;
+    beside
+        .into_iter()
+        .map(|v| {
+            if v.is_empty() {
+                0.0
+            } else {
+                (median(v) / unit).sqrt()
+            }
+        })
+        .collect()
+}
+
+/// Uniform noise of rms 1 from the operating system's secure generator.
+fn white_noise(n: usize) -> Result<Vec<f64>, RngUnavailable> {
+    let mut bytes = vec![0u8; 2 * n];
+    getrandom::getrandom(&mut bytes).map_err(|_| RngUnavailable)?;
+    Ok((0..n)
+        .map(|i| i16::from_le_bytes([bytes[2 * i], bytes[2 * i + 1]]))
+        .map(|v| (v as f64 + 0.5) / 32768.0 * 3f64.sqrt())
+        .collect())
 }
 
 /// Pearson correlation of two equal-length series (used to check whether a trace survived).
@@ -733,7 +868,7 @@ mod tests {
     fn deny_trace_survives_scrub() {
         let s = Settings::default();
         let mut x = recording(Some(60.0));
-        scrub(&mut x, RATE, &s);
+        scrub(&mut x, RATE, &s).unwrap();
         let r = analyse(&x, RATE, &s);
         assert!(
             r.verdict != Verdict::Found,
@@ -761,7 +896,7 @@ mod tests {
     fn deny_scrub_damaging_content_outside_the_notches() {
         let before = recording(Some(60.0));
         let mut after = before.clone();
-        scrub(&mut after, RATE, &Settings::default());
+        scrub(&mut after, RATE, &Settings::default()).unwrap();
         for f in [440.0, 1000.0] {
             let db = 10.0 * (band_power(&after[0], f) / band_power(&before[0], f)).log10();
             assert!(db.abs() < 0.5, "{f} Hz changed by {db:.2} dB");
@@ -814,6 +949,17 @@ mod tests {
     }
 
     #[test]
+    fn deny_writing_samples_that_are_not_numbers() {
+        let a = wav::Audio {
+            rate: RATE,
+            encoding: wav::Encoding::Int(16),
+            channels: vec![vec![0.5, f32::NAN]],
+            dropped_chunks: vec![],
+        };
+        assert!(wav::encode(&a).is_err(), "NaN would be written as silence");
+    }
+
+    #[test]
     fn float_and_24_bit_round_trip() {
         for enc in [wav::Encoding::Float32, wav::Encoding::Int(24)] {
             let a = wav::Audio {
@@ -833,13 +979,15 @@ mod tests {
     #[test]
     fn deny_notching_harmonics_without_hum() {
         let mut x = recording(Some(60.0));
-        let done = scrub(&mut x, RATE, &Settings::default());
+        let done = scrub(&mut x, RATE, &Settings::default()).unwrap();
         assert_eq!(
             done.iter().map(|n| &n.harmonics[..]).collect::<Vec<_>>(),
             [[1, 2, 3]],
             "only the harmonics that carry hum may be notched"
         );
         let mut quiet = recording(None);
-        assert!(scrub(&mut quiet, RATE, &Settings::default()).is_empty());
+        assert!(scrub(&mut quiet, RATE, &Settings::default())
+            .unwrap()
+            .is_empty());
     }
 }

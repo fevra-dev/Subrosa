@@ -282,7 +282,7 @@ def stage_key(c: dict) -> str:
 
 def stage_errors(where: str, c: dict, rec: dict) -> list[str]:
     """ADR-0012: a stage names what it is, who receives it and what it counts from; the chain
-    of `after` links must end at the trigger; an authority clock must be one of its stages."""
+    of `after` links must end at the trigger."""
     errs = []
     if c.get("stage") not in STAGES:
         errs.append(f"{where}: stage {c.get('stage')!r} not in {STAGES}")
@@ -301,17 +301,6 @@ def stage_errors(where: str, c: dict, rec: dict) -> list[str]:
             return errs + [f"{where}: after {c.get('after')!r} does not lead back to the trigger"]
         seen.add(ref)
         cur = peers[ref]
-    first = next((o for o in rec.get("cell", []) if o.get("field") == "stage" and o.get("audience") == "authority"
-                  and o.get("scope", "") == c.get("scope", "")), None)
-    if c is first:
-        dl = [o for o in rec.get("cell", []) if o.get("axis") == "A8" and o.get("field") == "authority_deadline_hours"
-              and o.get("scope", "") == c.get("scope", "") and not o.get("condition") and o.get("instrument") == c.get("instrument")]
-        firsts = {o.get("value") for o in peers.values() if o.get("audience") == "authority" and binds_everyone(o)
-                  and o.get("after", "trigger") == "trigger" and o.get("instrument") == c.get("instrument")}
-        for o in dl:
-            if "value" in o and o["value"] not in firsts:
-                errs.append(f"{where}: authority_deadline_hours {o['value']} is not one of this regime's authority "
-                            f"stages for everyone counted from the trigger {sorted(firsts, key=str)}")
     return errs
 
 
@@ -327,8 +316,9 @@ def after_key(c: dict) -> str | None:
 
 
 def stage_timeline_errors(rec: dict, today: dt.date) -> list[str]:
-    """ADR-0012: on every date the law changes, each stage in force still has the stage it counts from,
-    and a report owed by some organisations never stands without a word on everyone else."""
+    """ADR-0012, checked on every date the law changes: each stage in force still has the stage it counts from;
+    an authority clock is one of its stages; and a report owed by some organisations, or above some size,
+    never stands in for the one everyone owes."""
     stages = [c for c in rec.get("cell", []) if c.get("field") == "stage"]
     if not stages:
         return []
@@ -337,16 +327,26 @@ def stage_timeline_errors(rec: dict, today: dt.date) -> list[str]:
     errs = {}
     for s in scopes(rec):
         for day in sorted(dates):
-            live = stage_view(rec, s, day)
+            if not variant_live(rec, s, day):
+                continue
+            live, general, v = stage_view(rec, s, day), stage_view(rec, "", day), view(rec, s, day)
             for key, c in live.items():
                 if after_key(c) and after_key(c) not in live:
                     errs.setdefault((s, key), f"{regime_id(rec, s)}: stage {key} counts from {after_key(c)}, "
                                               f"which is not in force on {day}")
+                if key in general and binds_everyone(general[key]) and not binds_everyone(c):
+                    errs.setdefault((s, key), f"{regime_id(rec, s)}: conditional stage {key} replaces the report everyone "
+                                              f"owes on {day}; record what is owed below the threshold")
             owed = [c for c in live.values() if c["audience"] == "authority"]
-            v = view(rec, s, day)
-            if any(c.get("entity") for c in owed) and not any(map(binds_everyone, owed)) \
-                    and "A8.authority_deadline_hours" not in v \
-                    and v.get("A8.clock_model", {}).get("value") != "promptness-standard":
+            deadline = v.get("A8.authority_deadline_hours")
+            mates = [c for c in owed if deadline and c["instrument"] == deadline["instrument"]]
+            firsts = {c["value"] for c in mates if binds_everyone(c) and after_key(c) is None}
+            if mates and deadline["value"] not in firsts:
+                errs.setdefault((s, "deadline", deadline["value"]),
+                                f"{regime_id(rec, s)}: authority_deadline_hours {deadline['value']} is not one of this regime's "
+                                f"authority stages for everyone counted from the trigger {sorted(firsts)} on {day}")
+            if owed and all(c.get("entity") for c in owed) and not deadline \
+                    and v.get("A8.clock_model", {}).get("value") not in ("promptness-standard", "none"):
                 errs.setdefault((s, None), f"{regime_id(rec, s)}: on {day} only some kinds of organisation have a report "
                                            "to the authority; record what everyone else owes")
     return list(errs.values())
@@ -1160,7 +1160,8 @@ def due_at(start: dt.datetime, hours: int, zones: list[dt.tzinfo] = ()) -> dt.da
 
 def evidence(c: dict) -> dict:
     return {"grade": verification(c), "flagged": is_flagged(c), "cite": c.get("cite", ""),
-            "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", "")}
+            "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", ""),
+            "doubt": c.get("doubt", "")}
 
 
 def is_stale(rec: dict, schema: dict, today: dt.date) -> bool:
@@ -1168,10 +1169,95 @@ def is_stale(rec: dict, schema: dict, today: dt.date) -> bool:
     return cur is None or (today - cur).days > schema["stale_days"]
 
 
+def breach_rows(rec: dict, s: str, law: dt.date, schema: dict, discovered: dt.datetime, overlay: bool) -> list[dict]:
+    """One regime's rows under the law of one date: its dated reports, or why there is no date, and its rule."""
+    rg, rows, zones = regime_id(rec, s), [], law_zones(rec["id"])
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    a8 = [c for c in rec.get("cell", []) if c["axis"] == "A8" and c.get("scope", "") in ("", s)]
+    if not variant_live(rec, s, law):
+        return [{"regime": rg, "kind": "not-in-force", "law_on": None}]
+    v, cv = view(rec, s, law), view(rec, s, law, conditional=True)
+    model = v.get("A8.clock_model")
+    base = {"regime": rg, "law_on": None, "overlay": overlay,
+            "clock_model": model["value"] if model else None,
+            "threshold": (v.get("A8.threshold") or {}).get("value"),
+            "threshold_kind": (v.get("A8.threshold_kind") or {}).get("value")}
+
+    starts = clock_starts(rec, s, law)
+
+    def started(audience):
+        start = starts.get(audience, starts.get(None))
+        return {"clock_start": start, **({"start_note": CLOCK_START_NOTE[start]} if start in CLOCK_START_NOTE else {})}
+
+    base.update(started("authority"), entity=None)
+    stages = stage_view(rec, s, law)
+    due = {}
+
+    def resolve(k):
+        if k not in due:
+            c = stages[k]
+            ref = after_key(c)
+            if ref is None:
+                due[k] = due_at(discovered, int(c["value"]), zones), c["audience"]
+            else:
+                earlier, first = resolve(ref)
+                due[k] = due_at(earlier.astimezone(discovered.tzinfo), int(c["value"]), zones), first
+        return due[k]
+
+    # An authority date for any kind of organisation; one that also holds whatever the size of the breach.
+    made = always = False
+    shown = set()  # hours from the trigger already dated for everyone
+    for k, c in stages.items():
+        d, first = resolve(k)
+        row = dict({k: x for k, x in base.items() if k != "start_note"}, **started(first))
+        if c.get("condition"):
+            row["only_if"] = _threshold_text(rec, s, c, schema)
+        if c.get("entity"):
+            row.update(entity=c["entity"], entity_label=schema["entities"][c["entity"]])
+        rows.append(dict(row, kind="conditional" if c.get("condition") else "fixed", stage=c["stage"], audience=c["audience"],
+                         after=c.get("after", "trigger"), chained=c.get("after", "trigger") != "trigger",
+                         hours=int(c["value"]), due_utc=d.isoformat(),
+                         due_local=d.astimezone(discovered.tzinfo).isoformat(), **evidence(c)))
+        if c["audience"] == "authority":
+            made, always = made or not c.get("entity"), always or binds_everyone(c)
+            if binds_everyone(c) and after_key(c) is None:
+                shown.add(c["value"])
+    for key_view, conditional in ((v, False), (cv, True)):
+        c = key_view.get("A8.authority_deadline_hours")
+        if not c or (c["value"] in shown and not conditional):
+            continue
+        due = due_at(discovered, int(c["value"]), zones)
+        row = dict(base, kind="conditional" if conditional else "fixed", hours=int(c["value"]),
+                   audience="authority", stage=None, chained=False,
+                   due_utc=due.isoformat(), due_local=due.astimezone(discovered.tzinfo).isoformat(),
+                   **evidence(c))
+        if conditional:
+            row["only_if"] = _threshold_text(rec, s, c, schema)
+        rows.append(row)
+        made, always = True, always or not conditional
+    if always or (made and base["clock_model"] != "promptness-standard"):
+        if model:
+            rows.append({"regime": rg, "kind": "rule", "law_on": None, "clock_model": model["value"], **evidence(model)})
+        return rows
+    if model is None:
+        split = sorted(x["id"] for x in rec.get("variant", []) if not s and any(
+            c["axis"] == "A8" and c.get("scope") == x["id"] for c in rec.get("cell", [])))
+        rows.append(dict(base, kind="not-recorded", per_variant=split,
+                         ahead=any(cell_state(c, insts, law) in ("pending", "proposed") for c in a8),
+                         notes=[evidence(c) for c in a8 if c["field"] == NOTE and cell_state(c, insts, law) == "in-force"]))
+    elif model["value"] == "none":
+        rows.append(dict(base, kind="none", **evidence(model)))
+    else:
+        # promptness-standard, or a fixed-clock regime whose hours are not recorded: no number, no date.
+        rows.append(dict(base, kind="promptness", **evidence(model)))
+    return rows
+
+
 def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str], data: set[str],
                   overlays: set[str], discovered: dt.datetime) -> dict:
-    """Every clock for one incident, soonest first. Law is read as of the discovery date on the regulator's
-    calendar (the latest of them, where a country has several zones); `today` is used only for currency. Nothing is computed from a regime with no fixed number."""
+    """Every clock for one incident, soonest first. Law is read as of the discovery date. At any moment the date
+    differs around the world, so a rule that changes on one of those dates is shown in both versions. `today` is
+    used only for currency. Nothing is computed from a regime with no fixed number."""
     if discovered.tzinfo is None:
         raise ValueError("--discovered needs a UTC offset or --tz; a deadline cannot be computed from a time "
                          "with no zone")
@@ -1181,110 +1267,42 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
     bad = sorted(data - set(schema["trigger_data"]))
     if bad:
         raise ValueError(f"unknown data class(es) {', '.join(bad)}; known: {', '.join(schema['trigger_data'])}")
-    newest = max(discovered.astimezone(z).date() for z in law_zones(""))
-    fired = floor(recs, schema, newest, regimes, data, overlays, places)["overlays"]
-    every = floor(recs, schema, newest, regimes, set(schema["trigger_data"]), overlays, places)["overlays"]
+    law = discovered.date()
+    # Clocks run from UTC-12 to UTC+14, so these are all the dates it can be anywhere.
+    days = sorted({(discovered.astimezone(dt.timezone.utc) + dt.timedelta(hours=h)).date() for h in (-12, 0, 14)})
+    fired = floor(recs, schema, law, regimes, data, overlays, places)["overlays"]
+    every = floor(recs, schema, law, regimes, set(schema["trigger_data"]), overlays, places)["overlays"]
     by_id = {r["id"]: r for r in recs}
     left_out = [{"id": o["id"], "data": by_id[o["id"]]["trigger"]["data"]}
                 for o in every if o["id"] not in {x["id"] for x in fired}]
-    rows, rules, ahead, stale, read_on, changing = [], [], [], [], {}, []
+    rows, ahead, stale, changing = [], [], [], []
     for rg in sorted(regimes | {o["id"] for o in fired}):
         rid, _, s = rg.partition("/")
         rec = by_id[rid]
         if is_stale(rec, schema, today):
             stale.append({"regime": rg, "current_as_of": str(currency(rec, today))})
         insts = {i["id"]: i for i in rec.get("instrument", [])}
-        zones = law_zones(rid)
-        there = [discovered.astimezone(z).date() for z in zones]
-        law = max(there)
-        read_on[rg] = law.isoformat()
         a8 = [c for c in rec.get("cell", []) if c["axis"] == "A8" and c.get("scope", "") in ("", s)]
-        if any(cell_state(c, insts, min(there)) != cell_state(c, insts, law) for c in a8) \
-                or variant_live(rec, s, min(there)) != variant_live(rec, s, law):
-            changing.append(rg)
         for c in a8:
-            if cell_state(c, insts, law) in ("pending", "proposed"):
-                ahead.append({"regime": rg, "state": cell_state(c, insts, law), "field": c["field"],
+            if cell_state(c, insts, days[-1]) in ("pending", "proposed"):
+                ahead.append({"regime": rg, "state": cell_state(c, insts, days[-1]), "field": c["field"],
                               "value": c.get("value"), "when": _when(c, insts).replace("**", ""),
                               "text": c.get("text", "")})
-        if not variant_live(rec, s, law):
-            rows.append({"regime": rg, "kind": "not-in-force", "law_as_of": law.isoformat()})
-            continue
-        v, cv = view(rec, s, law), view(rec, s, law, conditional=True)
-        model = v.get("A8.clock_model")
-        base = {"regime": rg, "law_as_of": law.isoformat(), "overlay": rid in {o["id"] for o in fired},
-                "clock_model": model["value"] if model else None,
-                "threshold": (v.get("A8.threshold") or {}).get("value"),
-                "threshold_kind": (v.get("A8.threshold_kind") or {}).get("value")}
-
-        starts = clock_starts(rec, s, law)
-
-        def started(audience):
-            start = starts.get(audience, starts.get(None))
-            return {"clock_start": start, **({"start_note": CLOCK_START_NOTE[start]} if start in CLOCK_START_NOTE else {})}
-
-        base.update(started("authority"), entity=None)
-        stages = stage_view(rec, s, law)
-        due = {}
-
-        def resolve(k):
-            if k not in due:
-                c = stages[k]
-                ref = after_key(c)
-                if ref is None:
-                    due[k] = due_at(discovered, int(c["value"]), zones), c["audience"]
-                else:
-                    earlier, first = resolve(ref)
-                    due[k] = due_at(earlier.astimezone(discovered.tzinfo), int(c["value"]), zones), first
-            return due[k]
-
-        # An authority date for any kind of organisation; one that also holds whatever the size of the breach.
-        made = always = False
-        shown = set()  # hours from the trigger already dated for everyone
-        for k, c in stages.items():
-            d, first = resolve(k)
-            row = dict({k: x for k, x in base.items() if k != "start_note"}, **started(first))
-            if c.get("condition"):
-                row["only_if"] = _threshold_text(rec, s, c, schema)
-            if c.get("entity"):
-                row.update(entity=c["entity"], entity_label=schema["entities"][c["entity"]])
-            rows.append(dict(row, kind="conditional" if c.get("condition") else "fixed", stage=c["stage"], audience=c["audience"],
-                             after=c.get("after", "trigger"), chained=c.get("after", "trigger") != "trigger",
-                             hours=int(c["value"]), due_utc=d.isoformat(),
-                             due_local=d.astimezone(discovered.tzinfo).isoformat(), **evidence(c)))
-            if c["audience"] == "authority":
-                made, always = made or not c.get("entity"), always or binds_everyone(c)
-                if binds_everyone(c) and after_key(c) is None:
-                    shown.add(c["value"])
-        for key_view, conditional in ((v, False), (cv, True)):
-            c = key_view.get("A8.authority_deadline_hours")
-            if not c or (c["value"] in shown and not conditional):
-                continue
-            due = due_at(discovered, int(c["value"]), zones)
-            row = dict(base, kind="conditional" if conditional else "fixed", hours=int(c["value"]),
-                       audience="authority", stage=None, chained=False,
-                       due_utc=due.isoformat(), due_local=due.astimezone(discovered.tzinfo).isoformat(),
-                       **evidence(c))
-            if conditional:
-                row["only_if"] = _threshold_text(rec, s, c, schema)
-            rows.append(row)
-            made, always = True, always or not conditional
-        if always or (made and base["clock_model"] != "promptness-standard"):
-            if model:
-                rules.append({"regime": rg, "clock_model": model["value"], **evidence(model)})
-            continue
-        if model is None:
-            split = sorted(x["id"] for x in rec.get("variant", []) if not s and any(
-                c["axis"] == "A8" and c.get("scope") == x["id"] for c in rec.get("cell", [])))
-            rows.append(dict(base, kind="not-recorded", per_variant=split, ahead=any(a["regime"] == rg for a in ahead),
-                             notes=[evidence(c) for c in a8 if c["field"] == NOTE and cell_state(c, insts, law) == "in-force"]))
-        elif model["value"] == "none":
-            rows.append(dict(base, kind="none", **evidence(model)))
+        versions = {day: breach_rows(rec, s, day, schema, discovered, rid in {o["id"] for o in fired}) for day in days}
+        if all(v == versions[days[0]] for v in versions.values()):
+            rows += versions[days[0]]
         else:
-            # promptness-standard, or a fixed-clock regime whose hours are not recorded: no number, no date.
-            rows.append(dict(base, kind="promptness", **evidence(model)))
+            changing.append(rg)
+            merged = []
+            for day in days:
+                merged += [r for r in versions[day] if r not in merged]
+            for r in merged:
+                on = [day.isoformat() for day in days if r in versions[day]]
+                rows.append(dict(r, law_on=None if len(on) == len(days) else on))
+    rules = [r for r in rows if r["kind"] == "rule"]
+    rows = [r for r in rows if r["kind"] != "rule"]
     rows.sort(key=lambda r: (BREACH_ORDER[r["kind"]], r.get("due_utc", ""), r["regime"]))
-    return {"discovered": discovered.isoformat(), "law_as_of": read_on, "law_changes_on_the_day": changing,
+    return {"discovered": discovered.isoformat(), "law_as_of": law.isoformat(), "law_changes": changing,
             "as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data), "overlays_fired": fired,
             "overlays_not_included": left_out, "rows": rows, "rules": rules,
             "zone_note": None if observes_local_time(discovered.tzinfo) else (
@@ -1302,20 +1320,18 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
 def breach_text(rep: dict, md: bool = False) -> str:
     h = (lambda t: f"\n## {t}\n") if md else (lambda t: f"\n== {t} ==")
     fmt = lambda iso: dt.datetime.fromisoformat(iso).strftime("%Y-%m-%d %H:%M %Z").strip()
-    by_date = {}
-    for rg, day in rep["law_as_of"].items():
-        by_date.setdefault(day, []).append(rg)
-    days = sorted(by_date, key=lambda day: len(by_date[day]))
-    law = "; ".join(f"{day} for {', '.join(by_date[day])}" for day in days[:-1])
-    if law:
-        law += f"; {days[-1]} for " + ("the rest" if len(by_date[days[-1]]) > 3 else ", ".join(by_date[days[-1]]))
-    else:
-        law = days[-1]
-    out = [("# " if md else "") + f"Breach clock: discovered {rep['discovered']} (law as of {law})",
+    out = [("# " if md else "") + f"Breach clock: discovered {rep['discovered']} (law as of {rep['law_as_of']})",
            rep["disclaimer"]]
-    for rg in rep["law_changes_on_the_day"]:
-        out.append(f"THE LAW CHANGES: a breach rule of {rg} changes on {rep['law_as_of'][rg]}, and at the time you gave it was "
-                   "that date in only some of the country's time zones. The new rule is shown; check the old one too")
+    if rep["law_changes"]:
+        out.append(f"THE LAW CHANGES within a day of the time you gave: {', '.join(rep['law_changes'])}. The date differs "
+                   "around the world at that moment, so the rules before and after are both shown. Lines marked 'only under the "
+                   "law of' a date belong to one of them. Unless you know which date applied, keep the earliest deadline")
+    only_under = lambda r: f"    only under the law of {' and '.join(r['law_on'])}" if r["law_on"] else None
+    own_words = lambda r: "    " + r["text"] + (f" [VERIFY - {r['doubt']}]" if r["doubt"] else "")
+    def counted_from(r):
+        audience, _, stage = r["after"].rpartition(":")
+        audience = audience or r["audience"]
+        return f"the {stage} to the {audience}"
     for s in rep["stale"]:
         out.append(f"STALE: {s['regime']} last checked {s['current_as_of']} - re-check before relying on it")
     for o in rep["overlays_fired"]:
@@ -1342,32 +1358,35 @@ def breach_text(rep: dict, md: bool = False) -> str:
         out.append(h(title))
         for r in sel:
             flag = f" [{r['grade']}]" if r.get("grade") else ""
+            at = len(out) + 1
             if r["kind"] in ("fixed", "conditional"):
                 what = f"{r['stage']} -> {r['audience']}" if r.get("stage") else "report"
-                after = (f"{r['hours']} h after {r['after']}, at the latest" if r.get("chained")
+                after = (f"{r['hours']} h after {counted_from(r)}, at the latest" if r.get("chained")
                          else f"{r['hours']} h from {r.get('clock_start') or 'the trigger'}")
                 out.append(f"- {fmt(r['due_local'])} ({fmt(r['due_utc'])})  {r['regime']}  {what}, {after}{flag}  "
                            f"{r['cite']}, checked {r['checked']}")
                 if r.get("start_note"):
                     out.append(f"    NOTE: {r['start_note']}")
                 if r.get("chained"):
-                    out.append(f"    counted from the date shown for {r['after']}; sooner if you send that sooner")
+                    out.append(f"    counted from the date shown for {counted_from(r)}; sooner if you send that sooner")
                 if r["entity"]:
                     out.append(f"    only for: {r['entity_label']}")
                 if r["kind"] == "conditional":
                     out.append(f"    only if: {r['only_if']}")
-                out.append(f"    {r['text']}")
+                out.append(own_words(r))
             elif r["kind"] == "promptness":
                 label = r["clock_model"] if r["clock_model"] != "fixed-clock" else "no regulator clock (other clocks fixed)"
                 out.append(f"- {r['regime']}  {label}{flag}  {r['cite']}, checked {r['checked']}")
-                out.append(f"    {r['text']}")
+                out.append(own_words(r))
             elif r["kind"] == "none":
                 out.append(f"- {r['regime']}: none in this record{flag} ({r['cite']}). Another law may still apply.")
+                out.append(own_words(r))
             elif r["kind"] == "not-recorded" and r.get("per_variant"):
                 out.append(f"- {r['regime']}: set per variant ({', '.join(r['per_variant'])}) - select them by code")
             elif r["kind"] == "not-recorded":
                 if r["ahead"]:
-                    out.append(f"- {r['regime']}: no breach clock in force on {r['law_as_of']}; see the changes ahead below")
+                    out.append(f"- {r['regime']}: no breach clock recorded in force; one is pending or proposed. Not 'no duty': "
+                               "another law may still apply")
                 elif r["notes"]:
                     out.append(f"- {r['regime']}: no clock recorded, but the record says:")
                 else:
@@ -1375,12 +1394,14 @@ def breach_text(rep: dict, md: bool = False) -> str:
                 for n in r["notes"]:
                     out.append(f"    [{n['grade']}] {n['text']}")
             else:
-                out.append(f"- {r['regime']}: not in force on {r['law_as_of']}")
+                out.append(f"- {r['regime']}: not in force")
+            if only_under(r):
+                out.insert(at, only_under(r))
     if rep["rules"]:
         out.append(h("Each rule in its record's words (a duty with no date above may be only here)"))
         for r in rep["rules"]:
             out.append(f"- {r['regime']} [{r['grade']}]  {r['cite']}, checked {r['checked']}")
-            out.append(f"    {r['text']}")
+            out += [only_under(r)] * bool(r["law_on"]) + [own_words(r)]
     if rep["changes_ahead"]:
         out.append(h("Changes ahead (not law yet)"))
         for a in rep["changes_ahead"]:
@@ -1465,7 +1486,7 @@ def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set
         def shown(c, value=False):
             if c is None:
                 return None
-            return {**evidence(c), "doubt": c.get("doubt", ""), "inherited_from": rid if s and not c.get("scope") else None,
+            return {**evidence(c), "inherited_from": rid if s and not c.get("scope") else None,
                     **({"value": c.get("value")} if value else {}),
                     **({"only_above_threshold": c["condition"]} if c.get("condition") else {})}
 

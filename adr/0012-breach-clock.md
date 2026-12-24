@@ -1,6 +1,6 @@
 # ADR-0012 — The Breach Clock
 
-**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G8 fixed the same day; a second independent review of the fixes found R1 to R6, fixed the same day; a third found T1 to T7 on 2026-12-24, fixed the same day (sections below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G8 fixed the same day; a second independent review of the fixes found R1 to R6, fixed the same day; a third found T1 to T7 and a fourth U1 to U6 on 2026-12-24, fixed the same day (sections below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived), ADR-0011 (read-only views over cells; no invented numbers)
 
@@ -33,7 +33,7 @@ Building v0 over the 31 structured records turned up six things a single number 
 
 1. **`subrosa.py breach` is a read-only view**, like `scope` and ADR-0011's `leverage`. Inputs: `--discovered` (ISO 8601), `--tz` (IANA zone), `--markets`, `--data`, `--overlays`, `--md`/`--json`, `--allow-stale`.
    - Output: one row per regime in scope, plus fired overlays. Dated rows come first, soonest first; then regimes with no fixed number; then regimes with no clock recorded; then A8 changes ahead (pending or proposed). Each row carries its statutory anchor, evidence grade, `checked` date and the cell's own text.
-   - **Law is read as of the discovery date**, not today, and on the regulator's calendar, not the reader's: the same instant can be the day a rule starts in Delhi and the day before in Toronto. Where a country has several time zones the latest date is used, and a rule that changes between them is named at the top. `--as-of` governs only the currency check.
+   - **Law is read as of the discovery date**, not today. The same instant can be the day a rule starts in Delhi and the day before in Toronto, so where a rule changes on any date it could be somewhere in the world at that instant, both versions are shown, each marked with its date. The tool does not choose between them. `--as-of` governs only the currency check.
    - Every rule in force is also printed in its record's own words, because a duty can be stated there without a number of its own.
    - The code is in `tools/subrosa.py` (`due_at`, `breach_report`, `breach_text`), with a README section.
 
@@ -54,7 +54,7 @@ Building v0 over the 31 structured records turned up six things a single number 
 
    With stages recorded, APPI's preliminary report sorts first, NIS2 shows all three deadlines, and individual-notice clocks can be computed where the law fixes one.
 
-   **Implemented 2026-12-13:** `clock_start` and `stage` (with `after` able to name another audience's stage, as `individuals:notification`, for Context 8). The validator checks the stage and audience names, that every `after` chain ends at the trigger on every date the record's law changes, that no stage has two versions at once, that a report owed by some kinds of organisation comes with a word on everyone else, and that a regime's unconditional `authority_deadline_hours` equals one of its authority stages that binds everyone, counted from the trigger. A chained deadline is printed as "at the latest", counted from the date shown for the earlier notice. Recorded so far:
+   **Implemented 2026-12-13:** `clock_start` and `stage` (with `after` able to name another audience's stage, as `individuals:notification`, for Context 8). The validator checks the stage and audience names, that every `after` chain ends at the trigger on every date the record's law changes, that no stage has two versions at once, that a variant's conditional stage does not replace one everyone owes, that a report owed by some kinds of organisation comes with a word on everyone else, and that a regime's unconditional `authority_deadline_hours` equals one of its authority stages that binds everyone, counted from the trigger. A chained deadline is printed as "at the latest", counted from the date shown for the earlier notice. Recorded so far:
    - `clock_start` for GDPR, NIS2, DORA, APPI, HIPAA (`constructive-discovery`), PIPEDA, GLBA and the states with a fixed deadline;
    - stages for APPI (preliminary 72 h from the PPC guideline's "roughly 3 to 5 days", and complete at 30 days), HIPAA (Secretary, individuals and media at 60 days), NIS2 (24 h, 72 h, then the final report), DORA (4 h, then 72 h after the initial notification, then the final report) and the states. A final report due in one month is recorded as 28 days, the shortest a month can be.
 
@@ -145,6 +145,7 @@ After the fixes, 219,000 combinations of reader zone, start time, deadline and r
 
 **Known limits:**
 - `LAW_ZONES` lists at least one zone per rule for changing the clocks. A test compares it with the system's own list of each country's zones; for the EU it checks Belgium only. A record from a new country falls back to every listed zone, which only makes dates earlier.
+- Some fixed numbers are in a rule's text only, without a date: Brazil's 20-business-day supplement, Malaysia's 30 days for missing items, the clocks of Idaho's and Kentucky's state agencies, and the yearly reports under HIPAA and PHIPA. The text is printed.
 - The dates are as good as the machine's time zone database. The tool does not check its age. A country that changed its rules after the database was made can be an hour out.
 - `--markets uk` alone also brings in EU overlays (NIS2, DORA) and the EU's proposed 96 hours. It shows too much, not too little.
 - China's and Arkansas's records do not say what starts the clock.
@@ -155,19 +156,34 @@ A fresh reviewer attacked the second fix pass with their own deadline oracle (`.
 
 | Finding | Fix | Test |
 |---|---|---|
-| **T1: the law was read on the reader's date.** At 20:00 on 2027-05-12 in Toronto, India's 72-hour rule was shown as "not law yet", though it was already the 13th in Delhi | Read on the regulator's calendar | `test_law_is_read_on_the_regulators_date`, `test_text_says_whose_date_the_law_was_read_on`, `test_a_rule_that_changes_while_the_regulators_zones_disagree_is_named` |
-| **T2: deadlines stated in a record were never printed.** Malaysia's 7 days and HIPAA's business associates. Checking every record added Korea's 72 hours and Brazil's three business days to the people affected | Four stages added, from text already in the records; every rule's text is printed | `test_deadlines_for_people_and_controllers_are_dated`, `test_deny_a_rule_whose_words_are_left_out` |
+| **T1: the law was read on the reader's date.** At 20:00 on 2027-05-12 in Toronto, India's 72-hour rule was shown as "not law yet", though it was already the 13th in Delhi | Read on the regulator's calendar; replaced by U1 | `test_deny_a_rule_already_in_force_at_the_regulator_left_out` |
+| **T2: deadlines stated in a record were never printed.** Malaysia's 7 days and HIPAA's business associates. Korea's 72 hours and Brazil's three business days to the people affected were missing too | Four stages added, from text already in the records; every rule's text is printed | `test_deadlines_for_people_and_controllers_are_dated`, `test_deny_a_rule_whose_words_are_left_out` |
 | **T3: the validator accepted records whose general duty then vanished** (a stage limited to some organisations standing in for everyone's; two versions of one stage) | Refused, and the view prints the general duty anyway | `test_deny_a_clock_for_some_hiding_the_duty_of_everyone_else`, `test_deny_two_versions_of_one_stage_at_once` |
 | **T4: three parts of the second fix pass had no test** | Tests added | the first test in T3, `test_deny_an_entity_on_anything_but_a_stage`, `test_exported_stage_names_the_organisation_it_binds` |
 | **T5: `LAW_ZONES` missed Adak.** The new test also found Nunavut and Lord Howe | Added | `test_deny_a_regulators_zone_missing_from_the_table` |
 | **T6: malformed stages crashed the validator, or the command later** | Refused with a reason | `test_deny_a_stage_without_a_whole_number_of_hours`, `test_deny_a_stage_that_outlives_the_one_it_counts_from`, `test_deny_a_traceback_for_a_date_past_the_calendar` |
 | **T7: "no A8 cell yet" was printed for a clock that is only pending**, or for a record that holds a note | The line says which | `test_deny_a_pending_clock_called_not_located`, `test_deny_a_record_with_only_a_note_called_empty` |
 
-India's `clock_start` (awareness) was added from its record's text. After the fixes the oracle, read from Tokyo over the two months when US and EU clocks change, gives no late date with Adak included; the code before them gives 18. Each of 22 fixes was removed on a copy and failed its test; the unchanged copy passed. These fixes have not had an independent review of their own.
+India's `clock_start` (awareness) was added from its record's text. After the fixes the oracle, read from Tokyo over the two months when US and EU clocks change, gives no late date with Adak included; the code before them gives 18. Each of 22 fixes was removed on a copy and failed its test; the unchanged copy passed.
+
+### Fourth independent review 2026-12-24
+
+A fresh reviewer attacked the T1 to T7 fixes. **Verdict: changes required.** No date was late with the records as they stand, and the text of every rule with a clock was printed. U2 affected real output; the rest needed a record nobody had written.
+
+| Finding | Fix | Test |
+|---|---|---|
+| **U1: T1's fix chose one date for the law.** It took the latest among `LAW_ZONES`, a table made for clock changes. A rule that loosens would have hidden the shorter one still in force in the west, and a stricter rule already in force in Helsinki was missed because Brussels stood for the EU | No date is chosen. Both versions are shown for any date it could be, from UTC-12 to UTC+14 | `test_deny_one_version_of_a_rule_that_changes_within_a_day`, `test_a_variant_that_starts_within_a_day_shows_both_versions` |
+| **U2: India's pending clock read like "no duty"** | The line says it is not, and that another law may apply | `test_deny_a_pending_clock_called_not_located` |
+| **U3: a variant's conditional stage could replace the base's stage for everyone** | Refused | `test_deny_a_variant_replacing_everyones_duty_with_a_conditional_one` |
+| **U4: legitimate records were refused**: a clock that changes on a date, a variant not yet in force, and two ways of saying what everyone else owes | Accepted | `test_records_the_validator_must_accept` |
+| **U5: some behaviour had no test** | Tests added, or the behaviour removed | `test_a_chained_report_does_not_stand_in_for_the_deadline` and those above |
+| **U6: words lost or unclear**: why a deadline is in doubt, the text of a rule that sets no clock, and an internal key shown to the reader | Printed in full, in plain words | `test_text_says_why_a_deadline_is_in_doubt_and_what_it_counts_from`, `test_deny_a_rule_whose_words_are_left_out` |
+
+After the rework, every regime's rows match the code before it, apart from the new `doubt` field, in 18 combinations of date and reader zone where no law changes. Each of 28 parts was removed on a copy and failed its test; the unchanged copy passed. These fixes have not had an independent review of their own.
 
 ## Enforcement
 
-`tools/tests/test_subrosa.py`, class `BreachClock` (54 tests: these 18 and those named in the three tables above, plus four that check the schema names, the zone table and `floor`'s data classes):
+`tools/tests/test_subrosa.py`, class `BreachClock` (58 tests: these 18 and those named in the four tables above, plus four that check the schema names, the zone table and `floor`'s data classes):
 
 | Test | What it checks |
 |---|---|
@@ -218,5 +234,5 @@ In the first run, APPI showed only its 30-day complete report (Context 3). With 
 
 ## Output Schema Impact
 
-**v0:** none. A `--json` shape for `breach` only; `export` is unchanged.
+**v0:** none. A `--json` shape for `breach` only; `export` is unchanged. Since the fourth review that shape has `law_changes`, `rules`, and `law_on` and `doubt` on each row.
 **Decision 3:** additive. Three A8 fields (`clock_start`, `deadline_unit`, `stage`) and a validator extension for `stage`; the A0–A12 axes are unchanged. Export `format_version` is 1.3, which adds `stage`, `audience`, `after` and `entity`. Approved by the operator 2026-12-13; `deadline_unit` is deferred.

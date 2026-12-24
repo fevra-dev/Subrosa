@@ -81,7 +81,7 @@
   <sub>from 2023-09-01 · [primary](https://bfadmin.cdbf.ch/Serveur/documents/7465), 2026-11-14</sub>
 - `response_days:` **30** - Information must in general be provided within 30 days, free of charge. (FADP Art. 25(6)-(7))  
   <sub>from 2023-09-01 · [primary](https://bfadmin.cdbf.ch/Serveur/documents/7465), 2026-11-14</sub>
-- **Art. 25 right of access** (web-verified 2026-07-17); further rights range `[UNVERIFIED — rectification/data-release anchors (Arts. 28/32); confirm]`. Response clock: *not located*. Tag: `PROCEDURAL`.  
+- **Art. 25 right of access** (web-verified 2026-07-17); further rights range `[UNVERIFIED — rectification/data-release anchors (Arts. 28/32); confirm]`. Tag: `PROCEDURAL`.  
   <sub>from 2023-09-01 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 
 ## A7 - Retention & erasure

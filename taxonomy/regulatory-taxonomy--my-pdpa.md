@@ -82,7 +82,7 @@
   <sub>from 2025-06-01 · [primary](https://christopherleeong.com/wp-content/uploads/2024/12/PDPA-Amendment-Act-A1727.pdf), 2026-11-14</sub>
 - `response_days:` **21** - Access and correction requests: not later than twenty-one days from receipt; where that is not possible, notice before the deadline and full compliance within fourteen further days. (PDPA ss. 31, 35)  
   <sub>from 2025-06-01 · [primary](https://aipalync.org/document/view/103), 2026-11-14</sub>
-- Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Response clocks: *not located*. Tag: `PROCEDURAL`.  
+- Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Tag: `PROCEDURAL`.  
   <sub>from 2025-06-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A7 - Retention & erasure

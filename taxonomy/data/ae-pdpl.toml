@@ -241,7 +241,7 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "ae-pdpl"
-text = "\"Data subject rights similar to GDPR\" (sourced characterization only). Individual anchors and clocks *not located* `[UNVERIFIED — Arts. 13–18 range; confirm]`. Tag: `PROCEDURAL`."
+text = "\"Data subject rights similar to GDPR\" (sourced characterization only). Individual anchors *not located* `[UNVERIFIED — Arts. 13–18 range; confirm]`. Tag: `PROCEDURAL`."
 tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = "skills/data-minimization/references/regulatory-reference.md"

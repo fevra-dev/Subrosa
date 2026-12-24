@@ -70,6 +70,8 @@
   <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
 - **A8** `clock_start:` **constructive-discovery** - A breach is treated as discovered on the first day it is known, or by exercising reasonable diligence would have been known. The clock can therefore start before anyone actually knew. (45 CFR § 164.404(a)(2))  
   <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-12-13</sub>
+- **A8** `stage notification -> controller` (trigger + **1440 h**) - Business associates notify the covered entity within 60 days. (45 CFR § 164.410)  
+  <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-11-14</sub>
 - **A8** `stage notification -> authority` (trigger + **1440 h**) - The Secretary, at the same time as individuals, for breaches affecting 500 or more people; within 60 days after the end of the calendar year for smaller ones. (45 CFR § 164.408(b)-(c))  
   <sub>from 2003-04-14 · [primary](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D), 2026-12-13</sub>
 - **A8** `stage notification -> individuals` (trigger + **1440 h**) - Without unreasonable delay and no later than 60 calendar days after discovery; a law-enforcement delay under § 164.412 can override this. (45 CFR § 164.404(b))  

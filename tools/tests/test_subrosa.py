@@ -1189,12 +1189,15 @@ import json, os, sys
 seen = []
 QUIET_OS = {"os.listdir", "os.scandir", "os.walk", "os.fwalk"}
 WATCHED = ("socket.", "subprocess.", "sqlite3.", "urllib.", "http.", "ftplib.", "smtplib.", "imaplib.", "poplib.",
-           "nntplib.", "telnetlib.", "shutil.", "tempfile.", "pty.", "webbrowser.", "os.")
+           "nntplib.", "telnetlib.", "shutil.", "tempfile.", "pty.", "webbrowser.", "ctypes.", "syslog.", "os.")
+UNSEEN = {"ctypes", "_ctypes", "_posixsubprocess"}  # these can act without an event of their own
 WRITES = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
 def hook(event, args):
     if event == "open":
         if args[2] & WRITES:
             seen.append("write")
+    elif event == "import" and args[0] in UNSEEN:
+        seen.append("import " + args[0])
     elif event.startswith(WATCHED) and event not in QUIET_OS:
         seen.append(event)
 sys.addaudithook(hook)
@@ -1248,6 +1251,16 @@ class Leverage(unittest.TestCase):
             self.assertFalse({"value", "days", "due", "due_utc"} & set(r["response"]), r["regime"])
             self.assertTrue(r["response"]["text"], r["regime"])
 
+        def numbers(v):
+            if isinstance(v, dict):
+                v = list(v.values())
+            if isinstance(v, list):
+                return [n for x in v for n in numbers(x)]
+            return [v] if isinstance(v, (int, float)) and not isinstance(v, bool) else []
+        self.assertEqual(numbers({"a": [True, "30", {"b": 90}]}), [90])
+        self.assertTrue([a for a in rep["changes_ahead"] if a["field"] == "A6.response_days"])
+        self.assertEqual(numbers(subrosa._plain(rep)), [])
+
     def test_australia_shows_who_the_period_binds(self):
         r = self.row("au-apps")["response"]
         self.assertIn("an organisation must respond within a reasonable period", r["text"])
@@ -1275,7 +1288,10 @@ class Leverage(unittest.TestCase):
 
     def test_rights_not_yet_in_force_are_only_changes_ahead(self):
         rep = self.report({"in"}, today=D(2026, 12, 24))
-        self.assertIsNone(rep["regimes"][0]["rights"])
+        self.assertEqual((rep["regimes"][0]["kind"], rep["regimes"][0]["rights"]), ("not-yet", None))
+        out = self.cli("--markets", "in")[1]
+        self.assertNotIn("not located", out)
+        self.assertIn("Data Protection Board of India", out)
         self.assertIn(("A6.rights", "pending"), {(a["field"], a["state"]) for a in rep["changes_ahead"]})
         self.assertIsNotNone(self.report({"in"}, today=D(2027, 6, 1))["regimes"][0]["rights"])
 
@@ -1296,10 +1312,12 @@ class Leverage(unittest.TestCase):
         self.assertIn("not located, not 'no rights'", out)
 
     def test_split_regime_points_to_its_variants(self):
-        self.assertEqual(self.row("ca-ab-bc-pipa")["per_variant"], ["ab", "bc"])
+        r = self.row("ca-ab-bc-pipa")
+        self.assertEqual((r["per_variant"], r["law"]), (["ab", "bc"], "Canada - Alberta PIPA + British Columbia PIPA"))
 
     def test_sector_laws_are_named_until_selected(self):
         self.assertEqual([o["id"] for o in self.report({"on"})["overlays_not_included"]], ["ca-on-phipa"])
+        self.assertIn("NOT INCLUDED: ca-on-phipa (health)", self.cli("--markets", "on")[1])
         rep = self.report({"on"}, data={"health"})
         self.assertIn("ca-on-phipa", {r["regime"] for r in rep["regimes"]})
         self.assertEqual(rep["overlays_not_included"], [])
@@ -1335,13 +1353,44 @@ class Leverage(unittest.TestCase):
         self.assertNotIn("Va. Code", letter)
         self.assertIn("us-states/co", above)
 
+    def test_deny_a_variants_letter_naming_the_base_law(self):
+        for market, law in (("us-ia", "Iowa Consumer Data Protection Act (Iowa Code"),
+                            ("us-ut", "Utah Consumer Privacy Act (Utah Code"), ("qc", "Quebec Law 25")):
+            letter = self.letter(market, "access")[1]
+            self.assertIn(law, letter)
+            self.assertNotIn("Virginia", letter)
+
+    def test_deny_a_change_to_the_base_law_shown_as_the_variants(self):
+        ahead = {(a["regime"], a["field"]): a["inherited_from"] for a in self.report({"qc", "ca"})["changes_ahead"]}
+        self.assertEqual(ahead["ca-pipeda-law25/qc", "A1.authority"], "ca-pipeda-law25")
+        self.assertIsNone(ahead["ca-pipeda-law25", "A1.authority"])
+        out = self.cli("--markets", "qc")[1].partition("Changes ahead")[2]
+        for line in out.strip().splitlines()[1:]:
+            self.assertIn("ca-pipeda-law25, not ca-pipeda-law25/qc", line)
+
+    def test_virginia_reaches_the_law_recorded_as_the_model(self):
+        for market in ("va", "us-va"):
+            self.assertIn("Va. Code", self.letter(market, "access")[1])
+        self.assertEqual(self.report({"us-va"})["overlays_fired"], [])
+
+    def test_letter_flags_a_regulator_that_is_doubted_or_inherited(self):
+        self.assertIn("CHECK us-states/co: where to complain was read for us-states", self.letter("us-co", "access")[0])
+        self.assertIn("CHECK br-lgpd: where to complain is marked VERIFY", self.letter("br", "access")[0])
+        self.assertNotIn("where to complain", self.letter("jp", "access")[0])
+
+    def test_sector_law_says_it_may_displace_the_general_one(self):
+        self.assertIn("instead of the general law", self.cli("--markets", "on", "--data", "health")[1])
+
+    def test_automated_decision_request_fits_a_law_that_gives_an_opt_out(self):
+        self.assertIn("opt out", self.letter("us-co", "adm")[1])
+
     def test_letter_has_words_for_every_right(self):
         asks = subrosa.load_letter()["ask"]
         self.assertEqual(set(asks), set(SCHEMA["fields"]["A6.rights"]["values"]))
 
     def test_letter_leaves_out_a_law_with_no_recorded_rights_and_says_so(self):
         above, letter = self.letter("us-ca", "access", "--data", "health")
-        self.assertIn("us-hipaa", above)
+        self.assertIn("CHECK us-hipaa: left out", above)
         self.assertNotIn("Health", letter)
 
     def test_deny_a_letter_without_rights_or_without_a_law(self):
@@ -1371,14 +1420,18 @@ class Leverage(unittest.TestCase):
         self.assertIn("[your name]", rep["letter"])
 
     def test_deny_a_flag_for_personal_data(self):
-        import contextlib
-        import io
-        import re
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
-            subrosa.main(["leverage", "--help"])
-        self.assertEqual(set(re.findall(r"--[a-z][a-z-]*", out.getvalue().partition("options:")[2])),
-                         {"--help", "--as-of", "--json", "--markets", "--rights", "--data", "--letter", "--md", "--allow-stale"})
+        import argparse
+        from unittest import mock
+        with mock.patch.object(argparse.ArgumentParser, "parse_args", autospec=True, side_effect=InterruptedError) as parse, \
+                self.assertRaises(InterruptedError):
+            subrosa.main([])
+        top = parse.call_args.args[0]
+        sub = next(a for a in top._actions if isinstance(a, argparse._SubParsersAction))
+        takes = lambda p: {tuple(a.option_strings) or a.dest for a in p._actions}
+        self.assertEqual(takes(sub.choices["leverage"]), {
+            ("-h", "--help"), ("--as-of",), ("--json",), ("--markets",), ("--rights",), ("--data",), ("--letter",),
+            ("--md",), ("--allow-stale",)})
+        self.assertIn("id", takes(sub.choices["new"]))
 
     def audited(self, what):
         import subprocess
@@ -1405,6 +1458,9 @@ class Leverage(unittest.TestCase):
                 "socket.getaddrinfo": "import socket\nsocket.getaddrinfo('localhost', 80)",
                 "subprocess.Popen": "import subprocess\nsubprocess.run(['true'])",
                 "os.system": "os.system('true')",
+                "import _ctypes": "import ctypes",
+                "import _posixsubprocess": "import _posixsubprocess",
+                "syslog.syslog": "import syslog\nsyslog.setlogmask(0)\nsyslog.syslog(syslog.LOG_DEBUG, 'x')",
                 "sqlite3.connect": f"import sqlite3\nsqlite3.connect({t} + '.db').close()",
             }
             for kind, code in kinds.items():

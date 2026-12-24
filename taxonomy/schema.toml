@@ -50,6 +50,10 @@ interaction_kinds = ["displaces", "exempts", "layers", "hardens", "parallels", "
 name = "Ontario"
 country = "ca"
 regimes = ["ca-pipeda-law25"]
+[place.va]
+name = "Virginia"
+country = "us"
+regimes = ["us-states"]  # Virginia's act is the base of us-states, so it has no variant code of its own
 [place.il]
 name = "Illinois"
 country = "us"

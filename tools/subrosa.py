@@ -1376,7 +1376,8 @@ def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set
             if (c["axis"] == "A6" or key == "A1.authority") and c.get("scope", "") in ("", s) \
                     and state in ("pending", "proposed"):
                 ahead.append({"regime": rg, "field": key, "state": state, "value": None if key == "A6.response_days"
-                              else c.get("value"), "when": _when(c, insts).replace("**", ""), "text": c.get("text", "")})
+                              else c.get("value"), "when": _when(c, insts).replace("**", ""), "text": c.get("text", ""),
+                              "inherited_from": rid if s and not c.get("scope") else None})
         live = variant_live(rec, s, today)
         fields, notes = rights_cells(rec, s, today) if live else ({}, [])
 
@@ -1389,18 +1390,21 @@ def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set
 
         have = fields.get("rights")
         variant = next((v for v in rec.get("variant", []) if v["id"] == s), None)
-        law = variant["name"] if variant and not (have and have.get("scope")) else \
-            insts[have["instrument"]]["name"].partition(";")[0] if have else rec["title"]
         authority = fields.get("authority")
+        per_variant = sorted({c["scope"] for c in rec.get("cell", []) if c.get("scope") and
+                              (c["axis"], c["field"]) == ("A1", "authority")}) if live and not s and not authority else []
+        # A variant's own cell can sit under the base record's instrument, so only its own name is safe.
+        law = re.sub(r" \(\d{4}-[^)]*\)$", "", variant["name"].partition(" - ")[0]) if variant else \
+            insts[have["instrument"]]["name"].partition(";")[0] if have and not per_variant else rec["title"]
         rows.append({
             "regime": rg, "law": law, "stale": old,
-            "kind": "not-in-force" if not live else "rights" if notes or fields.keys() - {"authority"} else "not-recorded",
+            "kind": "not-in-force" if not live else "rights" if notes or fields.keys() - {"authority"}
+                    else "not-yet" if any(a["regime"] == rg and a["field"] == "A6.rights" for a in ahead) else "not-recorded",
             "rights": shown(have, value=True),
             "not_recorded": sorted(rights - set(have["value"])) if have and "value" in have else [],
             "response": shown(fields.get("response_days")), "notes": [shown(c) for c in notes],
             "complain": shown(authority, value=True),
-            "per_variant": sorted({c["scope"] for c in rec.get("cell", []) if c.get("scope") and
-                                   (c["axis"], c["field"]) == ("A1", "authority")}) if live and not s and not authority else []})
+            "per_variant": per_variant})
     return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data), "asked": sorted(rights),
             "regimes": rows, "overlays_fired": fired, "overlays_not_included": left_out, "variants_not_selected": left,
             "changes_ahead": sorted(ahead, key=lambda x: (x["regime"], x["field"])), "stale": stale,
@@ -1409,7 +1413,9 @@ def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set
 
 def _leverage_top(rep: dict) -> list[str]:
     out = [f"STALE: {s['regime']} last checked {s['current_as_of']} - re-check before relying on it" for s in rep["stale"]]
-    out += [f"SECTOR LAW {o['id']} added ({o['why']}). Confirm that the organisation is the kind it covers." for o in rep["overlays_fired"]]
+    out += [f"SECTOR LAW {o['id']} added ({o['why']}). Confirm that the organisation is the kind it covers. "
+            "It may apply instead of the general law or together with it; the records do not settle which."
+            for o in rep["overlays_fired"]]
     if rep["overlays_not_included"]:
         out.append("NOT INCLUDED: " + ", ".join(f"{o['id']} ({', '.join(o['data'])})" for o in rep["overlays_not_included"])
                    + " - laws that also say something about your rights over these kinds of data. Add the kind with --data")
@@ -1446,14 +1452,18 @@ def leverage_text(rep: dict, md: bool = False) -> str:
         if r["kind"] == "not-in-force":
             out.append(f"- Not in force on {rep['as_of']}")
             continue
-        if r["rights"]:
+        if r["kind"] == "not-yet":
+            out.append(f"- No right is in force on {rep['as_of']}: see the changes ahead")
+        elif r["rights"]:
             out += lines("You can ask for", r["rights"], r["regime"], _fmt_value(r["rights"]["value"] or []))
         else:
             out.append("- Rights: not recorded as a list; read the notes")
         if r["not_recorded"]:
             out.append(f"- Not recorded here: {', '.join(r['not_recorded'])}")
-        out += lines("Time to answer", r["response"], r["regime"]) if r["response"] else \
-            ["- Time to answer: not recorded on its own; read the notes"]
+        if r["response"]:
+            out += lines("Time to answer", r["response"], r["regime"])
+        elif r["kind"] == "rights":
+            out.append("- Time to answer: not recorded on its own; read the notes")
         for n in r["notes"]:
             out += lines("Note", n, r["regime"])
         if r["complain"]:
@@ -1470,7 +1480,8 @@ def leverage_text(rep: dict, md: bool = False) -> str:
         out.append(h("Changes ahead (not law yet)"))
         for a in rep["changes_ahead"]:
             value = f"{_fmt_value(a['value'])}. " if a["value"] is not None else ""
-            out.append(f"- {a['regime']} {a['field']}: {value}{a['text']} ({a['state']}; {a['when']})")
+            base = f" [for {a['inherited_from']}, not {a['regime']}]" if a["inherited_from"] else ""
+            out.append(f"- {a['regime']} {a['field']}{base}: {value}{a['text']} ({a['state']}; {a['when']})")
     return "\n".join(out) + "\n"
 
 
@@ -1487,7 +1498,7 @@ def letter_view(rep: dict, tpl: dict) -> dict:
             checks.append(f"{r['regime']}: left out; choose your place by code ({', '.join(r['per_variant'])})")
             continue
         if not hit:
-            checks.append(f"{r['regime']}: left out; " + ("not in force" if r["kind"] == "not-in-force" else
+            checks.append(f"{r['regime']}: left out; " + ("its rights are not in force" if r["kind"] in ("not-in-force", "not-yet") else
                           "its record does not list the rights you asked for" if have else "its record has no list of rights"))
             continue
         asked |= hit
@@ -1501,8 +1512,12 @@ def letter_view(rep: dict, tpl: dict) -> dict:
                           + (f" - {have['doubt']}" if have["doubt"] else ""))
         if r["not_recorded"]:
             checks.append(f"{r['regime']}: its record does not list {', '.join(r['not_recorded'])}")
-        if r["complain"]:
-            authorities.append(f"- {r['complain']['value']}")
+        if to := r["complain"]:
+            authorities.append(f"- {to['value']}")
+            if to["inherited_from"]:
+                checks.append(f"{r['regime']}: where to complain was read for {to['inherited_from']}; check who enforces this law")
+            if to["flagged"]:
+                checks.append(f"{r['regime']}: where to complain is marked {to['grade']}" + (f" - {to['doubt']}" if to["doubt"] else ""))
     if not asked:
         raise ValueError(f"no record in scope lists {', '.join(rep['asked'])}, so there is no law for the letter to name")
     asks = [text for right, text in tpl["ask"].items() if right in asked]

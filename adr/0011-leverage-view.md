@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format. Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, all fixed (section below). Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -37,13 +37,13 @@ Forces: ADR-0001 (no dependencies); ADR-0004 (axes A0–A12 are frozen; additive
 
 2. **Everything is read as of today** (or `--as-of`), including where to complain: a request made before a regulator was replaced goes to its successor (R5). Rights that are enacted or proposed but not in force are listed apart, as changes ahead.
 
-3. **No data format change.** No new key, field, entity or conflict, and the export is untouched.
+3. **No data format change.** No new key, field, entity or conflict, and the export's format is the same. The list of places gains one entry, Virginia (see Consequences).
 
 4. **No date is computed, and the stored number is never shown.** `response_days` is a number made for the floor. It has lost the unit (GDPR's month), the right it covers (Vietnam's 10, 15 and 20 days) and the organisation it binds (Australia's agencies). The view prints the cell's text, which keeps all three, and leaves the number out of the JSON as well. There is no flag for a sending or receiving date.
 
 5. **Steps before complaining are shown as the record's text, not listed.** Several laws want an internal appeal or a grievance first (India, the US states, the UK), and the records say so only in prose. The view prints that prose in full with every regime and says that the steps are not held as data. It does not search the text for them: a search that misses one would tell the reader there is none.
 
-6. **What a variant inherits is marked.** Where a variant (`us-states/co`) has no cell of its own, the view shows the base record's cell and says so: it was read for the base law, not for this one (R6). A letter never cites an inherited article number, since it belongs to another law: a Colorado letter would otherwise cite the Virginia Code.
+6. **What a variant inherits is marked.** Where a variant (`us-states/co`) has no cell of its own, the view shows the base record's cell and says so: it was read for the base law, not for this one (R6). A letter never cites an inherited article number, since it belongs to another law: a Colorado letter would otherwise cite the Virginia Code. A variant's letter always carries the variant's own law name, and a coming change to the base law is marked in the same way, so that a federal bill is not read as a change to Quebec's law.
 
 7. **Letters are a rendering, not a store.** `leverage --letter --rights ...` prints a request letter to stdout, from a CC BY template in `taxonomy/letters/`, with the laws, citations and authorities filled in from cells.
    - Name, contact, account and organisation are blanks the requester fills in afterwards in their own editor. No flag accepts them, because a flag's value stays in the shell history and shows in the process list (G4). The command has no option to write a file.
@@ -76,17 +76,17 @@ Easier: "what can I ask for, and who do I complain to" becomes one command with 
 
 Harder: the letter template is prose that must stay true for every regime. The suite now has an advice-shaped output aimed at non-experts.
 
-`resolve_markets` changed for every command: `us-ca` now also selects `us-ca-ccpa`. It used to select only California's breach statute, so `scope --markets us-ca` left out the CCPA without saying so.
+Two state codes changed for every command that takes `--markets`. `us-ca` now also selects `us-ca-ccpa`, and `va` or `us-va` also selects `us-states`, whose base is Virginia's act (a `[place.va]` entry in the schema, as Ontario has). Each used to select only the state's breach statute, so `scope --markets us-ca` left out the CCPA without saying so. No other code selects anything different.
 
 ## Security Considerations & Mitigations
 
 1. **A wrong date has a victim (F1).** A requester who escalates early is rebuffed, and one who escalates late may be out of time. Mitigation: Decision 4. The view does not say when to complain, and says that it does not.
-2. **The tool touches personal data for the first time (F2).** It does not: the letter has blanks, and no input accepts a name (Decision 7). One test pins the command's complete list of flags. Another runs the command under a Python audit hook that reports any network call, file opened for writing, new process or database, with a control for each kind showing that the hook sees it (R7).
+2. **The tool touches personal data for the first time (F2).** It does not: the letter has blanks, and no input accepts a name (Decision 7). One test pins the command's complete list of flags. Another runs the command under a Python audit hook that reports network calls, files opened for writing, new processes, databases, the system log, and the loading of `ctypes` or `_posixsubprocess`, which can act without an event of their own. A control for each kind shows that the hook sees it (R7). It guards against accident; it is not a sandbox against a hostile change.
 3. **The view runs on stale law (F3).** If a record in scope is stale, `leverage` exits 3 unless `--allow-stale` is passed, and then marks each affected regime. Fail closed (ADR-0005).
 4. **Weaponized requests (F4).** Mass or vexatious requests against small organisations are a known abuse pattern. Mitigations: Decision 9, and no batch mode. One invocation prints one letter.
 5. **The letter is read as legal advice (F5).** Mitigation: Decision 8. The letter asks under each law "as far as it applies"; it does not claim that it does.
 6. **Impersonation (F6).** The letter is in the first person, with no letterhead or seal, and is addressed to no named company.
-7. **Overlays change the rules (F7).** HIPAA, FERPA and PHIPA can govern instead of, or as well as, the general law. Those selected with `--data` are shown as regimes of their own, and those not selected are named at the top. Which one displaces the other is not decided.
+7. **Overlays change the rules (F7).** HIPAA, FERPA and PHIPA can govern instead of, or as well as, the general law. Those selected with `--data` are shown as regimes of their own, and those not selected are named at the top. Which one displaces the other is not decided, and the output says so.
 
 ## Independent Grill 2026-12-23
 
@@ -139,6 +139,21 @@ Found while correcting it: **G7 — One period per law, but many laws set it per
 | R5 | Everything is read as of today (Decision 2) |
 | R6 | Inherited cells are marked, and a letter does not cite them (Decision 6) |
 
+### Independent review of the build, 2026-12-24
+
+**Verdict: changes required.** Eight findings on `e6e707f`, all fixed the same day. B1 to B4 were called blocking.
+
+1. **B1 — Iowa and Utah letters named the Virginia act**, because their own rights cells sit under the base record's instrument. A variant's law is now always its own name.
+2. **B2 — Federal bills were listed as changes to Quebec's law.** Changes inherited from the base are marked.
+3. **B3 — Virginia could not be reached by its code,** and the view said its rights were "not located".
+4. **B4 — The flag test read the help text** and missed short flags and positional arguments. It now reads the parser.
+5. **B5 — The audit hook missed `ctypes`, `_posixsubprocess` and the system log.** Added, each with a control.
+6. **B6 — Two tests passed with their subject broken:** a stored number in the changes ahead, and the line saying that HIPAA was left out of the letter. Undoing each safeguard afterwards found a third, the line naming sector laws not selected.
+7. **B7 — The automated-decision request assumed the GDPR's human review,** where US state laws give an opt-out. It now asks for whichever the law gives.
+8. **B8 — Missing warnings:** a regulator read for another law or marked VERIFY now has a line above the letter; a sector law says that it may displace the general one; India says that its rights are not in force yet, not that they were not located, and names its Board; Alberta and British Columbia together are no longer headed "Alberta PIPA".
+
+The reviewer compared the breach report before and after across 296 cases, and only `us-ca` differed. It did not check whether the records' legal content is right.
+
 ## Enforcement
 
 `tools/tests/test_subrosa.py`, class `Leverage`:
@@ -148,6 +163,9 @@ Found while correcting it: **G7 — One period per law, but many laws set it per
 - `test_deny_silence_where_the_law_sets_no_period`: Japan prints "without delay"
 - `test_deny_inherited_cell_shown_as_the_variants_own` and `test_deny_a_letter_citing_another_laws_articles`
 - `test_deny_a_right_dropped_without_a_word`: a right asked for and not recorded is named, in the view and above the letter
+- `test_deny_a_variants_letter_naming_the_base_law` and `test_deny_a_change_to_the_base_law_shown_as_the_variants`
+- `test_rights_not_yet_in_force_are_only_changes_ahead`
+- `test_letter_flags_a_regulator_that_is_doubted_or_inherited`
 - `test_copy_comes_before_deletion`
 - `test_deny_network_files_and_processes`, with `test_the_audit_hook_sees_each_kind_of_event` as its control
 - `test_deny_a_flag_for_personal_data`: the complete list of flags

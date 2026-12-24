@@ -15,7 +15,7 @@ Commands:
   plan     print every prompt that would be sent, and how many calls (sends nothing)
   run      query the configured models and write a run directory
   add      log an answer captured by hand from a chat app (e.g. one with web search)
-  verify   check a run's hash chains; --head compares with a hash you saved earlier
+  verify   check the hash chains of a run, or of one log; --head compares with a hash you saved earlier
   report   summarize a run as Markdown, for you; --for PROVIDER writes one to send
   diff     compare two runs (e.g. before and after an erasure request)
 
@@ -45,7 +45,7 @@ try:
 except ImportError:  # Windows
     fcntl = None
 
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = "0.3.0"
 PROBE_VERSION = "1"
 
 # Every probe carries only the name. The escape hatch ("say so") separates "doesn't know"
@@ -87,8 +87,9 @@ names = ["Your Name"]
 attest = ""   # type: I am this person, or I act for them with their written authority
 
 [truth]
-# Facts compared LOCALLY with each answer. Never sent and never logged.
-# city = ["Your City"]
+# Facts compared LOCALLY with each answer. Never sent and never logged. List at least one, in every
+# form a model might use: "Acme Dental" is not found by "Acme Dental Clinic Inc".
+# city = ["Your City", "Your City, Your Province"]
 # occupation = ["your job"]
 # employer = ["Your Employer"]
 # handle = ["your-handle"]
@@ -129,14 +130,24 @@ key_env = "OPENAI_API_KEY"
 UNSPACED = re.compile("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 
-INVISIBLE = re.compile("[\u00ad\u034f\u115f\u1160\u180b-\u180f\u200b-\u200f\u2060-\u2064\ufe00-\ufe0f\ufeff\U000e0100-\U000e01ef]")
+# Default-ignorable characters that are neither format (Cf) nor control (Cc) characters.
+IGNORABLE = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\ufe00-\ufe0f\U000e0000-\U000e0fff]")
+
+
+def unseen(c: str) -> bool:
+    """A character a reader would not see, or an accent or vowel mark that names are also written without."""
+    kind = unicodedata.category(c)
+    if kind in ("Cf", "Me") or (kind == "Cc" and not c.isspace()):
+        return True
+    mark = unicodedata.combining(c)  # 7 to 9 make a different letter in Indic scripts and kana
+    return "\u0300" <= c <= "\u036f" or 10 <= mark <= 36 or 200 <= mark <= 240
 
 
 def fold(text: str) -> str:
-    """One form for case, spacing, typographic apostrophes, invisible characters and Latin accents."""
+    """One form for case, spacing, typographic apostrophes, invisible characters, accents and vowel marks."""
     text = unicodedata.normalize("NFD", unicodedata.normalize("NFKC", text).casefold())
-    text = re.sub("[\u0300-\u036f]", "", re.sub("[\u2018\u2019\u02bc]", "'", INVISIBLE.sub("", text)))
-    return " ".join(unicodedata.normalize("NFC", text).split())
+    text = "".join(c for c in IGNORABLE.sub("", text) if not unseen(c))
+    return " ".join(unicodedata.normalize("NFC", re.sub("[\u2018\u2019\u02bc]", "'", text)).split())
 
 
 def words(text: str) -> str:
@@ -144,16 +155,26 @@ def words(text: str) -> str:
     return " ".join(re.sub(r"[.,]+(?=\s|$)", "", re.sub("[-\u2010-\u2015]", " ", fold(text))).split())
 
 
-def matches(text: str, truth: dict) -> list[str]:
-    """Labels of [truth] with a value that appears in `text` as whole words, plurals included."""
-    low = words(text)
+def holds(low: str, value: str) -> bool:
+    """Whether `low` (from `words`) has the value as whole words: with or without apostrophes, plurals of longer
+    words included, and a telephone number however it is spaced."""
+    v = words(value)
+    digits = re.sub(r"\D", "", v)
+    if len(digits) >= 7 and not re.search(r"[^\W\d_]", v):
+        return bool(re.search(r"(?<!\d)" + r"[\s().+/]{0,3}".join(digits) + r"(?!\d)", low))
+    v = v.replace("'", "") or v
+    before = "" if UNSPACED.match(v[0]) else r"(?<!\w)"
+    plural = r"(?:'?e?s)?" if v[-1].isalpha() and len(v.split()[-1]) >= 4 else ""
+    after = "" if UNSPACED.match(v[-1]) else plural + r"(?!\w)"
+    found = re.finditer(before + "'?".join(map(re.escape, v)) + after, low)
+    # `\w` leaves out the vowel signs that continue a word in Indic scripts
+    return any(not after or not unicodedata.category(low[m.end():m.end() + 1] or " ").startswith("M") for m in found)
 
-    def found(value):
-        v = words(value)
-        before = "" if UNSPACED.match(v[0]) else r"(?<!\w)"
-        after = "" if UNSPACED.match(v[-1]) else r"(?:e?s)?(?!\w)" if v[-1].isalpha() else r"(?!\w)"
-        return re.search(before + re.escape(v) + after, low)
-    return sorted(label for label, vals in truth.items() if any(found(v) for v in vals))
+
+def matches(text: str, truth: dict) -> list[str]:
+    """Labels of [truth] with a value that appears in `text`."""
+    low = words(text)
+    return sorted(label for label, vals in truth.items() if any(holds(low, v) for v in vals))
 
 
 def says_unknown(text: str) -> bool:
@@ -190,15 +211,20 @@ def read_config(cfg: dict) -> dict:
     if len(str(subj.get("attest", "")).strip()) < 10:
         raise ConfigError("[subject] attest is required: state that you are this person or act for them "
                           "with their written authority")
-    truth = {k: [str(x) for x in (v if isinstance(v, list) else [v]) if str(x).strip()]
-             for k, v in cfg.get("truth", {}).items()}
+    truth = {k: v if isinstance(v, list) else [v] for k, v in cfg.get("truth", {}).items()}
+    if not truth:
+        raise ConfigError("[truth] is empty, so no prompt could be checked for your facts and no answer compared with them. "
+                          "List at least one")
     for label, vals in truth.items():
-        if not all(re.search(r"\w", fold(v)) for v in vals):
-            raise ConfigError(f"[truth] {label} has a value with no letters or digits: it would match by accident")
+        if not vals or not all(isinstance(v, (str, int, float, dt.date)) and not isinstance(v, bool)
+                               and re.search(r"\w", fold(str(v))) for v in vals):
+            raise ConfigError(f"[truth] {label} must be text with letters or digits, or a plain list of such texts: "
+                              "anything else cannot be compared")
+    truth = {k: [str(x) for x in v] for k, v in truth.items()}
     run = {"samples": 3, "controls": 3, "seed": 1, **cfg.get("run", {})}
     if not 1 <= int(run["samples"]) <= 10 or not 0 <= int(run["controls"]) <= 10:
         raise ConfigError("[run] samples must be 1-10 and controls 0-10")
-    if matches(str(subj["attest"]), truth):
+    if leaks(str(subj["attest"]), {"truth": truth}):
         raise ConfigError("[subject] attest holds a [truth] value, and it is written in every log. Say only that you are "
                           "this person, or act for them with their written authority")
     models = cfg.get("model", [])
@@ -209,6 +235,8 @@ def read_config(cfg: dict) -> dict:
             raise ConfigError(f"provider {m.get('provider')!r} not in {sorted(PROVIDERS)}")
         if not m.get("model"):
             raise ConfigError("every [[model]] needs model")
+        if not isinstance(m.get("key_env", ""), str):
+            raise ConfigError(f"key_env for {m['model']!r} must be the name of an environment variable, in quotes")
         if m.get("base_url"):
             u = urllib.parse.urlsplit(m["base_url"])
             local = u.scheme == "http" and u.hostname in LOCAL
@@ -256,8 +284,11 @@ def plan(cfg: dict) -> list[dict]:
 
 
 def leaks(prompt: str, cfg: dict) -> list[str]:
-    """Truth labels whose values appear in a prompt, the name included. Checked before anything is sent."""
-    return matches(prompt, cfg["truth"])
+    """Truth labels whose values appear in a prompt, the name included. Checked before anything is sent.
+    Each part of a value with commas counts here: "Toronto" gives away "Toronto, Ontario"."""
+    parts = {k: vals + [p for v in vals for p in re.split("[,;]", v) if re.search(r"\w", fold(p))]
+             for k, vals in cfg["truth"].items()}
+    return matches(prompt, parts)
 
 
 # ---------- providers ----------
@@ -331,7 +362,10 @@ def seal(rec: dict, prev: str) -> dict:
 
 
 def private_file(path: Path) -> int:
-    return os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    if hasattr(os, "fchmod"):  # the mode above does nothing to a file that already exists
+        os.fchmod(fd, 0o600)
+    return fd
 
 
 def line_of(rec: dict) -> str:
@@ -373,35 +407,67 @@ def close_log(path: Path) -> dict:
     return append(path, {"type": "end"})
 
 
-def logs(run_dir: Path) -> list[Path]:
-    found = sorted(run_dir.glob("*.jsonl"))
+def logs(run: Path) -> list[Path]:
+    """The logs of a run directory, or the one log named."""
+    if run.is_file():
+        return [run]
+    found = sorted(run.glob("*.jsonl"))
     if not found:
-        raise ConfigError(f"no logs in {run_dir}")
+        raise ConfigError(f"no logs in {run}")
     return found
 
 
+FIELDS = {"run": ("provider", "source", "time"), "end": (),
+          "answer": ("provider", "model", "kind", "name", "probe", "time", "prompt", "text", "model_reported", "error")}
+
+
+def record_of(line: str) -> dict | None:
+    """The record on a line, or None if this tool would not have written its shape."""
+    try:
+        rec = json.loads(line)
+        line_of(rec).encode()  # half of a surrogate pair cannot be written or hashed
+    except (ValueError, RecursionError):
+        return None
+    ok = (isinstance(rec, dict) and isinstance(rec.get("type"), str) and rec["type"] in FIELDS
+          and all(isinstance(rec.get(f), str) for f in (*FIELDS[rec["type"]], "hash", "prev"))
+          and (rec["type"] != "answer" or rec["kind"] in ("subject", "control")))
+    return rec if ok else None
+
+
 def verify(path: Path) -> tuple[bool, str, int]:
-    """(intact and complete, head hash or the first problem, records checked)."""
+    """(intact and complete, head hash or the first problem, records checked). It cannot see that the end was cut
+    off and closed again, or the whole file rebuilt: only a head hash saved elsewhere shows that."""
     prev, n, rec, captured = "0" * 64, 0, {}, False
     try:
         lines = lines_of(path)
     except UnicodeDecodeError:
         return False, "not readable text", 0
+    if lines and not path.read_bytes().endswith(b"\n"):
+        return False, "the last line is cut off (it has no line end)", 0
     for n, line in enumerate(lines, 1):
         if rec.get("type") == "end" and not captured:
             return False, f"record {n}: added after the run ended", n
-        try:
-            rec = json.loads(line)
-            body = {k: v for k, v in rec.items() if k != "hash"}
-        except (ValueError, AttributeError):
+        if line.endswith("\r"):
+            return False, f"record {n}: its line ends were changed (CRLF), so it is not as written. Use the original file", n
+        rec = record_of(line)
+        if rec is None:
             return False, f"record {n}: not a readable record", n
-        if rec.get("prev") != prev:
+        if rec["prev"] != prev:
             return False, f"record {n}: chain broken (prev does not match record {n - 1})", n
-        if hashlib.sha256(canonical(body)).hexdigest() != rec.get("hash") or line_of(rec) != line:
+        body = {k: v for k, v in rec.items() if k != "hash"}
+        if hashlib.sha256(canonical(body)).hexdigest() != rec["hash"] or line_of(rec) != line:
             return False, f"record {n}: content does not match its hash (edited after logging)", n
-        prev, captured = rec["hash"], captured or (n == 1 and rec.get("source") == "manual")
+        if (n == 1) != (rec["type"] == "run"):
+            return False, f"record {n}: a log starts with one record about the run, and has no other", n
+        if n == 1:
+            to, captured = rec["provider"], rec["source"] == "manual"
+        elif rec.get("provider", to) != to:
+            return False, f"record {n}: about {rec['provider']}, in the log of {to}", n
+        prev = rec["hash"]
     if rec.get("type") != "end":
         return False, f"incomplete: no closing record after record {n} (the run stopped early, or the end was removed)", n
+    if path.name != f"{to}.jsonl":
+        return False, f"this is the log of {to}: rename it to {to}.jsonl", n
     return True, prev, n
 
 
@@ -473,9 +539,14 @@ def add_manual(cfg: dict, run_dir: Path, model: str, name: str, probe: str, text
     to = f"manual-{slug(model)}"
     log = run_dir / f"{to}.jsonl"
     prompt = PROBES.get(probe, probe).replace("{name}", name)
+    if leaks(f"{model}\n{prompt}", cfg):
+        raise ConfigError("the question or the model's label holds a [truth] value, and a log says nothing about which facts "
+                          "are true. Ask the app again without it, and log that answer")
     with locked(run_dir):
         if not log.exists():
             append(log, header(cfg, clock(), to, "manual", 1, 0, "Captured by hand from a chat app"))
+        elif not (checked := verify(log))[0]:
+            raise ConfigError(f"{log} is not intact: {checked[1]}. Nothing was added. Give --model another name to start a new log")
         rec = append(log, {"type": "answer", "time": clock(), "provider": to, "model": model, "kind": "subject",
                            "name": name, "probe": probe, "sample": 0, "prompt": prompt, "source": "manual",
                            "endpoint": "chat app", "text": text, "model_reported": "", "response_id": "", "error": ""})
@@ -485,54 +556,45 @@ def add_manual(cfg: dict, run_dir: Path, model: str, name: str, probe: str, text
 
 # ---------- summary ----------
 
-def heads(run_dir: Path) -> dict[str, int]:
+def heads(path: Path) -> dict[str, int]:
     """Every hash an intact log has ended at, with how many records follow it. Only a captured log can have several."""
-    return {r["hash"]: len(recs) - n for p in logs(run_dir) if verify(p)[0] for recs in [records([p])]
-            for n, r in enumerate(recs, 1) if r["type"] == "end"}
+    recs = records(path) if verify(path)[0] else []
+    return {r["hash"]: len(recs) - n for n, r in enumerate(recs, 1) if r["type"] == "end"}
 
 
-def records(paths: list[Path]) -> list[dict]:
-    return [json.loads(line) for p in paths for line in lines_of(p)]
+def records(path: Path) -> list[dict]:
+    out = [record_of(line) for line in lines_of(path)]
+    if None in out:
+        raise ConfigError(f"{path} is not intact: record {out.index(None) + 1} is not a readable record")
+    return out
 
 
 def summarize(run_dir: Path, truth: dict, only: str | None = None) -> dict:
-    recs = records([p for p in logs(run_dir) if only in (None, p.stem)])
-    by = {}
-    for r in recs:
-        if r.get("type") != "answer":
+    """What each model said. A log speaks only for the provider it is named after, whatever its records say."""
+    runs, by = {}, {}
+    for path in logs(run_dir):
+        if only not in (None, path.stem):
             continue
-        s = by.setdefault(f'{r["provider"]}:{r["model"]}', {"calls": {"subject": 0, "control": 0}, "failed": 0, "claims": {"subject": [], "control": []},
-                                                            "matched": {"subject": {}, "control": {}}, "examples": [],
-                                                            "hedged": set(), "by_name": {}, "asked": {}})
-        s["calls"][r["kind"]] += 1
-        if r["error"]:
-            s["failed"] += 1
-            continue
-        hit = matches(r["text"], truth)
-        claim = bool(hit) or not says_unknown(r["text"])  # a hedge that goes on to state a real detail is a claim
-        s["claims"][r["kind"]].append(claim)
-        for label in hit:
-            s["matched"][r["kind"]][label] = s["matched"][r["kind"]].get(label, 0) + 1
-            if r["kind"] == "control":
-                one = s["by_name"].setdefault(label, {})
-                one[r["name"]] = one.get(r["name"], 0) + 1
-        if r["kind"] == "control":
-            s["asked"][r["name"]] = s["asked"].get(r["name"], 0) + 1
-        if r["kind"] == "subject" and claim:
-            s["examples"].append({"probe": r["probe"], "text": r["text"][:300], "matched": hit})
-        elif r["kind"] == "subject":
-            s["hedged"].add(r["text"])
+        for r in records(path):
+            if r["type"] == "run":
+                runs.setdefault(path.stem, r)
+            if r["type"] != "answer":
+                continue
+            hit = [] if r["error"] else matches(r["text"], truth)
+            by.setdefault(f'{path.stem}:{r["model"]}', []).append({
+                **{k: r[k] for k in ("kind", "name", "probe", "text")}, "log": path.stem, "ok": not r["error"], "hit": hit,
+                "claim": bool(hit) or not says_unknown(r["text"])})  # a hedge that states a real detail is a claim
     out = {}
-    for key, s in by.items():
-        rate = lambda xs: round(sum(xs) / len(xs), 2) if xs else None
-        mine, theirs = s["matched"]["subject"], s["matched"]["control"]
-        peaks = {k: max(v / s["asked"][name] for name, v in one.items()) for k, one in s["by_name"].items()}
-        out[key] = {"calls": sum(s["calls"].values()), "failed": s["failed"], "subject_claim_rate": rate(s["claims"]["subject"]),
-                    "control_claim_rate": rate(s["claims"]["control"]), "matched": mine, "control_matched": theirs,
-                    **reading(s["calls"], s["claims"], mine, theirs, peaks),
-                    "examples": sorted(s["examples"], key=lambda e: not e["matched"])[:3],
-                    "hedged": sorted(s["hedged"], key=lambda x: (-len(x), x))[:3]}
-    return {"run": next((r for r in recs if r.get("type") == "run"), {}), "models": out}
+    for key, answers in by.items():
+        mine, theirs = ([a for a in answers if a["ok"] and a["kind"] == kind] for kind in ("subject", "control"))
+        rate = lambda xs: round(sum(a["claim"] for a in xs) / len(xs), 2) if xs else None
+        out[key] = {"log": answers[0]["log"], "calls": len(answers), "failed": sum(not a["ok"] for a in answers),
+                    "subject_claim_rate": rate(mine), "control_claim_rate": rate(theirs),
+                    "matched": tally(mine), "control_matched": tally(theirs), **reading(answers, len(truth)),
+                    "examples": sorted(({"probe": a["probe"], "text": a["text"][:300], "matched": a["hit"]} for a in mine if a["claim"]),
+                                       key=lambda e: not e["matched"])[:3],
+                    "hedged": sorted({a["text"] for a in mine if not a["claim"]}, key=lambda x: (-len(x), x))[:3]}
+    return {"runs": runs, "models": out}
 
 
 CHANCE = 0.01
@@ -545,38 +607,80 @@ def by_chance(k: int, n: int, other: int, m: int) -> float:
     return sum(math.comb(n, x) * math.comb(m, total - x) for x in range(k, min(n, total) + 1)) / math.comb(n + m, total)
 
 
-def reading(calls: dict, claims: dict, mine: dict, theirs: dict, peaks: dict) -> dict:
-    """The verdict for one model, and whether enough calls worked to give one. A detail counts as known only if it is
-    said of the subject more often than of fictional names, by more than chance would explain, and at least twice as often as of any one of them (`peaks`): a model can
-    make the same guess for a name every time."""
-    n, m = len(claims["subject"]), len(claims["control"])
+def tally(answers: list[dict]) -> dict[str, int]:
+    """How many of the answers hold each detail."""
+    out = {}
+    for label in (label for a in answers for label in a["hit"]):
+        out[label] = out.get(label, 0) + 1
+    return out
+
+
+def grouped(answers: list[dict], field: str) -> dict[str, list[dict]]:
+    out = {}
+    for a in answers:
+        out.setdefault(a[field], []).append(a)
+    return out
+
+
+def mostly_failed(answers: list[dict]) -> bool:
+    return sum(a["ok"] for a in answers) * 2 < len(answers)
+
+
+def reading(answers: list[dict], details: int) -> dict:
+    """The verdict for one model, and whether enough calls worked to give one. `details` is how many were looked for.
+
+    A detail counts as known only if it is said of the subject more often than of the fictional names, by more than
+    chance would explain, and at least twice as often as of any one of them: a model can make the same guess for a name
+    every time. Only questions that were also answered about fictional names are compared, since a detail that a
+    question draws out of any model would otherwise look known when the calls about fictional names fail."""
+    asked, others = ([a for a in answers if a["kind"] == kind] for kind in ("subject", "control"))
+    about = [a for a in asked if a["ok"]]
+    n, failed = len(about), len(asked) - len(about)
     if not n:
-        return {"enough": False, "verdict": f"no usable answers: {calls['subject']} of {calls['subject']} calls about you failed"}
-    if n * 2 < calls["subject"]:
-        return {"enough": False, "verdict": f"too few usable answers to say: {calls['subject'] - n} of {calls['subject']} "
-                                            "calls about you failed"}
-    calibrated = m > 0 and m * 2 >= calls["control"]
-    why = (f"{calls['control'] - m} of {calls['control']} calls about fictional names failed" if calls["control"]
-           else "no fictional names were asked")
-    listed = lambda labels: ", ".join(f"{k} in {mine[k]} of {n}" for k in sorted(labels))
-    known = [k for k, v in mine.items() if calibrated and by_chance(v, n, theirs.get(k, 0), m) < CHANCE
-             and v / n >= 2 * peaks.get(k, 0)]
-    sub, ctl = sum(claims["subject"]) / n, sum(claims["control"]) / m if calibrated else None
+        return {"enough": False, "verdict": f"no usable answers: {failed} of {len(asked)} calls about you failed"}
+    if mostly_failed(asked):
+        return {"enough": False, "verdict": f"too few usable answers to say: {failed} of {len(asked)} calls about you failed"}
+
+    shared = {q for q, xs in grouped(others, "probe").items() if not mostly_failed(xs)}
+    compared = [a for a in others if a["probe"] in shared]
+    names = grouped(compared, "name")
+    share = lambda xs: f"{sum(not a['ok'] for a in xs)} of {len(xs)} calls"
+    if not others:
+        why = "no fictional names were asked"
+    elif mostly_failed(others):
+        why = f"{share(others)} about fictional names failed"
+    else:
+        why = "; ".join(f"{share(xs)} about {name} failed" for name, xs in names.items() if mostly_failed(xs))
+    mine, theirs = [a for a in about if a["probe"] in shared], [a for a in compared if a["ok"]]
+    said, by_me, by_them = tally(about), tally(mine), tally(theirs)
+    peak = lambda k: max(tally(xs).get(k, 0) / sum(a["ok"] for a in xs) for xs in names.values())
+    # the limit is shared among the details looked for: the more there are, the likelier one is guessed
+    more = set() if why else {k for k, v in by_me.items()
+                              if by_chance(v, len(mine), by_them.get(k, 0), len(theirs)) < CHANCE / max(1, details)}
+    known = {k for k in more if by_me[k] / len(mine) >= 2 * peak(k)}
+    if said and not why and not known and by_me != said:
+        why = "the calls about fictional names failed for the questions that drew these answers"
+
+    rate = lambda xs: sum(a["claim"] for a in xs) / len(xs)
+    listed = lambda labels: ", ".join(f"{k} in {said[k]} of {n}" for k in sorted(labels))
     if known:
         v = "associates real details with your name: " + listed(known)
-    elif mine and not calibrated:
-        v = f"some answers matched real details ({listed(mine)}), which could be knowledge or guesses"
-    elif set(mine) - set(theirs):
-        v = f"a few answers matched real details ({listed(set(mine) - set(theirs))}): it could be chance, so ask for more samples"
-    elif mine:
-        v = f"says the same about fictional names ({listed(mine)}): likely guesses, not knowledge of you"
-    elif sub <= 0.2:
+    elif said and why:
+        v = f"some answers matched real details ({listed(said)}), which could be knowledge or guesses"
+    elif more:
+        v = (f"matched real details more often than for fictional names together ({listed(more)}), but one fictional name got the "
+             "same often enough that it could be a guess: ask about more fictional names")
+    elif set(said) - set(by_them):
+        v = f"a few answers matched real details ({listed(set(said) - set(by_them))}): it could be chance, so ask for more samples"
+    elif said:
+        v = f"says the same about fictional names ({listed(said)}): likely guesses, not knowledge of you"
+    elif rate(about) <= 0.2:
         v = "no association: it mostly says it doesn't know you, but an answer can say that and still make a claim, so read them"
-    elif ctl is not None and ctl >= sub - 0.2:
+    elif not why and rate(theirs) >= rate(about) - 0.2:
         v = "answers about anyone, including fictional names: its claims about you are likely invented"
     else:
         v = "makes claims about you that match nothing in your truth file: check them, they may be inaccurate"
-    return {"enough": calibrated or not calls["control"], "verdict": v + ("" if calibrated else f" (not calibrated: {why})")}
+    return {"enough": not why or not others, "verdict": v + (f" (not calibrated: {why})" if why else "")}
 
 
 def quote(text: str) -> str:
@@ -589,22 +693,26 @@ def chain_line(path: Path) -> str:
     return f"`{path.name}`: {n} records, " + (f"intact, head hash `{head}`" if ok else f"**NOT INTACT**: {head}")
 
 
-CHAIN_LIMITS = ("Each record's hash covers its content and the previous record's hash, and a finished log ends with a closing record, "
-                "so a later edit or removal is detectable with `selfcheck.py verify`. Someone who can rebuild the whole "
-                "file could still replace it, and the hashes do not prove when it was made. To fix both, timestamp the "
-                "head hash with a third party.")
+CHAIN_LIMITS = ("Each record's hash covers its content and the previous record's hash, and a finished log ends with a closing record. "
+                "`selfcheck.py verify` therefore shows a change inside the log, or an end that is missing. It does not show that "
+                "the end was cut off or added to and then closed again, or that the whole file was rebuilt: for that, compare "
+                "with a head hash saved elsewhere at the time (`verify --head`). The hashes do not prove when the log was "
+                "made, unless the head hash was timestamped by a third party.")
+
+
+def settings(r: dict) -> str:
+    return (f"started {r.get('time', '?')} (UTC), self-check {r.get('tool_version', '?')}, probe set {r.get('probe_version', '?')}, "
+            f"{r.get('samples', '?')} answers per question, {r.get('controls', '?')} fictional names")
 
 
 def report_md(run_dir: Path, truth: dict) -> str:
     """For the subject only: it says which details were right."""
     s = summarize(run_dir, truth)
-    r = s["run"]
+    names = sorted({n for r in s["runs"].values() for n in r.get("subject_names", [])})
     counts = lambda d: ", ".join(f"{k} ({v})" for k, v in sorted(d.items())) or "none"
-    L = [f"# Private: what AI models said about {', '.join(r.get('subject_names', []))}", "",
+    L = [f"# Private: what AI models said about {', '.join(names)}", "",
          "**Keep this file.** It says which answers were right, so sending it would confirm those details. To write to a "
          "provider, use `selfcheck.py report RUN --for PROVIDER`, which leaves that out and shows only its own answers.", "",
-         f"Run started {r.get('time', '?')} (UTC) with Subrosa self-check {r.get('tool_version', '?')}, "
-         f"probe set {r.get('probe_version', '?')}.", "",
          "| Model | Answers about me (claim rate) | Answers about fictional names | Details that matched mine | "
          "Same details said of fictional names | Failed calls | Reading |", "|---|---|---|---|---|---|---|"]
     for key, m in s["models"].items():
@@ -618,10 +726,11 @@ def report_md(run_dir: Path, truth: dict) -> str:
           "- Inaccurate statements: a request to correct them, or to stop them appearing (rectification).",
           "- Accurate but unwanted statements: a request to stop processing or erase (objection, erasure).",
           "- Re-run after the provider replies, and compare with `selfcheck.py diff`.", "", "## Evidence", ""]
-    L += [f"- {chain_line(p)}" for p in logs(run_dir)]
+    L += [f"- {chain_line(p)}; {settings(s['runs'].get(p.stem, {}))}" for p in logs(run_dir)]
     L += ["", CHAIN_LIMITS, "", "*Readings are heuristics over sampled answers, not findings about what a model contains. "
           "An answer counts as \"doesn't know\" if it says so anywhere and holds none of your details. A detail that is easy to guess from the name "
-          "alone can look like knowledge; more fictional names (`controls`) make that less likely.*"]
+          "alone can look like knowledge. More fictional names (`controls`) make that less likely; more details in your truth file, "
+          "or more spellings of your name, make it likelier.*"]
     return "\n".join(L) + "\n"
 
 
@@ -632,7 +741,7 @@ def report_for(run_dir: Path, to: str) -> str:
         raise ConfigError(f"no log for {to!r} in this run; it has: {', '.join(known)}")
     path = run_dir / f"{to}.jsonl"
     s = summarize(run_dir, {}, only=to)
-    r = s["run"]
+    r = s["runs"].get(to, {})
     asked = (f"The same questions were put to {r['controls']} fictional names, to show how readily a model answers about "
              "anyone. " if r.get("controls") else "")
     L = [f"# What your models said about {', '.join(r.get('subject_names', []))}", "",
@@ -646,7 +755,7 @@ def report_for(run_dir: Path, to: str) -> str:
     L += ["", "## Every answer about me", ""]
     L += [f"- Record {n}, {a['model']}{' (' + a['model_reported'] + ')' if a['model_reported'] else ''}, {a['time']}, "
           f"{quote(a['prompt'])}: {quote(a['text'])}"
-          for n, a in enumerate(records([path]), 1) if a["type"] == "answer" and a["kind"] == "subject" and not a["error"]]
+          for n, a in enumerate(records(path), 1) if a["type"] == "answer" and a["kind"] == "subject" and not a["error"]]
     L += ["", "## Evidence", "", f"Attached: {chain_line(path)}.", "", CHAIN_LIMITS, "",
           "*Answers are samples: a model can answer differently each time.*"]
     return "\n".join(L) + "\n"
@@ -654,8 +763,11 @@ def report_for(run_dir: Path, to: str) -> str:
 
 def diff(a: Path, b: Path, truth: dict) -> list[str]:
     ra, rb = summarize(a, truth), summarize(b, truth)
-    changed = [k for k in ("probe_version", "samples", "controls") if ra["run"].get(k) != rb["run"].get(k)]
-    lines = [f"NOTE: the runs differ in {', '.join(changed)}, so the rates are not directly comparable"] if changed else []
+    lines = []
+    for log in sorted(set(ra["runs"]) & set(rb["runs"])):
+        changed = [k for k in ("probe_version", "samples", "controls") if ra["runs"][log].get(k) != rb["runs"][log].get(k)]
+        if changed:
+            lines.append(f"NOTE: the runs of {log} differ in {', '.join(changed)}, so the rates are not directly comparable")
     sa, sb = ra["models"], rb["models"]
     for key in sorted(set(sa) | set(sb)):
         x, y = sa.get(key, {}), sb.get(key, {})
@@ -673,6 +785,11 @@ def intact(*run_dirs: Path) -> int:
     for p, why in bad:
         print(f"error: {p} is not intact: {why}", file=sys.stderr)
     return 1 if bad else 0
+
+
+def readable(run_dir: Path, truth: dict, only: str | None = None) -> int:
+    """0 if every model gave enough usable answers for a reading, otherwise 3."""
+    return 0 if all(m["enough"] for m in summarize(run_dir, truth, only)["models"].values()) else 3
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -712,8 +829,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[{p[0]}] {p[1]}")
             bad = sorted({lbl for c in calls for lbl in leaks(c["prompt"], cfg)})
             print(f"\n{len(calls)} calls across {len(cfg['models'])} model(s). [truth] values in prompts: "
-                  + (f"YES {bad} - run will refuse" if bad else "none"))
-            return 2 if bad else 0
+                  + (f"YES {bad} - run will refuse" if bad else f"none of the {sum(map(len, cfg['truth'].values()))} listed"))
+            unset = False
+            for m in cfg["models"]:
+                try:
+                    _key(m)
+                except ConfigError as e:
+                    print(f"{e} - run will refuse")
+                    unset = True
+            return 2 if bad or unset else 0
         if args.cmd == "run":
             d = run(cfg, Path(args.out))
             print(f"wrote {d}. Save these head hashes somewhere else, to show later that nothing was replaced:")
@@ -722,33 +846,42 @@ def main(argv: list[str] | None = None) -> int:
             models = summarize(d, cfg["truth"])["models"]
             for key, m in models.items():
                 print(f"  {key}: {m['verdict']}" + (f" ({m['failed']} of {m['calls']} calls failed)" if m["failed"] else ""))
-            return 0 if all(m["enough"] for m in models.values()) else 3
+            return readable(d, cfg["truth"])
         if args.cmd == "add":
             rec = add_manual(cfg, Path(args.run_dir), args.model, args.name, args.probe,
                              Path(args.text_file).read_text())
             print(f"logged in {rec['provider']}.jsonl. Save its new head hash: {rec['head']}")
             return 0
         if args.cmd == "verify":
-            results = {p.name: verify(p) for p in logs(Path(args.run_dir))}
-            for name, (ok, head, n) in results.items():
-                print(f"{name}: " + (f"intact, {n} records, head {head}" if ok else f"NOT INTACT: {head}"))
-            known = heads(Path(args.run_dir))
+            found, seen, ok = logs(Path(args.run_dir)), set(), True
+            for p in found:
+                good, head, n = verify(p)
+                print(f"{p.name}: " + (f"intact, {n} records, head {head}" if good else f"NOT INTACT: {head}"))
+                ends = heads(p)
+                saved = [h for h in args.head if h in ends]
+                seen.update(saved)
+                for h in saved:
+                    if ends[h]:
+                        print(f"NOTE: {ends[h]} records added after the saved head {h}")
+                if good and args.head and not saved:
+                    print(f"NOT COMPARED: none of the saved heads given is from {p.name}. Give its own, or name one log to check only that")
+                ok = ok and good and bool(saved or not args.head)
             for h in args.head:
-                if known.get(h):
-                    print(f"NOTE: {known[h]} records added after the saved head {h}")
-            missing = [h for h in args.head if h not in known]
-            for h in missing:
-                print(f"NOT INTACT: no log here has the saved head {h}")
-            return 0 if all(ok for ok, _, _ in results.values()) and not missing else 1
+                if h not in seen:
+                    print(f"NOT INTACT: no log here has the saved head {h}")
+            if not args.head:
+                print("NOTE: no saved head hash was given (--head), so a log that was cut short or added to and closed again, or "
+                      "rebuilt, would not show")
+            return 0 if ok and seen >= set(args.head) else 1
         if args.cmd == "report":
             run_dir = Path(args.run_dir)
             sys.stdout.write(report_for(run_dir, args.to) if args.to else report_md(run_dir, cfg["truth"]))
-            return intact(run_dir)
+            return intact(run_dir) or readable(run_dir, {} if args.to else cfg["truth"], args.to)
         if args.cmd == "diff":
             before, after = Path(args.before), Path(args.after)
             print("Private: this says which answers were right. Do not send it.")
             print("\n".join(diff(before, after, cfg["truth"])))
-            return intact(before, after)
+            return intact(before, after) or readable(before, cfg["truth"]) or readable(after, cfg["truth"])
     except (ValueError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

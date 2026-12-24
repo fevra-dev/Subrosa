@@ -283,6 +283,17 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "clock_start"
+instrument = "phase3"
+value = "awareness"
+text = "Within 72 hours of becoming aware of the breach."
+cite = "DPDP Rules 2025 r. 7(2)(b)"
+evidence = "primary"
+source = "https://egazette.gov.in/WriteReadData/2025/267650.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "phase3"
 text = "**s. 8(6)** (web-verified 2026-07-17): **dual intimation — the Board and each affected Data Principal.** Clocks live in the DPDP Rules 2025 (notified Nov 14 2025; operative at Phase 3, May 13 2027) `[rule-level anchor UNVERIFIED — confirm]`. `clock_model:` pending Rules. Tag: duty `PROCEDURAL`."

@@ -309,6 +309,21 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "br-lgpd"
+value = 72
+text = "Three business days to the people affected, from when the controller learns the incident affected personal data."
+cite = "Resolution CD/ANPD No. 15 of 24 April 2024, Annex Arts. 6, 9"
+doubt = "The clock is three business days, not 72 hours; 72 is the shortest it can be."
+evidence = "primary"
+source = "https://sintse.tse.jus.br/documentos/2024/Abr/26/diario-oficial-da-uniao-secao-1/autoridade-nacional-de-protecao-de-dados-resolucao-no-15-de-24-de-abril-de-2024-aprova-o-regulamento"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "br-lgpd"
 text = "`clock_model:` fixed-clock. Art. 48 + ANPD Resolution CD/ANPD No. 15/2023: **3 business days to ANPD; 5 business days to data subjects** (high-risk incidents). Threshold: significant risk to data subjects. Tag: duty `PROCEDURAL`; trigger surface shrinks with minimized holdings."

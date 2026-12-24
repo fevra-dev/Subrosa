@@ -986,7 +986,7 @@ class BreachClock(unittest.TestCase):
     def test_constructive_discovery_is_flagged_on_every_row(self):
         rows = self.report(subrosa.load_records(), {"us"}, self.at(2026, 12, 13, 9), data={"health"})["rows"]
         hipaa = [r for r in rows if r["regime"] == "us-hipaa" and "due_utc" in r]
-        self.assertEqual(len(hipaa), 3)
+        self.assertEqual({r["audience"] for r in hipaa}, {"authority", "individuals", "media", "controller"})
         self.assertTrue(all("BEFORE" in r["start_note"] for r in hipaa))
 
     def test_appi_preliminary_report_comes_first(self):
@@ -1182,6 +1182,145 @@ class BreachClock(unittest.TestCase):
         ag = next(r for r in rows if r["regime"] == "us-breach/tx" and r["audience"] == "authority")
         self.assertEqual((ag["kind"], ag["hours"]), ("conditional", 720))
         self.assertIn("250", ag["only_if"])
+
+    def test_law_is_read_on_the_regulators_date(self):
+        # India's 72 hours starts on 2027-05-13. At this instant it is that day in Delhi and the day before in Toronto.
+        import zoneinfo
+        recs = subrosa.load_records()
+        start = self.at(2027, 5, 12, 20)
+        for reader in ("America/Toronto", "Asia/Kolkata", "Pacific/Auckland"):
+            rep = self.report(recs, {"in-dpdpa"}, start.astimezone(zoneinfo.ZoneInfo(reader)), today=D(2026, 12, 24))
+            self.assertEqual([r["hours"] for r in rep["rows"] if "due_utc" in r], [72], reader)
+            self.assertEqual(rep["law_as_of"], {"in-dpdpa": "2027-05-13"}, reader)
+        # The day before in Delhi, already the 13th in Auckland: not law yet.
+        early = dt.datetime(2027, 5, 13, 1, tzinfo=zoneinfo.ZoneInfo("Pacific/Auckland"))
+        self.assertFalse([r for r in self.report(recs, {"in-dpdpa"}, early)["rows"] if "due_utc" in r])
+
+    def test_text_says_whose_date_the_law_was_read_on(self):
+        recs, start = subrosa.load_records(), self.at(2027, 5, 12, 20)
+        top = subrosa.breach_text(self.report(recs, {"in-dpdpa", "br"}, start)).splitlines()[0]
+        self.assertIn("2027-05-13 for in-dpdpa", top)
+        self.assertIn("2027-05-12 for br-lgpd", top)
+        self.assertIn("(law as of 2027-05-13)", subrosa.breach_text(self.report(recs, {"in-dpdpa"}, start)).splitlines()[0])
+
+    def test_a_rule_that_changes_while_the_regulators_zones_disagree_is_named(self):
+        # Delaware's HB 381 starts on 2026-09-02: at 05:30 UTC that is today in New York, not yet in Denver.
+        recs = subrosa.load_records()
+        both = dt.datetime(2026, 9, 2, 5, 30, tzinfo=dt.timezone.utc)
+        rep = self.report(recs, {"de"}, both)
+        self.assertEqual(rep["law_changes_on_the_day"], ["us-breach/de"])
+        self.assertIn("THE LAW CHANGES", subrosa.breach_text(rep).split("==")[0])
+        self.assertEqual(self.report(recs, {"de"}, both + dt.timedelta(days=1))["law_changes_on_the_day"], [])
+
+    def test_deny_a_pending_clock_called_not_located(self):
+        text = subrosa.breach_text(self.report(subrosa.load_records(), {"in-dpdpa"}, self.at(2026, 12, 13, 9)))
+        self.assertNotIn("no A8 cell yet", text)
+        self.assertIn("no breach clock in force on 2026-12-13", text)
+
+    def test_deny_a_rule_whose_words_are_left_out(self):
+        # A duty can sit in the rule's text alone, so the text of every rule in force is printed.
+        recs = subrosa.load_records()
+        overlays = {r["id"] for r in recs if subrosa.is_sectoral(r)}
+        start = self.at(2026, 12, 13, 9)
+        regimes = {subrosa.regime_id(r, s) for r in recs if not subrosa.is_sectoral(r) for s in subrosa.scopes(r)}
+        text = subrosa.breach_text(self.report(recs, regimes, start, overlays=overlays))
+        checked = 0
+        for rec in recs:
+            for s in subrosa.scopes(rec):
+                model = subrosa.view(rec, s, start.date()).get("A8.clock_model")
+                if model and model["value"] != "none":
+                    checked += 1
+                    self.assertIn(model["text"], text, subrosa.regime_id(rec, s))
+        self.assertGreater(checked, 50)
+
+    def test_deny_a_record_with_only_a_note_called_empty(self):
+        rec = self.synthetic(cell("A8", "note", text="Serious incidents: within 15 days.", evidence="primary", source=URL,
+                                  checked=D(2026, 11, 1)))
+        text = subrosa.breach_text(self.report([rec], {"xx"}, self.at(2026, 12, 13, 9)))
+        self.assertIn("within 15 days", text)
+
+    def test_deadlines_for_people_and_controllers_are_dated(self):
+        recs = subrosa.load_records()
+        cases = [("my", (), "my-pdpa", "individuals", 72 + 168), ("kr", (), "kr-pipa", "individuals", 72),
+                 ("br", (), "br-lgpd", "individuals", 72), ("us", {"us-hipaa"}, "us-hipaa", "controller", 1440)]
+        start = self.at(2026, 12, 13, 9)
+        for market, overlays, regime, audience, hours in cases:
+            rows = self.report(recs, {market}, start, overlays=overlays)["rows"]
+            row = next(r for r in rows if r["regime"] == regime and r.get("audience") == audience)
+            self.assertEqual(dt.datetime.fromisoformat(row["due_utc"]) - start, dt.timedelta(hours=hours), regime)
+
+    def clock(self, field, value, **kw):
+        return cell("A8", field, value, evidence="primary", source=URL, checked=D(2026, 11, 1), text=str(value), **kw)
+
+    def test_deny_a_clock_for_some_hiding_the_duty_of_everyone_else(self):
+        some = self.stage(24, stage="early-warning", entity="state-organ")
+        start = self.at(2026, 12, 13, 9)
+        rec = self.synthetic(some, self.clock("clock_model", "promptness-standard"))
+        self.assertEqual(errors(rec), [])
+        self.assertEqual([r["kind"] for r in self.report([rec], {"xx"}, start)["rows"]], ["fixed", "promptness"])
+        # Everyone owes 24 hours, but the only 24-hour stage is for some of them.
+        rec = self.synthetic(some, self.stage(72), self.clock("authority_deadline_hours", 24))
+        self.assertTrue(any("is not one of this regime's authority stages" in e for e in errors(rec)))
+        rows = self.report([rec], {"xx"}, start)["rows"]
+        self.assertIn((24, None), [(r["hours"], r["entity"]) for r in rows])
+        # No word at all on everyone else.
+        rec = self.synthetic(some, self.clock("clock_model", "fixed-clock"))
+        self.assertTrue(any("everyone else" in e for e in errors(rec)))
+        self.assertIn("promptness", [r["kind"] for r in self.report([rec], {"xx"}, start)["rows"]])
+
+    def test_deny_two_versions_of_one_stage_at_once(self):
+        kind = self.clock("threshold_kind", "scale")
+        always, large = self.stage(24), self.stage(4, condition="scale")
+        for order in ((always, large), (large, always)):
+            self.assertTrue(any("same stage" in e for e in errors(self.synthetic(kind, *order))), order)
+        self.assertEqual(errors(self.synthetic(kind, large)), [])
+
+    def test_deny_a_stage_that_outlives_the_one_it_counts_from(self):
+        rec = self.synthetic(self.stage(72, until=D(2027, 1, 1)), self.stage(672, stage="final", after="notification"))
+        self.assertTrue(any("not in force on 2027-01-01" in e for e in errors(rec)))
+        rec["cell"][1]["until"] = D(2027, 1, 1)
+        self.assertEqual(errors(rec), [])
+
+    def test_deny_a_stage_without_a_whole_number_of_hours(self):
+        for bad in (None, "24", 1.5, -24, True):
+            rec = self.synthetic(self.stage(bad), self.clock("authority_deadline_hours", 72))
+            self.assertTrue(any("whole number of hours" in e for e in errors(rec)), bad)
+
+    def test_deny_an_entity_on_anything_but_a_stage(self):
+        rec = self.synthetic(self.clock("authority_deadline_hours", 72, entity="state-organ"))
+        self.assertTrue(any("only a stage can name an entity" in e for e in errors(rec)))
+
+    def test_exported_stage_names_the_organisation_it_binds(self):
+        doc = subrosa.export_doc(subrosa.load_records(), SCHEMA, TODAY)
+        named = {c["entity"] for r in doc["records"] for c in r["cells"] if "entity" in c}
+        self.assertEqual(named, {"critical-infrastructure-operator", "state-organ"})
+
+    def test_deny_a_regulators_zone_missing_from_the_table(self):
+        # Every zone of each country, from the system's own list, changes its clocks as one of the listed zones does.
+        import zoneinfo
+        table = next(Path(d, "zone.tab") for d in zoneinfo.TZPATH if Path(d, "zone.tab").exists())
+        zones = {}
+        for line in table.read_text().splitlines():
+            if line and not line.startswith("#"):
+                country, _, name = line.split("\t")[:3]
+                zones.setdefault({"GB": "uk", "BE": "eu"}.get(country, country.lower()), []).append(name)
+
+        def changes(name):
+            zone, start = zoneinfo.ZoneInfo(name), dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
+            offset = lambda half: (start + dt.timedelta(minutes=30 * half)).astimezone(zone).utcoffset()
+            days = [d for d in range(0, 366 * 48, 48) if offset(d) != offset(d + 48)]
+            return {(h, offset(h + 1) - offset(h)) for d in days for h in range(d, d + 48) if offset(h) != offset(h + 1)}
+        self.assertTrue(changes("America/Toronto"))
+        for prefix, listed in subrosa.LAW_ZONES.items():
+            known = [changes(z) for z in listed]
+            self.assertTrue(zones[prefix], prefix)
+            for name in zones[prefix]:
+                if there := changes(name):  # no change of clocks: elapsed hours are the calendar
+                    self.assertIn(there, known, name)
+
+    def test_deny_a_traceback_for_a_date_past_the_calendar(self):
+        code, _, err = self.cli("breach", "--markets", "eu", "--allow-stale", "--discovered", "9999-12-30T09:00Z")
+        self.assertEqual((code, "error:" in err), (2, True))
 
 
 AUDIT_HARNESS = r'''

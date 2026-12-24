@@ -104,6 +104,8 @@
   <sub>from 2027-05-13 · [primary](https://egazette.gov.in/WriteReadData/2025/267650.pdf), 2026-11-14</sub>
 - `authority_deadline_hours:` **72** - Detailed report to the Board within 72 hours of becoming aware of the breach; the Board may allow longer on written request. An intimation without delay precedes it. (DPDP Rules 2025 r. 7(2)(b))  
   <sub>from 2027-05-13 · [primary](https://egazette.gov.in/WriteReadData/2025/267650.pdf), 2026-11-14</sub>
+- `clock_start:` **awareness** - Within 72 hours of becoming aware of the breach. (DPDP Rules 2025 r. 7(2)(b))  
+  <sub>from 2027-05-13 · [primary](https://egazette.gov.in/WriteReadData/2025/267650.pdf), 2026-11-14</sub>
 - **s. 8(6)** (web-verified 2026-07-17): **dual intimation — the Board and each affected Data Principal.** Clocks live in the DPDP Rules 2025 (notified Nov 14 2025; operative at Phase 3, May 13 2027) `[rule-level anchor UNVERIFIED — confirm]`. `clock_model:` pending Rules. Tag: duty `PROCEDURAL`.  
   <sub>from 2027-05-13 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-17</sub>
 - The Act requires intimation of a personal data breach to the Board and to each affected Data Principal in the prescribed form and manner; it states no number of hours. The 72-hour figure is in the DPDP Rules 2025, which were not read. (DPDP Act s. 8(6))  

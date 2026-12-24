@@ -307,6 +307,36 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "authority"
+after = "trigger"
+instrument = "my-pdpa"
+value = 72
+text = "As soon as practicable and no later than 72 hours; missing items may follow in phases within 30 days."
+cite = "DBN Guideline paras. 6.1-6.2"
+doubt = "The 72 hours is set by the Commissioner's guideline, not the Act (s. 12B: as soon as practicable). Para 6.1 runs it from the occurrence of the breach (selepas berlakunya); the para 6.2 examples run it from awareness or confirmation."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "individuals"
+after = "authority:notification"
+instrument = "my-pdpa"
+value = 168
+text = "Affected people: without unnecessary delay and no later than 7 days after the notification to the Commissioner."
+cite = "PDPA s. 12B; DBN Guideline paras. 6.1, 7.3, 7.5, 7.7, 9.1, 12"
+doubt = "The 7 days is set by the Commissioner's guideline, not the Act (s. 12B: without unnecessary delay)."
+evidence = "primary"
+source = "https://www.maicsa.org.my/media/9930/technical_announcements_250228_1_4.pdf"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "my-pdpa"
 text = "`clock_model:` **fixed-clock (web-verified, from June 1 2025):** notify the Commissioner as soon as practicable and **no later than 72 hours** from becoming aware of the breach; notify affected individuals **without unnecessary delay where significant harm is likely** (Commissioner's Guidelines, 2025). Pre-2024 the Act had no breach duty. Tag: duty `PROCEDURAL`."

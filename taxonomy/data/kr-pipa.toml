@@ -325,6 +325,20 @@ checked = 2026-11-14
 
 [[cell]]
 axis = "A8"
+field = "stage"
+stage = "notification"
+audience = "individuals"
+after = "trigger"
+instrument = "kr-pipa"
+value = 72
+text = "Affected people, in writing, within 72 hours of learning of a leak, staged if details are unconfirmed; deferral only for urgent containment or force majeure."
+cite = "PIPA Art. 34; Enforcement Decree Arts. 39, 39-3, 40"
+evidence = "primary"
+source = "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=67073"
+checked = 2026-11-14
+
+[[cell]]
+axis = "A8"
 field = "note"
 instrument = "kr-pipa"
 tags = [{mode = "PROCEDURAL"}]

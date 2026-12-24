@@ -720,10 +720,6 @@ class Map(unittest.TestCase):
         self.assertEqual(mapdata._simplify(line, 0.5), [(0, 0), (2, 0), (3, 5), (4, 0)])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Site(unittest.TestCase):
     """The browsing site: self-contained pages, no network loads, script-safe data, stable output."""
 
@@ -1186,3 +1182,246 @@ class BreachClock(unittest.TestCase):
         ag = next(r for r in rows if r["regime"] == "us-breach/tx" and r["audience"] == "authority")
         self.assertEqual((ag["kind"], ag["hours"]), ("conditional", 720))
         self.assertIn("250", ag["only_if"])
+
+
+AUDIT_HARNESS = r'''
+import json, os, sys
+seen = []
+QUIET_OS = {"os.listdir", "os.scandir", "os.walk", "os.fwalk"}
+WATCHED = ("socket.", "subprocess.", "sqlite3.", "urllib.", "http.", "ftplib.", "smtplib.", "imaplib.", "poplib.",
+           "nntplib.", "telnetlib.", "shutil.", "tempfile.", "pty.", "webbrowser.", "os.")
+WRITES = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
+def hook(event, args):
+    if event == "open":
+        if args[2] & WRITES:
+            seen.append("write")
+    elif event.startswith(WATCHED) and event not in QUIET_OS:
+        seen.append(event)
+sys.addaudithook(hook)
+what = json.loads(sys.argv[1])
+code = 0
+if isinstance(what, str):
+    exec(what)
+else:
+    sys.path.insert(0, sys.argv[2])
+    import subrosa
+    code = subrosa.main(what)
+sys.stdout.flush()
+print(json.dumps({"code": code, "seen": seen}), file=sys.stderr)
+'''
+
+
+class Leverage(unittest.TestCase):
+    """ADR-0011: `subrosa.py leverage`. The records' words for the person asking; no date, no personal data."""
+
+    def report(self, markets, rights=(), data=(), recs=None, today=TODAY):
+        return subrosa.leverage_report(recs or subrosa.load_records(), SCHEMA, today, set(markets), set(data), set(rights))
+
+    def row(self, regime, **kw):
+        rep = self.report({regime}, **kw)
+        return next(r for r in rep["regimes"] if r["regime"] == regime)
+
+    def cli(self, *argv, as_of="2026-12-24"):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            code = subrosa.main(["--as-of", as_of, "leverage", *argv])
+        return code, out.getvalue(), err.getvalue()
+
+    def letter(self, markets, rights, *extra):
+        code, out, err = self.cli("--markets", markets, "--rights", rights, "--letter", *extra)
+        self.assertEqual(code, 0, err)
+        above, _, letter = out.partition(subrosa.LETTER_CUT)
+        self.assertTrue(letter)
+        return above, letter
+
+    def every_regime(self):
+        recs = subrosa.load_records()
+        return {subrosa.regime_id(r, s) for r in recs if not subrosa.is_sectoral(r) for s in subrosa.scopes(r)}
+
+    def test_deny_a_date_or_a_day_count_as_data(self):
+        rep = self.report(self.every_regime(), data=set(SCHEMA["trigger_data"]))
+        rows = [r for r in rep["regimes"] if r["response"]]
+        self.assertGreater(len(rows), 15)
+        for r in rows:
+            self.assertFalse({"value", "days", "due", "due_utc"} & set(r["response"]), r["regime"])
+            self.assertTrue(r["response"]["text"], r["regime"])
+
+    def test_australia_shows_who_the_period_binds(self):
+        r = self.row("au-apps")["response"]
+        self.assertIn("an organisation must respond within a reasonable period", r["text"])
+        self.assertTrue(r["flagged"])
+        out = self.cli("--markets", "au")[1]
+        self.assertIn(f"[VERIFY - {r['doubt']}]", out)
+
+    def test_deny_silence_where_the_law_sets_no_period(self):
+        self.assertIn("without delay", self.row("jp-appi")["response"]["text"])
+        self.assertIn("without delay", self.cli("--markets", "jp")[1])
+
+    def test_uk_complaints_go_to_the_successor(self):
+        self.assertTrue(self.row("eu-gdpr-uk/uk", today=D(2026, 12, 24))["complain"]["value"].startswith("Information Commission "))
+
+    def test_uk_note_with_the_complaint_step_is_printed(self):
+        self.assertIn("acknowledge them within 30 days", self.cli("--markets", "uk")[1])
+
+    def test_deny_inherited_cell_shown_as_the_variants_own(self):
+        co, ia = self.row("us-states/co"), self.row("us-states/ia")
+        self.assertEqual((co["rights"]["inherited_from"], ia["rights"]["inherited_from"]), ("us-states", None))
+        out = self.cli("--markets", "us-co")[1].partition("== us-states/co")[2]
+        self.assertIn("not for us-states/co", out)
+        self.assertIn("[primary, for us-states]", out)
+        self.assertNotIn("[primary]", out)
+
+    def test_rights_not_yet_in_force_are_only_changes_ahead(self):
+        rep = self.report({"in"}, today=D(2026, 12, 24))
+        self.assertIsNone(rep["regimes"][0]["rights"])
+        self.assertIn(("A6.rights", "pending"), {(a["field"], a["state"]) for a in rep["changes_ahead"]})
+        self.assertIsNotNone(self.report({"in"}, today=D(2027, 6, 1))["regimes"][0]["rights"])
+
+    def test_a_law_not_in_force_gives_no_rights(self):
+        r = self.row("us-states/ok", today=D(2026, 12, 24))
+        self.assertEqual((r["kind"], r["rights"], r["complain"]), ("not-in-force", None, None))
+
+    def test_deny_a_right_dropped_without_a_word(self):
+        self.assertEqual(self.row("au-apps", rights={"access", "erasure"})["not_recorded"], ["erasure"])
+        self.assertIn("Not recorded here: erasure", self.cli("--markets", "au", "--rights", "access,erasure")[1])
+        above, letter = self.letter("au", "access,erasure")
+        self.assertIn("erasure", above)
+        self.assertNotIn("delete", letter.lower())
+
+    def test_deny_no_record_read_as_no_rights(self):
+        out = self.cli("--markets", "us-ny")[1]
+        self.assertIn("us-breach/ny", out)
+        self.assertIn("not located, not 'no rights'", out)
+
+    def test_split_regime_points_to_its_variants(self):
+        self.assertEqual(self.row("ca-ab-bc-pipa")["per_variant"], ["ab", "bc"])
+
+    def test_sector_laws_are_named_until_selected(self):
+        self.assertEqual([o["id"] for o in self.report({"on"})["overlays_not_included"]], ["ca-on-phipa"])
+        rep = self.report({"on"}, data={"health"})
+        self.assertIn("ca-on-phipa", {r["regime"] for r in rep["regimes"]})
+        self.assertEqual(rep["overlays_not_included"], [])
+
+    def test_california_reaches_the_ccpa_in_every_command(self):
+        picked = lambda m: subrosa.resolve_markets(subrosa.load_records(), {m}, SCHEMA)[0]
+        self.assertEqual(picked("us-ca"), {"us-breach/ca", "us-ca-ccpa"})
+        self.assertEqual(picked("ca-ab"), {"ca-ab-bc-pipa/ab"})
+
+    def test_letter_names_laws_authorities_and_both_confirmations(self):
+        above, letter = self.letter("eu,uk", "access,erasure")
+        self.assertIn("Not legal advice", above)
+        self.assertIn("Information Commission", letter)
+        self.assertNotIn("ICO", letter)
+        self.assertIn("(Arts. 15-18, 20-22)", letter)
+        self.assertIn("the day you received this request", letter)
+        self.assertIn("the date by which you will answer", letter)
+        self.assertIn("[your name]", letter)
+        self.assertNotIn("$", letter)
+        self.assertNotRegex(letter.partition("I may take it to:")[0], r"\b20\d\d-\d\d-\d\d\b")
+
+    def test_copy_comes_before_deletion(self):
+        order = "Please send me the copy first"
+        for both in ("access,erasure", "erasure,portability"):
+            letter = self.letter("eu", both)[1]
+            self.assertIn(order, letter)
+            self.assertLess(letter.lower().index("copy"), letter.lower().index("delete"))
+        self.assertNotIn(order, self.letter("eu", "erasure")[1])
+
+    def test_deny_a_letter_citing_another_laws_articles(self):
+        above, letter = self.letter("us-co", "access")
+        self.assertIn("Colorado", letter)
+        self.assertNotIn("Va. Code", letter)
+        self.assertIn("us-states/co", above)
+
+    def test_letter_has_words_for_every_right(self):
+        asks = subrosa.load_letter()["ask"]
+        self.assertEqual(set(asks), set(SCHEMA["fields"]["A6.rights"]["values"]))
+
+    def test_letter_leaves_out_a_law_with_no_recorded_rights_and_says_so(self):
+        above, letter = self.letter("us-ca", "access", "--data", "health")
+        self.assertIn("us-hipaa", above)
+        self.assertNotIn("Health", letter)
+
+    def test_deny_a_letter_without_rights_or_without_a_law(self):
+        code, out, err = self.cli("--markets", "eu", "--letter")
+        self.assertEqual((code, out, "--rights" in err), (2, "", True))
+        code, out, err = self.cli("--markets", "au", "--rights", "erasure", "--letter")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("erasure", err)
+
+    def test_deny_an_unknown_right_or_an_empty_market(self):
+        code, _, err = self.cli("--markets", "eu", "--rights", "forgetting")
+        self.assertEqual((code, "forgetting" in err), (2, True))
+        self.assertEqual(self.cli("--markets", "")[0], 2)
+
+    def test_deny_stale_record_without_override(self):
+        argv = ("--markets", "jp")
+        code, out, err = self.cli(*argv, as_of="2027-12-01")
+        self.assertEqual((code, out, "jp-appi" in err), (3, "", True))
+        code, out, _ = self.cli(*argv, "--allow-stale", as_of="2027-12-01")
+        self.assertEqual(code, 0)
+        self.assertIn("STALE", out.partition("== jp-appi")[2])
+        self.assertIn("STALE", self.letter("jp", "access", "--allow-stale", "--as-of", "2027-12-01")[0])
+
+    def test_json_carries_flags_and_the_letter(self):
+        rep = json.loads(self.cli("--markets", "sg", "--rights", "access", "--letter", "--json")[1])
+        self.assertTrue(rep["regimes"][0]["rights"]["flagged"])
+        self.assertIn("[your name]", rep["letter"])
+
+    def test_deny_a_flag_for_personal_data(self):
+        import contextlib
+        import io
+        import re
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
+            subrosa.main(["leverage", "--help"])
+        self.assertEqual(set(re.findall(r"--[a-z][a-z-]*", out.getvalue().partition("options:")[2])),
+                         {"--help", "--as-of", "--json", "--markets", "--rights", "--data", "--letter", "--md", "--allow-stale"})
+
+    def audited(self, what):
+        import subprocess
+        p = subprocess.run([sys.executable, "-B", "-c", AUDIT_HARNESS, json.dumps(what),
+                            str(Path(subrosa.__file__).parent)], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return json.loads(p.stderr.splitlines()[-1])
+
+    def test_deny_network_files_and_processes(self):
+        for extra in ([], ["--json"], ["--rights", "access,erasure", "--letter"]):
+            got = self.audited(["--as-of", "2026-12-24", "leverage", "--markets", "eu,uk,us,ca", "--data", "health", *extra])
+            self.assertEqual(got, {"code": 0, "seen": []}, extra)
+
+    def test_the_audit_hook_sees_each_kind_of_event(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            t = repr(str(Path(d) / "f"))
+            kinds = {
+                "write": f"open({t}, 'w').close()",
+                "write ": f"os.close(os.open({t}, os.O_WRONLY | os.O_CREAT))",
+                "os.remove": f"open({t}, 'w').close(); os.remove({t})",
+                "os.mkdir": f"os.mkdir({t} + 'd')",
+                "socket.connect": "import socket\ns = socket.socket()\ns.settimeout(1)\ns.connect_ex(('127.0.0.1', 9))",
+                "socket.getaddrinfo": "import socket\nsocket.getaddrinfo('localhost', 80)",
+                "subprocess.Popen": "import subprocess\nsubprocess.run(['true'])",
+                "os.system": "os.system('true')",
+                "sqlite3.connect": f"import sqlite3\nsqlite3.connect({t} + '.db').close()",
+            }
+            for kind, code in kinds.items():
+                self.assertIn(kind.strip(), self.audited(code)["seen"], kind)
+        self.assertEqual(self.audited(f"open({str(subrosa.SCHEMA_PATH)!r}).close()")["seen"], [])
+
+    def test_deny_a_note_that_contradicts_its_own_record(self):
+        import re
+        claim = re.compile(r"clocks?:? \*not located\*", re.I)
+        self.assertRegex("Response clock: *not located*.", claim)
+        for rec in subrosa.load_records():
+            answered = any(c["axis"] == "A6" and c["field"] == "response_days" and ("value" in c or c.get("absent"))
+                           for c in rec["cell"])
+            for c in rec["cell"]:
+                if answered and c["axis"] == "A6" and c["field"] == subrosa.NOTE:
+                    self.assertNotRegex(c.get("text", ""), claim, rec["id"])
+
+
+if __name__ == "__main__":
+    unittest.main()

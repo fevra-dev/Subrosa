@@ -14,7 +14,7 @@ Nothing about a record's state is asserted; all of it is derived:
   depth             = f(required-field coverage)   STUB/SCAFFOLD/FULL
   floor             = fold of in-force cells through each field's `join`
 
-Commands: check | render [--check] | status | floor | query AXIS.FIELD | horizon | breach
+Commands: check | render [--check] | status | floor | query AXIS.FIELD | horizon | breach | leverage
 """
 from __future__ import annotations
 
@@ -864,7 +864,8 @@ def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = N
                     ) -> tuple[set[str], list[str], list[str], set[str]]:
     """Market codes or regime ids -> regimes and places. A code selects a base regime by its
     country prefix and a variant by its scope code; it never pulls in a variant by country
-    alone, because a variant is not always sub-national (eu-gdpr-uk/uk). A place code (schema
+    alone, because a variant is not always sub-national (eu-gdpr-uk/uk). `<country>-<state>` also
+    selects a record that is that state's own law (`us-ca` -> us-ca-ccpa). A place code (schema
     `place`) selects that place and the omnibus regimes that govern it; a bare country code
     selects every place in the country. Returns (regimes, unknown codes, variants left out
     that share a selected record, places)."""
@@ -880,7 +881,8 @@ def resolve_markets(recs: list[dict], markets: set[str], schema: dict | None = N
         hit = {rg for rg in all_rg if rg == m
                or ("/" not in rg and rg.split("-")[0] == m)
                or ("/" in rg and rg.split("/")[1] == m and m not in countries)
-               or ("/" in rg and m == f'{rg.split("-")[0]}-{rg.split("/")[1]}')}
+               or ("/" in rg and m == f'{rg.split("-")[0]}-{rg.split("/")[1]}')
+               or ("-" in m and rg.startswith(m + "-") and not all_rg[rg].get("variant"))}
         for p, spec in place.items():
             if m in (p, f'{spec["country"]}-{p}'):
                 hit |= set(spec["regimes"])
@@ -1112,6 +1114,16 @@ def due_at(start: dt.datetime, hours: int, zones: list[dt.tzinfo] = ()) -> dt.da
     return min(readings)
 
 
+def evidence(c: dict) -> dict:
+    return {"grade": verification(c), "flagged": is_flagged(c), "cite": c.get("cite", ""),
+            "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", "")}
+
+
+def is_stale(rec: dict, schema: dict, today: dt.date) -> bool:
+    cur = currency(rec, today)
+    return cur is None or (today - cur).days > schema["stale_days"]
+
+
 def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str], data: set[str],
                   overlays: set[str], discovered: dt.datetime) -> dict:
     """Every regulator clock for one incident, soonest first. Law is read as of the discovery date;
@@ -1135,9 +1147,8 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
     for rg in sorted(regimes | {o["id"] for o in fired}):
         rid, _, s = rg.partition("/")
         rec = by_id[rid]
-        cur = currency(rec, today)
-        if cur is None or (today - cur).days > schema["stale_days"]:
-            stale.append({"regime": rg, "current_as_of": str(cur)})
+        if is_stale(rec, schema, today):
+            stale.append({"regime": rg, "current_as_of": str(currency(rec, today))})
         insts = {i["id"]: i for i in rec.get("instrument", [])}
         for c in rec.get("cell", []):
             if c["axis"] == "A8" and c.get("scope", "") in ("", s) and cell_state(c, insts, law) in ("pending", "proposed"):
@@ -1153,10 +1164,6 @@ def breach_report(recs: list[dict], schema: dict, today: dt.date, markets: set[s
                 "clock_model": model["value"] if model else None,
                 "threshold": (v.get("A8.threshold") or {}).get("value"),
                 "threshold_kind": (v.get("A8.threshold_kind") or {}).get("value")}
-
-        def evidence(c):
-            return {"grade": verification(c), "flagged": is_flagged(c), "cite": c.get("cite", ""),
-                    "source": c.get("source", ""), "checked": str(c.get("checked", "")), "text": c.get("text", "")}
 
         starts = clock_starts(rec, s, law)
         zones = law_zones(rid)
@@ -1299,6 +1306,220 @@ def breach_text(rep: dict, md: bool = False) -> str:
             what = _fmt_value(a["value"]) if a["value"] is not None else a["text"]
             out.append(f"- {a['regime']} A8.{a['field']}: {what} ({a['state']}; {a['when']})")
     return "\n".join(out) + "\n"
+
+
+# ---------- leverage view (ADR-0011) ----------
+
+LETTER_PATH = ROOT / "taxonomy" / "letters" / "request.toml"
+LETTER_CUT = "-------- the letter starts below this line --------\n"
+LEVERAGE_NOTES = [
+    "Not legal advice. Confirm for yourself that each law covers you (where you live or are) and covers the "
+    "organisation (its size, its kind, where it operates, and whether it decides how your data is used).",
+    "The organisation may have grounds to refuse, to charge a fee or to ask who you are. The records do not hold "
+    "those grounds as data.",
+    "No date is worked out here. The periods are the records' own words; read who and what each one covers.",
+    "Some laws want another step before you complain to a regulator: an appeal inside the organisation, its "
+    "grievance process, or a complaint to it. The records do not hold these steps as data, so look for them in "
+    "each record's text and in the law.",
+]
+
+
+def load_letter(path: Path = LETTER_PATH) -> dict:
+    return tomllib.loads(path.read_text())
+
+
+def rights_cells(rec: dict, scope: str, today: dt.date) -> tuple[dict, list[dict]]:
+    """In-force A6 cells and the authority, base overlaid by `scope`: (field -> cell, notes).
+    Unlike `view`, it keeps cells with no value: the text of an absent period is the answer here."""
+    insts = {i["id"]: i for i in rec.get("instrument", [])}
+    fields, notes = {}, []
+    for layer in ([""] if not scope else ["", scope]):
+        for c in rec.get("cell", []):
+            if c.get("scope", "") != layer or cell_state(c, insts, today) != "in-force":
+                continue
+            if c["axis"] != "A6" and (c["axis"], c["field"]) != ("A1", "authority"):
+                continue
+            if c["field"] == NOTE or c.get("condition"):
+                notes.append(c)
+            else:
+                fields[c["field"]] = c
+    return fields, notes
+
+
+def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set[str], data: set[str],
+                    rights: set[str]) -> dict:
+    """What a person can ask for in each regime, in the records' own words. The stored number of
+    days is left out on purpose: it has lost the unit, the right and the organisation it binds."""
+    regimes, unknown, left, places = resolve_markets(recs, markets, schema)
+    if unknown:
+        raise ValueError(f"unknown market code(s) {', '.join(unknown)}; known: {', '.join(market_codes(recs, schema))}")
+    for given, known, what in ((data, schema["trigger_data"], "data class(es)"),
+                               (rights, schema["fields"]["A6.rights"]["values"], "right(s)")):
+        if bad := sorted(given - set(known)):
+            raise ValueError(f"unknown {what} {', '.join(bad)}; known: {', '.join(known)}")
+    by_id = {r["id"]: r for r in recs}
+    fired = floor(recs, schema, today, regimes, data, places=places)["overlays"]
+    every = floor(recs, schema, today, regimes, set(schema["trigger_data"]), places=places)["overlays"]
+    selected = {o["id"] for o in fired}
+    left_out = [{"id": o["id"], "data": by_id[o["id"]]["trigger"]["data"]} for o in every
+                if o["id"] not in selected and any(c["axis"] == "A6" for c in by_id[o["id"]].get("cell", []))]
+    rows, ahead, stale = [], [], []
+    for rg in sorted(regimes | selected):
+        rid, _, s = rg.partition("/")
+        rec = by_id[rid]
+        insts = {i["id"]: i for i in rec.get("instrument", [])}
+        old = is_stale(rec, schema, today)
+        if old:
+            stale.append({"regime": rg, "current_as_of": str(currency(rec, today))})
+        for c in rec.get("cell", []):
+            key, state = f'{c["axis"]}.{c["field"]}', cell_state(c, insts, today)
+            if (c["axis"] == "A6" or key == "A1.authority") and c.get("scope", "") in ("", s) \
+                    and state in ("pending", "proposed"):
+                ahead.append({"regime": rg, "field": key, "state": state, "value": None if key == "A6.response_days"
+                              else c.get("value"), "when": _when(c, insts).replace("**", ""), "text": c.get("text", "")})
+        live = variant_live(rec, s, today)
+        fields, notes = rights_cells(rec, s, today) if live else ({}, [])
+
+        def shown(c, value=False):
+            if c is None:
+                return None
+            return {**evidence(c), "doubt": c.get("doubt", ""), "inherited_from": rid if s and not c.get("scope") else None,
+                    **({"value": c.get("value")} if value else {}),
+                    **({"only_above_threshold": c["condition"]} if c.get("condition") else {})}
+
+        have = fields.get("rights")
+        variant = next((v for v in rec.get("variant", []) if v["id"] == s), None)
+        law = variant["name"] if variant and not (have and have.get("scope")) else \
+            insts[have["instrument"]]["name"].partition(";")[0] if have else rec["title"]
+        authority = fields.get("authority")
+        rows.append({
+            "regime": rg, "law": law, "stale": old,
+            "kind": "not-in-force" if not live else "rights" if notes or fields.keys() - {"authority"} else "not-recorded",
+            "rights": shown(have, value=True),
+            "not_recorded": sorted(rights - set(have["value"])) if have and "value" in have else [],
+            "response": shown(fields.get("response_days")), "notes": [shown(c) for c in notes],
+            "complain": shown(authority, value=True),
+            "per_variant": sorted({c["scope"] for c in rec.get("cell", []) if c.get("scope") and
+                                   (c["axis"], c["field"]) == ("A1", "authority")}) if live and not s and not authority else []})
+    return {"as_of": today.isoformat(), "markets": sorted(markets), "data": sorted(data), "asked": sorted(rights),
+            "regimes": rows, "overlays_fired": fired, "overlays_not_included": left_out, "variants_not_selected": left,
+            "changes_ahead": sorted(ahead, key=lambda x: (x["regime"], x["field"])), "stale": stale,
+            "notes": LEVERAGE_NOTES}
+
+
+def _leverage_top(rep: dict) -> list[str]:
+    out = [f"STALE: {s['regime']} last checked {s['current_as_of']} - re-check before relying on it" for s in rep["stale"]]
+    out += [f"SECTOR LAW {o['id']} added ({o['why']}). Confirm that the organisation is the kind it covers." for o in rep["overlays_fired"]]
+    if rep["overlays_not_included"]:
+        out.append("NOT INCLUDED: " + ", ".join(f"{o['id']} ({', '.join(o['data'])})" for o in rep["overlays_not_included"])
+                   + " - laws that also say something about your rights over these kinds of data. Add the kind with --data")
+    if rep["variants_not_selected"]:
+        out.append(f"NOT SELECTED: {', '.join(rep['variants_not_selected'])} - add the code for where you live "
+                   "(a US state whose code is also a country, like ca or in, is us-ca, us-in)")
+    return out
+
+
+def leverage_text(rep: dict, md: bool = False) -> str:
+    h = (lambda t: f"\n## {t}\n") if md else (lambda t: f"\n== {t} ==")
+
+    def lines(label, e, regime, value=""):
+        doubt = f" [VERIFY - {e['doubt']}]" if e["doubt"] else ""
+        meta = ", ".join(x for x in (e["cite"], f"checked {e['checked']}" if e["checked"] else "", e["source"]) if x)
+        grade = e["grade"] + (f", for {e['inherited_from']}" if e["inherited_from"] else "")
+        out = [f"- {label}: {value}".rstrip().rstrip(":") + f" [{grade}]" + (f"  ({meta})" if meta else "")]
+        if e.get("only_above_threshold"):
+            out.append(f"    only above a {e['only_above_threshold']} threshold")
+        if e["inherited_from"]:
+            out.append(f"    read for {e['inherited_from']}, not for {regime}: check this law's own text")
+        if e["text"] or doubt:
+            out.append(f"    {e['text'].strip()}{doubt}")
+        return out
+
+    out = [("# " if md else "") + f"Your rights, as of {rep['as_of']}: {', '.join(rep['markets'])}"]
+    out += [f"- {n}" for n in rep["notes"]] + _leverage_top(rep)
+    for r in rep["regimes"]:
+        if r["kind"] == "not-recorded":
+            continue
+        out.append(h(f"{r['regime']}: {r['law']}") if r["law"] else h(r["regime"]))
+        if r["stale"]:
+            out.append("STALE: this record is overdue for a check")
+        if r["kind"] == "not-in-force":
+            out.append(f"- Not in force on {rep['as_of']}")
+            continue
+        if r["rights"]:
+            out += lines("You can ask for", r["rights"], r["regime"], _fmt_value(r["rights"]["value"] or []))
+        else:
+            out.append("- Rights: not recorded as a list; read the notes")
+        if r["not_recorded"]:
+            out.append(f"- Not recorded here: {', '.join(r['not_recorded'])}")
+        out += lines("Time to answer", r["response"], r["regime"]) if r["response"] else \
+            ["- Time to answer: not recorded on its own; read the notes"]
+        for n in r["notes"]:
+            out += lines("Note", n, r["regime"])
+        if r["complain"]:
+            out += lines("Where to complain", r["complain"], r["regime"], _fmt_value(r["complain"]["value"]))
+        elif r["per_variant"]:
+            out.append(f"- Where to complain: set per place ({', '.join(r['per_variant'])}) - select yours by code")
+        else:
+            out.append("- Where to complain: not recorded")
+    none = [r["regime"] for r in rep["regimes"] if r["kind"] == "not-recorded"]
+    if none or not rep["regimes"]:
+        out += [h("No rights recorded"), f"- {', '.join(none) or 'no law in the records covers these places'}: "
+                                         "not located, not 'no rights'"]
+    if rep["changes_ahead"]:
+        out.append(h("Changes ahead (not law yet)"))
+        for a in rep["changes_ahead"]:
+            value = f"{_fmt_value(a['value'])}. " if a["value"] is not None else ""
+            out.append(f"- {a['regime']} {a['field']}: {value}{a['text']} ({a['state']}; {a['when']})")
+    return "\n".join(out) + "\n"
+
+
+def letter_view(rep: dict, tpl: dict) -> dict:
+    """The letter, and what was left out of it. A law is cited only where its record lists a right
+    asked for; an inherited cell's article numbers belong to another law, so they are not printed."""
+    if not rep["asked"]:
+        raise ValueError("--letter needs --rights, e.g. --rights access,erasure")
+    laws, authorities, checks, asked = [], [], [], set()
+    for r in rep["regimes"]:
+        have = r["rights"]
+        hit = set(have["value"] or []) & set(rep["asked"]) if have else set()
+        if r["per_variant"]:
+            checks.append(f"{r['regime']}: left out; choose your place by code ({', '.join(r['per_variant'])})")
+            continue
+        if not hit:
+            checks.append(f"{r['regime']}: left out; " + ("not in force" if r["kind"] == "not-in-force" else
+                          "its record does not list the rights you asked for" if have else "its record has no list of rights"))
+            continue
+        asked |= hit
+        cite = f" ({have['cite']})" if have["cite"] and not have["inherited_from"] else ""
+        laws.append(f"- {r['law']}{cite}")
+        if have["inherited_from"]:
+            checks.append(f"{r['regime']}: named without article numbers, because the rights were read for "
+                          f"{have['inherited_from']}; check that this law gives them")
+        if have["flagged"]:
+            checks.append(f"{r['regime']}: its rights are marked {have['grade']}"
+                          + (f" - {have['doubt']}" if have["doubt"] else ""))
+        if r["not_recorded"]:
+            checks.append(f"{r['regime']}: its record does not list {', '.join(r['not_recorded'])}")
+        if r["complain"]:
+            authorities.append(f"- {r['complain']['value']}")
+    if not asked:
+        raise ValueError(f"no record in scope lists {', '.join(rep['asked'])}, so there is no law for the letter to name")
+    asks = [text for right, text in tpl["ask"].items() if right in asked]
+    if "erasure" in asked and asked & {"access", "portability"}:
+        asks.append(tpl["copy_first"])
+    letter = tpl["body"]
+    for blank, rows in (("$laws", laws), ("$asks", [f"{n}. {a}" for n, a in enumerate(asks, 1)]),
+                        ("$authorities", list(dict.fromkeys(authorities)))):
+        letter = letter.replace(blank, "\n".join(rows))
+    return {"letter": letter, "letter_checks": checks}
+
+
+def letter_text(rep: dict) -> str:
+    out = [f"Request letter, laws read as of {rep['as_of']}"] + [f"- {n}" for n in rep["notes"]] + _leverage_top(rep)
+    out += [f"CHECK {x}" for x in rep["letter_checks"]]
+    out.append("Fill in the [blanks] in your own editor, and keep a copy with the day you sent it.")
+    return "\n".join(out) + "\n\n" + LETTER_CUT + "\n" + rep["letter"]
 
 
 def _plain(v):
@@ -2096,6 +2317,15 @@ def stale_renders(recs: list[dict], schema: dict) -> list[str]:
             + (["conflicts"] if conflicts_page_stale(recs, schema) else []))
 
 
+def refuse_stale(rep: dict, allowed: bool) -> bool:
+    if not rep["stale"] or allowed:
+        return False
+    for s in rep["stale"]:
+        print(f"error: {s['regime']} is stale (last checked {s['current_as_of']}); "
+              f"re-check it or pass --allow-stale", file=sys.stderr)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="subrosa", description=__doc__.splitlines()[0])
     ap.add_argument("--as-of", type=dt.date.fromisoformat, default=dt.date.today())
@@ -2128,6 +2358,15 @@ def main(argv: list[str] | None = None) -> int:
     br.add_argument("--overlays", default="", help="sectoral records to apply regardless of --data, e.g. eu-nis2")
     br.add_argument("--md", action="store_true")
     br.add_argument("--allow-stale", action="store_true", help="print even when a record in scope is stale")
+    lv = sub.add_parser("leverage", parents=[common],
+                        help="your rights, how fast the law wants an answer and where to complain")
+    lv.add_argument("--markets", required=True, help="market codes or regime ids where you live, e.g. eu,uk,us-co")
+    lv.add_argument("--rights", default="", help="only these rights, e.g. access,erasure")
+    lv.add_argument("--data", default="", help="kinds of data the organisation holds, e.g. health - adds sector laws")
+    lv.add_argument("--allow-stale", action="store_true", help="print even when a record in scope is stale")
+    how = lv.add_mutually_exclusive_group()
+    how.add_argument("--letter", action="store_true", help="print a request letter with blanks for your details")
+    how.add_argument("--md", action="store_true")
     nw = sub.add_parser("new", parents=[common], help="scaffold a new record file")
     nw.add_argument("id", help="cc-name, e.g. nz-privacy-act")
     nw.add_argument("--title", required=True)
@@ -2300,12 +2539,24 @@ def main(argv: list[str] | None = None) -> int:
         except (ValueError, KeyError) as e:
             print(f"error: {e}", file=sys.stderr)
             return 2
-        if rep["stale"] and not args.allow_stale:
-            for s in rep["stale"]:
-                print(f"error: {s['regime']} is stale (last checked {s['current_as_of']}); "
-                      f"re-check it or pass --allow-stale", file=sys.stderr)
+        if refuse_stale(rep, args.allow_stale):
             return 3
         sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json else breach_text(rep, args.md))
+        return 0
+
+    if args.cmd == "leverage":
+        csv = lambda v: {x.strip() for x in v.split(",") if x.strip()}
+        try:
+            rep = leverage_report(recs, schema, today, csv(args.markets), csv(args.data), csv(args.rights))
+            if args.letter:
+                rep.update(letter_view(rep, load_letter()))
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        if refuse_stale(rep, args.allow_stale):
+            return 3
+        sys.stdout.write(json.dumps(_plain(rep), indent=2) + "\n" if args.json
+                         else letter_text(rep) if args.letter else leverage_text(rep, args.md))
         return 0
 
     if args.cmd == "new":

@@ -1,0 +1,46 @@
+# Request letter for `subrosa.py leverage --letter` (ADR-0011). CC BY 4.0, like the rest of the documentation.
+# Asking for the copy before the deletion follows 0xSero/anthropic-gdpr-toolkit (CC0).
+# [Square brackets] are blanks the sender fills in. $names are filled in from the records.
+
+body = """
+[your name]
+[how to reach you]
+
+To: [organisation], [its privacy contact]
+Date: [date]
+
+Subject: Request about my personal data
+
+I am writing about the personal data you hold about me. You can find it by: [account, customer number or email address you know me by].
+
+I make this request under each of these laws, as far as it applies:
+$laws
+
+I ask you to do the following:
+$asks
+
+Please confirm the day you received this request and the date by which you will answer. If you need more time, please tell me why and give me the new date.
+
+If you need something to confirm who I am, please tell me what and why, and ask for no more than you need.
+
+If you refuse any part of this, please tell me which part, the legal reason, and how I can have the decision reviewed.
+
+If we cannot settle this between us, I may take it to:
+$authorities
+
+[your name]
+"""
+
+copy_first = "Please send me the copy first, and delete the data after that. If you delete it first, you can no longer give me the copy."
+
+[ask]
+access = "Send me a copy of the personal data you hold about me, and tell me what you use it for, where you got it and who has received it."
+portability = "Send me a copy of the data I gave you in a common, machine-readable format."
+rectification = "Correct this information, which is wrong or incomplete: [what is wrong, and what it should say]."
+restriction = "Stop using my data, other than storing it, for this reason: [reason]."
+objection = "Stop using my data for this purpose, to which I object: [purpose, and your reason]."
+adm = "Tell me about any decision about me that was made by automated means alone, explain how it was reached, and have a person review this one: [decision]."
+opt-out-of-sale = "Do not sell my personal data or share it for advertising."
+limit-sensitive = "Use my sensitive personal data only for what is needed to provide what I asked you for."
+de-indexing = "Stop showing this in results for searches of my name: [link]."
+erasure = "Delete the personal data you hold about me, and tell those you gave it to that I asked for this."

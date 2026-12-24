@@ -242,7 +242,7 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "my-pdpa"
-text = "Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Response clocks: *not located*. Tag: `PROCEDURAL`."
+text = "Access + correction (Act 709 principles) `[section anchors UNVERIFIED]`; consent withdrawal; direct-marketing cessation. **Data portability: NEW from June 1 2025 (A1727, web-verified)** — direct controller-to-controller transmission on request, subject to technical feasibility and format compatibility. Tag: `PROCEDURAL`."
 tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = ".fable/reconciliation-log.md"

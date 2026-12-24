@@ -236,7 +236,7 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "sg-pdpa"
-text = "Access **s. 21** (data + past-year use/disclosure; Fifth Schedule exceptions) · correction **s. 22** (with onward correction to prior recipient organisations; Sixth Schedule exceptions) · **s. 22A** preservation duty after refusing access (≥30 days) — web-verified 2026-07-17. Accuracy: s. 23. **Portability: Part VIA** (2020 amendment) — designated organisations must port data in machine-readable format on request; phased, currently banks and telecommunications. Do Not Call Registry: Part IX (marketing to SG numbers; up to SGD 10,000 per message). Response clock: *not located*. Tag: `PROCEDURAL`."
+text = "Access **s. 21** (data + past-year use/disclosure; Fifth Schedule exceptions) · correction **s. 22** (with onward correction to prior recipient organisations; Sixth Schedule exceptions) · **s. 22A** preservation duty after refusing access (≥30 days) — web-verified 2026-07-17. Accuracy: s. 23. **Portability: Part VIA** (2020 amendment) — designated organisations must port data in machine-readable format on request; phased, currently banks and telecommunications. Do Not Call Registry: Part IX (marketing to SG numbers; up to SGD 10,000 per message). Tag: `PROCEDURAL`."
 tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = "skills/data-minimization/references/regulatory-reference.md"

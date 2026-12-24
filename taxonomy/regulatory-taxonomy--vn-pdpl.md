@@ -81,7 +81,7 @@
   <sub>from 2026-01-01 · [primary](https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/7/91_2025_qh15_incom_110725173542.pdf), 2026-11-14</sub>
 - `response_days:` **10** - Reply within 2 working days. Access, correction and portability carried out within 10 days; withdrawal of consent, restriction and objection within 15; deletion within 20. One extension per request, of 10, 15 or 20 days respectively. The floor field takes the shortest performance period. (Decree 356/2025/ND-CP Art. 5(2)-(5))  
   <sub>from 2026-01-01 · [primary](https://english.luatvietnam.vn/decree-no-356-2025-nd-cp-dated-december-31-2025-of-the-government-detailing-a-number-of-articles-and-measures-for-the-implementation-of-the-law-on-p-422896-doc1.html), 2026-11-14</sub>
-- Rights retained from the Decree-13 regime with clarifications — **rights sit at Art. 4** (per PDPL check): informed, access, revoke consent, amend, erase, restrict, object. **Novel: statutory data-subject *obligations*** (self-protection, respecting others' data, accuracy) — unique among modeled regimes. Response clocks: *not located*. Tag: `PROCEDURAL`.  
+- Rights retained from the Decree-13 regime with clarifications — **rights sit at Art. 4** (per PDPL check): informed, access, revoke consent, amend, erase, restrict, object. **Novel: statutory data-subject *obligations*** (self-protection, respecting others' data, accuracy) — unique among modeled regimes. Tag: `PROCEDURAL`.  
   <sub>from 2026-01-01 · `PROCEDURAL` · suite: `.fable/reconciliation-log.md`, 2026-07-17</sub>
 
 ## A7 - Retention & erasure

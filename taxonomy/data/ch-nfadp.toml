@@ -240,7 +240,7 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "ch-nfadp"
-text = "**Art. 25 right of access** (web-verified 2026-07-17); further rights range `[UNVERIFIED — rectification/data-release anchors (Arts. 28/32); confirm]`. Response clock: *not located*. Tag: `PROCEDURAL`."
+text = "**Art. 25 right of access** (web-verified 2026-07-17); further rights range `[UNVERIFIED — rectification/data-release anchors (Arts. 28/32); confirm]`. Tag: `PROCEDURAL`."
 tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = "skills/data-minimization/references/regulatory-reference.md"

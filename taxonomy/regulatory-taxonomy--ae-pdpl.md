@@ -85,7 +85,7 @@
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
 - `response_days:` **none** - The Decree-Law sets no response period for rights requests; only correction is due 'without undue delay' (Art. 15(1)). Periods are left to the unissued Executive Regulations. (Arts. 13-18)  
   <sub>from 2022-01-02 · [primary](https://uaelegislation.gov.ae/en/legislations/1972/download), 2026-11-14</sub>
-- "Data subject rights similar to GDPR" (sourced characterization only). Individual anchors and clocks *not located* `[UNVERIFIED — Arts. 13–18 range; confirm]`. Tag: `PROCEDURAL`.  
+- "Data subject rights similar to GDPR" (sourced characterization only). Individual anchors *not located* `[UNVERIFIED — Arts. 13–18 range; confirm]`. Tag: `PROCEDURAL`.  
   <sub>from 2022-01-02 · `PROCEDURAL` · suite: `skills/data-minimization/references/regulatory-reference.md`, 2026-07-04</sub>
 
 ## A7 - Retention & erasure

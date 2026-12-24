@@ -31,6 +31,7 @@ code/                            Reference primitives (Rust) — tokenize, crypt
                                  commit, aggregate; each tied to a taxonomy cell, each
                                  with a negative test. Unaudited; teaching/scaffolding
 taxonomy/                        The normalized regulatory layer
+  letters/request.toml           The request letter that `leverage --letter` fills in
   regulatory-taxonomy.md         Frozen axis set (A0–A12) + sectoral profile (S0–S5)
   regulatory-taxonomy--*.md      31 jurisdiction/sectoral records (+ superseded vn-pdpd), citation-backed
   --floor.md                     Strictest-regime-wins: build to this, comply everywhere
@@ -39,7 +40,7 @@ taxonomy/                        The normalized regulatory layer
   schema.toml                    The axes as a typed schema: enums + a strictness join per field
   data/*.toml                    Structured records (ADR-0004): dated, sourced cells; the
                                  matching record page is generated from these
-tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · conflicts · diff · export · site · new (--json)
+tools/subrosa.py                 check · render · status · floor · query · horizon · sweep · scope · breach · leverage · conflicts · diff · export · site · new (--json)
 tools/site.html                  template for the browsing site (one self-contained page)
                                  e.g. floor --regimes us-ca-ccpa --data health,children
 .fable/                          Methodology provenance: lessons, reconciliation log,
@@ -116,6 +117,15 @@ python3 tools/subrosa.py breach --discovered 2026-12-13T09:00 --tz America/Toron
 ```
 
 Lists every regulator clock that one incident starts, soonest first, with the statutory anchor, evidence grade and the cell's own text (each clock has its own trigger and stages; read them). Law is read as of the discovery date. A regime with no fixed number of hours gets no date, and a time with no zone is refused. Give your place with `--tz`: from a bare offset or UTC, whole-day deadlines are shown an hour or more early. Laws that cover only some kinds of data (health, financial and so on) are named at the top until you select them with `--data`. US state breach laws are selected per state (`tx`, `wa`; `us-ca` and `us-in` for California and Indiana, since `ca` and `in` mean Canada and India). Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0012.
+
+## What can I ask for, and who do I complain to?
+
+```
+python3 tools/subrosa.py leverage --markets eu,uk --rights access,erasure            # what the records say
+python3 tools/subrosa.py leverage --markets eu,uk --rights access,erasure --letter   # a request letter
+```
+
+The same records, read by the person whose data it is. For each law: the rights recorded, how fast the law wants an answer, and where to complain today, each with its source and evidence grade. It works out no date, because the periods differ by right and by kind of organisation: it prints the record's words. Text recorded for another law is marked (most US states are recorded as differences from Virginia). `--data health` adds sector laws such as PHIPA and HIPAA. The letter has blanks for your name and the organisation's, which you fill in afterwards in your own editor: no flag takes them, and the command writes no file. If you ask for a copy and for deletion, it asks for the copy first. Exits 3 if a record in scope is stale, unless `--allow-stale`. Not legal advice; ADR-0011.
 
 ## What do AI models say about me?
 

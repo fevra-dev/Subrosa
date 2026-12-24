@@ -239,7 +239,7 @@ checked = 2026-11-14
 axis = "A6"
 field = "note"
 instrument = "vn-pdpl"
-text = "Rights retained from the Decree-13 regime with clarifications — **rights sit at Art. 4** (per PDPL check): informed, access, revoke consent, amend, erase, restrict, object. **Novel: statutory data-subject *obligations*** (self-protection, respecting others' data, accuracy) — unique among modeled regimes. Response clocks: *not located*. Tag: `PROCEDURAL`."
+text = "Rights retained from the Decree-13 regime with clarifications — **rights sit at Art. 4** (per PDPL check): informed, access, revoke consent, amend, erase, restrict, object. **Novel: statutory data-subject *obligations*** (self-protection, respecting others' data, accuracy) — unique among modeled regimes. Tag: `PROCEDURAL`."
 tags = [{mode = "PROCEDURAL"}]
 evidence = "suite"
 source = ".fable/reconciliation-log.md"

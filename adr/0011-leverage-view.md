@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (7 findings below; independently grilled 2026-12-23, verdict: not ready (section below); a fix pass and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, all fixed (section below). Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -21,63 +21,72 @@ Reading the toolkit against our records shows that the requester's side needs ex
 
 Our own data has a gap that a requester would hit straight away:
 
-4. **"One month" is stored as `30`.** GDPR Art. 12(3) gives one *month*, not 30 days. `response_days = 30` folds correctly, but a date computed from it can be a day early or a day late. ADR-0004 F4 (normalization is lossy) named this kind of loss. It was harmless while the number was only folded, and it stops being harmless once the number becomes a date.
+4. **"One month" is stored as `30`.** GDPR Art. 12(3) gives one *month*, not 30 days. `response_days = 30` folds correctly, but a date computed from it can be a day early or a day late. ADR-0004 F4 (normalization is lossy) named this kind of loss. It was harmless while the number was only folded, and it stops being harmless once the number becomes a date. This is one reason the view computes no date (Decision 4).
 
 Forces: ADR-0001 (no dependencies); ADR-0004 (axes A0–A12 are frozen; additive fields need operator approval; no stored state); and the suite is not legal advice. A requester view is more advice-shaped than anything the suite has shipped so far.
 
 ## Decision
 
-1. **Leverage is a view, not a dataset.** `subrosa.py leverage` is a read-only derivation over cells that already exist, like `scope`, `floor` and `diff`. It adds no stored fact about any law. Input: `--markets` (as in `scope`), optional `--rights` (a subset of the `A6.rights` enum) and optional `--sent YYYY-MM-DD`. For each regime in scope, the output is:
-   - rights available (`A6.rights`, in force on the as-of date)
-   - the response clock (`A6.response_days` with the new unit fields, see 2), and if `--sent` is given, the computed due date and extension ceiling
-   - where to escalate (`A1.authority`)
-   - each value's evidence grade, `checked` date and source, as in `floor --provenance`
+1. **Leverage is a view, not a dataset.** `subrosa.py leverage` is a read-only derivation over cells that already exist, like `scope`, `floor` and `diff`. It adds no stored fact about any law. Input: `--markets` (as in `scope`), optional `--rights` (a subset of the `A6.rights` enum) and optional `--data` (as in `scope`, so that sector laws such as PHIPA and HIPAA can be shown). For each regime in scope, the output is:
+   - the rights recorded (`A6.rights`), and which of the rights asked for are not recorded there
+   - what the record says about response time (`A6.response_days`), as its text
+   - the record's other notes on rights (`A6.note`)
+   - where to complain (`A1.authority`)
+   - for each of these: evidence grade, `checked` date, citation and source
    - `--json` and `--md` as elsewhere
 
-2. **Additive schema fields on A6** (operator approval required, as for the ADR-0004 approvals):
-   - `A6.response_unit`: enum `calendar-days` / `working-days` / `months`. GDPR becomes `value = 1, unit = months`. The fold keeps working on a derived day-equivalent (months × 30, working days × 7/5). That keeps the current floor unchanged, and a test pins it.
-   - `A6.extension`: `int` in the same unit, `join = "none"` (not folded). GDPR = 2 months, PIPEDA = 30 days, CCPA = 45 days, AB PIPA = 30 days.
-   - `A6.extension_condition`: `text`. It covers notice-within-the-first-period rules and grounds.
+2. **Everything is read as of today** (or `--as-of`), including where to complain: a request made before a regulator was replaced goes to its successor (R5). Rights that are enacted or proposed but not in force are listed apart, as changes ahead.
 
-   A regime with no number (`jp-appi`, `cn-pipl`, `ng-ndpa`, `ae-pdpl`, `za-popia` today) stays numberless (see 4).
+3. **No data format change.** No new key, field, entity or conflict, and the export's format is the same. The list of places gains one entry, Virginia (see Consequences).
 
-3. **Ordering is a conflict: add C9, "Access vs erasure in one request"** (`kind = "tension"`). Side A: `A6.rights has access`. Side B: `A6.rights has erasure`. Both sides fire in nearly every omnibus regime, and that is the point: it is a design condition for controllers and a sequencing instruction for requesters. Resolution text: the controller freezes processing, delivers the export, then erases after delivery is confirmed. `subrosa-crypto-erase` gains a `system_must` line: *the key must not be destroyed while an access request covering the same subject is open.* The crate and the conflict declare the link on both ends, per the ADR-0004 second addendum.
+4. **No date is computed, and the stored number is never shown.** `response_days` is a number made for the floor. It has lost the unit (GDPR's month), the right it covers (Vietnam's 10, 15 and 20 days) and the organisation it binds (Australia's agencies). The view prints the cell's text, which keeps all three, and leaves the number out of the JSON as well. There is no flag for a sending or receiving date.
 
-4. **No number is invented.** Where a regime has no fixed period, the view prints the cell's text ("without delay"), any other fixed period the record holds (Japan: the two-week wait before suit), and no due date. Where a clock comes from guidance or practice and not from law (China's 15 working days from a recommended standard), the view does not use it. A `[VERIFY]` or `[UNVERIFIED]` cell yields a due date only with the flag printed beside it, in every format, the JSON included.
+5. **Steps before complaining are shown as the record's text, not listed.** Several laws want an internal appeal or a grievance first (India, the US states, the UK), and the records say so only in prose. The view prints that prose in full with every regime and says that the steps are not held as data. It does not search the text for them: a search that misses one would tell the reader there is none.
 
-5. **Letters are a rendering, not a store.** `leverage --letter` prints a request letter to stdout. It is built from a CC BY template in `taxonomy/letters/` with statute anchors, deadline and authority filled in from cells. Personal fields (name, email, account identifiers) are placeholders by default and can be filled by flags. They are never written to disk by the tool, never logged and never sent anywhere. The suite ships no company-specific letters, contacts or branding. The counterparty is a placeholder the requester fills in. Records about specific companies (vendor entities, privacy contacts, retention clauses, controller-or-processor role by product tier) are a different kind of record. They are deferred to their own ADR.
+6. **What a variant inherits is marked.** Where a variant (`us-states/co`) has no cell of its own, the view shows the base record's cell and says so: it was read for the base law, not for this one (R6). A letter never cites an inherited article number, since it belongs to another law: a Colorado letter would otherwise cite the Virginia Code. A variant's letter always carries the variant's own law name, and a coming change to the base law is marked in the same way, so that a federal bill is not read as a change to Quebec's law.
 
-6. **The view does not decide that a right applies.** The same rule as ADR-0004 F9 applies: whether the requester is a protected person, and whether the counterparty is a covered controller, is a legal judgment. Every output opens with the not-legal-advice line and an applicability line naming what the reader must confirm (residence or establishment, entity thresholds, the counterparty's role).
+7. **Letters are a rendering, not a store.** `leverage --letter --rights ...` prints a request letter to stdout, from a CC BY template in `taxonomy/letters/`, with the laws, citations and authorities filled in from cells.
+   - Name, contact, account and organisation are blanks the requester fills in afterwards in their own editor. No flag accepts them, because a flag's value stays in the shell history and shows in the process list (G4). The command has no option to write a file.
+   - It asks the organisation to confirm the day it received the request and the date by which it will answer. The organisation then states the deadline, and the tool does not guess it.
+   - If the request asks for erasure and also for access or portability, it asks for the copy first and the deletion afterwards (EDPB Guidelines 01/2022 v2.1, para. 39 and Example 6, for access; the same reason holds for portability).
+   - `--rights` is required, since a letter that asks for every right at once is not a request anyone means.
+   - It cites only a law whose record lists the right. What is left out, and why, is printed above the letter.
+   - The suite ships no company-specific letters, contacts or branding. Records about companies are deferred to their own ADR.
 
-7. **Refusal grounds are shown as well as rights.** If a view shows only the requester's levers, the suite becomes advocacy. Where a record has the controller's grounds to refuse or charge (GDPR Art. 12(5) *manifestly unfounded or excessive*, PIPEDA s. 9 exceptions, CCPA verification failure), the view prints them beside the right. A record without them prints "refusal grounds: not structured". That is visible debt, and `sweep` counts it.
+8. **The view does not decide that a right applies.** The same rule as ADR-0004 F9 applies: whether the requester is a protected person, and whether the counterparty is a covered organisation, is a legal judgment. Every output opens with the not-legal-advice line and a line naming what the reader must confirm.
 
-8. **The site gets the same view.** `site` adds a "Using your rights" page under the existing `rights` group in `taxonomy/questions.toml`. It is derived and has no hand-written summary that holds a number the cells do not contain (the existing `check` rule).
+9. **Refusal is shown as well as rights.** If a view shows only the requester's levers, the suite becomes advocacy. Every output says that the organisation may have grounds to refuse, charge or ask for proof of identity, and that the records do not hold those grounds as data. Structuring them is left to a later ADR.
 
-9. **Out of scope:** counterparty (vendor) records and policy-change alerts (future ADR); the AI-tool residue reference (prose, `skills/metadata-hygiene/references/`, no ADR needed); sending, tracking or reminders (a mailer would make Subrosa hold personal data, see F2).
+10. **The command comes first; the site page waits.** A "Using your rights" page reaches the widest and least expert audience. It is added after the command has been used and reviewed, in a change of its own.
+
+11. **Out of scope:** computed dates, response periods per right as data, a conflict entry for access against erasure (R4), counterparty records and policy-change alerts, and sending, tracking or reminders (a mailer would make Subrosa hold personal data, see F2).
 
 ## Considered Options
 
-- **A read-only view over existing cells, with three additive A6 fields — chosen.** No second dataset, no drift, and every value the requester sees is graded and dated.
-- **Hand-written requester templates per regime, as the toolkit does** — rejected. It repeats the failure in Context 1–2: the templates rot when the law moves, and nothing in CI notices. That is the failure ADR-0004 removed.
+- **A read-only view over existing cells, text only — chosen.** No second dataset, no drift, and every value the requester sees is graded and dated. The cost: the reader has to read a sentence instead of a date.
+- **Computed due and complaint dates, from four new keys on the response cell** — rejected 2026-12-23, after two reviews. The keys could not hold rules the records already contain (R1, R2), and a date that is wrong has a victim (F1). It would also need a calendar per country to be right.
+- **Hand-written requester templates per regime, as the toolkit does** — rejected. It repeats the failure in Context 1–2: the templates rot when the law moves, and nothing in CI notices.
 - **A separate requester dataset** — rejected. It would be two sources for one fact, and they would disagree within a quarter.
-- **Fork or vendor the CC0 toolkit** — rejected as a base, kept as input. Its letter structure and its sequencing insight are worth crediting in `taxonomy/letters/`. Its numbers are not to be imported.
-- **Leave `response_days = 30` and caveat GDPR in prose** — rejected. A date engine that is right only when someone reads a footnote is the false assurance this suite exists to condemn.
+- **Fork or vendor the CC0 toolkit** — rejected as a base, kept as input. Its sequencing insight is credited in the template. Its numbers are not imported.
+- **Do not print the suite-graded notes, since some contradicted their own record** — rejected. Four notes (Switzerland, Malaysia, Singapore, Vietnam) said "response clock not located" beside a cell that has one, and the UAE's said it beside a cell recording that the law sets none. The record pages print the same notes, so hiding them here would leave the error there. The notes were corrected, and a test refuses the contradiction.
 
 ## Consequences
 
-Easier: "how long do they have and who do I complain to" becomes one command with sources. Subrosa becomes useful to people who will never build a system, which widens the audience the operator asked for. The requester's side also turns every stale cell into a visible, consequential error, which strengthens the currency incentive.
+Easier: "what can I ask for, and who do I complain to" becomes one command with sources. Subrosa becomes useful to people who will never build a system. The requester's side also turns every stale cell into a visible, consequential error, which strengthens the currency incentive.
 
-Harder: date arithmetic across calendars and working-day rules becomes a maintained surface with its own tests. Letter templates are prose that must track statute anchors. The suite now has an advice-shaped output aimed at non-experts.
+Harder: the letter template is prose that must stay true for every regime. The suite now has an advice-shaped output aimed at non-experts.
+
+Two state codes changed for every command that takes `--markets`. `us-ca` now also selects `us-ca-ccpa`, and `va` or `us-va` also selects `us-states`, whose base is Virginia's act (a `[place.va]` entry in the schema, as Ontario has). Each used to select only the state's breach statute, so `scope --markets us-ca` left out the CCPA without saying so. No other code selects anything different.
 
 ## Security Considerations & Mitigations
 
-1. **A wrong date has a victim (F1).** A requester who escalates early is rebuffed, and one who escalates late may be out of time. Mitigations: `response_unit` (Decision 2); month arithmetic follows the end-of-month rule (31 Jan + 1 month = 28/29 Feb) and, for EU/EEA clocks, the rule that a period ending on a Saturday, Sunday or public holiday runs to the next working day (Regulation 1182/71 Art. 3(4), as applied to Art. 12(3) in EDPB Guidelines 01/2022 — `[VERIFY]` before the test is pinned); the rule used is stated in output; working days exclude weekends only and say that public holidays are *not* subtracted; every date is labelled "on or about", with the statutory text beside it; one `deny_*` test per regime pins a computed date.
-2. **The tool touches personal data for the first time (F2).** Letter fields are a requester's name, email and account IDs. Mitigations: stdout only; no file output without explicit `--out`; no network; no history; a Semgrep rule fails CI if `leverage` code paths open a socket or write outside `--out`. Rejected for this reason: sending, tracking and reminders (Decision 9).
-3. **The view runs on stale law (F3).** The same currency rule as the fold applies. If a record in scope is `STALE`, `leverage` exits non-zero unless `--allow-stale` is passed, and then it prints the staleness on every affected line. Fail closed (ADR-0005, "fail closed on security decisions").
-4. **Weaponized requests (F4).** Mass or vexatious requests against small controllers are a known abuse pattern. Mitigations: Decision 7 (refusal grounds shown beside rights). There is no batch mode. One invocation is one regime set and one letter.
-5. **The letter is read as legal advice (F5).** Mitigation: Decision 6. The letter template carries no claim that the right applies. It cites the provision and asks the controller to act on it.
-6. **Impersonation (F6).** A generated letter must not look like it came from a regulator or a law firm. Templates use first person, no letterhead and no seals. The suite ships nothing addressed to a named company (Decision 5).
-7. **Overlays change the clock (F7).** HIPAA access (30 days), FERPA (45 days) and PHIPA (30 days, deemed refusal) can govern instead of, or as well as, the omnibus regime. The view shows fired overlays as separate rows and does not fold them into one deadline. Displacement (S4) is printed, not computed, as ADR-0004 decision 8 does for the floor.
+1. **A wrong date has a victim (F1).** A requester who escalates early is rebuffed, and one who escalates late may be out of time. Mitigation: Decision 4. The view does not say when to complain, and says that it does not.
+2. **The tool touches personal data for the first time (F2).** It does not: the letter has blanks, and no input accepts a name (Decision 7). One test pins the command's complete list of flags. Another runs the command under a Python audit hook that reports network calls, files opened for writing, new processes, databases, the system log, and the loading of `ctypes` or `_posixsubprocess`, which can act without an event of their own. A control for each kind shows that the hook sees it (R7). It guards against accident; it is not a sandbox against a hostile change.
+3. **The view runs on stale law (F3).** If a record in scope is stale, `leverage` exits 3 unless `--allow-stale` is passed, and then marks each affected regime. Fail closed (ADR-0005).
+4. **Weaponized requests (F4).** Mass or vexatious requests against small organisations are a known abuse pattern. Mitigations: Decision 9, and no batch mode. One invocation prints one letter.
+5. **The letter is read as legal advice (F5).** Mitigation: Decision 8. The letter asks under each law "as far as it applies"; it does not claim that it does.
+6. **Impersonation (F6).** The letter is in the first person, with no letterhead or seal, and is addressed to no named company.
+7. **Overlays change the rules (F7).** HIPAA, FERPA and PHIPA can govern instead of, or as well as, the general law. Those selected with `--data` are shown as regimes of their own, and those not selected are named at the top. Which one displaces the other is not decided, and the output says so.
 
 ## Independent Grill 2026-12-23
 
@@ -90,25 +99,88 @@ Harder: date arithmetic across calendars and working-day rules becomes a maintai
 5. **G5 — Export version collision.** The ADR moves `format_version` 1.1 to 1.2; 1.2 is already in use for the floor's `conditional` tier.
 6. **G6 — Which law applies to an old request is undefined.** Decision 1 reads law "as of" a date without saying whether that is the sent date or today. ADR-0012 chose the event date.
 
+## Design correction 2026-12-23
+
+| Finding | Correction |
+|---|---|
+| G1 | `--received` replaces `--sent`; pauses are stated (Decisions 1 and 10) |
+| G2 | `entity` on the response cell (Decision 2) |
+| G3 | An audit-hook test on the Python command replaces the Semgrep rule (Security 2) |
+| G4 | No input takes personal data, and there is no `--out` (Decision 5) |
+| G5 | The export moves from 1.3 to 1.4 |
+| G6 | Law as of the day of receipt (Decision 1) |
+
+Found while correcting it: **G7 — One period per law, but many laws set it per right.** The first design would have told someone in Vietnam to complain about a deletion request after 10 days, when the law gives 20. Corrected with `covers` (Decision 2).
+
+### Independent review of the corrected design
+
+**Verdict: the data format is not ready to approve.** The missing-key rule is safe, but the four keys cannot hold rules the records already contain. R1 to R4 were checked against the records and the EDPB text on 2026-12-23; the rest are as the reviewer reported them.
+
+1. **R1 — A complaint date computed from one period is wrong in several regimes.** Thailand counts from a complete and valid request, after up to 15 days to verify it (`th-pdpa`). In India the 90 days is the grievance period, and grievance comes before the Board (`in-dpdpa`). US state laws have an appeal stage, answered within 60 days (`us-states`). UK controllers must handle complaints themselves, and the month runs from the "relevant time" (`eu-gdpr-uk/uk`).
+2. **R2 — An extension is not always a number.** Alberta and British Columbia allow longer with the Commissioner's permission. In Singapore the organisation may name its own date.
+3. **R3 — `entity` duplicates `state-organ` and is not needed.** Leaving `covers` off `au-apps` gives the same safety.
+4. **R4 — C9's resolution goes beyond its source.** EDPB Guidelines 01/2022 para. 39 and Example 6 support "give access first and delete the data afterwards". They do not support waiting for the requester to confirm delivery, which could make the erasure late.
+5. **R5 — Where to complain must be read as of today,** not the day of receipt: a request made before a regulator was replaced goes to its successor.
+6. **R6 — Variants inherit the base's keys,** so a state whose act was not read would show Virginia's.
+7. **R7 — The audit hook** trips on Python's own cache files and misses SQLite; it needs a control per kind of event, and a test that no flag accepts personal data.
+
+### What the rewrite of 2026-12-24 does with each finding
+
+"Decision N" in the two sections above refers to the version they reviewed, which is in git at `2dbc044`.
+
+| Finding | Now |
+|---|---|
+| G1, G2, G6, G7, R1, R2 | No date is computed and the number is not shown (Decision 4) |
+| G3, R7 | Audit-hook test, with a control per kind of event (Security 2) |
+| G4 | No input takes personal data, no file output (Decision 7) |
+| G5 | The export does not change (Decision 3) |
+| R3 | No new key |
+| R4 | No C9; the letter asks for the copy first and does not make deletion wait for a confirmation (Decision 7) |
+| R5 | Everything is read as of today (Decision 2) |
+| R6 | Inherited cells are marked, and a letter does not cite them (Decision 6) |
+
+### Independent review of the build, 2026-12-24
+
+**Verdict: changes required.** Eight findings on `e6e707f`, all fixed the same day. B1 to B4 were called blocking.
+
+1. **B1 — Iowa and Utah letters named the Virginia act**, because their own rights cells sit under the base record's instrument. A variant's law is now always its own name.
+2. **B2 — Federal bills were listed as changes to Quebec's law.** Changes inherited from the base are marked.
+3. **B3 — Virginia could not be reached by its code,** and the view said its rights were "not located".
+4. **B4 — The flag test read the help text** and missed short flags and positional arguments. It now reads the parser.
+5. **B5 — The audit hook missed `ctypes`, `_posixsubprocess` and the system log.** Added, each with a control.
+6. **B6 — Two tests passed with their subject broken:** a stored number in the changes ahead, and the line saying that HIPAA was left out of the letter. Undoing each safeguard afterwards found a third, the line naming sector laws not selected.
+7. **B7 — The automated-decision request assumed the GDPR's human review,** where US state laws give an opt-out. It now asks for whichever the law gives.
+8. **B8 — Missing warnings:** a regulator read for another law or marked VERIFY now has a line above the letter; a sector law says that it may displace the general one; India says that its rights are not in force yet, not that they were not located, and names its Board; Alberta and British Columbia together are no longer headed "Alberta PIPA".
+
+The reviewer compared the breach report before and after across 296 cases, and only `us-ca` differed. It did not check whether the records' legal content is right.
+
 ## Enforcement
 
-1. `tools/validate.py` → `check_data()`: `response_unit` is required wherever `response_days` has a value; `extension` is in the same unit; no `leverage` output path reads a cell outside the as-of fold.
-2. `tools/tests/test_subrosa.py`:
-   - `deny_month_as_30_days`: GDPR, sent 2027-01-31: the month ends 2027-02-28, a Sunday, so the request is due 2027-03-01 (not 2027-03-02, which 30 days would give)
-   - `deny_number_from_numberless`: `jp-appi` yields no due date
-   - `deny_unflagged_verify`: a `VERIFY` cell's date carries its flag in JSON
-   - `deny_stale_without_flag`
-   - `deny_folded_floor_moved`: the floor is unchanged by the unit fields
-3. Semgrep: no network imports or socket calls in the leverage code path; no writes without `--out`.
-4. `taxonomy/conflicts.toml`: C9 present; `subrosa-crypto-erase` declares C9 and C9 names the crate.
+`tools/tests/test_subrosa.py`, class `Leverage`:
 
-## Dogfood (to run before Accepted, not asserted)
+- `test_deny_a_date_or_a_day_count_as_data`: no regime's report holds the stored number or a due date
+- `test_australia_shows_who_the_period_binds`: the text names organisations as well as agencies, with its doubt
+- `test_deny_silence_where_the_law_sets_no_period`: Japan prints "without delay"
+- `test_deny_inherited_cell_shown_as_the_variants_own` and `test_deny_a_letter_citing_another_laws_articles`
+- `test_deny_a_right_dropped_without_a_word`: a right asked for and not recorded is named, in the view and above the letter
+- `test_deny_a_variants_letter_naming_the_base_law` and `test_deny_a_change_to_the_base_law_shown_as_the_variants`
+- `test_rights_not_yet_in_force_are_only_changes_ahead`
+- `test_letter_flags_a_regulator_that_is_doubted_or_inherited`
+- `test_copy_comes_before_deletion`
+- `test_deny_network_files_and_processes`, with `test_the_audit_hook_sees_each_kind_of_event` as its control
+- `test_deny_a_flag_for_personal_data`: the complete list of flags
+- `test_deny_stale_record_without_override`
+- `test_deny_a_note_that_contradicts_its_own_record`
 
-- `leverage --markets eu,uk --rights access,erasure --sent 2026-12-13` produces an export-first letter that names the Information Commission (not the ICO) for UK and an Art. 12(3) one-month clock.
-- `leverage --markets au` prints *reasonable period* for organisations and no due date.
-- `leverage --markets jp` prints "without delay", the two-week wait before suit, and no due date.
-- The fold over all records matches `floor` before the unit migration.
+## Dogfood (run 2026-12-24)
+
+- `leverage --markets eu,uk --rights access,erasure --letter`: asks for the copy before the deletion, names the Information Commission for the UK, cites GDPR Arts. 15-18 and 20-22, and gives the UK law without article numbers, because the record's rights cell was read for the EU text.
+- `leverage --markets au --rights access,erasure`: prints *reasonable period* for organisations beside the agencies' 30 days, with the record's doubt, and says that erasure is not recorded.
+- `leverage --markets jp`: prints "without delay" and the two-week wait before suit.
+- `leverage --markets on --data health`: shows PHIPA beside PIPEDA, each with its own regulator.
+- `leverage --markets us-co,us-ca`: showed two flaws, both fixed. `us-ca` did not reach the CCPA, and Colorado's inherited cells carried a bare `[primary]` grade earned by Virginia's text.
+- Every regime, with every data class, in text, Markdown, JSON and letter form: 98 regimes, 392 views and 549 letters. None held an empty value, an unfilled `$name` or, for a variant, a Virginia citation; 1,411 letter requests were refused because no law in scope lists the right.
 
 ## Output Schema Impact
 
-**Schema Change Type:** additive — three A6 fields (`response_unit`, `extension`, `extension_condition`); the A0–A12 axes are unchanged. Export `format_version` 1.1 → 1.2 (additive: per-cell unit fields; a `leverage` key in `--json` output only, not in `export`). **Awaiting operator approval:** the three fields, C9, and the day-equivalent fold rule in Decision 2.
+**Schema Change Type:** none. No change to the taxonomy schema, the records' format or the export. `leverage --json` is a new output and carries no version, like `scope --json`.

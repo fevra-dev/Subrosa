@@ -1,6 +1,6 @@
 # ADR-0012 — The Breach Clock
 
-**Status:** Proposed (v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G8 fixed the same day; a second independent review of the fixes found R1 to R6, fixed the same day; a third found T1 to T7 and a fourth U1 to U6 on 2026-12-24, fixed the same day (sections below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Accepted (operator, 2026-12-24; v0 and the Decision 3 fields `clock_start` and `stage` are implemented; the operator approved them on 2026-12-13; `deadline_unit` is deferred) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G8 fixed the same day; a second independent review of the fixes found R1 to R6, fixed the same day; a third found T1 to T7 and a fourth U1 to U6 on 2026-12-24, fixed the same day (sections below))
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived), ADR-0011 (read-only views over cells; no invented numbers)
 
@@ -80,7 +80,7 @@ Building v0 over the 31 structured records turned up six things a single number 
 - **Wait for the stage schema before shipping anything** — rejected. Today's single number already answers "what is due first" for most regimes, and the reader's alternative is reading every statute in the middle of an incident.
 - **Parse triggers and stages out of `text`** — rejected. Heuristics over prose in a legal tool are a false assurance (ADR-0004 F4). The text is shown, not interpreted.
 - **A separate `clocks.toml` dataset** — rejected, as in ADR-0011: it would be two sources for one fact.
-- **Compute against the current time and flag overdue rows** — rejected (Decision 6).
+- **Compute against the current time and flag overdue rows** — rejected (Decision 7).
 
 ## Consequences
 
@@ -179,7 +179,9 @@ A fresh reviewer attacked the T1 to T7 fixes. **Verdict: changes required.** No 
 | **U5: some behaviour had no test** | Tests added, or the behaviour removed | `test_a_chained_report_does_not_stand_in_for_the_deadline` and those above |
 | **U6: words lost or unclear**: why a deadline is in doubt, the text of a rule that sets no clock, and an internal key shown to the reader | Printed in full, in plain words | `test_text_says_why_a_deadline_is_in_doubt_and_what_it_counts_from`, `test_deny_a_rule_whose_words_are_left_out` |
 
-After the rework, every regime's rows match the code before it, apart from the new `doubt` field, in 18 combinations of date and reader zone where no law changes. Each of 28 parts was removed on a copy and failed its test; the unchanged copy passed. These fixes have not had an independent review of their own.
+After the rework, every regime's rows match the code before it, apart from the new `doubt` field, in 18 combinations of date and reader zone where no law changes. Each of 28 parts was removed on a copy and failed its test; the unchanged copy passed.
+
+**Accepted 2026-12-24** by the operator, knowing that the U1 to U6 fixes have had no independent review of their own, that the deadlines added under T2 come from text already in the records with no source re-read, and the known limits above.
 
 ## Enforcement
 

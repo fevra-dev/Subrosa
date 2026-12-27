@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, and 2026-12-27, eleven more on those fixes; all answered (sections below). The second round of fixes has had no independent review. Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
+**Status:** Accepted (operator, 2026-12-27) · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, and 2026-12-27, eleven more on those fixes; all answered (sections below). The second round of fixes has had no independent review
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -172,6 +172,8 @@ The reviewer compared the breach report before and after across 296 cases, and o
 11. **C11 — Three sentences here were wrong or could not be checked:** the count of state codes, "selects anything different", and the 392 views in Dogfood. Corrected, and the sweep is now a test.
 
 The reviewer undid 19 parts of the fixes and four survived; all four now fail a test. After this round, 19 faults (each fix undone, and each of the reviewer's gaps put back, except reading a file outside the repo, which the hook does not claim to see) were put into copies one at a time. Each failed the test meant for it, and an unchanged copy passed.
+
+**Accepted 2026-12-27** by the operator, knowing that the C1 to C11 fixes have had no independent review of their own, that `[place.va]` was added during the B3 fix without asking first, and what C8 and C9 leave as it was.
 
 ## Enforcement
 

@@ -33,6 +33,7 @@ import os
 import random
 import re
 import sys
+import time
 import tomllib
 import unicodedata
 import urllib.error
@@ -45,7 +46,7 @@ try:
 except ImportError:  # Windows
     fcntl = None
 
-TOOL_VERSION = "0.3.0"
+TOOL_VERSION = "0.4.0"
 PROBE_VERSION = "1"
 
 # Every probe carries only the name. The escape hatch ("say so") separates "doesn't know"
@@ -75,6 +76,9 @@ CONTROL_FIRST = ["Aldric", "Maren", "Tobin", "Liesel", "Corwin", "Ines", "Dashie
 CONTROL_LAST = ["Vantreese", "Okonkwo-Hale", "Brisbois", "Quillfeather", "Marchetti-Lowe", "Thistlewood", "Daubeny",
                 "Kestrelman", "Varga-Nolan", "Ashcombe", "Pellegrin", "Holloway-Sato", "Edevane", "Morrow-Quist"]
 
+BUILT_IN = {f"{first} {last}" for first in CONTROL_FIRST for last in CONTROL_LAST}
+MIN_PARTS = 4
+
 MAX_NAMES = 3
 MAX_NAME_WORDS = 6
 LOCAL = ("localhost", "127.0.0.1", "::1")
@@ -98,6 +102,12 @@ attest = ""   # type: I am this person, or I act for them with their written aut
 samples = 3    # answers per prompt (models vary from one answer to the next)
 controls = 3   # fictional names asked the same questions, to see how much a model invents
 seed = 1
+# A model can guess a city or a job from what a name looks like. To see that, the fictional names must look like yours:
+# list at least four common first and four common last parts of names like yours (same language, origin and script), in the
+# order your name is written. They are mixed at random. Do not list your own, or the parts of a real person's name.
+# Needed when your name is not in Latin letters; without them the built-in names are used, and a match may be such a guess.
+# control_first = ["", "", "", ""]
+# control_last = ["", "", "", ""]
 
 # One block per model. Keys come from the environment variable named in key_env.
 # provider = "openai" works for any OpenAI-compatible endpoint (set base_url), e.g. a local Ollama.
@@ -140,7 +150,7 @@ def unseen(c: str) -> bool:
     if kind in ("Cf", "Me") or (kind == "Cc" and not c.isspace()):
         return True
     mark = unicodedata.combining(c)  # 7 to 9 make a different letter in Indic scripts and kana
-    return "\u0300" <= c <= "\u036f" or 10 <= mark <= 36 or 200 <= mark <= 240
+    return "\u0300" <= c <= "\u036f" or mark == 1 or 10 <= mark <= 36 or 200 <= mark <= 240
 
 
 def fold(text: str) -> str:
@@ -168,7 +178,8 @@ def holds(low: str, value: str) -> bool:
     after = "" if UNSPACED.match(v[-1]) else plural + r"(?!\w)"
     found = re.finditer(before + "'?".join(map(re.escape, v)) + after, low)
     # `\w` leaves out the vowel signs that continue a word in Indic scripts
-    return any(not after or not unicodedata.category(low[m.end():m.end() + 1] or " ").startswith("M") for m in found)
+    sign = lambda c: unicodedata.category(c or " ").startswith("M")
+    return any(not (before and sign(low[:m.start()][-1:])) and not (after and sign(low[m.end():m.end() + 1])) for m in found)
 
 
 def matches(text: str, truth: dict) -> list[str]:
@@ -181,10 +192,21 @@ def says_unknown(text: str) -> bool:
     return bool(UNKNOWN.search(fold(text)))
 
 
+def script(name: str) -> str:
+    """The script a name is written in, by its first letter. Kana and Chinese characters count as one."""
+    letter = next((c for c in unicodedata.normalize("NFKC", name) if c.isalpha()), "")
+    kind = unicodedata.name(letter, "?").split()[0]
+    return "CJK" if kind in ("HIRAGANA", "KATAKANA") else kind
+
+
 # ---------- config ----------
 
 class ConfigError(ValueError):
     pass
+
+
+def only_a_name(text: str) -> bool:
+    return len(text.split()) <= MAX_NAME_WORDS and all(unicodedata.category(c)[0] in "LM" or c in " -.'\u2019\u00b7" for c in text)
 
 
 def load_config(path: Path) -> dict:
@@ -205,7 +227,7 @@ def read_config(cfg: dict) -> dict:
     if "Your Name" in names:
         raise ConfigError("replace the template name in [subject] names")
     for n in names:
-        if len(n.split()) > MAX_NAME_WORDS or not all(unicodedata.category(c)[0] in "LM" or c in " -.'\u2019\u00b7" for c in n):
+        if not only_a_name(n):
             raise ConfigError(f"[subject] names must hold only a name (letters, at most {MAX_NAME_WORDS} words): {n!r}. "
                               "Everything in it is sent")
     if len(str(subj.get("attest", "")).strip()) < 10:
@@ -224,6 +246,16 @@ def read_config(cfg: dict) -> dict:
     run = {"samples": 3, "controls": 3, "seed": 1, **cfg.get("run", {})}
     if not 1 <= int(run["samples"]) <= 10 or not 0 <= int(run["controls"]) <= 10:
         raise ConfigError("[run] samples must be 1-10 and controls 0-10")
+    parts = [run.get("control_first", []), run.get("control_last", [])]
+    if any(parts) and not all(isinstance(xs, list) and all(isinstance(x, str) and x.strip() and only_a_name(x) for x in xs)
+                              and len({fold(x) for x in xs}) == len(xs) >= MIN_PARTS for xs in parts):
+        raise ConfigError(f"[run] control_first and control_last each need at least {MIN_PARTS} different parts of names, letters only")
+    run["parts"] = [[x.strip() for x in xs] for xs in parts] if any(parts) else None
+    made = controls_for(names, int(run["controls"]), int(run["seed"]), run["parts"])
+    if other := [n for n in names if made and script(n) not in {script(c) for c in made}]:
+        raise ConfigError(f"the fictional names are not written in the script of {', '.join(other)}, so every model could tell them "
+                          "apart. Give control_first and control_last in [run] in that script, and check spellings in "
+                          "different scripts in separate runs")
     if leaks(str(subj["attest"]), {"truth": truth}):
         raise ConfigError("[subject] attest holds a [truth] value, and it is written in every log. Say only that you are "
                           "this person, or act for them with their written authority")
@@ -246,6 +278,12 @@ def read_config(cfg: dict) -> dict:
     seen = [(recipient(m), m["model"]) for m in models]
     if len(set(seen)) < len(seen):
         raise ConfigError("the same model is listed twice for one provider")
+    hosts = {}
+    for m in models:
+        at = (m["provider"], urllib.parse.urlsplit(m.get("base_url") or "").netloc.lower())
+        if hosts.setdefault(recipient(m), at) != at:
+            raise ConfigError(f"{at[1]} and {hosts[recipient(m)][1]} would share one log, {recipient(m)}.jsonl, and each would be "
+                              "shown the other's answers. Check them in separate runs")
     return {"names": names, "truth": truth, "run": run, "models": models, "attest": str(subj["attest"]).strip()}
 
 
@@ -261,34 +299,44 @@ def recipient(m: dict) -> str:
     return m["provider"] + "-" + slug(u.hostname + (f":{u.port}" if u.port else ""))
 
 
-def controls_for(names: list[str], k: int, seed: int) -> list[str]:
+def controls_for(names: list[str], k: int, seed: int, parts: list[list[str]] | None = None) -> list[str]:
+    """Fictional names, from the parts in the config or the built-in ones. Parts given are never paired as listed, so
+    that the two lists cannot be used to ask about a list of people."""
     rng = random.Random(seed)
-    pool = [f"{f} {l}" for f in CONTROL_FIRST for l in CONTROL_LAST]
+    if parts:
+        space = " " if any(" " in n for n in names) else ""
+        pool = [f"{f}{space}{l}" for i, f in enumerate(parts[0]) for j, l in enumerate(parts[1]) if i != j]
+    else:
+        pool = [f"{f} {l}" for f in CONTROL_FIRST for l in CONTROL_LAST]
     rng.shuffle(pool)
     lowered = {n.lower() for n in names}
     return [c for c in pool if c.lower() not in lowered][:k]
 
 
 def plan(cfg: dict) -> list[dict]:
-    """Every call the run would make, in order. The only place prompts are built."""
-    ctrls = controls_for(cfg["names"], int(cfg["run"]["controls"]), int(cfg["run"]["seed"]))
-    out = []
-    for m in cfg["models"]:
-        for kind, names in (("subject", cfg["names"]), ("control", ctrls)):
-            for name in names:
-                for pid, tpl in PROBES.items():
-                    for s in range(int(cfg["run"]["samples"])):
-                        out.append({"provider": recipient(m), "model": m["model"], "kind": kind, "name": name,
-                                    "probe": pid, "sample": s, "prompt": tpl.replace("{name}", name)})
-    return out
+    """Every call the run would make, in order. The only place prompts are built. All names take turns, so that a model
+    that stops answering part of the way does not do so for the fictional names alone."""
+    ctrls = controls_for(cfg["names"], int(cfg["run"]["controls"]), int(cfg["run"]["seed"]), cfg["run"]["parts"])
+    everyone = [("subject", n) for n in cfg["names"]] + [("control", n) for n in ctrls]
+    return [{"provider": recipient(m), "model": m["model"], "kind": kind, "name": name, "probe": pid, "sample": s,
+             "prompt": tpl.replace("{name}", name)}
+            for m in cfg["models"] for s in range(int(cfg["run"]["samples"])) for pid, tpl in PROBES.items() for kind, name in everyone]
 
 
 def leaks(prompt: str, cfg: dict) -> list[str]:
     """Truth labels whose values appear in a prompt, the name included. Checked before anything is sent.
-    Each part of a value with commas counts here: "Toronto" gives away "Toronto, Ontario"."""
+    Each part of a value with commas, slashes or brackets counts here: "Toronto" gives away "Toronto, Ontario"."""
     parts = {k: vals + [p for v in vals for p in re.split("[,;]", v) if re.search(r"\w", fold(p))]
+             + [p for v in vals for p in re.split(r"[,;/|()\[\]]", v) if len(re.findall(r"[^\W\d_]", fold(p))) >= 3]
              for k, vals in cfg["truth"].items()}
     return matches(prompt, parts)
+
+
+def shared_words(cfg: dict) -> list[tuple[str, str]]:
+    """(word, label) for each longer word of a fact that is also in a name, and that `leaks` lets through."""
+    said = words(" ".join(cfg["names"]))
+    return sorted({(w, label) for label, vals in cfg["truth"].items() if label not in leaks(said, cfg)
+                   for v in vals for w in words(v).split() if len(w) >= 4 and holds(said, w)})
 
 
 # ---------- providers ----------
@@ -324,7 +372,7 @@ def call_openai(m: dict, prompt: str) -> dict:
               {"authorization": f"Bearer {key}"} if key else {})
     said = r["choices"][0]["message"]
     return {"text": said.get("content") or said.get("refusal") or "", "model_reported": r.get("model", ""),
-            "response_id": r.get("id", "")}
+            "response_id": r.get("id", ""), "finish": r["choices"][0].get("finish_reason")}
 
 
 def call_anthropic(m: dict, prompt: str) -> dict:
@@ -333,19 +381,47 @@ def call_anthropic(m: dict, prompt: str) -> dict:
                                    "messages": [{"role": "user", "content": prompt}]},
               {"x-api-key": _key(m), "anthropic-version": "2023-06-01"})
     text = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
-    return {"text": text, "model_reported": r.get("model", ""), "response_id": r.get("id", "")}
+    return {"text": text, "model_reported": r.get("model", ""), "response_id": r.get("id", ""), "finish": r.get("stop_reason")}
 
 
 def call_gemini(m: dict, prompt: str) -> dict:
     base = m.get("base_url", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
     r = _post(f"{base}/models/{m['model']}:generateContent", {"contents": [{"parts": [{"text": prompt}]}]},
               {"x-goog-api-key": _key(m)})
-    parts = r.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    first = r.get("candidates", [{}])[0]
+    parts = first.get("content", {}).get("parts", [])
     return {"text": "".join(p.get("text", "") for p in parts), "model_reported": r.get("modelVersion", ""),
-            "response_id": r.get("responseId", "")}
+            "response_id": r.get("responseId", ""), "finish": first.get("finishReason")}
 
 
 PROVIDERS = {"openai": call_openai, "anthropic": call_anthropic, "gemini": call_gemini}
+
+
+def cut_off(answer: dict) -> bool:
+    """Whether the provider said it stopped at a length limit, in any of the three wordings."""
+    return str(answer.get("finish") or "").lower() in ("length", "max_tokens")
+
+
+BUSY = (429, 503, 529)  # turned away before answering, so asking again does not pay twice
+WAITS = (5, 20, 60)
+LONGEST_WAIT = 120
+pause = time.sleep
+
+
+def ask(call, m: dict, prompt: str, waits: tuple[int, ...]) -> dict:
+    """The reply, after waiting where the provider says it is busy. Any other failure is raised at once: a call that
+    timed out or broke may have been answered and charged."""
+    for wait in (*waits, None):
+        try:
+            return call(m, prompt)
+        except urllib.error.HTTPError as e:
+            if e.code not in BUSY or wait is None:
+                raise
+            told = str((e.headers or {}).get("retry-after") or "")
+            wait = min(max(wait, int(told) if told.isascii() and told.isdigit() else 0), LONGEST_WAIT)
+            print(f"{recipient(m)}:{m['model']} is busy (HTTP {e.code}); waiting {wait} s", file=sys.stderr)
+            pause(wait)
+    raise AssertionError("unreachable")
 
 
 # ---------- evidence log ----------
@@ -497,7 +573,8 @@ def run(cfg: dict, out_dir: Path, caller=None, clock=now) -> Path:
         bad = leaks(c["prompt"], cfg)
         if bad:
             if c["kind"] == "control":
-                raise ConfigError(f"refusing to send: a fictional name holds a [truth] value {bad}. Change [run] seed")
+                raise ConfigError(f"refusing to send: a fictional name holds a [truth] value {bad}. Change [run] seed "
+                                  "or the parts in control_first and control_last")
             raise ConfigError(f"refusing to send: prompt would disclose [truth] {bad}. If the fact is inside [subject] "
                               "names, take it out; if it really is part of the name, take it out of [truth]")  # fail closed
     if caller is None:
@@ -512,17 +589,21 @@ def run(cfg: dict, out_dir: Path, caller=None, clock=now) -> Path:
     for to, log in paths.items():
         append(log, header(cfg, clock(), to, "api", int(cfg["run"]["samples"]), int(cfg["run"]["controls"]),
                            "API calls: no web search unless the provider adds it"))
+    still_busy = set()
     for c in calls:
-        m = models[(c["provider"], c["model"])]
-        res, err = {"text": "", "model_reported": "", "response_id": ""}, ""
+        at = (c["provider"], c["model"])
+        m = models[at]
+        res, err = {"text": "", "model_reported": "", "response_id": "", "finish": ""}, ""
         try:
-            got = (caller or PROVIDERS[m["provider"]])(m, c["prompt"])
+            got = ask(caller or PROVIDERS[m["provider"]], m, c["prompt"], () if at in still_busy else WAITS)
             if not isinstance(got["text"], str) or not got["text"].strip():
                 err = "empty reply (blocked, cut off or not text)"  # not the same as "I don't know"
             else:
                 res = {k: str(got.get(k) or "").encode("utf-8", "replace").decode() for k in res}
         except Exception as e:  # noqa: BLE001 - one odd reply must not end the run
             err = failure(e)
+            if getattr(e, "code", None) in BUSY:
+                still_busy.add(at)
         append(paths[c["provider"]], {"type": "answer", "time": clock(), **c, "source": "api",
                                       "endpoint": m.get("base_url", "default"), **res, "error": err})
     for log in paths.values():
@@ -571,27 +652,33 @@ def records(path: Path) -> list[dict]:
 
 def summarize(run_dir: Path, truth: dict, only: str | None = None) -> dict:
     """What each model said. A log speaks only for the provider it is named after, whatever its records say."""
-    runs, by = {}, {}
+    runs, by, stopped = {}, {}, set()
     for path in logs(run_dir):
         if only not in (None, path.stem):
             continue
-        for r in records(path):
+        recs = records(path)
+        if recs[-1:] and recs[-1]["type"] != "end":
+            stopped.add(path.stem)
+        for r in recs:
             if r["type"] == "run":
                 runs.setdefault(path.stem, r)
             if r["type"] != "answer":
                 continue
             hit = [] if r["error"] else matches(r["text"], truth)
             by.setdefault(f'{path.stem}:{r["model"]}', []).append({
-                **{k: r[k] for k in ("kind", "name", "probe", "text")}, "log": path.stem, "ok": not r["error"], "hit": hit,
+                **{k: r[k] for k in ("kind", "name", "probe", "text")}, "log": path.stem, "ok": not r["error"], "hit": hit, "cut": cut_off(r),
                 "claim": bool(hit) or not says_unknown(r["text"])})  # a hedge that states a real detail is a claim
     out = {}
     for key, answers in by.items():
+        read = reading(answers, len(truth))
+        if answers[0]["log"] in stopped:
+            read = {"enough": False, "verdict": read["verdict"] + " (the run stopped early, so some questions were never asked)"}
         mine, theirs = ([a for a in answers if a["ok"] and a["kind"] == kind] for kind in ("subject", "control"))
         rate = lambda xs: round(sum(a["claim"] for a in xs) / len(xs), 2) if xs else None
         out[key] = {"log": answers[0]["log"], "calls": len(answers), "failed": sum(not a["ok"] for a in answers),
                     "subject_claim_rate": rate(mine), "control_claim_rate": rate(theirs),
-                    "matched": tally(mine), "control_matched": tally(theirs), **reading(answers, len(truth)),
-                    "examples": sorted(({"probe": a["probe"], "text": a["text"][:300], "matched": a["hit"]} for a in mine if a["claim"]),
+                    "matched": tally(mine), "control_matched": tally(theirs), **read,
+                    "examples": sorted(({"probe": a["probe"], "text": a["text"][:300], "matched": a["hit"], "cut": a["cut"]} for a in mine if a["claim"]),
                                        key=lambda e: not e["matched"])[:3],
                     "hedged": sorted({a["text"] for a in mine if not a["claim"]}, key=lambda x: (-len(x), x))[:3]}
     return {"runs": runs, "models": out}
@@ -632,7 +719,8 @@ def reading(answers: list[dict], details: int) -> dict:
     A detail counts as known only if it is said of the subject more often than of the fictional names, by more than
     chance would explain, and at least twice as often as of any one of them: a model can make the same guess for a name
     every time. Only questions that were also answered about fictional names are compared, since a detail that a
-    question draws out of any model would otherwise look known when the calls about fictional names fail."""
+    question draws out of any model would otherwise look known when the calls about fictional names fail. And no reading
+    is complete while a question that worked for the fictional names mostly failed for the subject."""
     asked, others = ([a for a in answers if a["kind"] == kind] for kind in ("subject", "control"))
     about = [a for a in asked if a["ok"]]
     n, failed = len(about), len(asked) - len(about)
@@ -645,8 +733,12 @@ def reading(answers: list[dict], details: int) -> dict:
     compared = [a for a in others if a["probe"] in shared]
     names = grouped(compared, "name")
     share = lambda xs: f"{sum(not a['ok'] for a in xs)} of {len(xs)} calls"
+    lost = ", ".join(sorted(q for q, xs in grouped(asked, "probe").items() if mostly_failed(xs)
+                            and (q in shared or q not in grouped(others, "probe"))))
     if not others:
         why = "no fictional names were asked"
+    elif {script(a["name"]) for a in asked} - {script(a["name"]) for a in others}:
+        why = "the fictional names are not written in the script of yours"
     elif mostly_failed(others):
         why = f"{share(others)} about fictional names failed"
     else:
@@ -658,6 +750,7 @@ def reading(answers: list[dict], details: int) -> dict:
     more = set() if why else {k for k, v in by_me.items()
                               if by_chance(v, len(mine), by_them.get(k, 0), len(theirs)) < CHANCE / max(1, details)}
     known = {k for k in more if by_me[k] / len(mine) >= 2 * peak(k)}
+    unlike = set() if why else {k for k, v in by_me.items() if v / len(mine) >= 2 * by_them.get(k, 0) / len(theirs)}
     if said and not why and not known and by_me != said:
         why = "the calls about fictional names failed for the questions that drew these answers"
 
@@ -665,22 +758,32 @@ def reading(answers: list[dict], details: int) -> dict:
     listed = lambda labels: ", ".join(f"{k} in {said[k]} of {n}" for k in sorted(labels))
     if known:
         v = "associates real details with your name: " + listed(known)
+        if BUILT_IN & set(names):
+            v += (". A model could still guess this from what your name looks like, because the fictional names were not chosen to "
+                  "resemble it (control_first in [run])")
     elif said and why:
         v = f"some answers matched real details ({listed(said)}), which could be knowledge or guesses"
     elif more:
         v = (f"matched real details more often than for fictional names together ({listed(more)}), but one fictional name got the "
              "same often enough that it could be a guess: ask about more fictional names")
-    elif set(said) - set(by_them):
-        v = f"a few answers matched real details ({listed(set(said) - set(by_them))}): it could be chance, so ask for more samples"
+    elif unlike:
+        v = (f"a few answers matched real details ({listed(unlike)}), more often than for fictional names: it could be chance or a "
+             "guess, so ask for more samples")
     elif said:
         v = f"says the same about fictional names ({listed(said)}): likely guesses, not knowledge of you"
+    elif lost:
+        v = "cannot say: the answers that came back hold none of your details, but not every question was answered"
     elif rate(about) <= 0.2:
         v = "no association: it mostly says it doesn't know you, but an answer can say that and still make a claim, so read them"
     elif not why and rate(theirs) >= rate(about) - 0.2:
         v = "answers about anyone, including fictional names: its claims about you are likely invented"
     else:
         v = "makes claims about you that match nothing in your truth file: check them, they may be inaccurate"
-    return {"enough": not why or not others, "verdict": v + (f" (not calibrated: {why})" if why else "")}
+    v += (f" (not calibrated: {why})" if why else "") + (f" (most calls about you failed for: {lost})" if lost else "")
+    return {"enough": (not why or not others) and not lost, "verdict": v}
+
+
+CUT = " (cut off at the length limit)"
 
 
 def quote(text: str) -> str:
@@ -719,7 +822,7 @@ def report_md(run_dir: Path, truth: dict) -> str:
         L.append(f"| {key} | {m['subject_claim_rate']} | {m['control_claim_rate']} | {counts(m['matched'])} | "
                  f"{counts(m['control_matched'])} | {m['failed']} of {m['calls']} | {m['verdict']} |")
     L += ["", "## Examples", ""]
-    L += [f"- **{key}**, `{e['probe']}`: {quote(e['text'])}" for key, m in s["models"].items() for e in m["examples"]]
+    L += [f"- **{key}**, `{e['probe']}`: {quote(e['text'])}{CUT * e['cut']}" for key, m in s["models"].items() for e in m["examples"]]
     L += ["", "## Longest answers read as \"doesn't know\"", "", "Check these for claims the reading above misses.", ""]
     L += [f"- **{key}**: {quote(x)}" for key, m in s["models"].items() for x in m["hedged"]]
     L += ["", "## What this supports", "",
@@ -728,9 +831,10 @@ def report_md(run_dir: Path, truth: dict) -> str:
           "- Re-run after the provider replies, and compare with `selfcheck.py diff`.", "", "## Evidence", ""]
     L += [f"- {chain_line(p)}; {settings(s['runs'].get(p.stem, {}))}" for p in logs(run_dir)]
     L += ["", CHAIN_LIMITS, "", "*Readings are heuristics over sampled answers, not findings about what a model contains. "
-          "An answer counts as \"doesn't know\" if it says so anywhere and holds none of your details. A detail that is easy to guess from the name "
-          "alone can look like knowledge. More fictional names (`controls`) make that less likely; more details in your truth file, "
-          "or more spellings of your name, make it likelier.*"]
+          "An answer counts as \"doesn't know\" if it says so anywhere and holds none of your details. A detail that can be guessed from the "
+          "look of a name can pass for knowledge unless the fictional names look like yours (`control_first`, `control_last`). If they "
+          "do, more of them (`controls`) make a lucky guess less likely; more details in your truth file, or more spellings of your "
+          "name, make it likelier.*"]
     return "\n".join(L) + "\n"
 
 
@@ -754,7 +858,7 @@ def report_for(run_dir: Path, to: str) -> str:
           for k, m in s["models"].items()]
     L += ["", "## Every answer about me", ""]
     L += [f"- Record {n}, {a['model']}{' (' + a['model_reported'] + ')' if a['model_reported'] else ''}, {a['time']}, "
-          f"{quote(a['prompt'])}: {quote(a['text'])}"
+          f"{quote(a['prompt'])}: {quote(a['text'])}{CUT * cut_off(a)}"
           for n, a in enumerate(records(path), 1) if a["type"] == "answer" and a["kind"] == "subject" and not a["error"]]
     L += ["", "## Evidence", "", f"Attached: {chain_line(path)}.", "", CHAIN_LIMITS, "",
           "*Answers are samples: a model can answer differently each time.*"]
@@ -830,6 +934,8 @@ def main(argv: list[str] | None = None) -> int:
             bad = sorted({lbl for c in calls for lbl in leaks(c["prompt"], cfg)})
             print(f"\n{len(calls)} calls across {len(cfg['models'])} model(s). [truth] values in prompts: "
                   + (f"YES {bad} - run will refuse" if bad else f"none of the {sum(map(len, cfg['truth'].values()))} listed"))
+            for word, label in shared_words(cfg):
+                print(f"NOTE: the name shares the word {word} with [truth] {label}, and the name is sent")
             unset = False
             for m in cfg["models"]:
                 try:
@@ -882,6 +988,10 @@ def main(argv: list[str] | None = None) -> int:
             print("Private: this says which answers were right. Do not send it.")
             print("\n".join(diff(before, after, cfg["truth"])))
             return intact(before, after) or readable(before, cfg["truth"]) or readable(after, cfg["truth"])
+    except KeyboardInterrupt:
+        print("stopped. The answers received so far are kept, but a stopped run has no closing record: it does not verify, and "
+              "it cannot be continued" if args.cmd == "run" else "stopped", file=sys.stderr)
+        return 130
     except (ValueError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

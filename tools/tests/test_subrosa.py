@@ -1382,7 +1382,7 @@ seen = []
 QUIET_OS = {"os.listdir", "os.scandir", "os.walk", "os.fwalk"}
 WATCHED = ("socket.", "subprocess.", "sqlite3.", "urllib.", "http.", "ftplib.", "smtplib.", "imaplib.", "poplib.",
            "nntplib.", "telnetlib.", "shutil.", "tempfile.", "pty.", "webbrowser.", "ctypes.", "syslog.", "os.")
-UNSEEN = {"ctypes", "_ctypes", "_posixsubprocess"}  # these can act without an event of their own
+UNSEEN = {"ctypes", "_ctypes", "_posixsubprocess", "_dbm", "_gdbm", "readline"}  # these can act without an event of their own
 WRITES = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
 def hook(event, args):
     if event == "open":
@@ -1485,11 +1485,30 @@ class Leverage(unittest.TestCase):
         self.assertNotIn("not located", out)
         self.assertIn("Data Protection Board of India", out)
         self.assertIn(("A6.rights", "pending"), {(a["field"], a["state"]) for a in rep["changes_ahead"]})
+        self.assertIn("No right is in force on 2026-12-24", out)
+        self.assertNotIn("Time to answer", out)
+        self.assertIn("CHECK in-dpdpa: left out; its rights are not in force", self.letter("in,jp", "access")[0])
         self.assertIsNotNone(self.report({"in"}, today=D(2027, 6, 1))["regimes"][0]["rights"])
+
+    def test_deny_a_bill_making_an_unread_record_say_no_right_is_in_force(self):
+        recs = [r for r in subrosa.load_records() if r["id"] == "ca-pipeda-law25"]
+        kind = lambda: self.row("ca-pipeda-law25", recs=recs, today=D(2026, 12, 24))["kind"]
+        self.assertEqual(kind(), "rights")
+        insts = {i["id"]: i for i in recs[0]["instrument"]}
+        recs[0]["cell"] = [c for c in recs[0]["cell"] if c["axis"] != "A6"
+                           or subrosa.cell_state(c, insts, D(2026, 12, 24)) == "proposed"]
+        self.assertIn("rights", {c["field"] for c in recs[0]["cell"] if c["axis"] == "A6"})
+        self.assertEqual(kind(), "not-recorded")
+
+    def test_deny_enacted_law_called_not_law(self):
+        out = self.cli("--markets", "in")[1]
+        self.assertIn("(pending; from 2027-05-13)", out.partition("Changes ahead (not in force yet)")[2])
+        self.assertNotIn("not law yet", out)
 
     def test_a_law_not_in_force_gives_no_rights(self):
         r = self.row("us-states/ok", today=D(2026, 12, 24))
         self.assertEqual((r["kind"], r["rights"], r["complain"]), ("not-in-force", None, None))
+        self.assertIn("- Not in force on 2026-12-24 (from 2028-01-01)", self.cli("--markets", "us-vt")[1])
 
     def test_deny_a_right_dropped_without_a_word(self):
         self.assertEqual(self.row("au-apps", rights={"access", "erasure"})["not_recorded"], ["erasure"])
@@ -1551,14 +1570,54 @@ class Leverage(unittest.TestCase):
             letter = self.letter(market, "access")[1]
             self.assertIn(law, letter)
             self.assertNotIn("Virginia", letter)
+            self.assertNotIn("overlay", letter)
 
     def test_deny_a_change_to_the_base_law_shown_as_the_variants(self):
         ahead = {(a["regime"], a["field"]): a["inherited_from"] for a in self.report({"qc", "ca"})["changes_ahead"]}
         self.assertEqual(ahead["ca-pipeda-law25/qc", "A1.authority"], "ca-pipeda-law25")
         self.assertIsNone(ahead["ca-pipeda-law25", "A1.authority"])
         out = self.cli("--markets", "qc")[1].partition("Changes ahead")[2]
-        for line in out.strip().splitlines()[1:]:
-            self.assertIn("ca-pipeda-law25, not ca-pipeda-law25/qc", line)
+        lines = out.strip().splitlines()[1:]
+        self.assertEqual(len(lines), sum(rg == "ca-pipeda-law25/qc" for rg, _ in ahead))
+        for line in lines:
+            self.assertIn("[read for ca-pipeda-law25: check whether it changes ca-pipeda-law25/qc]", line)
+
+    def test_letter_for_a_whole_country_flags_the_law_of_one_place(self):
+        above = self.letter("us", "access")[0]
+        self.assertRegex(above, r"CHECK us-states: if you live in one of these places.*us-co")
+        self.assertIn("CHECK us-ca-ccpa: this is the law of one place (us-ca)", above)
+        self.assertRegex(self.letter("ca", "access")[0], r"CHECK ca-pipeda-law25: if you live in one of these places.*ca-qc")
+        for narrow in ("us-ca", "us-va", "us-co", "jp"):
+            above = self.letter(narrow, "access")[0]
+            self.assertNotIn("one of these places", above, narrow)
+            self.assertNotIn("the law of one place", above, narrow)
+
+    def test_every_regime_prints_in_every_form(self):
+        recs, tpl = subrosa.load_records(), subrosa.load_letter()
+        regimes, views, letters, refused = self.every_regime(), 0, 0, 0
+        for rg in sorted(regimes):
+            for data in (set(), set(SCHEMA["trigger_data"])):
+                rep = self.report({rg}, data=data, recs=recs, today=D(2026, 12, 24))
+                for r in rep["regimes"]:
+                    self.assertEqual(r["law"].count("("), r["law"].count(")"), r["regime"])
+                    self.assertNotIn(";", r["law"], r["regime"])
+                for text in (subrosa.leverage_text(rep), subrosa.leverage_text(rep, True), json.dumps(subrosa._plain(rep))):
+                    views += 1
+                    self.assertIn(rg, text)
+                for right in SCHEMA["fields"]["A6.rights"]["values"]:
+                    try:
+                        letter = subrosa.letter_view({**rep, "asked": [right]}, tpl)["letter"]
+                    except ValueError:
+                        refused += 1
+                        continue
+                    letters += 1
+                    for blank in ("$laws", "$asks", "$authorities", "None"):
+                        self.assertNotIn(blank, letter, rg)
+                    if rg.startswith("us-states/"):
+                        self.assertNotIn("Virginia", letter, rg)
+        self.assertEqual(views, len(regimes) * 6)
+        self.assertEqual(letters + refused, len(regimes) * 2 * len(SCHEMA["fields"]["A6.rights"]["values"]))
+        self.assertGreater(letters, 500)
 
     def test_virginia_reaches_the_law_recorded_as_the_model(self):
         for market in ("va", "us-va"):
@@ -1620,6 +1679,7 @@ class Leverage(unittest.TestCase):
         top = parse.call_args.args[0]
         sub = next(a for a in top._actions if isinstance(a, argparse._SubParsersAction))
         takes = lambda p: {tuple(a.option_strings) or a.dest for a in p._actions}
+        self.assertEqual(takes(top), {("-h", "--help"), ("--as-of",), ("--json",), "cmd"})
         self.assertEqual(takes(sub.choices["leverage"]), {
             ("-h", "--help"), ("--as-of",), ("--json",), ("--markets",), ("--rights",), ("--data",), ("--letter",),
             ("--md",), ("--allow-stale",)})
@@ -1633,9 +1693,12 @@ class Leverage(unittest.TestCase):
         return json.loads(p.stderr.splitlines()[-1])
 
     def test_deny_network_files_and_processes(self):
-        for extra in ([], ["--json"], ["--rights", "access,erasure", "--letter"]):
-            got = self.audited(["--as-of", "2026-12-24", "leverage", "--markets", "eu,uk,us,ca", "--data", "health", *extra])
-            self.assertEqual(got, {"code": 0, "seen": []}, extra)
+        letter = ["--rights", "access,erasure", "--letter"]
+        forms = ([], ["--md"], ["--json"], ["--md", "--json"], letter, [*letter, "--json"])
+        for as_of, extra, code in [("2026-12-24", f, 0) for f in forms] + [("2027-12-01", [*f, "--allow-stale"], 0) for f in forms] \
+                + [("2027-12-01", [], 3), ("2026-12-24", ["--letter"], 2)]:
+            got = self.audited(["--as-of", as_of, "leverage", "--markets", "eu,uk,us,ca", "--data", "health", *extra])
+            self.assertEqual(got, {"code": code, "seen": []}, (as_of, extra))
 
     def test_the_audit_hook_sees_each_kind_of_event(self):
         import tempfile
@@ -1652,6 +1715,9 @@ class Leverage(unittest.TestCase):
                 "os.system": "os.system('true')",
                 "import _ctypes": "import ctypes",
                 "import _posixsubprocess": "import _posixsubprocess",
+                "import readline": "import readline",
+                "import _dbm": "try:\n    import _dbm\nexcept ImportError:\n    pass",
+                "import _gdbm": "try:\n    import _gdbm\nexcept ImportError:\n    pass",
                 "syslog.syslog": "import syslog\nsyslog.setlogmask(0)\nsyslog.syslog(syslog.LOG_DEBUG, 'x')",
                 "sqlite3.connect": f"import sqlite3\nsqlite3.connect({t} + '.db').close()",
             }

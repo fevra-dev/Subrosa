@@ -1403,7 +1403,7 @@ def breach_text(rep: dict, md: bool = False) -> str:
             out.append(f"- {r['regime']} [{r['grade']}]  {r['cite']}, checked {r['checked']}")
             out += [only_under(r)] * bool(r["law_on"]) + [own_words(r)]
     if rep["changes_ahead"]:
-        out.append(h("Changes ahead (not law yet)"))
+        out.append(h("Changes ahead (not in force yet)"))
         for a in rep["changes_ahead"]:
             what = _fmt_value(a["value"]) if a["value"] is not None else a["text"]
             out.append(f"- {a['regime']} A8.{a['field']}: {what} ({a['state']}; {a['when']})")
@@ -1497,11 +1497,13 @@ def leverage_report(recs: list[dict], schema: dict, today: dt.date, markets: set
                               (c["axis"], c["field"]) == ("A1", "authority")}) if live and not s and not authority else []
         # A variant's own cell can sit under the base record's instrument, so only its own name is safe.
         law = re.sub(r" \(\d{4}-[^)]*\)$", "", variant["name"].partition(" - ")[0]) if variant else \
-            insts[have["instrument"]]["name"].partition(";")[0] if have and not per_variant else rec["title"]
+            re.split(r"\s*;|\s*\((?=[^)]*;)", insts[have["instrument"]]["name"])[0] if have and not per_variant else rec["title"]
         rows.append({
             "regime": rg, "law": law, "stale": old,
             "kind": "not-in-force" if not live else "rights" if notes or fields.keys() - {"authority"}
-                    else "not-yet" if any(a["regime"] == rg and a["field"] == "A6.rights" for a in ahead) else "not-recorded",
+                    else "not-yet" if any((a["regime"], a["field"], a["state"]) == (rg, "A6.rights", "pending") for a in ahead)
+                    else "not-recorded",
+            "starts": None if live else _when({"instrument": variant["instrument"]}, insts).replace("**", ""),
             "rights": shown(have, value=True),
             "not_recorded": sorted(rights - set(have["value"])) if have and "value" in have else [],
             "response": shown(fields.get("response_days")), "notes": [shown(c) for c in notes],
@@ -1552,7 +1554,7 @@ def leverage_text(rep: dict, md: bool = False) -> str:
         if r["stale"]:
             out.append("STALE: this record is overdue for a check")
         if r["kind"] == "not-in-force":
-            out.append(f"- Not in force on {rep['as_of']}")
+            out.append(f"- Not in force on {rep['as_of']} ({r['starts']})")
             continue
         if r["kind"] == "not-yet":
             out.append(f"- No right is in force on {rep['as_of']}: see the changes ahead")
@@ -1579,12 +1581,27 @@ def leverage_text(rep: dict, md: bool = False) -> str:
         out += [h("No rights recorded"), f"- {', '.join(none) or 'no law in the records covers these places'}: "
                                          "not located, not 'no rights'"]
     if rep["changes_ahead"]:
-        out.append(h("Changes ahead (not law yet)"))
+        out.append(h("Changes ahead (not in force yet)"))
         for a in rep["changes_ahead"]:
             value = f"{_fmt_value(a['value'])}. " if a["value"] is not None else ""
-            base = f" [for {a['inherited_from']}, not {a['regime']}]" if a["inherited_from"] else ""
+            base = f" [read for {a['inherited_from']}: check whether it changes {a['regime']}]" if a["inherited_from"] else ""
             out.append(f"- {a['regime']} {a['field']}{base}: {value}{a['text']} ({a['state']}; {a['when']})")
     return "\n".join(out) + "\n"
+
+
+def _place_check(regime: str, rep: dict) -> list[str]:
+    """A bare country code reaches laws of single places in it; say so for each one the letter names."""
+    country, _, rest = regime.partition("-")
+    if country not in rep["markets"] or "/" in regime:
+        return []
+    left = [rg.partition("/") for rg in rep["variants_not_selected"]]
+    if own := [f"{country}-{v}" for base, _, v in left if base == regime]:
+        return [f"{regime}: if you live in one of these places, use its code instead, or the letter names the wrong law: "
+                + ", ".join(own)]
+    place = rest.partition("-")[0]
+    if any(base.split("-")[0] == country and v == place for base, _, v in left):
+        return [f"{regime}: this is the law of one place ({country}-{place}); take it out if you do not live there"]
+    return []
 
 
 def letter_view(rep: dict, tpl: dict) -> dict:
@@ -1606,6 +1623,7 @@ def letter_view(rep: dict, tpl: dict) -> dict:
         asked |= hit
         cite = f" ({have['cite']})" if have["cite"] and not have["inherited_from"] else ""
         laws.append(f"- {r['law']}{cite}")
+        checks += _place_check(r["regime"], rep)
         if have["inherited_from"]:
             checks.append(f"{r['regime']}: named without article numbers, because the rights were read for "
                           f"{have['inherited_from']}; check that this law gives them")

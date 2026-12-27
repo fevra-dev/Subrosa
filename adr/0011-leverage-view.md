@@ -1,6 +1,6 @@
 # ADR-0011 — The Leverage View (one dataset, two readers)
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, all fixed (section below). Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 · **Independently grilled:** 2026-12-23, twice (sections below) · **Rewritten:** 2026-12-24 to the operator's decision of 2026-12-23: compute no dates and change no data format · **Build reviewed independently:** 2026-12-24, eight findings, and 2026-12-27, eleven more on those fixes; all answered (sections below). The second round of fixes has had no independent review. Operator sign-off is owed before Accepted, per ADR-0000 rules 2 and 5
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0004 (structured cells; state is derived, never asserted)
 
@@ -51,6 +51,7 @@ Forces: ADR-0001 (no dependencies); ADR-0004 (axes A0–A12 are frozen; additive
    - If the request asks for erasure and also for access or portability, it asks for the copy first and the deletion afterwards (EDPB Guidelines 01/2022 v2.1, para. 39 and Example 6, for access; the same reason holds for portability).
    - `--rights` is required, since a letter that asks for every right at once is not a request anyone means.
    - It cites only a law whose record lists the right. What is left out, and why, is printed above the letter.
+   - A bare country code (`us`, `ca`, `eu`) also reaches laws of single places in it. A line above the letter says so for each one it names, with the narrower codes to use instead.
    - The suite ships no company-specific letters, contacts or branding. Records about companies are deferred to their own ADR.
 
 8. **The view does not decide that a right applies.** The same rule as ADR-0004 F9 applies: whether the requester is a protected person, and whether the counterparty is a covered organisation, is a legal judgment. Every output opens with the not-legal-advice line and a line naming what the reader must confirm.
@@ -76,12 +77,12 @@ Easier: "what can I ask for, and who do I complain to" becomes one command with 
 
 Harder: the letter template is prose that must stay true for every regime. The suite now has an advice-shaped output aimed at non-experts.
 
-Two state codes changed for every command that takes `--markets`. `us-ca` now also selects `us-ca-ccpa`, and `va` or `us-va` also selects `us-states`, whose base is Virginia's act (a `[place.va]` entry in the schema, as Ontario has). Each used to select only the state's breach statute, so `scope --markets us-ca` left out the CCPA without saying so. No other code selects anything different.
+Two states changed for every command that takes `--markets`. `us-ca` now also selects `us-ca-ccpa`, and `va` or `us-va` also selects `us-states`, whose base is Virginia's act (a `[place.va]` entry in the schema, as Ontario has). Each used to select only the state's breach statute, so `scope --markets us-ca` left out the CCPA without saying so. No other code selects a different law. Two outputs changed beside the selection: `scope --markets us` lists Virginia among the places in scope, and `breach --markets va` says that `us-states` records no breach clock.
 
 ## Security Considerations & Mitigations
 
 1. **A wrong date has a victim (F1).** A requester who escalates early is rebuffed, and one who escalates late may be out of time. Mitigation: Decision 4. The view does not say when to complain, and says that it does not.
-2. **The tool touches personal data for the first time (F2).** It does not: the letter has blanks, and no input accepts a name (Decision 7). One test pins the command's complete list of flags. Another runs the command under a Python audit hook that reports network calls, files opened for writing, new processes, databases, the system log, and the loading of `ctypes` or `_posixsubprocess`, which can act without an event of their own. A control for each kind shows that the hook sees it (R7). It guards against accident; it is not a sandbox against a hostile change.
+2. **The tool touches personal data for the first time (F2).** It does not: the letter has blanks, and no input accepts a name (Decision 7). One test pins the complete list of flags, the command's own and those given before it. Another runs the command under a Python audit hook that reports network calls, files opened for writing, new processes, databases, the system log, and the loading of `ctypes`, `_posixsubprocess`, `dbm`'s C modules or `readline`, which can act without an event of their own. It runs every output form, with and without `--allow-stale`, and two refusals. A control for each kind shows that the hook sees it (R7). It does not report files opened for reading, and a C module that is not on its list could still act unseen. It guards against accident; it is not a sandbox against a hostile change.
 3. **The view runs on stale law (F3).** If a record in scope is stale, `leverage` exits 3 unless `--allow-stale` is passed, and then marks each affected regime. Fail closed (ADR-0005).
 4. **Weaponized requests (F4).** Mass or vexatious requests against small organisations are a known abuse pattern. Mitigations: Decision 9, and no batch mode. One invocation prints one letter.
 5. **The letter is read as legal advice (F5).** Mitigation: Decision 8. The letter asks under each law "as far as it applies"; it does not claim that it does.
@@ -154,6 +155,24 @@ Found while correcting it: **G7 — One period per law, but many laws set it per
 
 The reviewer compared the breach report before and after across 296 cases, and only `us-ca` differed. It did not check whether the records' legal content is right.
 
+### Independent review of those fixes, 2026-12-27
+
+**Verdict: changes required, nothing blocking.** Eleven findings on `469bf9f`, read as it stood at `a5c3019`. Each was reproduced, or read in the code and then shown by a test that failed, before it was fixed.
+
+1. **C1 — The audit hook missed `dbm` and `readline`,** which write files without an event. Added, each with a control.
+2. **C2 — The flag test read only the command's own parser,** so a `--your-name` given before `leverage` passed it. It now reads both.
+3. **C3 — The mark on an inherited change said "not" for the variant,** but a base note does reach the variant once in force. It now says which law the text was read for, and to check.
+4. **C4 — The test of that mark passed with every inherited change hidden.** It now counts the lines.
+5. **C5 — A bill alone made an unread record say "No right is in force".** Only enacted law does now. No record was affected. Three parts of the B8 fix had no test, and have one.
+6. **C6 — "Changes ahead (not law yet)" stood above enacted law.** It is now "not in force yet", in `breach` as well.
+7. **C7 — A letter for `us` cited the Virginia and California acts for anyone in the US without a line of its own.** See Decision 7.
+8. **C8 — Nigeria's act was printed with half a bracket.** Fixed. The names for Malaysia (act and guidelines together) and India (a description of the provisions) are the records' own instrument names and are left, like the one for Virginia.
+9. **C9 — A law not yet in force lost its start date** when B1 took the date out of its name. The view prints it again. In the JSON, `law` for a state's breach statute is only the state's name; left, since the view and the letter never print it.
+10. **C10 — The audited run left out `--md`, a letter as JSON, and `--allow-stale`.** Added.
+11. **C11 — Three sentences here were wrong or could not be checked:** the count of state codes, "selects anything different", and the 392 views in Dogfood. Corrected, and the sweep is now a test.
+
+The reviewer undid 19 parts of the fixes and four survived; all four now fail a test. After this round, 19 faults (each fix undone, and each of the reviewer's gaps put back, except reading a file outside the repo, which the hook does not claim to see) were put into copies one at a time. Each failed the test meant for it, and an unchanged copy passed.
+
 ## Enforcement
 
 `tools/tests/test_subrosa.py`, class `Leverage`:
@@ -165,10 +184,13 @@ The reviewer compared the breach report before and after across 296 cases, and o
 - `test_deny_a_right_dropped_without_a_word`: a right asked for and not recorded is named, in the view and above the letter
 - `test_deny_a_variants_letter_naming_the_base_law` and `test_deny_a_change_to_the_base_law_shown_as_the_variants`
 - `test_rights_not_yet_in_force_are_only_changes_ahead`
+- `test_deny_a_bill_making_an_unread_record_say_no_right_is_in_force` and `test_deny_enacted_law_called_not_law`
 - `test_letter_flags_a_regulator_that_is_doubted_or_inherited`
+- `test_letter_for_a_whole_country_flags_the_law_of_one_place`
+- `test_every_regime_prints_in_every_form`: the sweep in Dogfood
 - `test_copy_comes_before_deletion`
 - `test_deny_network_files_and_processes`, with `test_the_audit_hook_sees_each_kind_of_event` as its control
-- `test_deny_a_flag_for_personal_data`: the complete list of flags
+- `test_deny_a_flag_for_personal_data`: the complete list of flags, before and after the command's name
 - `test_deny_stale_record_without_override`
 - `test_deny_a_note_that_contradicts_its_own_record`
 
@@ -179,7 +201,7 @@ The reviewer compared the breach report before and after across 296 cases, and o
 - `leverage --markets jp`: prints "without delay" and the two-week wait before suit.
 - `leverage --markets on --data health`: shows PHIPA beside PIPEDA, each with its own regulator.
 - `leverage --markets us-co,us-ca`: showed two flaws, both fixed. `us-ca` did not reach the CCPA, and Colorado's inherited cells carried a bare `[primary]` grade earned by Virginia's text.
-- Every regime, with every data class, in text, Markdown, JSON and letter form: 98 regimes, 392 views and 549 letters. None held an empty value, an unfilled `$name` or, for a variant, a Virginia citation; 1,411 letter requests were refused because no law in scope lists the right.
+- Every regime (98), with no data class and with all of them, repeated 2026-12-27: 588 views (text, Markdown and JSON) and 1,960 letter requests, one per right. 549 letters were printed and 1,411 refused because no law in scope lists the right. None held an unfilled `$name` or, for a US state, the Virginia act.
 
 ## Output Schema Impact
 

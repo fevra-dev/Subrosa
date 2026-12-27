@@ -1,6 +1,6 @@
 # ADR-0014 — Model self-check: what AI models say about you, as evidence
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; fix pass and independent review of it the same day (sections below). The operator approved the changes to Decisions 2, 3, 4 and 7 on 2026-12-23. The second round of fixes was independently reviewed on 2026-12-24, verdict: changes required, and fixed the same day (last section below). Still owed before Accepted, per ADR-0000 rules 2 and 5: operator approval of the 2026-12-24 changes to Decisions 2, 3 and 4, a first live run, and operator sign-off on the ADR)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; fix pass and independent review of it the same day (sections below). The operator approved the changes to Decisions 2, 3, 4 and 7 on 2026-12-23. The second round of fixes was independently reviewed on 2026-12-24, verdict: changes required, and fixed the same day (last section below). The operator approved the 2026-12-24 changes to Decisions 2, 3 and 4 on 2026-12-27, on Claude's recommendation. Still owed before Accepted, per ADR-0000 rules 2 and 5: an independent review of the third round of fixes, a first live run, and operator sign-off on the ADR)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (no dependencies), ADR-0011 (the leverage view: rights as levers), ADR-0012 (fail closed; grades on everything)
 

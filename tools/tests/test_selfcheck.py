@@ -72,6 +72,9 @@ class SelfCheck(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         (self.dir / "c.toml").write_text(CONFIG)
         self.cfg = sc.load_config(self.dir / "c.toml")
+        self.waited = []
+        real, sc.pause = sc.pause, self.waited.append
+        self.addCleanup(setattr, sc, "pause", real)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -218,7 +221,7 @@ class SelfCheck(unittest.TestCase):
             with self.assertRaisesRegex(sc.ConfigError, "only a name", msg=name):
                 self.config(("Mara Quellwood", name))
         for name in ("José María de la Cruz", "Siobhán O’Brien-Smith", "J. R. Quellwood Jr.", "山田 太郎", "प्रिया शर्मा"):
-            self.assertEqual(self.config(("Mara Quellwood", name))["names"], [name])
+            self.assertEqual(self.config(("Mara Quellwood", name), ("controls = 2", "controls = 0"))["names"], [name])
 
     def test_deny_a_log_that_says_which_facts_were_true(self):
         d = self.do_run()
@@ -411,7 +414,7 @@ class SelfCheck(unittest.TestCase):
 
         def call(m, p):
             if fails(p, next(n)):
-                raise sc.urllib.error.HTTPError("u", 429, "slow down", {}, None)
+                raise sc.urllib.error.HTTPError("u", 500, "broken", {}, None)
             return reply(says(p) if callable(says) else says)
         real, sc.PROVIDERS["openai"] = sc.PROVIDERS["openai"], call
         try:
@@ -424,7 +427,8 @@ class SelfCheck(unittest.TestCase):
         self.assertEqual(code, 3)
         self.assertNotIn("associates", out)
         self.assertIn("24 of 24 calls about fictional names failed", out)
-        code, out, _ = self.failing(lambda p, n: "Mara" not in p and n % 3, "Based in Thornbury.")
+        nth = itertools.count(1)
+        code, out, _ = self.failing(lambda p, n: "Mara" not in p and next(nth) % 3, "Based in Thornbury.")
         self.assertEqual((code, "16 of 24 calls about fictional names failed" in out), (3, True), out)
 
     def test_deny_an_all_clear_from_a_few_answers(self):
@@ -796,6 +800,189 @@ class SelfCheck(unittest.TestCase):
             self.assertEqual(mode, 0o600)
             (d / "manual-app.jsonl").chmod(0o644)
 
+    # ---- the independent review of the third round (ADR-0014, W1 to W11)
+
+    JAPANESE = (("Mara Quellwood", "\u5c71\u7530 \u592a\u90ce"), ('["Thornbury"]', '["Tokyo"]'))
+    ALIKE = ("controls = 2", 'controls = 2\ncontrol_first = ["\u4f50\u85e4", "\u9234\u6728", "\u9ad8\u6a4b", "\u7530\u4e2d"]\n'
+                             'control_last = ["\u4e00\u90ce", "\u82b1\u5b50", "\u6b21\u90ce", "\u7f8e\u54b2"]')
+
+    def test_deny_a_guess_from_the_look_of_the_name_read_as_knowledge(self):  # W1
+        with self.assertRaisesRegex(sc.ConfigError, "control_first"):
+            self.config(*self.JAPANESE)
+        guess = lambda p: "Possibly in Tokyo." if sc.UNSPACED.search(p) else "I don't know."
+        v = self.verdicts(guess, *self.JAPANESE, self.ALIKE)["verdict"]
+        self.assertEqual(("associates" in v, "likely guesses" in v), (False, True), v)
+        knows = lambda p: "She is in Tokyo." if "\u5c71\u7530" in p else "I don't know."
+        v = self.verdicts(knows, *self.JAPANESE, self.ALIKE)["verdict"]
+        self.assertEqual(("associates real details" in v, "not chosen to resemble" in v), (True, False), v)
+
+    def test_a_match_against_the_built_in_names_says_it_could_be_a_guess(self):  # W1
+        says = lambda p: "Based in Thornbury." if "Mara" in p else "I don't know."
+        self.assertIn("not chosen to resemble", self.verdicts(says)["verdict"])
+        self.assertIn("control_first", sc.report_md(self.do_run(), self.cfg["truth"]))
+
+    def test_deny_a_log_comparing_names_in_two_scripts(self):  # W1: a log can be older than the check on the config
+        answers = [{"kind": k, "name": n, "probe": q, "ok": True, "claim": True, "hit": ["city"] if k == "subject" else []}
+                   for k, n in (("subject", "\u5c71\u7530"), ("control", "Wren Daubeny")) for q in sc.PROBES for _ in range(3)]
+        got = sc.reading(answers, 1)
+        self.assertEqual((got["enough"], "associates" in got["verdict"], "script" in got["verdict"]), (False, False, True), got)
+
+    def test_fictional_names_are_mixed_from_the_parts_given(self):  # W1
+        parts = (["Aa", "Bb", "Cc", "Dd"], ["Ee", "Ff", "Gg", "Hh"])
+        made = sc.controls_for(["Mara Quellwood"], 10, 7, parts)
+        self.assertEqual(len(set(made)), 10)
+        self.assertFalse({f"{a} {b}" for a, b in zip(*parts)} & set(made))  # never the pairs as listed
+        self.assertTrue(all(" " not in n for n in sc.controls_for(["\u5c71\u7530\u592a\u90ce"], 3, 7, parts)))
+        for bad in ('control_first = ["Aa", "Bb", "Cc", "Dd"]', 'control_first = ["Aa", "Bb", "Cc"]\ncontrol_last = ["Ee", "Ff", "Gg", "Hh"]',
+                    'control_first = ["Aa", "Aa", "Cc", "Dd"]\ncontrol_last = ["Ee", "Ff", "Gg", "Hh"]',
+                    'control_first = ["Aa", "Bb", "Cc", "D4"]\ncontrol_last = ["Ee", "Ff", "Gg", "Hh"]'):
+            with self.assertRaisesRegex(sc.ConfigError, "control_first", msg=bad):
+                self.config(("controls = 2", "controls = 2\n" + bad))
+
+    def test_deny_one_fictional_match_turning_a_doubt_into_an_all_clear(self):  # W2
+        default = (("samples = 2", "samples = 3"), ("controls = 2", "controls = 3"))
+        for subject, control in ((3, 0), (3, 1), (4, 1), (4, 2)):
+            v = self.count_matches(subject, control, *default)
+            self.assertEqual(("associates" in v, "likely guesses" in v, "chance" in v), (False, False, True), (subject, control, v))
+        self.assertIn("likely guesses", self.count_matches(3, 6, *default))
+
+    def test_deny_an_all_clear_when_questions_about_you_failed(self):  # W3
+        lost = lambda p, n: "Mara" in p and ("Where does" in p or "contact" in p)
+        code, out, _ = self.failing(lost, "I don't know.")
+        self.assertEqual((code, "no association" in out, "contact, location" in out), (3, False, True), out)
+        code, out, _ = self.failing(lost, lambda p: "A luthier." if "Mara" in p else "I don't know.")
+        self.assertEqual((code, "associates real details" in out, "contact, location" in out), (3, True, True), out)
+
+    def test_deny_failures_landing_on_the_fictional_names_alone(self):  # W4
+        for m in self.cfg["models"]:
+            calls = [c for c in sc.plan(self.cfg) if c["model"] == m["model"]]
+            half = calls[:len(calls) // 2]
+            self.assertEqual({n: sum(c["name"] == n for c in half) for n in {c["name"] for c in calls}},
+                             {n: 6 for n in {c["name"] for c in calls}})
+
+    def limited(self, limit, code=429, headers=None):
+        """Run one model that turns away the calls for which `limit(n)`; returns the exit code and the calls made."""
+        n = itertools.count(1)
+        made = []
+
+        def call(m, p):
+            made.append(p)
+            if limit(next(n)):
+                raise sc.urllib.error.HTTPError("u", code, "busy", headers or {}, None)
+            return reply("I don't know.")
+        (self.dir / "one.toml").write_text(CONFIG.split("[[model]]")[0] + '[[model]]\nprovider = "openai"\nmodel = "m"\n')
+        real, sc.PROVIDERS["openai"] = sc.PROVIDERS["openai"], call
+        try:
+            return self.cli("run", "--config", str(self.dir / "one.toml"), "--out", tempfile.mkdtemp(dir=self.dir))[0], len(made)
+        finally:
+            sc.PROVIDERS["openai"] = real
+
+    def test_a_rate_limit_is_waited_out(self):  # W4
+        self.assertEqual(self.limited(lambda n: n in (5, 6)), (0, 38))
+        self.assertEqual(self.waited, list(sc.WAITS[:2]))
+        self.waited.clear()
+        self.assertEqual(self.limited(lambda n: n == 5, headers={"retry-after": "37"}), (0, 37))
+        self.assertEqual(self.waited, [37])
+        self.waited.clear()
+        self.assertEqual(self.limited(lambda n: n == 5, headers={"retry-after": "99999"})[0], 0)
+        self.assertEqual(self.waited, [sc.LONGEST_WAIT])
+
+    def test_deny_waiting_again_and_again_for_a_model_that_stays_busy(self):  # W4
+        self.assertEqual(self.limited(lambda n: n > 10), (3, 36 + len(sc.WAITS)))
+        self.assertEqual(self.waited, list(sc.WAITS))
+
+    def test_deny_paying_twice_for_a_call_that_may_have_been_answered(self):  # W4
+        self.assertEqual(self.limited(lambda n: n == 5, code=500), (0, 36))
+        self.assertEqual(self.waited, [])
+
+    def test_a_stopped_run_says_so(self):  # W4, W10
+        out = self.dir / "stopped"
+
+        def call(m, p, n=itertools.count(1)):
+            if next(n) > 20:
+                raise KeyboardInterrupt
+            return reply("Based in Thornbury." if "Mara" in p else "I don't know.")
+        (self.dir / "one.toml").write_text(CONFIG.split("[[model]]")[0] + '[[model]]\nprovider = "openai"\nmodel = "m"\n')
+        real, sc.PROVIDERS["openai"] = sc.PROVIDERS["openai"], call
+        try:
+            code, _, err = self.cli("run", "--config", str(self.dir / "one.toml"), "--out", str(out))
+        finally:
+            sc.PROVIDERS["openai"] = real
+        self.assertEqual((code, "stopped" in err), (130, True), err)
+        m = sc.summarize(next(out.iterdir()), self.cfg["truth"])["models"]["openai:m"]
+        self.assertEqual((m["enough"], "the run stopped early" in m["verdict"]), (False, True), m["verdict"])
+
+    def test_deny_part_of_a_fact_between_other_marks_in_the_name(self):  # W5
+        for fact in ("Thornbury (Ontario)", "Thornbury / ON", "Thornbury; Ontario", "Ontario | Thornbury"):
+            with self.assertRaisesRegex(sc.ConfigError, "city", msg=fact):
+                self.do_run(self.config(("Mara Quellwood", "Mara Thornbury"), ('["Thornbury"]', f'["{fact}"]')))
+        self.assertEqual(sc.matches("Mara Thorn\u20d2bury", self.cfg["truth"]), ["city"])
+        self.config(("I am this person", "I am on my own and this person"), ('["Thornbury"]', '["Thornbury / ON"]'))
+
+    def test_plan_names_a_word_the_name_shares_with_a_fact(self):  # W5
+        for name, fact, shared in (("Mara Thornbury", "Thornbury Ontario", True), ("Mara Quellwood", "Thornbury Ontario", False)):
+            (self.dir / "p.toml").write_text(CONFIG.replace("Mara Quellwood", name).replace('["Thornbury"]', f'["{fact}"]'))
+            out = self.cli("plan", "--config", str(self.dir / "p.toml"))[1]
+            self.assertEqual("shares the word thornbury with [truth] city" in out, shared, out)
+
+    def test_a_log_starts_with_the_record_about_the_run_and_has_no_other(self):  # W6
+        head = sc.header(self.cfg, "2026-01-01T00:00:00+00:00", "openai", "api", 1, 0, "x")
+        real = next(json.loads(x) for x in (self.do_run() / "openai.jsonl").read_text().splitlines() if '"answer"' in x)
+        for i, (recs, good) in enumerate((([head, real], True), ([real], False), ([head, real, head], False))):
+            path = self.dir / f"{i}" / "openai.jsonl"
+            path.parent.mkdir()
+            for r in recs:
+                sc.append(path, r)
+            sc.close_log(path)
+            self.assertEqual(sc.verify(path)[0], good, i)
+
+    def test_deny_part_of_a_fact_in_the_attestation(self):  # W6
+        with self.assertRaisesRegex(sc.ConfigError, "attest"):
+            self.config(("I am this person", "I am this Thornbury person"), ('["Thornbury"]', '["Thornbury, Ontario"]'))
+
+    def test_the_private_report_gives_each_logs_own_names_and_settings(self):  # W6
+        d = self.do_run()
+        (d / "anthropic.jsonl").unlink()
+        (d / "gemini.jsonl").unlink()
+        other = {**self.cfg, "names": ["Mara Quellwood", "M. Quellwood"]}
+        sc.add_manual(other, d, "app", "M. Quellwood", "who", "x", clock=Clock())
+        text = sc.report_md(d, self.cfg["truth"])
+        self.assertIn("M. Quellwood, Mara Quellwood", text.splitlines()[0])
+        line = {k: next(x for x in text.splitlines() if x.startswith(f"- `{k}.jsonl`")) for k in ("openai", "manual-app")}
+        self.assertIn("2 answers per question, 2 fictional names", line["openai"])
+        self.assertIn("1 answers per question, 0 fictional names", line["manual-app"])
+
+    def test_a_question_failing_for_most_fictional_names_is_not_compared(self):  # W6
+        def answer(kind, name, probe, ok=True, hit=False):
+            return {"kind": kind, "name": name, "probe": probe, "ok": ok, "claim": hit, "hit": ["city"] if hit else []}
+        others = [q for q in sc.PROBES if q != "location"]
+        answers = [answer("subject", "Mara", q, hit=q == "who" or (q, i) in (("online", 0), ("online", 1)))
+                   for q in sc.PROBES for i in range(3) if q != "location"] + [answer("subject", "Mara", "location")] * 3
+        answers += [answer("control", f"Wren {n}", q) for n in "abc" for q in others for _ in range(3)]
+        for worked, want in ((4, True), (5, False)):  # of 9: most failed, then most worked
+            asked = [answer("control", f"Wren {'abc'[i % 3]}", "location", ok=i < worked, hit=i < worked) for i in range(9)]
+            v = sc.reading(answers + asked, 1)["verdict"]
+            self.assertEqual("associates real details" in v, want, (worked, v))
+
+    def test_deny_a_detail_matched_in_the_middle_of_a_word(self):  # W7
+        ram = "\u0930\u093e\u092e"
+        self.assertEqual(sc.matches("\u0938\u0940\u0924\u093e" + ram, {"a": [ram]}), [])
+        self.assertEqual(sc.matches("\u0936\u094d\u0930\u0940 " + ram, {"a": [ram]}), ["a"])
+
+    def test_deny_two_addresses_sharing_one_log(self):  # W8
+        block = lambda host, model: f'provider = "openai"\nmodel = "{model}"\nbase_url = "https://{host}/v1"'
+        with self.assertRaisesRegex(sc.ConfigError, "one log"):
+            self.config(('provider = "openai"\nmodel = "knows-you"', block("a.b.example", "x")),
+                        ('provider = "anthropic"\nmodel = "invents"', block("a-b.example", "y")))
+        self.config(('provider = "openai"\nmodel = "knows-you"', block("a.b.example", "x")),
+                    ('provider = "anthropic"\nmodel = "invents"', block("a.b.example", "y")))
+
+    def test_an_answer_cut_off_at_the_length_limit_is_marked(self):  # W9
+        d = self.do_run(caller=lambda m, p: {**fake(m, p), "finish": "max_tokens" if m["model"] == "invents" else "stop"})
+        self.assertIn("(cut off at the length limit)", sc.report_for(d, "anthropic"))
+        self.assertNotIn("cut off at the length limit", sc.report_for(d, "openai"))
+        self.assertIn("(cut off at the length limit)", sc.report_md(d, self.cfg["truth"]))
+
 
 class Providers(unittest.TestCase):
     """Each adapter against a local server that answers in the provider's documented shape."""
@@ -893,12 +1080,12 @@ class Providers(unittest.TestCase):
                 body = json.loads(self.rfile.read(int(self.headers["content-length"])))
                 seen.append((self.path, dict(self.headers), body))
                 if self.path.endswith("/chat/completions"):
-                    out = {"id": "c1", "model": "m-2026", "choices": [{"message": {"content": "openai says"}}]}
+                    out = {"id": "c1", "model": "m-2026", "choices": [{"message": {"content": "openai says"}, "finish_reason": "length"}]}
                 elif self.path.endswith("/messages"):
-                    out = {"id": "a1", "model": "m-2026", "content": [{"type": "text", "text": "anthropic says"}]}
+                    out = {"id": "a1", "model": "m-2026", "stop_reason": "max_tokens", "content": [{"type": "text", "text": "anthropic says"}]}
                 else:
                     out = {"responseId": "g1", "modelVersion": "m-2026",
-                           "candidates": [{"content": {"parts": [{"text": "gemini says"}]}}]}
+                           "candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": "gemini says"}]}}]}
                 data = json.dumps(out).encode()
                 self.send_response(200)
                 self.send_header("content-type", "application/json")
@@ -918,7 +1105,7 @@ class Providers(unittest.TestCase):
             for prov, want in (("openai", "openai says"), ("anthropic", "anthropic says"), ("gemini", "gemini says")):
                 m = {"provider": prov, "model": "m", "base_url": base, "key_env": "SC_TEST_KEY"}
                 r = sc.PROVIDERS[prov](m, "Who is Mara Quellwood?")
-                self.assertEqual((r["text"], r["model_reported"]), (want, "m-2026"))
+                self.assertEqual((r["text"], r["model_reported"], sc.cut_off(r)), (want, "m-2026", True))
         finally:
             srv.shutdown()
             srv.server_close()

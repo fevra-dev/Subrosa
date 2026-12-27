@@ -1,6 +1,6 @@
 # ADR-0014 — Model self-check: what AI models say about you, as evidence
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; fix pass and independent review of it the same day (sections below). The operator approved the changes to Decisions 2, 3, 4 and 7 on 2026-12-23. The second round of fixes was independently reviewed on 2026-12-24, verdict: changes required, and fixed the same day (last section below). The operator approved the 2026-12-24 changes to Decisions 2, 3 and 4 on 2026-12-27, on Claude's recommendation. Still owed before Accepted, per ADR-0000 rules 2 and 5: an independent review of the third round of fixes, a first live run, and operator sign-off on the ADR)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (6 findings below; independently grilled 2026-12-23, verdict: not ready; fix pass and independent review of it the same day (sections below). The operator approved the changes to Decisions 2, 3, 4 and 7 on 2026-12-23. The second round of fixes was independently reviewed on 2026-12-24, verdict: changes required, and fixed the same day (last section below). The operator approved the 2026-12-24 changes to Decisions 2, 3 and 4 on 2026-12-27, on Claude's recommendation. The third round of fixes was independently reviewed on 2026-12-27, verdict: changes required, and fixed the same day (last section below). Still owed before Accepted, per ADR-0000 rules 2 and 5: operator approval of the 2026-12-27 changes to Decisions 1, 2, 3 and 6, a first live run, and operator sign-off on the ADR)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (no dependencies), ADR-0011 (the leverage view: rights as levers), ADR-0012 (fail closed; grades on everything)
 
@@ -29,15 +29,19 @@ People increasingly meet themselves in chatbot answers, and the rights that appl
    - Gemini.
 
    Keys come from environment variables named in the config. The config file is written mode 600.
+
+   When a provider says it is busy (HTTP 429, 503 or 529), the call waits and asks again, up to three times. If a model is still busy after that, its later calls are tried once each. No other failure is repeated, because the call may have been answered and charged (added 2026-12-27, W4).
 2. **Check without telling.** Prompts are built in one place (`plan`) from a fixed, versioned probe set (`PROBE_VERSION = "1"`) whose only variable is the name.
    - The facts in `[truth]` are compared with answers locally, each time a report is asked for. The log holds nothing about which answers were right, not even a label (changed 2026-12-23, G2).
-   - Before anything is sent, every prompt is checked for `[truth]` values, the name included. One hit and the run refuses, writing nothing. So does one part of a value with commas: "Toronto" gives away "Toronto, Ontario" (V7). `[truth]` must list at least one fact, since an empty list would make this check pass on nothing (V6). The attestation is checked too, since every log holds it (R8), and so are the question and label of a captured answer (V13). A name may hold only letters and name punctuation, at most six words (G1).
+   - Before anything is sent, every prompt is checked for `[truth]` values, the name included. One hit and the run refuses, writing nothing. So does one part of a value with commas, slashes or brackets: "Toronto" gives away "Toronto, Ontario" (V7, W5). A longer word of a fact that is also in the name does not stop the run, since it can be a family name in a company's name; `plan` points it out. `[truth]` must list at least one fact, since an empty list would make this check pass on nothing (V6). The attestation is checked too, since every log holds it (R8), and so are the question and label of a captured answer (V13). A name may hold only letters and name punctuation, at most six words (G1).
    - `plan` prints every prompt and the call count, and sends nothing. It fails if the run would refuse, an unset key included.
    - Keys go only to the configured address: redirects are refused, and addresses must be https, or http on this machine, where proxy settings are ignored (G8, R7).
 3. **Calibrate with fictional names.** Each probe also goes to control names built from uncommon parts, so a model that answers about anyone is read as inventing, not knowing.
+   - A model can also guess from what a name looks like. So the person can list common first and last parts of names like their own (`control_first`, `control_last`, at least four each), and the tool mixes them. With the built-in names, which are not chosen to resemble anyone's, a match is reported with the words that it could still be such a guess. Names in another script than the fictional ones are refused, and are never read as calibrated (added 2026-12-27, W1).
+   - All names take turns, so that a model that stops answering part of the way does not do so for the fictional names alone (W4).
    - Each prompt is sampled several times (default 3), because answers vary.
-   - Verdicts per model: *associates real details* (a detail said of the subject more often than of the fictional names, by more than chance would explain: one-sided Fisher exact test, p below 0.01 divided by the number of details listed, and at least twice as often as of any one fictional name); *matched more often than for fictional names together, but one of them got the same often enough that it could be a guess*; *a few answers matched, could be chance*; *says the same about fictional names*; *no association*; *answers about anyone* (claim rate on controls within 0.2 of the subject's); *claims that match nothing in your truth file*; *too few usable answers* (more than half the calls failed). With no fictional names to compare, no detail is called known (changed 2026-12-23, G3, G4, R3 to R5).
-   - Only questions that were also answered about the fictional names are compared, and each fictional name needs at least half its calls to work. Otherwise the reading says it is not calibrated, and the run exits 3 (changed 2026-12-24, V3, V4).
+   - Verdicts per model: *associates real details* (a detail said of the subject more often than of the fictional names, by more than chance would explain: one-sided Fisher exact test, p below 0.01 divided by the number of details listed, and at least twice as often as of any one fictional name); *matched more often than for fictional names together, but one of them got the same often enough that it could be a guess*; *a few answers matched, more often than for fictional names, could be chance or a guess*; *says the same about fictional names* (less than twice as often of the subject); *no association*; *answers about anyone* (claim rate on controls within 0.2 of the subject's); *claims that match nothing in your truth file*; *too few usable answers* (more than half the calls failed). With no fictional names to compare, no detail is called known (changed 2026-12-23, G3, G4, R3 to R5).
+   - Only questions that were also answered about the fictional names are compared, and each fictional name needs at least half its calls to work. Otherwise the reading says it is not calibrated, and the run exits 3 (changed 2026-12-24, V3, V4). If most calls about the subject failed for a question that worked for the fictional names, the reading names the question, gives no all-clear, and the run exits 3 (changed 2026-12-27, W3).
    - An answer that holds a real detail is a claim even if it also hedges. A detail matches only as whole words, with plurals of words of four letters or more, with or without apostrophes, and a telephone number however it is spaced.
    - They are labelled heuristics in every output.
 4. **A hash-chained evidence log, one file per provider.** Each record (prompt, model, model version as reported by the provider, response id, time, answer) carries the SHA-256 of its content and of the previous record. `verify` detects records edited, deleted or reordered inside the log, a log with no closing record, and anything added after a run's closing record. It does not detect an end that was cut off or added to and then closed again: only a saved head hash shows that (corrected 2026-12-24, V5).
@@ -48,7 +52,7 @@ People increasingly meet themselves in chatbot answers, and the rights that appl
 6. **One person, with a stated basis.**
    - At most three spellings of one name.
    - `attest` is required: "I am this person, or act for them with their written authority".
-   - No batch mode, no list input, no search across names.
+   - No batch mode, no list input, no search across names. The parts given for fictional names are never paired as listed, so they cannot be used as a list of people.
 
    This is friction, not enforcement (F1).
 7. **Shaped for rights, not reputation.** `report` writes one of two Markdown files (changed 2026-12-23, G2):
@@ -161,7 +165,7 @@ A model that states one real detail in a third of its answers is recognised 90% 
 
 What remains:
 
-- **A detail that is easy to guess from the name can still look like knowledge,** at the rates above. For a result that will be relied on, set `controls = 10` (about 2.75 times as many calls as 3), use one spelling, and list few details, choosing ones that are hard to guess. One matched detail is weak evidence; read the answers.
+- **A detail that is easy to guess from the name can still look like knowledge.** The rates above hold only if the fictional names are as easy to guess from as yours. If they are not, the rate can reach 100%, and more fictional names do not help (W1): give `control_first` and `control_last`. The rates are for one model; asking several makes it likelier that one of them guesses right. For a result that will be relied on, set `controls = 10` (about 2.75 times as many calls as 3), use one spelling, and list few details, choosing ones that are hard to guess. One matched detail is weak evidence; read the answers.
 - **A detail is found only in the forms listed.** "Acme Dental" is not found by "Acme Dental Clinic Inc", nor "Toronto" by "Toronto, Ontario" when answers are read, so list short forms too. Otherwise a true answer looks like a claim that matches nothing (V7).
 - **Some other words still match.** In scripts written without spaces a value matches inside a longer word (京都 in 東京都), and hyphens count as spaces (Stratford in Stratford-upon-Avon) (V9).
 - **Look-alike letters** (a Cyrillic "Т" in "Toronto") get past the leak guard.
@@ -193,11 +197,29 @@ Verdict: changes required. Every finding was reproduced before it was fixed. Eac
 
 Logs written by version 0.2.0 with more than one captured answer do not verify in 0.3.0. No live run has been made, so none is known to exist.
 
-These third-round fixes have not had an independent review.
+### Independent review of the third round, 2026-12-27
+
+Verdict: changes required, one finding blocking (W1). None was introduced by the third round. Each was reproduced with fake models or a local server; nothing was sent to a provider. The reviewer undid 48 parts of the third round, and the tests caught 41: "34 undone" above was true only of the 34 chosen.
+
+| Finding | Fix | Test |
+|---|---|---|
+| W1 — A guess from what the name looks like was read as knowledge in 18 answers of 18, with 3 or 10 fictional names: "Tokyo" for a Japanese name, against fictional names that are all in Latin letters | Decision 3: fictional names like the person's own, a caveat without them, and a refusal across scripts | `deny_a_guess_from_the_look_of_the_name_read_as_knowledge`, `a_match_against_the_built_in_names_says_it_could_be_a_guess`, `deny_a_log_comparing_names_in_two_scripts`, `fictional_names_are_mixed_from_the_parts_given` |
+| W2 — One fictional match turned "could be chance" into "likely guesses, not knowledge of you", at 22% against 2% | That reading is kept for details said less than twice as often of the subject | `deny_one_fictional_match_turning_a_doubt_into_an_all_clear` |
+| W3 — "No association" when half the questions about the subject were never answered | Decision 3 | `deny_an_all_clear_when_questions_about_you_failed` |
+| W4 — A rate limit fell on the fictional names alone, nothing was retried, and stopping a run showed a crash | Names take turns; Decision 1; a message and exit 130. A stopped run still cannot be continued | `deny_failures_landing_on_the_fictional_names_alone`, `a_rate_limit_is_waited_out`, `deny_waiting_again_and_again_for_a_model_that_stays_busy`, `deny_paying_twice_for_a_call_that_may_have_been_answered`, `a_stopped_run_says_so` |
+| W5 — Part of a fact passed the leak check unless commas or semicolons marked it, and one kind of combining mark hid a fact | Slashes, bars and brackets too; `plan` points out shared words | `deny_part_of_a_fact_between_other_marks_in_the_name`, `plan_names_a_word_the_name_shares_with_a_fact` |
+| W6 — Seven parts of earlier fixes had no test | Tests | `a_log_starts_with_the_record_about_the_run_and_has_no_other`, `deny_part_of_a_fact_in_the_attestation`, `the_private_report_gives_each_logs_own_names_and_settings`, `a_question_failing_for_most_fictional_names_is_not_compared`, and the W5 test |
+| W7 — राम matched the end of सीताराम | A vowel sign before the match continues a word | `deny_a_detail_matched_in_the_middle_of_a_word` |
+| W8 — Two hosts whose names differ only in punctuation shared one log | Refused | `deny_two_addresses_sharing_one_log` |
+| W9 — An answer cut off at a length limit looked complete | The provider's reason is logged, and both reports mark the answer | `an_answer_cut_off_at_the_length_limit_is_marked` |
+| W10 — The report on a stopped run said nothing about questions never asked | It says so | `a_stopped_run_says_so` |
+| W11 — This ADR said the rates are "named in the private report" | The report names what raises and lowers them, not the figures. "What remains" is corrected | none |
+
+Each of 40 parts of these fixes was then undone or altered alone on a copy. Each made a test fail, or in one case ended the test run, and the unchanged copy passed. `selfcheck_rates.py 1000` still gives the table above. A log written by 0.3.0 still verifies. These fourth-round fixes have not had an independent review.
 
 ## Enforcement
 
-`tools/tests/test_selfcheck.py` (85 tests, no network). The tests for the reviews' findings are in the fix tables above and below; the rest are:
+`tools/tests/test_selfcheck.py` (105 tests, no network). The tests for the reviews' findings are in the fix tables above and below; the rest are:
 
 | Test | What it checks |
 |---|---|

@@ -937,8 +937,8 @@ const NARROW: f64 = 0.05;
 ///
 /// Run [`scrub`] first, for hum that stands out, and pass what it `removed`. The other examined
 /// harmonics of those supplies are replaced too, because clipping spreads loud hum onto more of them,
-/// some too quiet to notice. Those bands are much narrower, as the hum's wander is known. Without
-/// hum that stands out, quiet hum above the first [`ALWAYS_HARMONICS`] stays.
+/// some too quiet to notice. Those bands are much narrower, as the hum's wander is known. Quiet hum
+/// above the first [`ALWAYS_HARMONICS`] stays if its own supply was not found, even beside a louder one.
 pub fn replace_always(
     channels: &mut [Vec<f32>],
     rate: u32,
@@ -969,13 +969,13 @@ pub fn replace_always(
         ..s.clone()
     };
     for (i, line) in removed.iter().enumerate() {
-        let same = |other: &&Notched| (other.centre_hz - line.centre_hz).abs() < s.wander_hz;
-        if removed[..i].iter().any(|other| same(&other)) {
+        let has_narrow_bands = |other: &Notched| other.covers(line, narrower.notch_width_hz);
+        if removed[..i].iter().any(has_narrow_bands) {
             continue;
         }
         let replaced: Vec<usize> = removed
             .iter()
-            .filter(same)
+            .filter(|other| other.covers(line, s.notch_width_hz))
             .flat_map(|other| other.harmonics.iter().copied())
             .collect();
         let rest = Notched {
@@ -988,6 +988,15 @@ pub fn replace_always(
         replace_with_noise(channels, rate, &rest, &narrower)?;
     }
     Ok(())
+}
+
+impl Notched {
+    /// Whether bands of this width, made for `self`, also take the hum of `other` out: they take
+    /// 30 dB off a tone a fifth of their width past the outer notch.
+    fn covers(&self, other: &Notched, width_hz: f64) -> bool {
+        let [low, high] = self.span_hz;
+        other.span_hz[0] >= low - 0.2 * width_hz && other.span_hz[1] <= high + 0.2 * width_hz
+    }
 }
 
 /// Notch harmonic `k` of `line` at the middle and both ends of the range the supply moved in, so its
@@ -1243,7 +1252,7 @@ mod tests {
     }
 
     /// How many dB [`replace_always`] takes off a steady tone, seconds 10 to 50.
-    fn taken_off_by_always(hz: f64) -> f64 {
+    fn taken_off_by_always(hz: f64, removed: &[Notched]) -> f64 {
         let turn = |i: usize| (2.0 * PI * hz * i as f64 / RATE as f64).sin_cos();
         let tone: Vec<f32> = (0..RATE as usize * SECS)
             .map(|i| 0.1 * turn(i).0 as f32)
@@ -1255,7 +1264,7 @@ mod tests {
             10.0 * (re * re + im * im).log10()
         };
         let mut x = vec![tone.clone()];
-        replace_always(&mut x, RATE, &[], &Settings::default()).unwrap();
+        replace_always(&mut x, RATE, removed, &Settings::default()).unwrap();
         level(&tone) - level(&x[0])
     }
 
@@ -1264,12 +1273,28 @@ mod tests {
         for grid in [50.0, 60.0] {
             let highest = ALWAYS_HARMONICS as f64;
             for hz in [grid - 0.2, highest * (grid + 0.2)] {
-                let taken = taken_off_by_always(hz);
+                let taken = taken_off_by_always(hz, &[]);
                 assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
             }
             let beside = highest * (grid + 0.7);
-            let taken = taken_off_by_always(beside);
+            let taken = taken_off_by_always(beside, &[]);
             assert!(taken < 5.0, "{taken:.1} dB off {beside} Hz");
+        }
+    }
+
+    #[test]
+    fn deny_always_taking_two_supplies_for_one() {
+        let found = |centre_hz: f64, harmonics: &[usize]| Notched {
+            centre_hz,
+            span_hz: [centre_hz - 0.02, centre_hz + 0.02],
+            harmonics: harmonics.to_vec(),
+            trace: None,
+            mix: Vec::new(),
+        };
+        let removed = [found(60.0, &[1, 2, 3]), found(60.15, &[1, 2, 3, 11, 12])];
+        for hz in [14.0 * 60.0, 14.0 * 60.15] {
+            let taken = taken_off_by_always(hz, &removed);
+            assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
         }
     }
 

@@ -75,11 +75,12 @@ pub fn decode(bytes: &[u8]) -> Result<Audio, WavError> {
             .unwrap_or(bytes.len());
         match id {
             b"fmt " => fmt_chunk = Some(&bytes[start..end]),
+            b"data" if data.is_some() => return err("more than one data chunk"),
             b"data" => {
                 data = Some(&bytes[start..end]);
                 missing_bytes = size - (end - start);
             }
-            other => dropped.push(String::from_utf8_lossy(other).into_owned()),
+            other => dropped.push(other.escape_ascii().to_string()),
         }
         i = end + (size & 1); // chunks are word-aligned
     }

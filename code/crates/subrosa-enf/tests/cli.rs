@@ -846,3 +846,33 @@ fn deny_judging_something_else_than_the_file_written() {
         assert!(after.contains(line), "{line}\nis not in\n{after}");
     }
 }
+
+fn with_chunks(name: &str, chunks: &[(&[u8; 4], &[u8])]) -> PathBuf {
+    let path = write(name, vec![vec![0.0; 80]], wav::Encoding::Int(16));
+    let mut bytes = fs::read(&path).unwrap()[..36].to_vec();
+    for (id, content) in chunks {
+        bytes.extend_from_slice(*id);
+        bytes.extend_from_slice(&(content.len() as u32).to_le_bytes());
+        bytes.extend_from_slice(content);
+    }
+    fs::write(&path, bytes).unwrap();
+    path
+}
+
+#[test]
+fn deny_leaving_out_a_second_stretch_of_sound() {
+    let sound = [0; 320];
+    let (code, text) = check(&with_chunks("one-data", &[(b"data", &sound)]));
+    assert_eq!(code, COULD_NOT_CHECK, "{text}");
+    let twice = with_chunks("two-data", &[(b"data", &sound), (b"data", &sound)]);
+    let (code, text) = check(&twice);
+    assert_eq!(code, ERROR, "{text}");
+}
+
+#[test]
+fn deny_a_chunk_name_steering_the_terminal() {
+    let path = with_chunks("escape", &[(b"\x1b[2J", &[]), (b"data", &[0; 320])]);
+    let (_, text) = check(&path);
+    assert!(text.contains(r"\x1b[2J"), "{text}");
+    assert!(!text.contains('\x1b'), "{text:?}");
+}

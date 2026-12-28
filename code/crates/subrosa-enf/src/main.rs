@@ -18,11 +18,12 @@ const USAGE: &str = "usage:
 
 --harmonics looks further than the first 20 harmonics, but never above 0.38 of the sample rate.
 Use --always whenever the date or place must stay hidden: without it, 10 of 19 real
-recordings that passed could still be dated.
+recordings with hum added passed and could still be dated.
 --always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
 because hum too quiet to notice can still date a recording. If hum is found, it also
 replaces narrow bands at its harmonics up to the 20th (or N). It covers supplies within
-0.2 Hz of 50 or 60 Hz. Quiet hum above the 10th harmonic stays when no hum is found.
+0.2 Hz of 50 or 60 Hz. Quiet hum above the 10th harmonic stays unless
+that same hum is found: a louder one from another supply does not help.
 Hum whose level is modulated is not cleaned: scrub exits 3, unless the hum is quiet.
 Do not rely on scrub to protect a source yet, with or without --always.
 

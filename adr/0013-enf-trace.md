@@ -238,6 +238,10 @@ Made by the author of the design, so an independent review is still owed after t
 |---|---|---|---|
 | plain `scrub` | **10 of 19** | 6 of 9 | 23 of 31 |
 | `scrub --always` | **0 of 24** | 0 of 11 | 0 of 24 |
+| plain `scrub`, at `54cbc42` | **11 of 19** | 4 of 6 | 27 of 34 |
+| `scrub --always`, at `54cbc42` | **0 of 33** | 0 of 10 | 0 of 16 |
+
+The last two rows are the same files after the fixes of the code review and Y12 below. Every scrub fills in new noise, so plain `scrub` moves by a file or so from run to run.
 
 - **Exit 0 from plain `scrub` says little about a recording with hum in it.** In 7 of the 10, `check` had found the hum and `scrub` had replaced the harmonics that stood out. The others were too quiet to stand out under the music and still dated the file. The self-check cannot see this: it tries the trace it extracted, which under loud music is a poor copy of the grid's. In the other 3 nothing was found at all.
 - **`--always` left none datable,** whatever its exit code. **But the hum was on harmonics 1 to 10 only, the ones it always replaces, and the attack read only those.** It says nothing about hum that goes higher: see Z3 below. Also steady hum only, and one attack.
@@ -302,6 +306,20 @@ The noise in these bands follows the sound in steps of 2 s, as in the narrow one
 **C7, not seen as described:** a soft note was said to steer the search to the wrong channel mix. On stereo with quiet hum under unequally panned sound, with a note at seven levels and three pannings, `check` missed none of 105 files (`review/note_mix.py`, `note_mix.log`). Varied: level and panning of the note. Not varied: its pitch, more channels, real music. A related case did happen: with the sound below 330 Hz panned differently from the rest, it missed the hum in 1 of 5. One mix for all harmonics cannot uncover both. **Not fixed**, and stated as a limit.
 
 The numbers under *Real files* and in Z1 to Z6 were measured before these fixes and before Y12, unless a line says otherwise.
+
+### What `--always` costs a voice, 2026-12-28
+
+Until now the cost was given in dB per third of an octave. That did not show the main part of it: the noise in the replaced bands changes its loudness only every 2 s, so it fills the gaps between words and syllables. Measured as an intelligibility score (ESTOI, 1 is untouched) on 10 minutes of computer speech without hum (`review/speech_cost.py`, `speech_cost.log`):
+
+| | Median |
+|---|---|
+| plain `scrub` | 1.00 |
+| `--always` with harmonics 1 to 10 (`f1dde47`) | 0.73 |
+| `--always` with harmonics 1 to 20 (`54cbc42`) | 0.63 |
+| steady noise 10 dB below the voice | 0.67 |
+| steady noise 5 dB below the voice | 0.54 |
+
+The operator decided Y12 before this was measured, and was told afterwards. Computer speech has nearly silent gaps, where such noise shows most. Recorded speech in a room was not measured.
 
 ## Enforcement
 

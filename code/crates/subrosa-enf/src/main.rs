@@ -17,10 +17,10 @@ const USAGE: &str = "usage:
   subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
 
 --harmonics looks further than the first 20 harmonics, but never above 0.38 of the sample rate.
-Use --always whenever the date or place must stay hidden: without it, 10 of 19 real
-recordings with hum added passed and could still be dated.
+Use --always whenever the date or place must stay hidden: without it, 11 of 19 real
+recordings that passed with hum added could still be dated.
 --always also replaces the first 20 harmonics of 50 and 60 Hz when no hum is found,
-because hum too quiet to notice can still date a recording. That changes the sound.
+because hum too quiet to notice can still date a recording. That adds hiss to speech.
 It covers supplies within 0.2 Hz of 50 or 60 Hz. Quiet hum from a supply further off,
 or above the 20th harmonic, stays unless that same hum is found.
 Hum whose level is modulated is not cleaned: scrub exits 3, unless the hum is quiet.

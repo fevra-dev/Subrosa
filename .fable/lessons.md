@@ -1,5 +1,8 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A true number that did not answer the question
+On 2026-12-28 the operator had to choose: should `--always` replace twice as many bands? We gave the cost as "4 dB in the worst third of an octave". That was true, and it was measured with care. But the choice was about voices, and nobody can hear what 4 dB in one band means for a voice. After the choice was made we measured how well speech could still be understood: 0.73 before, 0.63 after, where 1 is untouched. It does as much harm as steady noise about 8 dB below the voice, and most of that harm had been there all along without anyone noticing. Before you put a cost in front of someone who has to decide, ask what they will *notice*, and measure that. If you find it later, tell them, even when their choice stays the same.
+
 ## Tests can stop testing when the tool gets better
 On 2026-12-28 `--always` began to replace harmonics 11 to 20 everywhere. Two tests written that same morning checked other faults by looking at the 14th harmonic. They stayed green, and they would have stayed green with their faults put back, because the new bands now cleaned that spot anyway. We moved them above the 20th harmonic. One was still blind there: the 24th harmonic of 50 Hz is 1,200 Hz, which is also the 20th of 60 Hz. We only saw that because we broke the code again on purpose and the test did not notice. When a change makes a tool cover more, ask which tests looked at the place it now covers, put each old fault back once, and see that the right test fails.
 

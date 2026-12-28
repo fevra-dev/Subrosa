@@ -12,6 +12,7 @@ use subrosa_enf::wav;
 const RATE: u32 = 8000;
 const FOUND: i32 = 1;
 const ERROR: i32 = 2;
+const TRACE_REMAINS: i32 = 3;
 const COULD_NOT_CHECK: i32 = 4;
 
 struct Rng(u64);
@@ -46,6 +47,21 @@ fn hum(secs: usize, f0: f64, harmonics: &[usize], level: f64) -> Vec<f64> {
                 .sum()
         })
         .collect()
+}
+
+/// The gain of a level control that never rests, always above zero.
+fn ride(secs: usize) -> Vec<f64> {
+    let swings: Vec<f64> = (0..secs * RATE as usize)
+        .map(|i| 2.0 * PI * i as f64 / RATE as f64)
+        .map(|t| {
+            [1.7, 2.9, 4.3, 5.9, 7.6]
+                .iter()
+                .map(|f| (f * t).sin())
+                .sum()
+        })
+        .collect();
+    let rms = (swings.iter().map(|v| v * v).sum::<f64>() / swings.len() as f64).sqrt();
+    swings.iter().map(|v| (0.35 * v / rms).exp()).collect()
 }
 
 fn mix(a: &[f64], b: &[f64], gain: f64) -> Vec<f32> {
@@ -240,6 +256,65 @@ fn deny_hum_between_the_second_and_third_channel_passing() {
 }
 
 #[test]
+fn deny_quiet_hum_on_many_harmonics_passing_check() {
+    // No harmonic stands out by itself. Together they drift as one supply.
+    let every: Vec<usize> = (1..=20).collect();
+    let x = mix(&Rng(40).noise(120), &hum(120, 50.0, &every, 0.000125), 1.0);
+    let path = write("many", vec![x], wav::Encoding::Float32);
+    let standing = |x: &[f32]| {
+        let levels = every.iter().map(|&k| stands_out(x, 50.0, k));
+        levels.filter(|level| *level > 3.0).count()
+    };
+    let before = standing(&read(&path)[0]);
+    assert!(before >= 18, "the fixture must carry hum, got {before}");
+    let (code, text) = check(&path);
+    assert_eq!(code, FOUND, "{text}");
+    let (code, text, out) = scrub(&path);
+    let after = standing(&read(&out)[0]);
+    assert!(after <= 2, "{after} of 20 left, exit {code}\n{text}");
+    assert_eq!(code, 0, "{text}");
+}
+
+#[test]
+fn deny_quiet_hum_under_unequally_panned_sound_passing_check() {
+    let every: Vec<usize> = (1..=20).collect();
+    let (common, h) = (Rng(42).noise(120), hum(120, 50.0, &every, 0.00008));
+    let left = panned(&common, 1.0, &h, 1.0, 43);
+    let right = panned(&common, 0.5, &h, 1.0, 44);
+    let path = write("panned-many", vec![left, right], wav::Encoding::Float32);
+    let (code, text) = check(&path);
+    assert_eq!(code, FOUND, "{text}");
+    assert!(text.contains("all harmonics together"), "{text}");
+}
+
+#[test]
+fn deny_sidebands_left_by_a_notch_passing_check() {
+    // Removing the steady part of a ridden hum is what a perfect notch does. The rest still drifts.
+    let (gain, h) = (ride(120), hum(120, 50.0, &[1, 2, 3], 0.02));
+    let steady = gain.iter().sum::<f64>() / gain.len() as f64;
+    let noise = Rng(41).noise(120);
+    let x = (0..gain.len())
+        .map(|i| (gain[i] * noise[i] + (gain[i] - steady) * h[i]) as f32)
+        .collect();
+    let path = write("sidebands", vec![x], wav::Encoding::Float32);
+    let (code, text) = check(&path);
+    assert_eq!(code, FOUND, "{text}");
+    assert!(text.contains("sidebands"), "{text}");
+    let (code, text, out) = scrub(&path);
+    assert_eq!(code, TRACE_REMAINS, "{text}");
+    assert_eq!(read(&path), read(&out), "a scrub has nothing to replace");
+}
+
+#[test]
+fn a_ride_without_hum_passes() {
+    let noise = Rng(41).noise(120);
+    let x = noise.iter().zip(ride(120)).map(|(v, g)| (v * g) as f32);
+    let path = write("ride", vec![x.collect()], wav::Encoding::Float32);
+    let (code, text) = check(&path);
+    assert_eq!(code, 0, "{text}");
+}
+
+#[test]
 fn a_silent_or_doubled_channel_changes_nothing() {
     for (hums, level, expected) in [("hum", 0.002, FOUND), ("none", 0.0, 0)] {
         let x = mix(&Rng(38).noise(60), &hum(60, 50.0, &[1, 2, 3], level), 1.0);
@@ -356,6 +431,15 @@ fn deny_mistaking_music_for_hum() {
             notes.iter().map(|f| (f * t).sin()).sum::<f64>()
         };
         let tones: Vec<f64> = (0..40 * RATE as usize).map(tone).collect();
+        let played = tones.iter().zip(ride(40)).map(|(v, g)| v * g);
+        let played = mix(&Rng(11).noise(40), &played.collect::<Vec<_>>(), 0.02);
+        let path = write(
+            &format!("{name}-played"),
+            vec![played],
+            wav::Encoding::Float32,
+        );
+        let (code, text) = check(&path);
+        assert_ne!(code, FOUND, "{name} with a tremolo\n{text}");
         let x = mix(&Rng(11).noise(40), &tones, 0.02);
         let path = write(name, vec![x], wav::Encoding::Float32);
         let (code, text) = check(&path);

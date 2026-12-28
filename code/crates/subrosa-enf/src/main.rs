@@ -8,7 +8,7 @@
 
 use std::{env, fs, io::Write, process::ExitCode};
 use subrosa_enf::{
-    analyse, replace_always, scrub, wav, Report, Settings, Verdict, ALWAYS_HARMONICS,
+    analyse, replace_always, scrub, wav, Evidence, Report, Settings, Verdict, ALWAYS_HARMONICS,
 };
 
 const USAGE: &str = "usage:
@@ -46,12 +46,16 @@ fn print_report(label: &str, r: &Report, s: &Settings) {
             h.snr_db
         );
     }
-    if r.verdict == Verdict::Found {
+    if let Some(evidence) = r.evidence {
+        let read_from = match evidence {
+            Evidence::Harmonics => format!("harmonic {}", r.best),
+            Evidence::Drift => "all harmonics together, none of which stands out alone".into(),
+            Evidence::Sidebands => "sidebands of the first three harmonics, left by hum whose level was changed; scrub does not remove them".into(),
+        };
         println!(
-            "  trace: {} points every {} s from harmonic {}, wander {:.1} mHz (what a match against grid logs would use)",
+            "  trace: {} points every {} s from {read_from}\n  wander {:.1} mHz (what a match against grid logs would use)",
             r.track.len(),
             r.hop_s,
-            r.best,
             r.wander_mhz()
         );
     }

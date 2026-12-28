@@ -79,6 +79,7 @@
 
 #![forbid(unsafe_code)]
 
+mod blind;
 pub mod wav;
 mod weigh;
 
@@ -160,18 +161,32 @@ pub struct Harmonic {
     pub snr_db: f64,
 }
 
+/// How a trace was found.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Evidence {
+    /// One or more harmonics stand out by themselves.
+    Harmonics,
+    /// None does, but all harmonics together drift as one supply.
+    Drift,
+    /// Sound beside the first three harmonics drifts with a supply: hum whose level was changed.
+    /// [`scrub`] does not remove it.
+    Sidebands,
+}
+
 /// What [`analyse`] found.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Report {
     /// Whether a trace is present.
     pub verdict: Verdict,
+    /// How the trace was found; `None` unless the verdict is [`Verdict::Found`].
+    pub evidence: Option<Evidence>,
     /// The grid whose harmonics stand out most.
     pub grid: Grid,
     /// The supply frequency the harmonics fit best, in Hz.
     pub centre_hz: f64,
-    /// Per-harmonic strength at `centre_hz`.
+    /// Per-harmonic strength at `centre_hz`. Empty when the trace was read from several together.
     pub harmonics: Vec<Harmonic>,
-    /// The harmonic the trace was read from.
+    /// The harmonic the trace was read from, or 1 when that was several together.
     pub best: usize,
     /// The extracted trace: one frequency per window, scaled to the fundamental, in Hz.
     /// This series is what would be matched against grid logs.
@@ -360,6 +375,14 @@ fn strongest_stretch(v: &[(f64, f64)]) -> (f64, usize) {
 /// How closely the supply frequencies implied by two harmonics must agree, in Hz.
 const AGREE_HZ: f64 = 0.05;
 
+/// Rotations for [`fft`] of `n` points.
+fn twiddles(n: usize) -> Vec<(f64, f64)> {
+    (0..n / 2)
+        .map(|i| 2.0 * PI * i as f64 / n as f64)
+        .map(|turn| (turn.cos(), -turn.sin()))
+        .collect()
+}
+
 /// Median frequency, at the fundamental, over the stretch starting at window `a`.
 fn stretch_centre(v: &[(f64, f64)], a: usize) -> f64 {
     median(
@@ -373,6 +396,7 @@ fn stretch_centre(v: &[(f64, f64)], a: usize) -> f64 {
 fn could_not_check(why: String, s: &Settings) -> Report {
     Report {
         verdict: Verdict::CouldNotCheck(why),
+        evidence: None,
         grid: Grid::Hz50,
         centre_hz: Grid::Hz50.nominal(),
         harmonics: Vec::new(),
@@ -431,14 +455,13 @@ impl Spectra {
             return Err(format!("a {rate} Hz sample rate is too low"));
         }
         let n = (2 * w).next_power_of_two();
-        let turn = |i: usize, n: usize| 2.0 * PI * i as f64 / n as f64;
         Ok(Spectra {
             x,
             rate: r,
-            hann: (0..w).map(|i| 0.5 - 0.5 * turn(i, w - 1).cos()).collect(),
-            twiddle: (0..n / 2)
-                .map(|i| (turn(i, n).cos(), -turn(i, n).sin()))
+            hann: (0..w)
+                .map(|i| 0.5 - 0.5 * (2.0 * PI * i as f64 / (w - 1) as f64).cos())
                 .collect(),
+            twiddle: twiddles(n),
             bin_hz: r / n as f64,
             ks,
         })
@@ -524,6 +547,7 @@ fn judge(
         None => Verdict::NotFound,
     };
     Report {
+        evidence: (verdict == Verdict::Found).then_some(Evidence::Harmonics),
         verdict,
         grid: tried[c].0,
         centre_hz,
@@ -542,9 +566,76 @@ fn judge(
 /// Look for a mains-hum trace in all channels of a recording, on both grids.
 ///
 /// Reports the strongest trace in any channel, or in the fixed mix of the channels where it stands
-/// out most. If one of those could be hum and none is clearly a trace, or if nothing could be
-/// measured, the answer is [`Verdict::CouldNotCheck`].
+/// out most. When no harmonic stands out, it follows one drifting supply through all harmonics
+/// together and through the sidebands beside them ([`Evidence`]). If one of those could be hum and
+/// none is clearly a trace, or if nothing could be measured, the answer is
+/// [`Verdict::CouldNotCheck`].
 pub fn analyse(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
+    let report = each_harmonic(channels, rate, s);
+    if report.verdict == Verdict::Found || report.mix.is_empty() {
+        return report;
+    }
+    search_blind(channels, rate, report)
+}
+
+/// The score from which a blind search counts as [`Verdict::Found`]. In the prototype the lowest hit
+/// was 13.6 and the highest score without hum 4.2 (ADR-0013).
+const BLIND_SCORE: f64 = 6.0;
+
+/// `report`, or what a search without a grid log finds in a channel or in the report's mix.
+fn search_blind(channels: &[Vec<f32>], rate: u32, report: Report) -> Report {
+    let n = channels.len();
+    let mut mixes: Vec<Vec<f64>> = (0..n)
+        .map(|c| (0..n).map(|i| f64::from(i == c)).collect())
+        .collect();
+    if !mixes.contains(&report.mix) {
+        mixes.push(report.mix.clone());
+    }
+    let mut lines: [Option<(blind::Line, Vec<f64>)>; 2] = [None, None];
+    for mix in mixes {
+        let Some(found) = blind::search(&mixed(channels, &mix), rate) else {
+            continue;
+        };
+        for (best, line) in lines.iter_mut().zip([found.harmonics, found.sidebands]) {
+            let enough = line.score >= BLIND_SCORE;
+            if enough && best.as_ref().is_none_or(|b| line.score > b.0.score) {
+                *best = Some((line, mix.clone()));
+            }
+        }
+    }
+    let [drift, sidebands] = lines;
+    // Drift first: it is the one `scrub` can remove.
+    let found = drift
+        .map(|line| (Evidence::Drift, line))
+        .or(sidebands.map(|line| (Evidence::Sidebands, line)));
+    let Some((evidence, (line, mix))) = found else {
+        return report;
+    };
+    Report {
+        verdict: Verdict::Found,
+        evidence: Some(evidence),
+        grid: line.grid,
+        centre_hz: median(line.track.clone()),
+        harmonics: Vec::new(),
+        best: 1,
+        track: line.track,
+        hop_s: blind::HOP_S,
+        mix,
+    }
+}
+
+/// The channels added up, each by its weight in `mix`.
+fn mixed(channels: &[Vec<f32>], mix: &[f64]) -> Vec<f32> {
+    (0..channels[0].len())
+        .map(|i| {
+            let parts = channels.iter().zip(mix).map(|(c, w)| w * c[i] as f64);
+            parts.sum::<f64>() as f32
+        })
+        .collect()
+}
+
+/// The part of [`analyse`] that looks for harmonics standing out by themselves.
+fn each_harmonic(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
     if channels.iter().any(|c| c.len() != channels[0].len()) {
         return could_not_check("channels of unequal length".into(), s);
     }
@@ -670,7 +761,7 @@ fn notch_zero_phase(x: &mut [f64], freq: f64, width: f64, rate: f64) {
 pub struct Notched {
     /// The supply frequency, in Hz.
     pub centre_hz: f64,
-    /// Harmonics found carrying hum (above [`Settings::presence_db`]) and notched.
+    /// Harmonics found carrying hum and notched.
     pub harmonics: Vec<usize>,
 }
 
@@ -693,7 +784,8 @@ const PASSES: usize = 6;
 ///
 /// Finds the strongest trace, notches the harmonics that carry it in all channels alike (so no mix
 /// of them brings it back), and repeats until [`analyse`] finds nothing more. Harmonics without hum
-/// are left alone, because notching them would only damage the content.
+/// are left alone, because notching them would only damage the content. Sidebands of hum whose level
+/// was changed ([`Evidence::Sidebands`]) are not removed either.
 ///
 /// A notch lowers the hum and the noise around it alike, which leaves the hum readable inside the
 /// notch. So each notch is filled with noise like the sound beside it, as loud in every channel,
@@ -715,14 +807,23 @@ pub fn scrub(
         let r = analyse(channels, rate, s);
         match r.verdict {
             Verdict::Found => {
-                let line = Notched {
-                    centre_hz: r.centre_hz,
-                    harmonics: r
+                let harmonics = match r.evidence {
+                    Some(Evidence::Drift) => {
+                        blind::carriers(&mixed(channels, &r.mix), rate, r.grid, &r.track)
+                    }
+                    _ => r
                         .harmonics
                         .iter()
                         .filter(|h| h.snr_db > s.presence_db)
                         .map(|h| h.k)
                         .collect(),
+                };
+                if harmonics.is_empty() {
+                    break;
+                }
+                let line = Notched {
+                    centre_hz: r.centre_hz,
+                    harmonics,
                 };
                 let mut track = r.track;
                 track.sort_by(f64::total_cmp);

@@ -306,7 +306,8 @@ fn deny_dating_a_scrubbed_file_from_a_restless_grid() {
     });
 }
 
-/// Too quiet for `check` to notice: a plain scrub leaves these files as they were.
+/// No harmonic stands out by itself. The search through all of them together finds these files, so
+/// the scrub first replaces what it traced, then `--always` replaces the rest unseen.
 const FAINT: Case = Case {
     name: "faint",
     level: 0.00025,

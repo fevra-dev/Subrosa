@@ -1,5 +1,8 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A test that cannot show the fault will report that there is none
+The plan for distorted hum had a test for "sampled without a filter", which moves sound above half the new sample rate to a wrong, lower pitch. Its recording had hum at 60, 120 and 180 Hz only, so nothing was high enough to move, and the test would have passed for ever (2026-12-28). With hum that does lie up there, 8 of 8 files that `scrub` passed could still be dated. The second case, clipping, was missed for another reason: the first attack added the hum up ten seconds at a time and saw nothing, while adding it up over the whole two minutes dated 4 of 5. Why it was dangerous: both would have been written down as "tried, no leak", and nobody looks again after that. Before believing a clean result, ask whether the input can contain the fault, and whether the measurement would see it if it did.
+
 ## A trace picked to fit the noise will always fit the noise
 `scrub` tests its output with the trace it removed. When that trace came from the blind search, it had been chosen to fit every harmonic, noise included, so it "still matched" on the harmonics nobody had replaced: 3 of 6 recordings with no hum at all were refused (2026-12-28). Only data that had no part in the choice may judge it. What showed it was trying the true drift beside the extracted one: chance refuses both, a biased check refuses only its own.
 

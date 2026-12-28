@@ -19,11 +19,10 @@ const USAGE: &str = "usage:
 --harmonics looks further than the first 20 harmonics, but never above 0.38 of the sample rate.
 Use --always whenever the date or place must stay hidden: without it, 10 of 19 real
 recordings with hum added passed and could still be dated.
---always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
-because hum too quiet to notice can still date a recording. If hum is found, it also
-replaces narrow bands at its harmonics up to the 20th (or N). It covers supplies within
-0.2 Hz of 50 or 60 Hz. Quiet hum above the 10th harmonic stays unless
-that same hum is found: a louder one from another supply does not help.
+--always also replaces the first 20 harmonics of 50 and 60 Hz when no hum is found,
+because hum too quiet to notice can still date a recording. That changes the sound.
+It covers supplies within 0.2 Hz of 50 or 60 Hz. Quiet hum from a supply further off,
+or above the 20th harmonic, stays unless that same hum is found.
 Hum whose level is modulated is not cleaned: scrub exits 3, unless the hum is quiet.
 Do not rely on scrub to protect a source yet, with or without --always.
 
@@ -158,7 +157,9 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
         replace_always(&mut a.channels, a.rate, &removed, s).map_err(|e| e.to_string())?;
         println!("replaced harmonics 1 to {ALWAYS_HARMONICS} of 50 and 60 Hz, hum or not");
         if !removed.is_empty() {
-            println!("replaced narrow bands at the higher harmonics of the supplies found");
+            println!(
+                "replaced any other examined harmonics of the supplies found, in narrow bands"
+            );
         }
     }
     let bytes = wav::encode(&a).map_err(|e| e.to_string())?;

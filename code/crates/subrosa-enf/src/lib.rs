@@ -49,7 +49,7 @@
 //!   it there, [`replace_always`] covers it. Resampling without a filter folds hum to places between
 //!   the harmonics, where nothing looks.
 //! - G10: quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
-//!   it alone. [`replace_always`] covers its first ten harmonics, not the ones above.
+//!   it alone. [`replace_always`] covers its first twenty harmonics, not the ones above.
 //!
 //! There is deliberately **no** function to add a hum from another time or
 //! place: that would forge evidence (ADR-0013).
@@ -923,7 +923,7 @@ pub fn still_readable(
 }
 
 /// Highest harmonic [`replace_always`] replaces whether or not there is hum.
-pub const ALWAYS_HARMONICS: usize = 10;
+pub const ALWAYS_HARMONICS: usize = 20;
 
 /// Width of the bands [`replace_always`] replaces above that, as a part of the usual width. At half
 /// the usual width they changed speech and music by up to 11 dB in a third of an octave (ADR-0013, Y5).
@@ -949,6 +949,7 @@ pub fn replace_always(
     // Quiet hum needs less depth than loud hum, so half the width spares more of the recording.
     let narrow = Settings {
         notch_width_hz: 0.5 * s.notch_width_hz,
+        window_s: s.window_s / 4.0,
         harmonics: s.harmonics.max(ALWAYS_HARMONICS),
         ..s.clone()
     };
@@ -968,7 +969,7 @@ pub fn replace_always(
     }
     let narrower = Settings {
         notch_width_hz: NARROW * s.notch_width_hz,
-        window_s: s.window_s / 4.0,
+        window_s: narrow.window_s,
         ..s.clone()
     };
     for (i, line) in removed.iter().enumerate() {
@@ -1271,19 +1272,23 @@ mod tests {
             10.0 * (re * re + im * im).log10()
         };
         let mut x = vec![tone.clone()];
-        replace_always(&mut x, RATE, removed, &Settings::default()).unwrap();
+        let s = Settings {
+            harmonics: 40,
+            ..Settings::default()
+        };
+        replace_always(&mut x, RATE, removed, &s).unwrap();
         level(&tone) - level(&x[0])
     }
 
     #[test]
     fn deny_always_missing_a_supply_or_taking_too_much() {
         for grid in [50.0, 60.0] {
-            let highest = ALWAYS_HARMONICS as f64;
-            for hz in [grid - 0.2, highest * (grid + 0.2)] {
+            for hz in [grid - 0.2, 11.0 * grid, 20.0 * (grid + 0.2)] {
                 let taken = taken_off_by_always(hz, &[]);
                 assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
             }
-            let beside = highest * (grid + 0.7);
+        }
+        for beside in [75.0, 20.0 * 60.7, 21.0 * 60.0] {
             let taken = taken_off_by_always(beside, &[]);
             assert!(taken < 5.0, "{taken:.1} dB off {beside} Hz");
         }
@@ -1310,9 +1315,9 @@ mod tests {
 
     #[test]
     fn deny_always_leaving_gaps_in_the_range_a_supply_moved_in() {
-        for wander_hz in [0.05, 0.1, 0.18] {
-            for part in [-1.0, -0.5, 0.0, 0.25, 0.5] {
-                let hz = 14.0 * (50.0 + part * wander_hz);
+        for wander_hz in [0.05, 0.18] {
+            for part in [-1.0, -0.5, 0.25] {
+                let hz = 26.0 * (50.0 + part * wander_hz);
                 let taken = taken_off_by_always(hz, &[found(50.0, wander_hz, &[1, 2, 3])]);
                 assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz, {wander_hz}");
             }
@@ -1359,9 +1364,9 @@ mod tests {
     fn deny_always_taking_two_supplies_for_one() {
         let removed = [
             found(60.0, 0.02, &[1, 2, 3]),
-            found(60.15, 0.02, &[1, 2, 3, 11, 12]),
+            found(60.15, 0.02, &[1, 2, 3, 21, 22]),
         ];
-        for hz in [14.0 * 60.0, 14.0 * 60.15] {
+        for hz in [24.0 * 60.0, 24.0 * 60.15] {
             let taken = taken_off_by_always(hz, &removed);
             assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
         }

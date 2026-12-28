@@ -146,9 +146,9 @@ The wider search first mistook music for hum, which only real files showed. On a
 
 The limits are stated in the crate docs and in `enf-trace.md`. The fix changes Decisions 2, 8 and 9, so it needs the operator's approval first.
 
-## Proposed changes to the Decision, 2026-12-27 (not built, not yet approved)
+## Changes to the Decision, 2026-12-27 (approved by the operator the same day, not built)
 
-The operator approved the direction on 2026-12-27: detect X1 and X2, and refuse what cannot be cleaned. This text still needs sign-off. Scripts and logs are in `.fable/grill-2026-12-27-enf/design/`. Everything measured is a Python prototype on synthetic audio unless it says otherwise. "z" is as in the review above.
+Until these are built, the Decision above describes the code. Scripts and logs are in `.fable/grill-2026-12-27-enf/design/`. Everything measured is a Python prototype on synthetic audio unless it says otherwise. "z" is as in the review above.
 
 - **Decision 2, X2: weigh the channels against the sound beside each harmonic.** For each frequency, score `v^H N^-1 v`, where `v` holds the channels' values and `N` is their covariance beside the harmonic. This finds hum in any fixed mix of the channels, so it replaces the equal mix and the differences. Each channel is still examined alone.
 - **Decision 2, X1 and G10: `check` also searches as an attacker would, with no grid log.** It follows one drifting line through all harmonics together, and through the squared sidebands 0.75k to 16 Hz from harmonic k, and compares the result with the same search at frequencies that are no supply. It is added to the per-harmonic check and can only make the answer worse, never better.
@@ -171,6 +171,12 @@ The operator approved the direction on 2026-12-27: detect X1 and X2, and refuse 
 
 Varying the speed by 0.1 to 0.3% shifts every harmonic, sideband and channel mix alike, so it would cover X1, X2 and G10 at once. Against an attacker who does not expect it, all scores fell to the level of the hum-free control (`f_warp.py`). An attacker who does expect it still wins: following the hum through all its harmonics reads the frequency to within 24 mHz at that wander, also after `--always`, and the known statistics of the wander then let it be averaged out. On 10-minute files at 0.3% the score was still up to 4.6 (`g_adapt.py`, stopped before its last two files), and an hour needs a wander about 16 times the grid's own (`e_bound.py`). It would also bend pitch and break sync with video.
 
+### Later: rebuild the speech instead of cleaning the recording
+
+The operator wants this done eventually (2026-12-27). `scrub` is a denylist: it removes the traces it knows. The opposite is to keep only what makes speech intelligible and rebuild the voice from that, so hum has nothing to travel in. It would work for speech only and sound synthetic, and a voice model could still pick up hum in pauses, so this has to be measured with the attacks used here. It needs its own ADR. Nothing about it has been tested.
+
+Reducing the bit depth of the whole file is a blind version of the same idea, and is not a fix. At 8 bits the added noise is about a quarter of the noise in the test files above, in which the blind search still finds quiet hum (calculated, not run).
+
 ### Prior work
 
 Notching the hum and filling the gap with noise matched to the sound beside it, as Decision 8 does, was published by Chuang, Garg and Wu, [*How Secure are Power Network Signature Based Time Stamps?*](https://www.mast.umd.edu/files/paper_ENF/conf_paper2_ACMCCS12.pdf) (ACM CCS 2012). They write from the forensic side, and also show that comparing harmonics exposes a scrub that treats only one of them. A text search of the paper found no mention of resampling or speed changes.
@@ -185,7 +191,7 @@ Made by the author of the design, so an independent review is still owed after t
 | Y2 | On a grid that hardly moves, the copies look like the original, so the real trace does not come first. | Not borne out: 18 of 18 refused at 3 mHz. Kept as a test. |
 | Y3 | Nothing was found, so there is no trace to test the output with. | The blind search is the only cover. What it misses stays a stated limit (G10). |
 | Y4 | A second supply leaks while the first is tested. | One self-check per supply removed. |
-| Y5 | Squaring works because gain is a real number. A codec, clipping or a phase effect may not behave that way. | Open. Not measured; to be stated as a limit. |
+| Y5 | Squaring works because gain is a real number. A codec, clipping or a phase effect may not behave that way. | Open. Not measured. The build tests hum that was clipped, bitcrushed (8 and 4 bits) and downsampled without a filter, which can put copies of the drift where `scrub` does not look. What fails is stated as a limit. |
 | Y6 | Sound that moves between channels, or reverb, gives no fixed mix to weigh. | Open. Only fixed panning was measured; to be stated as a limit. |
 | Y7 | The attacker reads all 20 harmonics while the self-check reads three. | The self-check must read every harmonic examined. |
 | Y8 | Five more ways to say "found" raise false alarms, and a check that cries wolf is ignored. | Thresholds are set by a sweep over real files before merge. The rate is reported here. |

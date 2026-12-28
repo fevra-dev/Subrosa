@@ -35,9 +35,27 @@ Logs: `ten_files.log`, `off_nominal_and_chance.log`.
 The pass marks set beforehand were 0 leaks in 10 and ESTOI 0.85. Random phase above 1,230 Hz passes both, but leaves the voice range open.
 On everything it misses the second (0.74), though it does better than `--always` (0.63).
 
+## Listening, 2026-12-28
+
+The operator, on 20 s of one computer voice at 8 kHz, before seeing the ten-file results:
+
+| Sample | Heard |
+|---|---|
+| `--always` as built | like industrial noise behind the voice, pretty distracting |
+| bands to 20 + random phase above 1,230 Hz | fairly natural, with something like a slightly lower harmony |
+| bands to 12 + random phase above 700 Hz | about the same, maybe a bit cleaner, the harmony layer still there |
+| random phase on everything | unnatural, like a smoker or a formant effect; less clear, but still easy to follow |
+
+Every word could be followed in all of them. So the scores (0.63, 0.76, 0.77, 0.74) rank the first one right and miss how unnatural the last one is.
+The harmony may come from the replaced bands, which sit at fixed pitches `[assumed]`.
+
+**Claude's proposal from this, not decided:** the third as the new `--always`, because it sounds better and reaches higher; the last as a
+separate, stronger choice for a recording that may run at the wrong speed. Not measured yet for the third: quiet hum on harmonics 1 to 10 of a
+supply at its nominal frequency, which is what `--always` handles today. It must do at least as well there.
+
 ## What would sink it, and the test for each
 
-1. **It sounds unacceptable.** Random phase makes a voice whisper. ESTOI cannot judge that: the operator listens.
+1. **It sounds unacceptable.** Heard on one computer voice, see above. Not on a real one.
 2. **The loudness of the cells still carries the hum.** Only 5 of 6 untouched files fell to the attack that looks for it, so it is modest. Wanted:
    an attack made by someone else, very loud buzz, hum with no speech, ten-minute files.
 3. **A steady tone beats with hum beside it** slowly enough to pass through. Not tried.

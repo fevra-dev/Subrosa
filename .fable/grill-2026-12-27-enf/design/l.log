@@ -1,0 +1,50 @@
+# l_self.py, 2026-12-27 and 28, before a trace from the blind search was kept off the harmonics it was chosen to fit (chosen_to_fit)
+min step 1 s
+steady  30s rms 0.03  lev 0.02   copies  36 | refused   6/40 (blind   0; self only   6) | mix only: carr ours 1 all 0 side ours 4 all 2 any 6 | all signals: 1 0 4 2 | passes 40
+steady  40s rms 0.03  lev 0.02   copies  76 | refused   1/40 (blind   0; self only   1) | mix only: carr ours 0 all 0 side ours 1 all 0 any 1 | all signals: 0 0 1 0 | passes 40
+steady  60s rms 0.03  lev 0.02   copies 156 | refused   3/80 (blind   0; self only   3) | mix only: carr ours 0 all 0 side ours 2 all 1 any 3 | all signals: 0 0 2 1 | passes 80
+steady 120s rms 0.03  lev 0.02   copies 200 | refused   0/40 (blind   0; self only   0) | mix only: carr ours 0 all 0 side ours 0 all 0 any 0 | all signals: 0 0 0 0 | passes 41
+ride    30s rms 0.03  lev 0.02   copies  36 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 1 all 0 side ours 20 all 10 any 20 | all signals: 1 0 20 10 | passes 20
+ride    30s rms 0.003 lev 0.02   copies  36 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 0 all 0 side ours 20 all 1 any 20 | all signals: 0 0 20 1 | passes 20
+ride    60s rms 0.03  lev 0.005  copies 156 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 1 all 0 side ours 20 all 15 any 20 | all signals: 1 0 20 15 | passes 20
+ride    60s rms 0.003 lev 0.02   copies 156 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 0 all 1 side ours 20 all 1 any 20 | all signals: 0 1 20 1 | passes 20
+stereo  60s rms 0.03  lev 0.02   copies 156 | refused   4/20 (blind   0; self only   4) | mix only: carr ours 0 all 1 side ours 1 all 0 any 2 | all signals: 2 0 2 0 | passes 21
+right   60s rms 0.03  lev 0.02   copies 156 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 1 all 0 side ours 2 all 0 any 3 | all signals: 1 0 20 4 | passes 20
+min step 4 s
+steady  30s rms 0.03  lev 0.02   copies   8 | refused  16/40 (blind   0; self only  16) | mix only: carr ours 4 all 4 side ours 7 all 6 any 16 | all signals: 4 4 7 6 | passes 40
+steady  40s rms 0.03  lev 0.02   copies  16 | refused   5/40 (blind   0; self only   5) | mix only: carr ours 0 all 1 side ours 2 all 2 any 5 | all signals: 0 1 2 2 | passes 40
+steady  60s rms 0.03  lev 0.02   copies  36 | refused   9/80 (blind   0; self only   9) | mix only: carr ours 3 all 0 side ours 4 all 3 any 9 | all signals: 3 0 4 3 | passes 80
+steady 120s rms 0.03  lev 0.02   copies  96 | refused   2/40 (blind   0; self only   2) | mix only: carr ours 1 all 0 side ours 1 all 1 any 2 | all signals: 1 0 1 1 | passes 41
+ride    30s rms 0.03  lev 0.02   copies   8 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 3 all 4 side ours 20 all 15 any 20 | all signals: 3 4 20 15 | passes 20
+ride    30s rms 0.003 lev 0.02   copies   8 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 0 all 3 side ours 20 all 4 any 20 | all signals: 0 3 20 4 | passes 20
+ride    60s rms 0.03  lev 0.005  copies  36 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 0 all 0 side ours 20 all 17 any 20 | all signals: 0 0 20 17 | passes 20
+ride    60s rms 0.003 lev 0.02   copies  36 | refused  20/20 (blind  20; self only   0) | mix only: carr ours 0 all 1 side ours 20 all 1 any 20 | all signals: 0 1 20 1 | passes 20
+stereo  60s rms 0.03  lev 0.02   copies  36 | refused   3/20 (blind   0; self only   3) | mix only: carr ours 0 all 0 side ours 3 all 1 any 4 | all signals: 0 0 2 2 | passes 21
+right   60s rms 0.03  lev 0.02   copies  40 | refused  20/20, true log  20 (blind  20; self only   0) | mix only: carr ours 0 all 0 side ours 1 all 1 any 2 | all signals: 1 0 20 7 | passes 20
+# 1 s steps, with the true log beside it
+stereo  60s rms 0.03  lev 0.02   copies 160 | refused   4/60, true log   3 (blind   1; self only   4) | mix only: carr ours 1 all 0 side ours 1 all 0 any 2 | all signals: 0 0 3 1 | passes 61
+ride    60s rms 0.03  lev 0.002  copies 160 | refused  20/20, true log  20 (blind  15; self only   5) | mix only: carr ours 1 all 0 side ours 20 all 6 any 20 | all signals: 1 0 20 6 | passes 20
+ride    60s rms 0.03  lev 0.001  copies 160 | refused   2/20, true log   4 (blind   0; self only   2) | mix only: carr ours 0 all 1 side ours 1 all 1 any 2 | all signals: 0 1 1 1 | passes 22
+steady  60s rms 0.15  lev 0.02   copies 160 | refused   5/20, true log   5 (blind   0; self only   5) | mix only: carr ours 5 all 4 side ours 0 all 0 any 5 | all signals: 5 4 0 0 | passes 23
+steady  60s rms 0.1   lev 0.02   copies 160 | refused   0/20, true log   0 (blind   0; self only   0) | mix only: carr ours 0 all 0 side ours 0 all 0 any 0 | all signals: 0 0 0 0 | passes 20
+ride    30s rms 0.03  lev 0.005  copies  40 | refused  20/20, true log  20 (blind  20; self only   0) | mix only: carr ours 2 all 0 side ours 20 all 11 any 20 | all signals: 2 0 20 11 | passes 20
+steady  60s rms 0.03  lev 0.002  copies 160 | refused   0/40, true log   1 (blind   0; self only   0) | mix only: carr ours 0 all 0 side ours 0 all 0 any 0 | all signals: 0 0 0 0 | passes 41
+# final code, tests' own drift, steady hum 0.02: refusals for each seed
+50 Hz 60 s, of 8:  seeds 60-69: 65 once, 68 once, total 2/80
+60 Hz 60 s, of 6:  seeds 71-78: total 0/48
+50 Hz 60 s, of 10: seeds 70-79: 75 once, 79 once, total 2/100
+# parts undone on a copy (unchanged copy passes)
+no worst (short): [short_to_judge: rc 101, ran 1, compile ok, failed ['deny_a_clip_too_short_to_judge_passing']]
+first supply only: [one_modulated: rc 101, ran 1, compile ok, failed ['deny_one_modulated_supply_hiding_behind_a_clean_one']]
+no floor: [short: rc 101, ran 2, compile ok, failed ['deny_a_clip_too_short_to_judge_passing']]
+no squaring: [modulated: rc 101, ran 3, compile ok, failed ['deny_a_modulated_channel_hiding_behind_a_steady_one', 'deny_modulated_hum_passing_a_scrub', 'deny_one_modulated_supply_hiding_behind_a_clean_one']]
+no carrier: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_a_trace_that_does_not_fit_its_own_recording', 'own_trace::tests::deny_hum_left_on_a_harmonic_that_was_not_replaced']]
+replaced only: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_hum_left_on_a_harmonic_that_was_not_replaced']]
+no empty guard: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_passing_when_nothing_can_be_compared']]
+missing trace passes: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_passing_when_nothing_can_be_compared']]
+biased pick: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_taking_noise_the_search_followed_for_hum']]
+track off by half a window: [own_trace: rc 101, ran 4, compile ok, failed ['own_trace::tests::deny_a_trace_that_does_not_fit_its_own_recording']]
+control: [modulated: rc 0, ran 4, compile ok, failed []]
+no worst: [phone_band_passing_a_scrub: rc 101, ran 1, compile ok, failed ['deny_modulated_hum_only_in_the_phone_band_passing_a_scrub']]
+mix only: [modulated_channel: rc 101, ran 1, compile ok, failed ['deny_a_modulated_channel_hiding_behind_a_steady_one']]
+no sidebands: [modulated: rc 101, ran 4, compile ok, failed ['deny_a_modulated_channel_hiding_behind_a_steady_one', 'deny_modulated_hum_only_in_the_phone_band_passing_a_scrub', 'deny_modulated_hum_passing_a_scrub', 'deny_one_modulated_supply_hiding_behind_a_clean_one']]

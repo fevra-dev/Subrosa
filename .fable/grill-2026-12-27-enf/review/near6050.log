@@ -1,0 +1,19 @@
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 1 check 1 exit 0 before 2.31 after lo:0.89/0/92 hi:0.93/1/23 all:0.92/1/26 side:0.96/1/16 best:0.97/4/1 k7 wrong 0.95 ['[1, 2] of 50.00 Hz', '[1] of 60.02 Hz']
+loud 50 + quiet 60 on 1-10 only 1 check 1 exit 0 before 1.09 after lo:0.90/0/73 hi:0.89/-0/118 all:0.91/0/95 side:0.97/1/30 best:0.95/2/2 k9 wrong 0.94 ['[1, 2] of 50.00 Hz', '[1] of 60.00 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 2 check 1 exit 0 before 2.09 after lo:0.91/0/86 hi:2.02/24/0 all:1.75/18/0 side:0.94/-1/157 best:1.99/20/0 k18 wrong 0.95 ['[1, 2, 3] of 50.01 Hz']
+loud 50 + quiet 60 on 1-10 only 2 check 1 exit 3 before 1.09 after lo:0.88/-0/112 hi:0.85/-0/134 all:0.89/-1/142 side:0.94/-1/168 best:1.09/4/0 k18 wrong 0.96 ['[1, 2, 3] of 50.01 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 3 check 1 exit 0 before 1.98 after lo:0.97/1/18 hi:0.81/-1/144 all:0.93/0/81 side:0.96/0/76 best:0.92/-0/95 k1 wrong 0.95 ['[1, 2, 3] of 49.99 Hz', '[1] of 60.00 Hz']
+loud 50 + quiet 60 on 1-10 only 3 check 1 exit 0 before 1.27 after lo:0.98/2/5 hi:0.86/-0/129 all:0.95/1/37 side:0.97/1/43 best:0.95/2/6 k4 wrong 1.15 ['[1, 2, 3] of 49.99 Hz', '[1] of 60.00 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 4 check 1 exit 0 before 2.23 after lo:0.98/2/2 hi:0.84/-0/136 all:0.96/1/16 side:0.92/-1/178 best:0.92/2/3 k8 wrong 1.07 ['[1, 2, 3] of 50.02 Hz', '[1] of 60.00 Hz']
+loud 50 + quiet 60 on 1-10 only 4 check 1 exit 0 before 1.11 after lo:0.90/0/90 hi:0.87/0/81 all:0.90/0/79 side:0.92/-1/181 best:1.04/4/0 k18 wrong 0.96 ['[1, 2, 3] of 50.02 Hz', '[1] of 60.00 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 5 check 1 exit 0 before 1.98 after lo:0.86/-1/136 hi:1.88/21/0 all:1.64/15/0 side:0.93/-0/101 best:1.98/19/0 k13 wrong 0.93 ['[1, 2, 3] of 50.01 Hz']
+loud 50 + quiet 60 on 1-10 only 5 check 1 exit 0 before 1.01 after lo:0.89/2/7 hi:0.93/2/12 all:1.00/3/1 side:0.91/-1/140 best:1.01/4/0 k13 wrong 0.93 ['[1, 2, 3] of 50.01 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 6 check 1 exit 0 before 1.95 after lo:0.93/2/5 hi:1.90/22/0 all:1.58/14/0 side:0.93/-1/161 best:1.55/10/0 k12 wrong 0.96 ['[1, 3] of 50.02 Hz']
+loud 50 + quiet 60 on 1-10 only 6 check 1 exit 0 before 1.20 after lo:0.88/-1/141 hi:1.00/2/1 all:0.95/1/17 side:0.93/-1/159 best:0.97/3/2 k11 wrong 0.97 ['[1, 3] of 50.02 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 7 check 1 exit 0 before 2.16 after lo:0.96/3/2 hi:0.91/1/30 all:0.96/1/20 side:0.98/2/10 best:1.12/6/0 k10 wrong 0.99 ['[1, 2] of 49.98 Hz', '[1] of 59.99 Hz']
+loud 50 + quiet 60 on 1-10 only 7 check 1 exit 0 before 1.06 after lo:0.88/0/91 hi:0.86/-0/122 all:0.90/-0/111 side:0.98/1/21 best:0.97/2/2 k2 wrong 0.97 ['[1, 2] of 49.98 Hz', '[1] of 59.99 Hz']
+loud 50 (1-3) + quiet 60 (1-20, -38 dB) 8 check 1 exit 0 before 1.84 after lo:0.89/-0/113 hi:1.85/19/0 all:1.54/13/0 side:0.95/-0/119 best:1.79/16/0 k14 wrong 0.97 ['[1, 2, 3] of 50.00 Hz']
+loud 50 + quiet 60 on 1-10 only 8 check 1 exit 0 before 1.01 after lo:0.89/0/95 hi:0.88/1/33 all:0.90/-1/141 side:0.97/1/54 best:0.95/1/60 k1 wrong 1.13 ['[1, 2, 3] of 50.00 Hz']
+== loud 50 (1-3) + quiet 60 (1-20, -38 dB) {'n': 8, 'before': 8, 'found': 8, 'exits': {0: 8}, 'exit0': 8, 'leak': 4, 'lo_only': 0, 'wrong': 0}
+== loud 50 + quiet 60 on 1-10 only {'n': 8, 'before': 0, 'found': 8, 'exits': {0: 7, 3: 1}, 'exit0': 7, 'leak': 0, 'lo_only': 0, 'wrong': 0}
+rc=0

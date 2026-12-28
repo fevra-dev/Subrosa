@@ -1,0 +1,113 @@
+# 2026-12-28, prototype on a copy: harmonics that do not stand out are replaced too, at REST times the usual width. 12 of the operator's files, 4 of speech
+file 1          rest as built exit 0 scrubbed yes | loudness +0.01 dB | bands: mean 0.72 most 3.54 | worst more than as built 0.00
+file 1          rest 0.05     exit 0 scrubbed yes | loudness -0.10 dB | bands: mean 2.94 most 5.40 | worst more than as built 5.40
+file 1          rest 0.1      exit 0 scrubbed yes | loudness -0.18 dB | bands: mean 3.31 most 6.42 | worst more than as built 6.42
+file 1          rest 0.2      exit 0 scrubbed yes | loudness -0.33 dB | bands: mean 4.05 most 7.97 | worst more than as built 7.97
+file 1          rest 0.5      exit 0 scrubbed yes | loudness -0.68 dB | bands: mean 5.56 most 10.82 | worst more than as built 10.82
+file 2          rest as built exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 2          rest 0.05     exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 2          rest 0.1      exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 2          rest 0.2      exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 2          rest 0.5      exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 3          rest as built exit 4 scrubbed yes | loudness -1.39 dB | bands: mean 2.49 most 6.82 | worst more than as built 0.00
+file 3          rest 0.05     exit 4 scrubbed yes | loudness -1.45 dB | bands: mean 2.61 most 6.81 | worst more than as built 0.59
+file 3          rest 0.1      exit 4 scrubbed yes | loudness -1.49 dB | bands: mean 2.67 most 7.07 | worst more than as built 0.93
+file 3          rest 0.2      exit 4 scrubbed yes | loudness -1.57 dB | bands: mean 2.81 most 7.02 | worst more than as built 1.15
+file 3          rest 0.5      exit 4 scrubbed yes | loudness -1.71 dB | bands: mean 3.14 most 6.87 | worst more than as built 2.32
+file 4          rest as built exit 4 scrubbed yes | loudness -0.02 dB | bands: mean 0.84 most 3.57 | worst more than as built 0.00
+file 4          rest 0.05     exit 4 scrubbed yes | loudness -0.03 dB | bands: mean 1.18 most 3.38 | worst more than as built 1.03
+file 4          rest 0.1      exit 4 scrubbed yes | loudness -0.05 dB | bands: mean 1.30 most 3.46 | worst more than as built 1.30
+file 4          rest 0.2      exit 4 scrubbed yes | loudness -0.13 dB | bands: mean 1.48 most 3.63 | worst more than as built 2.04
+file 4          rest 0.5      exit 4 scrubbed yes | loudness -0.54 dB | bands: mean 2.01 most 3.37 | worst more than as built 3.01
+file 5          rest as built exit 4 scrubbed yes | loudness -0.13 dB | bands: mean 0.51 most 2.37 | worst more than as built 0.00
+file 5          rest 0.05     exit 4 scrubbed yes | loudness -0.15 dB | bands: mean 0.69 most 2.20 | worst more than as built 0.68
+file 5          rest 0.1      exit 4 scrubbed yes | loudness -0.20 dB | bands: mean 0.76 most 2.37 | worst more than as built 0.90
+file 5          rest 0.2      exit 4 scrubbed yes | loudness -0.30 dB | bands: mean 0.89 most 2.25 | worst more than as built 1.36
+file 5          rest 0.5      exit 4 scrubbed yes | loudness -0.59 dB | bands: mean 1.40 most 2.77 | worst more than as built 2.77
+file 6          rest as built exit 4 scrubbed yes | loudness -0.22 dB | bands: mean 0.75 most 4.21 | worst more than as built 0.00
+file 6          rest 0.05     exit 4 scrubbed yes | loudness -0.22 dB | bands: mean 0.94 most 4.04 | worst more than as built 0.70
+file 6          rest 0.1      exit 4 scrubbed yes | loudness -0.22 dB | bands: mean 1.03 most 4.41 | worst more than as built 0.90
+file 6          rest 0.2      exit 4 scrubbed yes | loudness -0.23 dB | bands: mean 1.18 most 3.83 | worst more than as built 1.54
+file 6          rest 0.5      exit 4 scrubbed yes | loudness -0.29 dB | bands: mean 1.71 most 4.10 | worst more than as built 2.83
+file 7          rest as built exit 4 scrubbed yes | loudness -0.11 dB | bands: mean 0.25 most 1.72 | worst more than as built 0.00
+file 7          rest 0.05     exit 4 scrubbed yes | loudness -0.23 dB | bands: mean 0.53 most 1.54 | worst more than as built 0.86
+file 7          rest 0.1      exit 4 scrubbed yes | loudness -0.34 dB | bands: mean 0.66 most 1.47 | worst more than as built 1.06
+file 7          rest 0.2      exit 4 scrubbed yes | loudness -0.53 dB | bands: mean 0.93 most 1.76 | worst more than as built 1.76
+file 7          rest 0.5      exit 4 scrubbed yes | loudness -1.11 dB | bands: mean 1.80 most 3.53 | worst more than as built 3.53
+file 8          rest as built exit 0 scrubbed yes | loudness -0.33 dB | bands: mean 0.49 most 3.28 | worst more than as built 0.00
+file 8          rest 0.05     exit 0 scrubbed yes | loudness -0.34 dB | bands: mean 0.69 most 3.38 | worst more than as built 0.71
+file 8          rest 0.1      exit 0 scrubbed yes | loudness -0.35 dB | bands: mean 0.72 most 3.44 | worst more than as built 0.82
+file 8          rest 0.2      exit 0 scrubbed yes | loudness -0.36 dB | bands: mean 0.83 most 3.09 | worst more than as built 1.34
+file 8          rest 0.5      exit 0 scrubbed yes | loudness -0.43 dB | bands: mean 1.23 most 3.45 | worst more than as built 2.42
+file 9          rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.69 most 3.84 | worst more than as built 0.00
+file 9          rest 0.05     exit 4 scrubbed yes | loudness -0.05 dB | bands: mean 0.78 most 3.83 | worst more than as built 0.47
+file 9          rest 0.1      exit 4 scrubbed yes | loudness -0.08 dB | bands: mean 0.97 most 4.00 | worst more than as built 0.64
+file 9          rest 0.2      exit 4 scrubbed yes | loudness -0.13 dB | bands: mean 1.22 most 4.16 | worst more than as built 1.41
+file 9          rest 0.5      exit 0 scrubbed yes | loudness -0.28 dB | bands: mean 1.80 most 4.81 | worst more than as built 2.89
+file 10         rest as built exit 0 scrubbed yes | loudness -0.11 dB | bands: mean 0.48 most 3.17 | worst more than as built 0.00
+file 10         rest 0.05     exit 0 scrubbed yes | loudness -0.12 dB | bands: mean 0.72 most 3.55 | worst more than as built 0.76
+file 10         rest 0.1      exit 0 scrubbed yes | loudness -0.15 dB | bands: mean 0.75 most 3.35 | worst more than as built 0.92
+file 10         rest 0.2      exit 0 scrubbed yes | loudness -0.21 dB | bands: mean 0.91 most 3.72 | worst more than as built 1.52
+file 10         rest 0.5      exit 0 scrubbed yes | loudness -0.41 dB | bands: mean 1.30 most 3.20 | worst more than as built 3.00
+file 11         rest as built exit 0 scrubbed yes | loudness -0.06 dB | bands: mean 0.64 most 2.77 | worst more than as built 0.00
+file 11         rest 0.05     exit 0 scrubbed yes | loudness -1.24 dB | bands: mean 3.02 most 6.98 | worst more than as built 6.98
+file 11         rest 0.1      exit 0 scrubbed yes | loudness -1.04 dB | bands: mean 2.81 most 7.13 | worst more than as built 7.13
+file 11         rest 0.2      exit 0 scrubbed yes | loudness -0.28 dB | bands: mean 1.58 most 3.32 | worst more than as built 3.31
+file 11         rest 0.5      exit 0 scrubbed yes | loudness -1.01 dB | bands: mean 2.42 most 5.22 | worst more than as built 5.22
+file 12         rest as built exit 4 scrubbed yes | loudness -0.19 dB | bands: mean 0.53 most 1.81 | worst more than as built 0.00
+file 12         rest 0.05     exit 4 scrubbed yes | loudness -0.25 dB | bands: mean 0.72 most 2.23 | worst more than as built 0.75
+file 12         rest 0.1      exit 4 scrubbed yes | loudness -0.27 dB | bands: mean 0.77 most 2.22 | worst more than as built 0.97
+file 12         rest 0.2      exit 4 scrubbed yes | loudness -0.33 dB | bands: mean 0.95 most 2.35 | worst more than as built 1.23
+file 12         rest 0.5      exit 4 scrubbed yes | loudness -0.59 dB | bands: mean 1.32 most 2.48 | worst more than as built 2.43
+speech Samantha rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.62 most 4.83 | worst more than as built 0.00
+speech Samantha rest 0.05     exit 0 scrubbed yes | loudness -0.08 dB | bands: mean 1.39 most 4.80 | worst more than as built 2.46
+speech Samantha rest 0.1      exit 0 scrubbed yes | loudness -0.14 dB | bands: mean 1.57 most 5.04 | worst more than as built 2.33
+speech Samantha rest 0.2      exit 0 scrubbed yes | loudness -0.23 dB | bands: mean 1.94 most 4.96 | worst more than as built 3.28
+speech Samantha rest 0.5      exit 0 scrubbed yes | loudness -0.49 dB | bands: mean 2.78 most 5.15 | worst more than as built 5.15
+speech Daniel   rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.61 most 2.61 | worst more than as built 0.00
+speech Daniel   rest 0.05     exit 0 scrubbed yes | loudness -0.09 dB | bands: mean 1.07 most 2.59 | worst more than as built 1.95
+speech Daniel   rest 0.1      exit 0 scrubbed yes | loudness -0.15 dB | bands: mean 1.27 most 3.12 | worst more than as built 2.20
+speech Daniel   rest 0.2      exit 0 scrubbed yes | loudness -0.28 dB | bands: mean 1.53 most 2.98 | worst more than as built 2.98
+speech Daniel   rest 0.5      exit 0 scrubbed yes | loudness -0.61 dB | bands: mean 2.20 most 4.47 | worst more than as built 4.47
+speech Karen    rest as built exit 0 scrubbed yes | loudness +0.01 dB | bands: mean 0.34 most 1.59 | worst more than as built 0.00
+speech Karen    rest 0.05     exit 0 scrubbed yes | loudness -0.08 dB | bands: mean 1.37 most 3.86 | worst more than as built 3.86
+speech Karen    rest 0.1      exit 0 scrubbed yes | loudness -0.14 dB | bands: mean 1.61 most 5.10 | worst more than as built 5.09
+speech Karen    rest 0.2      exit 0 scrubbed yes | loudness -0.38 dB | bands: mean 2.51 most 6.14 | worst more than as built 6.13
+speech Karen    rest 0.5      exit 0 scrubbed yes | loudness -0.61 dB | bands: mean 3.11 most 8.02 | worst more than as built 8.02
+speech Rishi    rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.50 most 2.43 | worst more than as built 0.00
+speech Rishi    rest 0.05     exit 0 scrubbed yes | loudness -0.09 dB | bands: mean 1.03 most 2.63 | worst more than as built 1.65
+speech Rishi    rest 0.1      exit 0 scrubbed yes | loudness -0.16 dB | bands: mean 1.21 most 2.35 | worst more than as built 2.22
+speech Rishi    rest 0.2      exit 0 scrubbed yes | loudness -0.30 dB | bands: mean 1.56 most 2.97 | worst more than as built 2.97
+speech Rishi    rest 0.5      exit 0 scrubbed yes | loudness -0.67 dB | bands: mean 2.29 most 5.10 | worst more than as built 5.10
+rest 0.05: 15 files; more loudness change: most 1.18 dB; worst band: median file 0.86, worst file 6.98 dB; files over the mark 7
+rest 0.1: 15 files; more loudness change: most 0.98 dB; worst band: median file 1.06, worst file 7.13 dB; files over the mark 8
+rest 0.2: 15 files; more loudness change: most 0.42 dB; worst band: median file 1.76, worst file 7.97 dB; files over the mark 15
+rest 0.5: 15 files; more loudness change: most 1.00 dB; worst band: median file 3.01, worst file 10.82 dB; files over the mark 15
+# the same on clipped hum, m_distort.py (does not undo the notches)
+== rest 0.05
+clipped                     hum 0.02 seed  1 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  2 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  3 exit 3 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  4 exit 0 | 1-20: -  >20: -  folded: {119: 1.3}
+clipped                     hum 0.02 seed  5 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  6 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  7 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  8 exit 0 | 1-20: -  >20: -  folded: -
+== rest 0.1
+clipped                     hum 0.02 seed  1 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  2 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  3 exit 3 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  4 exit 0 | 1-20: -  >20: -  folded: {119: 1.3}
+clipped                     hum 0.02 seed  5 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  6 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  7 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  8 exit 0 | 1-20: -  >20: -  folded: -
+== rest 0.2
+clipped                     hum 0.02 seed  1 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  2 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  3 exit 3 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  4 exit 3 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  5 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  6 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  7 exit 0 | 1-20: -  >20: -  folded: -
+clipped                     hum 0.02 seed  8 exit 0 | 1-20: -  >20: -  folded: -

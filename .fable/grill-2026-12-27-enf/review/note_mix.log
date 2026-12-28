@@ -1,0 +1,24 @@
+no hum (control)                           found 0, missed 5, could not check 0 of 5
+no note                                    found 5, missed 0, could not check 0 of 5
+note in right only, 3e-05                  found 5, missed 0, could not check 0 of 5
+note in right only, 0.0001                 found 5, missed 0, could not check 0 of 5
+note in right only, 0.0003                 found 5, missed 0, could not check 0 of 5
+note in right only, 0.001                  found 5, missed 0, could not check 0 of 5
+note in right only, 0.0015                 found 5, missed 0, could not check 0 of 5
+note in right only, 0.002                  found 5, missed 0, could not check 0 of 5
+note in right only, 0.003                  found 5, missed 0, could not check 0 of 5
+note panned like the sound, 3e-05          found 5, missed 0, could not check 0 of 5
+note panned like the sound, 0.0001         found 5, missed 0, could not check 0 of 5
+note panned like the sound, 0.0003         found 5, missed 0, could not check 0 of 5
+note panned like the sound, 0.001          found 5, missed 0, could not check 0 of 5
+note panned like the sound, 0.0015         found 5, missed 0, could not check 0 of 5
+note panned like the sound, 0.002          found 3, missed 0, could not check 2 of 5
+note panned like the sound, 0.003          found 2, missed 0, could not check 3 of 5
+note in both alike, 3e-05                  found 5, missed 0, could not check 0 of 5
+note in both alike, 0.0001                 found 5, missed 0, could not check 0 of 5
+note in both alike, 0.0003                 found 5, missed 0, could not check 0 of 5
+note in both alike, 0.001                  found 5, missed 0, could not check 0 of 5
+note in both alike, 0.0015                 found 5, missed 0, could not check 0 of 5
+note in both alike, 0.002                  found 5, missed 0, could not check 0 of 5
+note in both alike, 0.003                  found 5, missed 0, could not check 0 of 5
+sound under 330 Hz in the middle           found 4, missed 1, could not check 0 of 5

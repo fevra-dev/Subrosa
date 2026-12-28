@@ -1,0 +1,30 @@
+# 2026-12-28. Exit codes and sound of scrub --always; o is 9b23a42, nw narrow bands (a twentieth) with loudness measured over 8 s, fx over 2 s (as built); w0.1 to w0.5 wider, over 2 s.
+# Run with the first version of o_always.py, same seeds and material.
+gaps -40 dB o     refused 6/24
+gaps -40 dB nw    refused 17/24
+gaps -40 dB fx    refused 6/24
+gaps -40 dB w0.1  refused 9/24
+gaps -40 dB w0.2  refused 13/24
+gaps -40 dB w0.5  refused 6/24
+gaps -60 dB o     refused 7/24
+gaps -60 dB nw    refused 23/24
+gaps -60 dB fx    refused 12/24
+gaps -60 dB w0.1  refused 18/24
+gaps -60 dB w0.2  refused 21/24
+gaps -60 dB w0.5  refused 12/24
+--always o     codes 0444444000040030443304030000 | worst band more: median 0.00 most 0.00 | most in a band: median 4.61
+--always fx    codes 0444444000340030443003030000 | worst band more: median 0.62 most 5.35 | most in a band: median 4.58
+--always w0.1  codes 0443444040040030443004040000 | worst band more: median 0.81 most 6.44 | most in a band: median 4.65
+--always w0.2  codes 0444444030040030443004040000 | worst band more: median 1.26 most 8.06 | most in a band: median 4.58
+--always w0.5  codes 0444444000040030443000030000 | worst band more: median 2.49 most 11.13 | most in a band: median 5.02
+# tests/grid_log.rs on a copy with 15 recordings, the true log's lead after --always, as built; the first line is from the run that led to the repeats
+clipped-always: 13 of 15 passed, [0.97, 1.01, 1.05, 1.10, 1.10, 1.14, 1.15, 1.15, 1.16, 1.21, 1.23, 1.45, 1.54]
+== run 1
+clipped-always: 14 of 15 passed, [0.98, 0.98, 0.99, 1.02, 1.02, 1.03, 1.07, 1.10, 1.10, 1.13, 1.14, 1.15, 1.17, 1.21]
+== run 2
+clipped-always: 12 of 15 passed, [0.95, 1.00, 1.02, 1.03, 1.04, 1.06, 1.10, 1.14, 1.17, 1.20, 1.25, 1.26]
+== control
+steady-always: 15 of 15 passed, [0.97, 0.97, 0.99, 1.00, 1.01, 1.02, 1.05, 1.05, 1.07, 1.13, 1.14, 1.16, 1.17, 1.18, 1.27]
+# with loudness over 8 s
+clipped-always: 13 of 15 passed, [0.98, 0.98, 1.01, 1.06, 1.07, 1.10, 1.11, 1.14, 1.15, 1.19, 1.21, 1.22, 1.23]
+steady-always: 15 of 15 passed, [0.97, 1.01, 1.01, 1.02, 1.08, 1.09, 1.10, 1.13, 1.16, 1.17, 1.21, 1.26, 1.30, 1.35, 1.38]

@@ -1,0 +1,8 @@
+untouched                  ESTOI median 1.000, 1.000 to 1.000, 10 files
+scrub                      ESTOI median 1.000, 1.000 to 1.000, 10 files
+scrub --always             ESTOI median 0.626, 0.612 to 0.639, 10 files
+scrub --always, older      ESTOI median 0.725, 0.711 to 0.738, 10 files
+steady noise 20 dB below   ESTOI median 0.869, 0.768 to 0.925, 10 files
+steady noise 15 dB below   ESTOI median 0.779, 0.685 to 0.846, 10 files
+steady noise 10 dB below   ESTOI median 0.667, 0.594 to 0.722, 10 files
+steady noise 5 dB below    ESTOI median 0.544, 0.500 to 0.575, 10 files

@@ -25,6 +25,8 @@ pub struct Audio {
     pub channels: Vec<Vec<f32>>,
     /// Four-character ids of chunks that were present and dropped.
     pub dropped_chunks: Vec<String>,
+    /// How much shorter the sound is than the file's header says.
+    pub missing_bytes: usize,
 }
 
 /// Why a file could not be read or written.
@@ -61,6 +63,7 @@ pub fn decode(bytes: &[u8]) -> Result<Audio, WavError> {
         return err("not a RIFF/WAVE file");
     }
     let (mut fmt_chunk, mut data, mut dropped) = (None, None, Vec::new());
+    let mut missing_bytes = 0;
     let mut i = 12;
     while i + 8 <= bytes.len() {
         let id = &bytes[i..i + 4];
@@ -72,8 +75,12 @@ pub fn decode(bytes: &[u8]) -> Result<Audio, WavError> {
             .unwrap_or(bytes.len());
         match id {
             b"fmt " => fmt_chunk = Some(&bytes[start..end]),
-            b"data" => data = Some(&bytes[start..end]),
-            other => dropped.push(String::from_utf8_lossy(other).into_owned()),
+            b"data" if data.is_some() => return err("more than one data chunk"),
+            b"data" => {
+                data = Some(&bytes[start..end]);
+                missing_bytes = size - (end - start);
+            }
+            other => dropped.push(other.escape_ascii().to_string()),
         }
         i = end + (size & 1); // chunks are word-aligned
     }
@@ -126,6 +133,7 @@ pub fn decode(bytes: &[u8]) -> Result<Audio, WavError> {
         encoding,
         channels,
         dropped_chunks: dropped,
+        missing_bytes,
     })
 }
 
@@ -143,6 +151,7 @@ pub fn encode(a: &Audio) -> Result<Vec<u8>, WavError> {
         Encoding::Float32 => (3, 32),
     };
     let width = (bits / 8) as usize;
+    let whole = |v: f32, full: f64| (v as f64 * full).round().clamp(-full, full - 1.0) as i32;
     let frames = a.channels[0].len();
     let data_len = frames * nch * width;
     let pad = data_len & 1;
@@ -164,18 +173,16 @@ pub fn encode(a: &Audio) -> Result<Vec<u8>, WavError> {
     out.extend_from_slice(&(data_len as u32).to_le_bytes());
     for n in 0..frames {
         for ch in &a.channels {
-            let v = ch[n].clamp(-1.0, 1.0);
+            let v = ch[n];
             match a.encoding {
                 Encoding::Int(16) => {
-                    out.extend_from_slice(&((v * 32767.0).round() as i16).to_le_bytes())
+                    out.extend_from_slice(&(whole(v, 32_768.0) as i16).to_le_bytes())
                 }
                 Encoding::Int(24) => {
-                    out.extend_from_slice(&((v * 8_388_607.0).round() as i32).to_le_bytes()[..3])
+                    out.extend_from_slice(&whole(v, 8_388_608.0).to_le_bytes()[..3])
                 }
-                Encoding::Int(_) => out.extend_from_slice(
-                    &((v as f64 * 2_147_483_647.0).round() as i32).to_le_bytes(),
-                ),
-                Encoding::Float32 => out.extend_from_slice(&ch[n].to_le_bytes()),
+                Encoding::Int(_) => out.extend_from_slice(&whole(v, 2_147_483_648.0).to_le_bytes()),
+                Encoding::Float32 => out.extend_from_slice(&v.to_le_bytes()),
             }
         }
     }

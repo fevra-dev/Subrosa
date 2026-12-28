@@ -354,7 +354,7 @@ mod tests {
         // the sound beside the fill only, and noise alone averages about 1.
         let scores = (1..=4).map(|seed| {
             let mut x = [noise(seed, 60)];
-            crate::replace_always(&mut x, RATE, &Settings::default()).unwrap();
+            crate::replace_always(&mut x, RATE, &[], &Settings::default()).unwrap();
             search(&x[0], RATE).unwrap().harmonics.score
         });
         let mean = scores.sum::<f64>() / 4.0;

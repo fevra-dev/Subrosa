@@ -17,8 +17,9 @@ const USAGE: &str = "usage:
   subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
 
 --always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
-because hum too quiet to notice can still date a recording. Quiet hum above the 10th
-harmonic stays, and so does the trace beside hum whose level is modulated.
+because hum too quiet to notice can still date a recording. If hum is found, it also
+replaces narrow bands at its harmonics up to the 20th (or N). Without any, quiet hum
+above the 10th stays, and so does the trace beside hum whose level is modulated.
 Do not rely on scrub to protect a source yet, with or without --always.
 
 exit codes: 0 no trace found, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
@@ -98,8 +99,11 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
         );
     }
     if always {
-        replace_always(&mut a.channels, a.rate, s).map_err(|e| e.to_string())?;
+        replace_always(&mut a.channels, a.rate, &removed, s).map_err(|e| e.to_string())?;
         println!("replaced harmonics 1 to {ALWAYS_HARMONICS} of 50 and 60 Hz, hum or not");
+        if !removed.is_empty() {
+            println!("replaced narrow bands at the higher harmonics of the supplies found");
+        }
     }
     let bytes = wav::encode(&a).map_err(|e| e.to_string())?;
     let written = wav::decode(&bytes).map_err(|e| e.to_string())?;

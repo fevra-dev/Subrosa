@@ -767,6 +767,8 @@ fn notch_zero_phase(x: &mut [f64], freq: f64, width: f64, rate: f64) {
 pub struct Notched {
     /// The supply frequency, in Hz.
     pub centre_hz: f64,
+    /// The range it moved in, without the outermost twentieths, in Hz.
+    pub span_hz: [f64; 2],
     /// Harmonics found carrying hum and notched.
     pub harmonics: Vec<usize>,
     /// The trace as it was before; `None` when the audio was too short to read one.
@@ -832,23 +834,25 @@ pub fn scrub(
                 if harmonics.is_empty() {
                     break;
                 }
-                let line = Notched {
-                    centre_hz: r.centre_hz,
-                    harmonics,
-                    trace: read_trace(channels, rate, &r),
-                    mix: r.mix,
-                };
+                let trace = read_trace(channels, rate, &r);
                 let mut track = r.track;
                 track.sort_by(f64::total_cmp);
                 let at = |part: f64| track[((track.len() - 1) as f64 * part) as usize];
-                let supplies = [at(0.05), r.centre_hz, at(0.95)];
-                replace_with_noise(channels, rate, &line, &supplies, s)?;
+                let line = Notched {
+                    centre_hz: r.centre_hz,
+                    span_hz: [at(0.05), at(0.95)],
+                    harmonics,
+                    trace,
+                    mix: r.mix,
+                };
+                replace_with_noise(channels, rate, &line, s)?;
                 done.push(line);
             }
             Verdict::CouldNotCheck(_) if r.harmonics.is_empty() => {
                 for centre_hz in [50.0, 60.0] {
                     let line = Notched {
                         centre_hz,
+                        span_hz: [centre_hz; 2],
                         harmonics: vec![1, 2, 3],
                         trace: None,
                         mix: Vec::new(),
@@ -856,7 +860,7 @@ pub fn scrub(
                     for c in channels.iter_mut() {
                         let mut x: Vec<f64> = c.iter().map(|&v| v as f64).collect();
                         for &k in &line.harmonics {
-                            notch(&mut x, k, &[centre_hz; 3], rate, s);
+                            notch(&mut x, k, &line, rate, s);
                         }
                         c.iter_mut().zip(x).for_each(|(o, v)| *o = v as f32);
                     }
@@ -917,18 +921,28 @@ pub fn still_readable(
     )
 }
 
-/// Highest harmonic replaced by [`replace_always`].
+/// Highest harmonic [`replace_always`] replaces whether or not there is hum.
 pub const ALWAYS_HARMONICS: usize = 10;
+
+/// Width of the bands [`replace_always`] replaces above that, as a part of the usual width. At half
+/// the usual width they changed speech and music by up to 11 dB in a third of an octave (ADR-0013, Y5).
+const NARROW: f64 = 0.05;
 
 /// Replace the first [`ALWAYS_HARMONICS`] harmonics of both grids with noise in every channel,
 /// whether or not any hum was found.
 ///
 /// Hum too quiet for [`analyse`] to notice can still be matched against a grid's log. This removes
-/// it unseen, at the cost of narrow bands of the recording. Hum on higher harmonics stays. It covers supplies within about 0.2 Hz
-/// of 50 or 60 Hz, which is where logged grids stay. Run [`scrub`] first, for hum that stands out.
+/// it unseen, at the cost of narrow bands of the recording. It covers supplies within about 0.2 Hz
+/// of 50 or 60 Hz, which is where logged grids stay.
+///
+/// Run [`scrub`] first, for hum that stands out, and pass what it `removed`. The other examined
+/// harmonics of those supplies are replaced too, because clipping spreads loud hum onto more of them,
+/// some too quiet to notice. Those bands are much narrower, as the hum's wander is known. Without
+/// hum that stands out, quiet hum above the first [`ALWAYS_HARMONICS`] stays.
 pub fn replace_always(
     channels: &mut [Vec<f32>],
     rate: u32,
+    removed: &[Notched],
     s: &Settings,
 ) -> Result<(), RngUnavailable> {
     // Quiet hum needs less depth than loud hum, so half the width spares more of the recording.
@@ -940,23 +954,49 @@ pub fn replace_always(
     for centre_hz in [50.0, 60.0] {
         let line = Notched {
             centre_hz,
+            span_hz: [centre_hz - 0.1, centre_hz + 0.1],
             harmonics: (1..=ALWAYS_HARMONICS)
                 .take_while(|&k| k as f64 * (centre_hz + 1.0) + 10.0 < 0.38 * rate as f64)
                 .collect(),
             trace: None,
             mix: Vec::new(),
         };
-        let supplies = [centre_hz - 0.1, centre_hz, centre_hz + 0.1];
-        replace_with_noise(channels, rate, &line, &supplies, &narrow)?;
+        replace_with_noise(channels, rate, &line, &narrow)?;
+    }
+    let narrower = Settings {
+        notch_width_hz: NARROW * s.notch_width_hz,
+        // Sound that suddenly gets quieter must not leave loud noise behind: a narrow band of it looks like hum.
+        window_s: s.window_s / 4.0,
+        ..s.clone()
+    };
+    for (i, line) in removed.iter().enumerate() {
+        let same = |other: &&Notched| (other.centre_hz - line.centre_hz).abs() < s.wander_hz;
+        if removed[..i].iter().any(|other| same(&other)) {
+            continue;
+        }
+        let replaced: Vec<usize> = removed
+            .iter()
+            .filter(same)
+            .flat_map(|other| other.harmonics.iter().copied())
+            .collect();
+        let rest = Notched {
+            harmonics: usable_harmonics(rate as f64, s)
+                .into_iter()
+                .filter(|k| *k > ALWAYS_HARMONICS && !replaced.contains(k))
+                .collect(),
+            ..line.clone()
+        };
+        replace_with_noise(channels, rate, &rest, &narrower)?;
     }
     Ok(())
 }
 
-/// Notch harmonic `k` at each of the supply frequencies the hum was seen at, so its whole wander
-/// falls inside the deep part.
-fn notch(x: &mut [f64], k: usize, supplies: &[f64], rate: u32, s: &Settings) {
+/// Notch harmonic `k` of `line` at the middle and both ends of the range the supply moved in, so its
+/// whole wander falls inside the deep part.
+fn notch(x: &mut [f64], k: usize, line: &Notched, rate: u32, s: &Settings) {
     let kf = k as f64;
-    for f in supplies.iter().map(|f| kf * f) {
+    let [low, high] = line.span_hz;
+    for f in [low, line.centre_hz, high].map(|f| kf * f) {
         if f + kf * s.notch_width_hz < 0.5 * rate as f64 {
             notch_zero_phase(x, f, kf * s.notch_width_hz, rate as f64);
         }
@@ -972,7 +1012,6 @@ fn replace_with_noise(
     channels: &mut [Vec<f32>],
     rate: u32,
     line: &Notched,
-    supplies: &[f64],
     s: &Settings,
 ) -> Result<(), RngUnavailable> {
     let mixes = noise_mixes(channels, rate, line, s);
@@ -980,7 +1019,7 @@ fn replace_with_noise(
     let mut out: Vec<Vec<f64>> = channels.iter().map(wide).collect();
     for x in &mut out {
         for &k in &line.harmonics {
-            notch(x, k, supplies, rate, s);
+            notch(x, k, line, rate, s);
         }
     }
     // Clips too short to measure stay unfilled.
@@ -989,7 +1028,7 @@ fn replace_with_noise(
         let white = white_noise(channels[0].len())?;
         for (&k, mixes) in line.harmonics.iter().zip(mixes.iter().flatten()) {
             let mut rest = white.clone();
-            notch(&mut rest, k, supplies, rate, s);
+            notch(&mut rest, k, line, rate, s);
             for (channel, x) in out.iter_mut().enumerate() {
                 for (n, ((v, w), r)) in x.iter_mut().zip(&white).zip(&rest).enumerate() {
                     let (i, part) = window_at(n as f64 / rate as f64, mixes.len(), s);

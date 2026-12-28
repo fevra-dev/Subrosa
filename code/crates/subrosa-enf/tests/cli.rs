@@ -676,6 +676,43 @@ fn deny_digital_silence_wiping_the_recording() {
 }
 
 #[test]
+fn always_goes_above_the_tenth_harmonic_only_where_hum_was_found() {
+    for (name, level, expected) in [("high-hum", 0.02, true), ("high-none", 0.0, false)] {
+        let x = mix(&Rng(25).noise(60), &hum(60, 60.0, &[1, 2, 3], level), 1.0);
+        let path = write(name, vec![x], wav::Encoding::Float32);
+        let (_, text, out) = scrub_always(&path);
+        let (before, after) = (&read(&path)[0], &read(&out)[0]);
+        let change: Vec<f32> = before.iter().zip(after).map(|(a, b)| a - b).collect();
+        for k in 11..=20 {
+            let share = |distances: &[f64]| {
+                power_near(&change, k, distances) / power_near(before, k, distances)
+            };
+            let at = share(&[0.0, 0.02, 0.04, 0.06, 0.08]);
+            assert_eq!(at > 0.1, expected, "{name}, harmonic {k}: {at:.4}\n{text}");
+            let beside = share(&[15.0, 15.02, 15.04, 15.06, 15.08]);
+            assert!(beside < 0.01, "{name}, beside {k}: {beside:.4}\n{text}");
+        }
+    }
+}
+
+#[test]
+fn deny_narrow_bands_carrying_loud_noise_into_a_quiet_part() {
+    // It would stand out there at one supply's harmonics, as hum does.
+    let half = 30 * RATE as usize;
+    let mut x = mix(&Rng(26).noise(60), &hum(60, 60.0, &[1, 2, 3], 0.02), 1.0);
+    x[half..].iter_mut().for_each(|v| *v *= 0.01);
+    let path = write("drop", vec![x], wav::Encoding::Float32);
+    let (_, text, out) = scrub_always(&path);
+    let second = RATE as usize;
+    let quiet = &read(&out)[0][half + 3 * second..half + 7 * second];
+    let level =
+        |distances: &[f64]| -> f64 { (11..=20).map(|k| power_near(quiet, k, distances)).sum() };
+    let db = 10.0 * (level(&[0.0, 0.1, 0.2]) / level(&[15.0, 15.25, 15.5])).log10();
+    println!("in the quiet part the narrow bands are {db:.1} dB against beside them");
+    assert!(db < 6.0, "{db:.1} dB\n{text}");
+}
+
+#[test]
 fn deny_always_crashing_when_few_harmonics_are_examined() {
     let path = write(
         "few",

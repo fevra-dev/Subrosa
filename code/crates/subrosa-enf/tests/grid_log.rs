@@ -244,8 +244,12 @@ fn folded_advantage(x: &[f32], rate: usize, truth: &Log, wander: f64, ks: &[usiz
 /// attacking, on each harmonic alone and on all of them together.
 fn advantage(x: &[f32], truth: &Log, wander: f64, harmonics: usize) -> f64 {
     let logs = candidates(truth, wander, BASE);
-    // The notches of a plain scrub, then those of `--always`.
-    let shapes = [(notch_offsets(truth), 1.0), ([-0.1, 0.0, 0.1], 0.5)];
+    // The notches of a plain scrub, those of `--always`, and its narrow ones above the tenth harmonic.
+    let shapes = [
+        (notch_offsets(truth), 1.0),
+        ([-0.1, 0.0, 0.1], 0.5),
+        (notch_offsets(truth), 0.05),
+    ];
     let mut views = vec![None];
     for shape in shapes {
         views.extend([1e-2, 1e-4, 1e-6, 1e-8].map(|eps| Some((shape, eps))));
@@ -441,6 +445,7 @@ fn leads_of_passed(
     name: &'static str,
     harmonics: &'static [(usize, f64)],
     change: fn(Vec<f64>) -> (Vec<f64>, usize),
+    options: &'static [&'static str],
     attack: fn(&[f32], &Log) -> f64,
 ) -> Vec<f64> {
     let runs: Vec<_> = (1..=5)
@@ -449,7 +454,7 @@ fn leads_of_passed(
                 let truth = Log::new(seed, LOUD.wander);
                 let (x, rate) = change(recording(&truth, seed, harmonics));
                 let path = write(&format!("{name}{seed}"), &x, rate, LOUD.encoding);
-                let (run, out) = scrub_again_if_refused(&path, &[]);
+                let (run, out) = scrub_again_if_refused(&path, options);
                 let code = run.status.code().unwrap();
                 assert!([0, 3, 4].contains(&code), "{name}, seed {seed}: {code}");
                 (code == 0).then(|| attack(&read(&out), &truth))
@@ -467,9 +472,10 @@ fn rounded(x: &[f64], bits: i32) -> Vec<f64> {
     x.iter().map(|v| (v * steps).round() / steps).collect()
 }
 
-fn clipped(x: Vec<f64>) -> Vec<f64> {
+fn clip(x: Vec<f64>) -> (Vec<f64>, usize) {
     let rms = (x.iter().map(|v| v * v).sum::<f64>() / x.len() as f64).sqrt();
-    x.iter().map(|v| v.clamp(-1.5 * rms, 1.5 * rms)).collect()
+    let clipped = x.iter().map(|v| v.clamp(-1.5 * rms, 1.5 * rms));
+    (clipped.collect(), RATE)
 }
 
 const HUM: &[(usize, f64)] = &[(1, 0.02), (2, 0.02), (3, 0.02)];
@@ -488,11 +494,10 @@ fn deny_dating_a_distorted_file_that_passed() {
     };
     let to_8_bits = |x: Vec<f64>| (rounded(&x, 8), RATE);
     for leads in [
-        leads_of_passed("8-bit", HUM, to_8_bits, on_every_harmonic),
-        leads_of_passed("4-bit", HUM, to_4_bits, on_every_harmonic),
+        leads_of_passed("8-bit", HUM, to_8_bits, &[], on_every_harmonic),
+        leads_of_passed("4-bit", HUM, to_4_bits, &[], on_every_harmonic),
     ] {
-        assert!(leads.len() > 2, "too few passed to judge: {leads:.2?}");
-        assert!(leads[leads.len() / 2] < DATABLE, "{LEAKS}: {leads:.2?}");
+        assert_most_undatable(leads);
     }
 }
 
@@ -503,9 +508,27 @@ const LEAKS: &str = "still datable after a scrub that exited 0";
 #[test]
 #[should_panic(expected = "still datable after a scrub that exited 0")]
 fn deny_dating_a_clipped_file() {
-    let leads = leads_of_passed("clipped", HUM, |x| (clipped(x), RATE), on_every_harmonic);
+    let leads = leads_of_passed("clipped", HUM, clip, &[], on_every_harmonic);
     let worst = leads.last().expect("some file must pass");
     assert!(*worst < DATABLE, "{LEAKS}: {leads:.2?}");
+}
+
+/// `--always` replaces the harmonics that are too quiet to notice as well, in narrow bands.
+#[test]
+fn deny_dating_a_clipped_file_after_scrub_always() {
+    let always = &["--always"];
+    assert_most_undatable(leads_of_passed(
+        "clipped-always",
+        HUM,
+        clip,
+        always,
+        on_every_harmonic,
+    ));
+}
+
+fn assert_most_undatable(leads: Vec<f64>) {
+    assert!(leads.len() > 2, "too few passed to judge: {leads:.2?}");
+    assert!(leads[leads.len() / 2] < DATABLE, "{LEAKS}: {leads:.2?}");
 }
 
 /// A known leak (ADR-0013, Y5): `scrub` looks at whole multiples of the supply, and hum folded back
@@ -525,7 +548,7 @@ fn deny_dating_a_file_sampled_without_a_filter() {
         (43, 0.005),
     ];
     let halved = |x: Vec<f64>| (x.into_iter().step_by(2).collect(), RATE / 2);
-    let leads = leads_of_passed("halved", BUZZ, halved, |x, truth| {
+    let leads = leads_of_passed("halved", BUZZ, halved, &[], |x, truth| {
         folded_advantage(x, RATE / 2, truth, LOUD.wander, &FOLDED)
     });
     let worst = leads.last().expect("some file must pass");

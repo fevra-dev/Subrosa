@@ -100,8 +100,23 @@ fn missing(a: &wav::Audio) -> String {
     )
 }
 
-/// Write `bytes` to `output`, which must not exist yet, with the permissions of `input`. Whatever
-/// goes wrong, no part of a recording is left under that name.
+/// Create `path` for writing, open to nobody who could not read or change `input`, nor to anybody the
+/// umask shuts out.
+fn create_like(input: &str, path: &str) -> std::io::Result<fs::File> {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        options.mode(fs::metadata(input)?.permissions().mode() & 0o666);
+    }
+    #[cfg(not(unix))]
+    let _ = input;
+    options.open(path)
+}
+
+/// Write `bytes` to `output`, which must not exist yet, for no more people than may see `input`.
+/// Whatever goes wrong, no part of a recording is left under that name.
 fn write_new(output: &str, bytes: &[u8], input: &str) -> Result<(), String> {
     let partial = format!("{output}.partial");
     if fs::symlink_metadata(&partial).is_ok() {
@@ -110,10 +125,9 @@ fn write_new(output: &str, bytes: &[u8], input: &str) -> Result<(), String> {
         ));
     }
     fs::File::create_new(output).map_err(|e| format!("{output}: {e}"))?;
-    let written = fs::File::create_new(&partial).and_then(|mut file| {
-        let written = fs::metadata(input)
-            .and_then(|like| file.set_permissions(like.permissions()))
-            .and_then(|()| file.write_all(bytes))
+    let written = create_like(input, &partial).and_then(|mut file| {
+        let written = file
+            .write_all(bytes)
             .and_then(|()| file.sync_all())
             .and_then(|()| fs::rename(&partial, output));
         if written.is_err() {

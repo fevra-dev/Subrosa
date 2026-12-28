@@ -582,7 +582,7 @@ pub fn analyse(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
     if report.verdict == Verdict::Found || report.mix.is_empty() {
         return report;
     }
-    search_blind(channels, rate, report)
+    search_blind(channels, rate, report, s)
 }
 
 /// The score from which a blind search counts as [`Verdict::Found`]. In the prototype the lowest hit
@@ -590,7 +590,7 @@ pub fn analyse(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
 const BLIND_SCORE: f64 = 6.0;
 
 /// `report`, or what a search without a grid log finds in a channel or in the report's mix.
-fn search_blind(channels: &[Vec<f32>], rate: u32, report: Report) -> Report {
+fn search_blind(channels: &[Vec<f32>], rate: u32, report: Report, s: &Settings) -> Report {
     let n = channels.len();
     let mut mixes: Vec<Vec<f64>> = (0..n)
         .map(|c| (0..n).map(|i| f64::from(i == c)).collect())
@@ -600,7 +600,7 @@ fn search_blind(channels: &[Vec<f32>], rate: u32, report: Report) -> Report {
     }
     let mut lines: [Option<(blind::Line, Vec<f64>)>; 2] = [None, None];
     for mix in mixes {
-        let Some(found) = blind::search(&mixed(channels, &mix), rate) else {
+        let Some(found) = blind::search(&mixed(channels, &mix), rate, s.harmonics) else {
             continue;
         };
         for (best, line) in lines.iter_mut().zip([found.harmonics, found.sidebands]) {
@@ -822,7 +822,8 @@ pub fn scrub(
             Verdict::Found => {
                 let harmonics = match r.evidence {
                     Some(Evidence::Drift) => {
-                        blind::carriers(&mixed(channels, &r.mix), rate, r.grid, &r.track)
+                        let x = mixed(channels, &r.mix);
+                        blind::carriers(&x, rate, r.grid, &r.track, s.harmonics)
                     }
                     _ => r
                         .harmonics
@@ -951,6 +952,7 @@ pub fn replace_always(
         harmonics: s.harmonics.max(ALWAYS_HARMONICS),
         ..s.clone()
     };
+    let mut unseen = Vec::new();
     for centre_hz in [50.0, 60.0] {
         let line = Notched {
             centre_hz,
@@ -962,6 +964,7 @@ pub fn replace_always(
             mix: Vec::new(),
         };
         replace_with_noise(channels, rate, &line, &narrow)?;
+        unseen.push(line);
     }
     let narrower = Settings {
         notch_width_hz: NARROW * s.notch_width_hz,
@@ -973,15 +976,18 @@ pub fn replace_always(
         if removed[..i].iter().any(has_narrow_bands) {
             continue;
         }
-        let replaced: Vec<usize> = removed
-            .iter()
-            .filter(|other| other.covers(line, s.notch_width_hz))
-            .flat_map(|other| other.harmonics.iter().copied())
+        let found = removed.iter().map(|other| (other, s.notch_width_hz));
+        let unseen = unseen.iter().map(|other| (other, narrow.notch_width_hz));
+        let replaced: Vec<usize> = found
+            .chain(unseen)
+            .filter(|(other, width_hz)| other.covers(line, *width_hz))
+            .flat_map(|(other, _)| &other.harmonics)
+            .copied()
             .collect();
         let rest = Notched {
             harmonics: usable_harmonics(rate as f64, s)
                 .into_iter()
-                .filter(|k| *k > ALWAYS_HARMONICS && !replaced.contains(k))
+                .filter(|k| !replaced.contains(k))
                 .collect(),
             ..line.clone()
         };
@@ -999,12 +1005,13 @@ impl Notched {
     }
 }
 
-/// Notch harmonic `k` of `line` at the middle and both ends of the range the supply moved in, so its
-/// whole wander falls inside the deep part.
+/// Notch harmonic `k` of `line` at both ends of the range the supply moved in and between them, no
+/// further apart than half a notch's width, so its whole wander falls inside the deep part.
 fn notch(x: &mut [f64], k: usize, line: &Notched, rate: u32, s: &Settings) {
     let kf = k as f64;
     let [low, high] = line.span_hz;
-    for f in [low, line.centre_hz, high].map(|f| kf * f) {
+    let steps = ((high - low) / (0.5 * s.notch_width_hz)).ceil().max(2.0);
+    for f in (0..=steps as usize).map(|i| kf * (low + (high - low) * i as f64 / steps)) {
         if f + kf * s.notch_width_hz < 0.5 * rate as f64 {
             notch_zero_phase(x, f, kf * s.notch_width_hz, rate as f64);
         }
@@ -1282,16 +1289,78 @@ mod tests {
         }
     }
 
-    #[test]
-    fn deny_always_taking_two_supplies_for_one() {
-        let found = |centre_hz: f64, harmonics: &[usize]| Notched {
+    /// A supply that moved `wander_hz` either side of `centre_hz`, removed from `harmonics`.
+    fn found(centre_hz: f64, wander_hz: f64, harmonics: &[usize]) -> Notched {
+        Notched {
             centre_hz,
-            span_hz: [centre_hz - 0.02, centre_hz + 0.02],
+            span_hz: [centre_hz - wander_hz, centre_hz + wander_hz],
             harmonics: harmonics.to_vec(),
             trace: None,
             mix: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn deny_always_leaving_low_harmonics_of_a_supply_far_from_nominal() {
+        for k in [4.0, 10.0] {
+            let taken = taken_off_by_always(k * 50.6, &[found(50.6, 0.02, &[1, 2, 3])]);
+            assert!(taken > 25.0, "{taken:.1} dB off harmonic {k}");
+        }
+    }
+
+    #[test]
+    fn deny_always_leaving_gaps_in_the_range_a_supply_moved_in() {
+        for wander_hz in [0.05, 0.1, 0.18] {
+            for part in [-1.0, -0.5, 0.0, 0.25, 0.5] {
+                let hz = 14.0 * (50.0 + part * wander_hz);
+                let taken = taken_off_by_always(hz, &[found(50.0, wander_hz, &[1, 2, 3])]);
+                assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz, {wander_hz}");
+            }
+        }
+    }
+
+    /// Noise with hum on `harmonics` of 50 Hz, too quiet to stand out on any one of them.
+    fn quiet_hum(harmonics: std::ops::RangeInclusive<usize>) -> Vec<Vec<f32>> {
+        let (mut rng, mut phase) = (Lcg(17), 0.0);
+        let hum = (0..RATE as usize * 2 * SECS).map(|i| {
+            phase += 2.0 * PI * wander(i as f64 / RATE as f64, 50.0) / RATE as f64;
+            let h: f64 = harmonics.clone().map(|k| (k as f64 * phase).sin()).sum();
+            (0.05 * rng.gauss() + 0.0008 * h) as f32
+        });
+        vec![hum.collect()]
+    }
+
+    #[test]
+    fn deny_missing_quiet_hum_on_the_higher_harmonics_asked_for() {
+        let s = Settings {
+            harmonics: 40,
+            ..Settings::default()
         };
-        let removed = [found(60.0, &[1, 2, 3]), found(60.15, &[1, 2, 3, 11, 12])];
+        for harmonics in [1..=20, 21..=40] {
+            let r = analyse(&quiet_hum(harmonics.clone()), RATE, &s);
+            assert_eq!(r.evidence, Some(Evidence::Drift), "{harmonics:?}");
+        }
+        let removed = scrub(&mut quiet_hum(21..=40), RATE, &s).unwrap();
+        assert!(removed[0].harmonics.iter().any(|k| *k > 20), "{removed:?}");
+    }
+
+    #[test]
+    fn deny_replacing_harmonics_above_the_highest_asked_for() {
+        let s = Settings {
+            harmonics: 4,
+            ..Settings::default()
+        };
+        for removed in scrub(&mut quiet_hum(1..=20), RATE, &s).unwrap() {
+            assert!(removed.harmonics.iter().all(|k| *k <= 4), "{removed:?}");
+        }
+    }
+
+    #[test]
+    fn deny_always_taking_two_supplies_for_one() {
+        let removed = [
+            found(60.0, 0.02, &[1, 2, 3]),
+            found(60.15, 0.02, &[1, 2, 3, 11, 12]),
+        ];
         for hz in [14.0 * 60.0, 14.0 * 60.15] {
             let taken = taken_off_by_always(hz, &removed);
             assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
@@ -1391,6 +1460,26 @@ mod tests {
         let along = (r.mix[0] - 2.0 * r.mix[1]) / 5f64.sqrt();
         assert!(along.abs() > 0.999, "{:?}", r.mix);
         assert_eq!(r.track.len(), SECS - 7, "one point for every 8 s window");
+    }
+
+    #[test]
+    fn deny_the_mix_depending_on_the_phase_of_the_hum() {
+        let mut worst: f64 = 1.0;
+        for step in 0..12 {
+            let (mut rng, mut channels) = (Lcg(41), vec![Vec::new(); 3]);
+            for i in 0..RATE as usize * 32 {
+                let common = 0.05 * rng.gauss();
+                let turn = 50.0 * i as f64 / RATE as f64 + step as f64 / 24.0;
+                let h = 0.0001 * (2.0 * PI * turn).sin();
+                for (channel, sign) in channels.iter_mut().zip([1.0, -1.0, 0.0]) {
+                    channel.push((common + sign * h + 0.001 * rng.gauss()) as f32);
+                }
+            }
+            let r = analyse(&channels, RATE, &Settings::default());
+            let along = (r.mix[0] - r.mix[1]) / 2f64.sqrt();
+            worst = worst.min(along.abs());
+        }
+        assert!(worst > 0.95, "{worst:.3}");
     }
 
     #[test]

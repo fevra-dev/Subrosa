@@ -174,8 +174,17 @@ fn weigh(window: &[Vec<Bin>], band: &Band, around: &VecDeque<Vec<Bin>>) -> Weigh
     }
     Weighed {
         power,
-        mix: unit(u.iter().map(|v| v.0).collect()),
+        mix: unit(without_phase(&u)),
     }
+}
+
+/// The real weights closest to `u`, whatever phase its line had in this window.
+fn without_phase(u: &[Bin]) -> Vec<f64> {
+    let (re, im) = u.iter().fold((0.0, 0.0), |(re, im), (a, b)| {
+        (re + a * a - b * b, im + 2.0 * a * b)
+    });
+    let (sin, cos) = (0.5 * f64::atan2(im, re)).sin_cos();
+    u.iter().map(|(a, b)| a * cos + b * sin).collect()
 }
 
 /// Scaled to unit length; all zeros stay as they are.

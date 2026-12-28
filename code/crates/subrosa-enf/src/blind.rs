@@ -21,6 +21,8 @@ const STEP_HZ: f64 = 0.005;
 const STEPS: i32 = 60;
 /// A drift of this much between two windows costs as much as a factor of e in power.
 const DRIFT_HZ: f64 = 0.03;
+/// Harmonics followed together at least. Hum on these alone would drown in the noise of many more,
+/// so when more are asked for, they are searched as well as all of them together.
 const HARMONICS: usize = 20;
 /// From this harmonic most of the sweep is empty even when it holds a line, so the line has to
 /// stand out from the sweep too. The noise [`crate::scrub`] fills in is a wide plateau, not a line.
@@ -49,20 +51,33 @@ pub(crate) struct Blind {
 type Levels = Vec<Vec<f64>>;
 
 /// `None` when the audio is too short, or its rate too low, to be searched.
-pub(crate) fn search(x: &[f32], rate: u32) -> Option<Blind> {
+pub(crate) fn search(x: &[f32], rate: u32, harmonics: usize) -> Option<Blind> {
     if (x.len() as f64) < SHORTEST_S * rate as f64 {
         return None;
     }
+    let mut together = vec![HARMONICS];
+    if harmonics > HARMONICS {
+        together.push(harmonics);
+    }
+    let lines = together
+        .into_iter()
+        .filter_map(|harmonics| strongest(harmonic_levels(&spectra(x, rate, harmonics)?)));
     Some(Blind {
-        harmonics: strongest(harmonic_levels(&spectra(x, rate)?))?,
+        harmonics: lines.max_by(|a, b| a.score.total_cmp(&b.score))?,
         sidebands: strongest(sideband_levels(x, rate)?)?,
     })
 }
 
-/// The harmonics of `grid` that stand out along `track` by more than three standard deviations of
+/// The first `harmonics` of `grid` that stand out along `track` by more than three standard deviations of
 /// the levels along the same drift at [`NO_SUPPLY`].
-pub(crate) fn carriers(x: &[f32], rate: u32, grid: Grid, track: &[f64]) -> Vec<usize> {
-    let Some(spectra) = spectra(x, rate) else {
+pub(crate) fn carriers(
+    x: &[f32],
+    rate: u32,
+    grid: Grid,
+    track: &[f64],
+    harmonics: usize,
+) -> Vec<usize> {
+    let Some(spectra) = spectra(x, rate, harmonics) else {
         return Vec::new();
     };
     let mut sums = vec![[0.0; 1 + NO_SUPPLY.len()]; spectra.ks.len()];
@@ -82,10 +97,10 @@ pub(crate) fn carriers(x: &[f32], rate: u32, grid: Grid, track: &[f64]) -> Vec<u
         .collect()
 }
 
-fn spectra(x: &[f32], rate: u32) -> Option<Spectra> {
+fn spectra(x: &[f32], rate: u32, harmonics: usize) -> Option<Spectra> {
     let s = Settings {
         window_s: WINDOW_S,
-        harmonics: HARMONICS,
+        harmonics,
         ..Settings::default()
     };
     Spectra::new(x, rate, &s).ok()
@@ -351,7 +366,7 @@ mod tests {
         let scores = (1..=4).map(|seed| {
             let mut x = [noise(seed, 60)];
             crate::replace_always(&mut x, RATE, &[], &Settings::default()).unwrap();
-            search(&x[0], RATE).unwrap().harmonics.score
+            search(&x[0], RATE, HARMONICS).unwrap().harmonics.score
         });
         let mean = scores.sum::<f64>() / 4.0;
         assert!(mean < 4.5, "{mean:.1}");
@@ -368,16 +383,16 @@ mod tests {
                 *v += (0.0003 * (2.0 * PI * k * cycles).sin()) as f32;
             }
         }
-        let line = search(&x, RATE).unwrap().harmonics;
+        let line = search(&x, RATE, HARMONICS).unwrap().harmonics;
         assert!(line.score > 6.0, "the hum must be found: {:.1}", line.score);
-        let chosen = carriers(&x, RATE, line.grid, &line.track);
+        let chosen = carriers(&x, RATE, line.grid, &line.track, HARMONICS);
         assert!([2, 4, 6].iter().all(|k| chosen.contains(k)), "{chosen:?}");
         assert!(chosen.len() <= 7, "{chosen:?}");
     }
 
     #[test]
     fn deny_judging_a_clip_too_short_to_follow() {
-        assert!(search(&noise(5, 15), RATE).is_none());
-        assert!(search(&noise(5, 16), RATE).is_some());
+        assert!(search(&noise(5, 15), RATE, HARMONICS).is_none());
+        assert!(search(&noise(5, 16), RATE, HARMONICS).is_some());
     }
 }

@@ -130,7 +130,7 @@ pub(crate) fn judge(
     let Some(top) = examined.iter().max() else {
         return could_not("the sample rate is too low to test the result");
     };
-    let top = *top as f64 * centre_hz + SIDEBANDS_HZ[1];
+    let top = *top as f64 * centre_hz + carrier_half_width(*top).max(SIDEBANDS_HZ[1]);
     let copies = trace.and_copies();
     let mut totals = [[(); 2]; 2].map(|row| row.map(|()| vec![0.0; copies.len()]));
     for x in signals {
@@ -167,6 +167,10 @@ pub(crate) fn judge(
     }
 }
 
+fn carrier_half_width(k: usize) -> f64 {
+    (CARRIER_HZ * k as f64).max(2.0)
+}
+
 /// What is left at and beside each harmonic, shifted down to 0 Hz.
 struct Bands {
     rate: f64,
@@ -177,12 +181,15 @@ struct Bands {
 
 impl Bands {
     fn new(whole: &Whole, centre_hz: f64, ks: &[usize]) -> Self {
-        let shrink = whole.shrink_to(BAND_RATE);
+        let widest = ks
+            .iter()
+            .map(|&k| carrier_half_width(k))
+            .fold(0.0, f64::max);
+        let shrink = whole.shrink_to(BAND_RATE.max(2.0 * widest));
         let rate = whole.rate / shrink as f64;
         let each = ks
             .iter()
             .map(|&k| {
-                let half_width = (CARRIER_HZ * k as f64).max(2.0);
                 let at = |distances| {
                     let (band, off) = whole.cut(k as f64 * centre_hz, distances, shrink);
                     let turned = band.into_iter().enumerate().map(move |(i, v)| {
@@ -192,7 +199,7 @@ impl Bands {
                     turned.collect::<Vec<Bin>>()
                 };
                 let squared = at(SIDEBANDS_HZ).into_iter().map(|v| times(v, v)).collect();
-                (k, at([0.0, half_width]), squared)
+                (k, at([0.0, carrier_half_width(k)]), squared)
             })
             .collect();
         let stretch = |seconds: f64| (seconds * rate) as usize;
@@ -352,13 +359,32 @@ mod tests {
         let refused = (1..=6).filter(|&seed| {
             let mut uniform = uniform(seed);
             let x: Vec<f32> = (0..SECS * 4000).map(|_| 0.03 * uniform() as f32).collect();
-            let line = crate::blind::search(&x, 4000).unwrap().harmonics;
+            let line = crate::blind::search(&x, 4000, 20).unwrap().harmonics;
             let trace = Trace::from_track(&line.track, 2.0, 8.0, 50.0);
             let every: Vec<usize> = (1..=20).collect();
             judge(&[x], 4000, &trace, 50.0, &[], &every) == Verdict::Found
         });
         let refused = refused.count();
         assert!(refused <= 1, "{refused} of 6");
+    }
+
+    #[test]
+    fn deny_failing_on_high_harmonics() {
+        const RATE: u32 = 11025;
+        let mut uniform = uniform(8);
+        let mut cycles = 0.0;
+        let x: Vec<f32> = (0..32 * RATE as usize)
+            .map(|i| {
+                let t = i as f64 / RATE as f64;
+                let drift = 0.03 * (2.0 * PI * t / 17.0).sin() + 0.02 * (2.0 * PI * t / 7.3).sin();
+                cycles += (50.0 + drift) / RATE as f64;
+                let hum = (2.0 * PI * cycles).sin() + (2.0 * PI * 66.0 * cycles).sin();
+                (0.02 * hum + 0.03 * uniform()) as f32
+            })
+            .collect();
+        let trace = Trace::from_harmonic(&x, RATE, 50.0, 1).unwrap();
+        let left = judge(&[x], RATE, &trace, 50.0, &[66], &[66]);
+        assert_eq!(left, Verdict::Found);
     }
 
     #[test]

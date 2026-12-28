@@ -795,6 +795,26 @@ fn deny_opening_a_private_recording_to_others() {
 }
 
 #[test]
+#[cfg(unix)]
+fn deny_opening_a_scrubbed_file_to_more_than_the_umask_allows() {
+    use std::os::unix::fs::PermissionsExt;
+    let path = write("open", vec![vec![0.1; 9]], wav::Encoding::Int(16));
+    for (umask, given, expected) in [("077", 0o777, 0o600), ("022", 0o777, 0o644)] {
+        fs::set_permissions(&path, fs::Permissions::from_mode(given)).unwrap();
+        let out = path.with_extension("out.wav");
+        let _ = fs::remove_file(&out);
+        let script = format!("umask {umask}; exec \"$0\" scrub \"$1\" \"$2\"");
+        let run = Command::new("sh")
+            .args(["-c", &script, env!("CARGO_BIN_EXE_subrosa-enf")])
+            .args([&path, &out])
+            .output();
+        run.unwrap();
+        let mode = fs::metadata(&out).unwrap().permissions().mode();
+        assert_eq!(mode & 0o777, expected, "umask {umask}: {mode:o}");
+    }
+}
+
+#[test]
 fn deny_cutting_a_file_short_in_silence() {
     let x = Rng(28).noise(20).iter().map(|v| *v as f32).collect();
     let path = write("cut", vec![x], wav::Encoding::Int(16));

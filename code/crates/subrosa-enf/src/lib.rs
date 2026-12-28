@@ -19,9 +19,9 @@
 //! PHIPA's necessity test in `taxonomy/regulatory-taxonomy--ca-on-phipa.md`.
 //!
 //! [`analyse`] reports whether a trace is present and extracts it.
-//! [`scrub`] replaces it with noise, on the fundamental and
-//! its harmonics. A scrub is only done when [`analyse`] answers
-//! [`Verdict::NotFound`]; [`Verdict::CouldNotCheck`] is not a pass.
+//! [`scrub`] replaces it with noise, on the harmonics that carry it. A scrub is only done when
+//! [`analyse`] and [`still_readable`] both answer [`Verdict::NotFound`] on the result;
+//! [`Verdict::CouldNotCheck`] is not a pass.
 //!
 //! # Preconditions
 //!
@@ -42,11 +42,12 @@
 //! [`Verdict::NotFound`] means no hum stands out, not that there is none.
 //! - X1: hum whose level is modulated (automatic gain control, a compressor) also carries the trace
 //!   in sidebands a few hertz either side of each harmonic. [`scrub`] and [`replace_always`] leave
-//!   them, and [`analyse`] does not see them.
-//! - X2: [`analyse`] examines each channel, their equal mix and each channel's difference from the
-//!   first, and no other combination. Hum under louder sound panned unequally, or in three or more
-//!   channels, can be missed, and [`scrub`] then leaves it. [`replace_always`] covers its first ten
-//!   harmonics.
+//!   them. [`still_readable`] sees them when the hum is loud, and mostly not when it is quiet.
+//! - X2: [`analyse`] weighs the channels to find hum under sound panned unequally. Very quiet hum
+//!   there can be missed, and sound that moves between the channels was not tested.
+//! - Y5: clipping spreads loud hum onto harmonics where it is too quiet to notice. [`scrub`] leaves
+//!   it there, [`replace_always`] covers it. Resampling without a filter folds hum to places between
+//!   the harmonics, where nothing looks.
 //! - G10: quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
 //!   it alone. [`replace_always`] covers its first ten harmonics, not the ones above.
 //!
@@ -1243,6 +1244,37 @@ mod tests {
             .collect()]
     }
 
+    /// How many dB [`replace_always`] takes off a steady tone, seconds 10 to 50.
+    fn taken_off_by_always(hz: f64) -> f64 {
+        let turn = |i: usize| (2.0 * PI * hz * i as f64 / RATE as f64).sin_cos();
+        let tone: Vec<f32> = (0..RATE as usize * SECS)
+            .map(|i| 0.1 * turn(i).0 as f32)
+            .collect();
+        let level = |x: &[f32]| {
+            let (re, im) = (10 * RATE as usize..50 * RATE as usize)
+                .map(|i| (turn(i), x[i] as f64))
+                .fold((0.0, 0.0), |(re, im), ((s, c), v)| (re + s * v, im + c * v));
+            10.0 * (re * re + im * im).log10()
+        };
+        let mut x = vec![tone.clone()];
+        replace_always(&mut x, RATE, &[], &Settings::default()).unwrap();
+        level(&tone) - level(&x[0])
+    }
+
+    #[test]
+    fn deny_always_missing_a_supply_or_taking_too_much() {
+        for grid in [50.0, 60.0] {
+            let highest = ALWAYS_HARMONICS as f64;
+            for hz in [grid - 0.2, highest * (grid + 0.2)] {
+                let taken = taken_off_by_always(hz);
+                assert!(taken > 25.0, "{taken:.1} dB off {hz} Hz");
+            }
+            let beside = highest * (grid + 0.7);
+            let taken = taken_off_by_always(beside);
+            assert!(taken < 5.0, "{taken:.1} dB off {beside} Hz");
+        }
+    }
+
     /// The true trace, averaged over each analysis window.
     fn truth(s: &Settings, f0: f64, len: usize) -> Vec<f64> {
         (0..len)
@@ -1354,6 +1386,7 @@ mod tests {
             encoding: wav::Encoding::Int(16),
             channels: vec![vec![0.0, 0.25, -0.5, 0.75], vec![0.1, -0.1, 0.2, -0.2]],
             dropped_chunks: vec![],
+            missing_bytes: 0,
         };
         let mut bytes = wav::encode(&a).unwrap();
         // Append a LIST/INFO chunk and a bext chunk, as recorders and DAWs do.
@@ -1439,8 +1472,41 @@ mod tests {
             encoding: wav::Encoding::Int(16),
             channels: vec![vec![0.5, f32::NAN]],
             dropped_chunks: vec![],
+            missing_bytes: 0,
         };
         assert!(wav::encode(&a).is_err(), "NaN would be written as silence");
+    }
+
+    #[test]
+    fn deny_always_crashing_when_few_harmonics_are_examined() {
+        let mut x = recording(None);
+        let s = Settings {
+            harmonics: 1,
+            ..Settings::default()
+        };
+        replace_always(&mut x, RATE, &[], &s).unwrap();
+        assert!(x[0].iter().all(|v| v.is_finite()));
+    }
+
+    #[test]
+    fn deny_a_rewrite_changing_samples() {
+        for (bits, lowest) in [(16, -(1i32 << 15)), (24, -(1 << 23))] {
+            let step = if bits == 16 { 1 } else { 4099 };
+            let scale = -lowest as f32;
+            let x: Vec<f32> = (lowest..-lowest)
+                .step_by(step)
+                .map(|v| v as f32 / scale)
+                .collect();
+            let audio = wav::Audio {
+                rate: RATE,
+                encoding: wav::Encoding::Int(bits),
+                channels: vec![x],
+                dropped_chunks: vec![],
+                missing_bytes: 0,
+            };
+            let back = wav::decode(&wav::encode(&audio).unwrap()).unwrap();
+            assert_eq!(audio.channels, back.channels, "{bits} bits");
+        }
     }
 
     #[test]
@@ -1451,6 +1517,7 @@ mod tests {
                 encoding: enc,
                 channels: vec![vec![0.5, -0.25, 0.125]],
                 dropped_chunks: vec![],
+                missing_bytes: 0,
             };
             let back = wav::decode(&wav::encode(&a).unwrap()).unwrap();
             assert_eq!(back.encoding, enc);

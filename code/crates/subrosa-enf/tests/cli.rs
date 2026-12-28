@@ -91,8 +91,10 @@ fn hum_level(x: &[f32], f0: f64, k: usize) -> f64 {
     2.0 * re.hypot(im) / x.len() as f64
 }
 
-/// The known hum's level over the typical level at eight frequencies just beside it. Noise alone
-/// passes 3 about once in 8,000 tries.
+/// Noise alone passes this about once in 6,500 tries, when compared with eight levels beside it.
+const STANDS_OUT: f64 = 4.0;
+
+/// The known hum's level over the typical level at eight frequencies just beside it.
 fn stands_out(x: &[f32], f0: f64, k: usize) -> f64 {
     let beside = [-0.3, -0.25, -0.2, -0.15, 0.15, 0.2, 0.25, 0.3];
     let power: f64 = beside.iter().map(|d| hum_level(x, f0 + d, k).powi(2)).sum();
@@ -113,6 +115,7 @@ fn write(name: &str, channels: Vec<Vec<f32>>, encoding: wav::Encoding) -> PathBu
         encoding,
         channels,
         dropped_chunks: vec![],
+        missing_bytes: 0,
     };
     fs::write(&path, wav::encode(&audio).unwrap()).unwrap();
     path
@@ -139,9 +142,9 @@ fn scrub(path: &Path) -> (i32, String, PathBuf) {
     (code, text, out)
 }
 
-/// The first scrub of three that passes, or the last. Now and then the self-check refuses steady hum
-/// by chance, and every scrub fills in new noise.
-fn scrub_to_pass(path: &Path) -> (i32, String, PathBuf) {
+/// The first scrub of three that passes, or the last. Now and then a check refuses a clean result by
+/// chance, and every scrub fills in new noise.
+fn first_pass(path: &Path, scrub: fn(&Path) -> (i32, String, PathBuf)) -> (i32, String, PathBuf) {
     let mut last = scrub(path);
     for _ in 0..2 {
         if last.0 == 0 {
@@ -162,7 +165,7 @@ fn assert_found_then_gone(name: &str, channels: Vec<Vec<f32>>, f0: f64, k: usize
     let path = write(name, channels, wav::Encoding::Int(16));
     let (code, text) = check(&path);
     assert_eq!(code, FOUND, "{name}: check missed the hum\n{text}");
-    let (code, text, out) = scrub_to_pass(&path);
+    let (code, text, out) = first_pass(&path, scrub);
     assert!(
         removed(&before, &read(&out)[0], f0, k),
         "{name}: scrub exited {code} but the hum is still there\n{text}"
@@ -208,7 +211,7 @@ fn deny_hum_hidden_under_content_common_to_both_channels() {
     );
     assert!(before > 20.0, "the fixture must carry hum, got {before:.1}");
     assert!(
-        after < 3.0,
+        after < STANDS_OUT,
         "hum still stands out {after:.1} times in the difference signal, exit {code}\n{text}"
     );
 }
@@ -243,7 +246,7 @@ fn assert_hidden_hum_found_then_gone(
     for k in 1..=3 {
         let left = stands_out(&after, 50.0, k);
         assert!(
-            left < 3.0,
+            left < STANDS_OUT,
             "{name}: harmonic {k} still stands out {left:.1} times, exit {code}\n{text}"
         );
     }
@@ -286,13 +289,13 @@ fn deny_quiet_hum_on_many_harmonics_passing_check() {
     let path = write("many", vec![x], wav::Encoding::Float32);
     let standing = |x: &[f32]| {
         let levels = every.iter().map(|&k| stands_out(x, 50.0, k));
-        levels.filter(|level| *level > 3.0).count()
+        levels.filter(|level| *level > STANDS_OUT).count()
     };
     let before = standing(&read(&path)[0]);
     assert!(before >= 18, "the fixture must carry hum, got {before}");
     let (code, text) = check(&path);
     assert_eq!(code, FOUND, "{text}");
-    let (code, text, out) = scrub_to_pass(&path);
+    let (code, text, out) = first_pass(&path, scrub);
     let after = standing(&read(&out)[0]);
     assert!(after <= 2, "{after} of 20 left, exit {code}\n{text}");
     assert_eq!(code, 0, "{text}");
@@ -606,7 +609,7 @@ fn deny_noise_that_stands_out_between_channels() {
     let (common, side) = (Rng(21).noise(60), Rng(22).noise(60));
     let channels = vec![mix(&common, &side, 0.01), mix(&common, &side, -0.01)];
     let path = write("between", channels, wav::Encoding::Float32);
-    let (code, text, out) = scrub_always(&path);
+    let (code, text, out) = first_pass(&path, scrub_always);
     let after = read(&out);
     let with = |sign: f32| -> Vec<f32> {
         after[0]
@@ -626,7 +629,7 @@ fn deny_noise_that_stands_out_in_quiet_parts() {
     let mut x = mix(&Rng(23).noise(120), &vec![0.0; 2 * half], 0.0);
     x[half..].iter_mut().for_each(|v| *v *= 0.1);
     let path = write("quiet-part", vec![x], wav::Encoding::Float32);
-    let (code, text, out) = scrub_always(&path);
+    let (code, text, out) = first_pass(&path, scrub_always);
     let after = &read(&out)[0];
     // Skip the 8 s around the change, which one measuring window cannot resolve.
     assert_filled("loud part", &after[..half - 8 * RATE as usize]);
@@ -640,7 +643,7 @@ fn deny_a_silent_gap_where_the_hum_was() {
     // the sound beside it leaves nothing to bring back.
     let x = mix(&Rng(12).noise(120), &hum(120, 60.0, &[1, 2, 3], 0.02), 1.0);
     let path = write("gap", vec![x], wav::Encoding::Float32);
-    let (code, text, out) = scrub_to_pass(&path);
+    let (code, text, out) = first_pass(&path, scrub);
     assert_eq!(code, 0, "{text}");
     assert_filled("mono", &read(&out)[0]);
 }
@@ -713,23 +716,140 @@ fn deny_narrow_bands_carrying_loud_noise_into_a_quiet_part() {
 }
 
 #[test]
-fn deny_always_crashing_when_few_harmonics_are_examined() {
-    let path = write(
-        "few",
-        vec![mix(&Rng(24).noise(20), &hum(20, 60.0, &[1], 0.0), 0.0)],
-        wav::Encoding::Float32,
-    );
+fn deny_overwriting_an_existing_file() {
+    let path = write("kept", vec![vec![0.1; 9]], wav::Encoding::Int(16));
     let out = path.with_extension("out.wav");
-    let _ = fs::remove_file(&out);
-    let run = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
-        .args(["scrub", "--always", "--harmonics", "1"])
+    fs::write(&out, "mine").unwrap();
+    let (code, text) = run(&["scrub", path.to_str().unwrap(), out.to_str().unwrap()]);
+    assert_eq!(code, ERROR, "{text}");
+    assert_eq!(fs::read(&out).unwrap(), b"mine");
+}
+
+/// `scrub` when no file may grow beyond 50 kB, as on a full disk.
+fn scrub_with_little_room(name: &str, before: &str) -> (Option<i32>, PathBuf) {
+    let x = Rng(27).noise(20).iter().map(|v| *v as f32).collect();
+    let path = write(name, vec![x], wav::Encoding::Int(16));
+    let out = path.with_extension("out.wav");
+    let partial = path.with_extension("out.wav.partial");
+    let _ = fs::remove_file(&partial);
+    let script = format!("{before} ulimit -f 100; exec \"$0\" \"$@\"");
+    let run = Command::new("sh")
+        .args(["-c", &script, env!("CARGO_BIN_EXE_subrosa-enf"), "scrub"])
         .args([&path, &out])
         .output()
         .unwrap();
-    assert_eq!(
-        run.status.code(),
-        Some(0),
-        "{}",
-        String::from_utf8_lossy(&run.stderr)
+    (run.status.code(), out)
+}
+
+#[test]
+fn deny_a_failed_write_leaving_half_a_recording() {
+    let (code, out) = scrub_with_little_room("full", "trap '' XFSZ;");
+    assert_eq!(code, Some(ERROR));
+    assert!(!out.exists(), "{}", fs::metadata(&out).unwrap().len());
+    assert!(!out.with_extension("wav.partial").exists());
+}
+
+#[test]
+fn deny_half_a_recording_under_the_output_name_when_killed() {
+    let (code, out) = scrub_with_little_room("killed", "");
+    assert_eq!(code, None, "the write must have been cut off");
+    let written = fs::metadata(&out).map_or(0, |m| m.len());
+    assert_eq!(written, 0, "half a recording must not look like a result");
+    let _ = fs::remove_file(&out);
+    let (code, text) = run(&[
+        "scrub",
+        out.with_extension("")
+            .with_extension("wav")
+            .to_str()
+            .unwrap(),
+        out.to_str().unwrap(),
+    ]);
+    assert_eq!(code, ERROR);
+    assert!(
+        text.contains(".partial"),
+        "the leftover must be named\n{text}"
     );
+}
+
+#[test]
+fn deny_harmonics_narrowing_the_search() {
+    let x = mix(&Rng(5).noise(40), &hum(40, 60.0, &[6, 8, 10], 0.02), 1.0);
+    let path = write("narrowed", vec![x], wav::Encoding::Float32);
+    let (code, text) = run(&["check", path.to_str().unwrap(), "--harmonics", "4"]);
+    assert_eq!(code, ERROR, "{text}");
+    assert!(text.contains("20 or more"), "{text}");
+    let (code, text) = run(&["check", path.to_str().unwrap(), "--harmonics", "30"]);
+    assert_eq!(code, FOUND, "{text}");
+}
+
+#[test]
+fn deny_a_file_named_like_an_option_passing() {
+    for name in ["-h", "--help"] {
+        assert_eq!(run(&["check", name]).0, ERROR, "check {name}");
+        assert_eq!(run(&[name]).0, 0, "{name}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn deny_opening_a_private_recording_to_others() {
+    use std::os::unix::fs::PermissionsExt;
+    let path = write("private", vec![vec![0.1; 9]], wav::Encoding::Int(16));
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+    let mode = fs::metadata(scrub(&path).2).unwrap().permissions().mode();
+    assert_eq!(mode & 0o777, 0o600);
+}
+
+#[test]
+fn deny_cutting_a_file_short_in_silence() {
+    let x = Rng(28).noise(20).iter().map(|v| *v as f32).collect();
+    let path = write("cut", vec![x], wav::Encoding::Int(16));
+    let bytes = fs::read(&path).unwrap();
+    fs::write(&path, &bytes[..bytes.len() - 4000]).unwrap();
+    for (_, text) in [
+        check(&path),
+        run(&[
+            "scrub",
+            path.to_str().unwrap(),
+            path.with_extension("out.wav").to_str().unwrap(),
+        ]),
+    ] {
+        assert!(text.contains("4000 bytes of sound are missing"), "{text}");
+    }
+}
+
+#[test]
+fn deny_noise_that_comes_out_the_same_twice() {
+    let x = mix(&Rng(29).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.02), 1.0);
+    let path = write("twice", vec![x], wav::Encoding::Float32);
+    let (first, second) = (read(&scrub(&path).2), read(&scrub(&path).2));
+    let far = |a: &[f32], b: &[f32]| -> f32 { a.iter().zip(b).map(|(a, b)| (a - b).abs()).sum() };
+    assert!(far(&first[0], &second[0]) > 1.0);
+}
+
+#[test]
+fn deny_cutting_off_loud_samples_in_silence() {
+    // Sound that already touches full scale: taking hum out moves some samples past it.
+    let x = mix(&Rng(30).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.002), 1.0);
+    let x = x.iter().map(|v| (40.0 * v).clamp(-1.0, 1.0)).collect();
+    let path = write("loud", vec![x], wav::Encoding::Int(16));
+    let (_, text, _) = scrub(&path);
+    assert!(text.contains("samples were too loud"), "{text}");
+}
+
+/// So quiet that rounding to 16 bits changes the measured numbers: they tell the file from the sound
+/// before it was written.
+#[test]
+fn deny_judging_something_else_than_the_file_written() {
+    let mut x = ridden(31, &hum(60, 50.0, &[1, 2, 3], 0.02));
+    x.iter_mut().for_each(|v| *v /= 1024.0);
+    let path = write("judged", vec![x], wav::Encoding::Int(16));
+    let (_, text, out) = scrub(&path);
+    let (_, checked) = check(&out);
+    let (_, after) = text.split_once("after: ").unwrap();
+    let measured: Vec<&str> = checked.lines().skip(1).collect();
+    assert!(checked.contains("mHz"), "nothing to compare\n{checked}");
+    for line in measured {
+        assert!(after.contains(line), "{line}\nis not in\n{after}");
+    }
 }

@@ -318,6 +318,7 @@ fn write(name: &str, x: &[f64], rate: usize, encoding: wav::Encoding) -> PathBuf
         encoding,
         channels: vec![x.iter().map(|v| *v as f32).collect()],
         dropped_chunks: vec![],
+        missing_bytes: 0,
     };
     fs::write(&path, wav::encode(&audio).unwrap()).unwrap();
     path

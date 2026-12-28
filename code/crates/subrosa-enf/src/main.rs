@@ -3,8 +3,8 @@
 //!
 //! Exit codes: 0 no trace found; 1 (`check`) a trace is present; 2 usage or file error;
 //! 3 (`scrub`) a trace remains in the output; 4 could not check, which is not a pass.
-//! `scrub` judges the bytes it is about to write, keeps the file on 3 and 4 with a
-//! warning, and never overwrites an existing file.
+//! `scrub` judges the bytes it is about to write and tries the removed trace on them, keeps the
+//! file on 3 and 4 with a warning, and never overwrites an existing file.
 
 use std::{env, fs, io::Write, process::ExitCode};
 use subrosa_enf::{
@@ -16,10 +16,12 @@ const USAGE: &str = "usage:
   subrosa-enf check <in.wav> [--harmonics N]
   subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
 
+--harmonics looks further than the first 20 harmonics, but never above 0.38 of the sample rate.
 --always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
 because hum too quiet to notice can still date a recording. If hum is found, it also
-replaces narrow bands at its harmonics up to the 20th (or N). Without any, quiet hum
-above the 10th stays, and so does the trace beside hum whose level is modulated.
+replaces narrow bands at its harmonics up to the 20th (or N). It covers supplies within
+0.2 Hz of 50 or 60 Hz. Quiet hum above the 10th harmonic stays when no hum is found.
+Hum whose level is modulated is not cleaned: scrub exits 3, unless the hum is quiet.
 Do not rely on scrub to protect a source yet, with or without --always.
 
 exit codes: 0 no trace found, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
@@ -72,6 +74,9 @@ fn check(path: &str, s: &Settings) -> Result<u8, String> {
     let a = read(path)?;
     let r = analyse(&a.channels, a.rate, s);
     print_report(path, &r, s);
+    if a.missing_bytes > 0 {
+        println!("  {}", missing(&a));
+    }
     if !a.dropped_chunks.is_empty() {
         println!(
             "  metadata chunks present: {} (scrub drops them)",
@@ -83,6 +88,40 @@ fn check(path: &str, s: &Settings) -> Result<u8, String> {
         Verdict::Found => 1,
         Verdict::CouldNotCheck(_) => COULD_NOT_CHECK,
     })
+}
+
+fn missing(a: &wav::Audio) -> String {
+    format!(
+        "{} bytes of sound are missing: the header announces more than the file holds",
+        a.missing_bytes
+    )
+}
+
+/// Write `bytes` to `output`, which must not exist yet, with the permissions of `input`. Whatever
+/// goes wrong, no part of a recording is left under that name.
+fn write_new(output: &str, bytes: &[u8], input: &str) -> Result<(), String> {
+    let partial = format!("{output}.partial");
+    if fs::symlink_metadata(&partial).is_ok() {
+        return Err(format!(
+            "{partial} is left over from a run that was cut off; delete it first"
+        ));
+    }
+    fs::File::create_new(output).map_err(|e| format!("{output}: {e}"))?;
+    let written = fs::File::create_new(&partial).and_then(|mut file| {
+        let written = fs::metadata(input)
+            .and_then(|like| file.set_permissions(like.permissions()))
+            .and_then(|()| file.write_all(bytes))
+            .and_then(|()| file.sync_all())
+            .and_then(|()| fs::rename(&partial, output));
+        if written.is_err() {
+            let _ = fs::remove_file(&partial);
+        }
+        written
+    });
+    if written.is_err() {
+        let _ = fs::remove_file(output);
+    }
+    written.map_err(|e| format!("{output}: {e}"))
 }
 
 fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u8, String> {
@@ -106,13 +145,22 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
         }
     }
     let bytes = wav::encode(&a).map_err(|e| e.to_string())?;
-    let written = wav::decode(&bytes).map_err(|e| e.to_string())?;
-    let after = analyse(&written.channels, written.rate, s);
+    let too_loud = match a.encoding {
+        wav::Encoding::Float32 => 0,
+        wav::Encoding::Int(_) => a
+            .channels
+            .iter()
+            .flatten()
+            .filter(|v| v.abs() > 1.0)
+            .count(),
+    };
+    a.channels = wav::decode(&bytes).map_err(|e| e.to_string())?.channels;
+    let after = analyse(&a.channels, a.rate, s);
     print_report("after", &after, s);
     let mut verdict = after.verdict;
     for n in &removed {
         let hum = format!("harmonics {:?} of {:.2} Hz", n.harmonics, n.centre_hz);
-        let readable = still_readable(&written.channels, written.rate, n, s);
+        let readable = still_readable(&a.channels, a.rate, n, s);
         match &readable {
             Verdict::Found => println!(
                 "self-check: the trace removed from {hum} can still be read in the result; its level was probably being changed, or its frequency moved further than scrub reaches"
@@ -122,9 +170,15 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
         }
         verdict = worst(verdict, readable);
     }
-    fs::File::create_new(output)
-        .and_then(|mut f| f.write_all(&bytes))
-        .map_err(|e| format!("{output}: {e}"))?;
+    write_new(output, &bytes, input)?;
+    if a.missing_bytes > 0 {
+        println!("{}", missing(&a));
+    }
+    if too_loud > 0 {
+        println!(
+            "{too_loud} samples were too loud for the file format and were cut off at its loudest"
+        );
+    }
     if !a.dropped_chunks.is_empty() {
         println!("dropped metadata chunks: {}", a.dropped_chunks.join(", "));
     }
@@ -154,16 +208,19 @@ fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
     let mut args: Vec<&str> = args.iter().map(String::as_str).collect();
     let mut s = Settings::default();
-    if args.iter().any(|a| matches!(*a, "--help" | "-h")) {
+    if matches!(args.first(), Some(&("--help" | "-h"))) {
         println!("{USAGE}");
         return ExitCode::SUCCESS;
     }
     if let Some(i) = args.iter().position(|a| *a == "--harmonics") {
         match args.get(i + 1).and_then(|v| v.parse().ok()) {
-            Some(n) if n >= 1 => s.harmonics = n,
-            _ => args.clear(),
+            Some(n) if n >= s.harmonics => s.harmonics = n,
+            _ => {
+                eprintln!("error: --harmonics takes a number, {} or more", s.harmonics);
+                return ExitCode::from(ERROR);
+            }
         }
-        args.drain(i.min(args.len())..(i + 2).min(args.len()));
+        args.drain(i..i + 2);
     }
     let given = args.len();
     args.retain(|a| *a != "--always");

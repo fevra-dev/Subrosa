@@ -146,6 +146,52 @@ The wider search first mistook music for hum, which only real files showed. On a
 
 The limits are stated in the crate docs and in `enf-trace.md`. The fix changes Decisions 2, 8 and 9, so it needs the operator's approval first.
 
+## Proposed changes to the Decision, 2026-12-27 (not built, not yet approved)
+
+The operator approved the direction on 2026-12-27: detect X1 and X2, and refuse what cannot be cleaned. This text still needs sign-off. Scripts and logs are in `.fable/grill-2026-12-27-enf/design/`. Everything measured is a Python prototype on synthetic audio unless it says otherwise. "z" is as in the review above.
+
+- **Decision 2, X2: weigh the channels against the sound beside each harmonic.** For each frequency, score `v^H N^-1 v`, where `v` holds the channels' values and `N` is their covariance beside the harmonic. This finds hum in any fixed mix of the channels, so it replaces the equal mix and the differences. Each channel is still examined alone.
+- **Decision 2, X1 and G10: `check` also searches as an attacker would, with no grid log.** It follows one drifting line through all harmonics together, and through the squared sidebands 0.75k to 16 Hz from harmonic k, and compares the result with the same search at frequencies that are no supply. It is added to the per-harmonic check and can only make the answer worse, never better.
+- **Decision 8: `scrub` attacks its own output with the trace it took out.** It matches the output against that trace and against shifted, reversed and inverted copies of it. If the real one comes first, on the harmonics or on their sidebands, `scrub` exits 3. With fewer than 12 copies, which means under about 30 s, the answer is `CouldNotCheck`, exit 4. This is done for every supply that was removed.
+- **Decision 9 stays.** Hum too quiet to detect left nothing measurable in its sidebands, so `--always` needs no wider bands.
+- **The replaced bands stay as they are.** Loud modulated hum is refused, not cleaned. Widening to 16 Hz either side would replace up to 64% of the sound below 1 kHz on a 50 Hz buzz. It can be added if real files are often refused.
+
+| Measured | Result |
+|---|---|
+| X2 files, channels weighed (`a_white.py`) | 10 to 25 dB on 8 of 8, where the present check reads at most 1.7; threshold 6 |
+| The same on 20 hum-free files, and on 24 real stereo files, at 6 supply frequencies (`d_ctrl.py`) | none above 6 dB on the first; nothing on the second that the present check did not also show |
+| X1 sidebands, by distance (`b_side.py`) | up to 8 to 16 Hz for loud hum; level with the hum-free control at 0.00025 |
+| Blind search on X1 files after `scrub` (`h_blind.py`) | score 17 to 54 on 12 of 12 with loud hum, or with hum at 0.005 under a gain ride; no clear answer on the other 12 |
+| Blind search on quiet hum (`h_blind.py`) | 13.6 or more on 12 of 12 files the present check misses, at 0.00025 and 0.000125; 3.7 to 3.8 at 0.00006 |
+| Blind search without hum (`h_blind.py`) | at most 3.1 on 20 noise files, at most 4.2 on 24 real files |
+| Hum added to 12 real files, 40 dB below them (`i_ctrl.py`) | blind search above 5 on 4, the present check finds 9. Under music it is the weaker of the two |
+| `scrub` judging its own output, by rank (`i_ctrl.py`, `j_short.py`) | refused 44 of 44 files made to leak and 1 of 48 with steady hum, from 30 s to 120 s, with grid wander of 3 and 30 mHz. It passed 4 of 4 with weak hum (0.005) under a compressor, where the true log scored at most 2.6 |
+
+### Alternative tried and rejected: a random wander in playback speed
+
+Varying the speed by 0.1 to 0.3% shifts every harmonic, sideband and channel mix alike, so it would cover X1, X2 and G10 at once. Against an attacker who does not expect it, all scores fell to the level of the hum-free control (`f_warp.py`). An attacker who does expect it still wins: following the hum through all its harmonics reads the frequency to within 24 mHz at that wander, also after `--always`, and the known statistics of the wander then let it be averaged out. On 10-minute files at 0.3% the score was still up to 4.6 (`g_adapt.py`, stopped before its last two files), and an hour needs a wander about 16 times the grid's own (`e_bound.py`). It would also bend pitch and break sync with video.
+
+### Prior work
+
+Notching the hum and filling the gap with noise matched to the sound beside it, as Decision 8 does, was published by Chuang, Garg and Wu, [*How Secure are Power Network Signature Based Time Stamps?*](https://www.mast.umd.edu/files/paper_ENF/conf_paper2_ACMCCS12.pdf) (ACM CCS 2012). They write from the forensic side, and also show that comparing harmonics exposes a scrub that treats only one of them. A text search of the paper found no mention of resampling or speed changes.
+
+### Grill of these changes, 2026-12-27
+
+Made by the author of the design, so an independent review is still owed after the build.
+
+| | Attack | Answer |
+|---|---|---|
+| Y1 | A short file has too few copies to rank against, and passes by default. At 20 s the prototype had none and crashed. | `CouldNotCheck` below 12 copies. Test: a 20 s leaking file must exit 4. |
+| Y2 | On a grid that hardly moves, the copies look like the original, so the real trace does not come first. | Not borne out: 18 of 18 refused at 3 mHz. Kept as a test. |
+| Y3 | Nothing was found, so there is no trace to test the output with. | The blind search is the only cover. What it misses stays a stated limit (G10). |
+| Y4 | A second supply leaks while the first is tested. | One self-check per supply removed. |
+| Y5 | Squaring works because gain is a real number. A codec, clipping or a phase effect may not behave that way. | Open. Not measured; to be stated as a limit. |
+| Y6 | Sound that moves between channels, or reverb, gives no fixed mix to weigh. | Open. Only fixed panning was measured; to be stated as a limit. |
+| Y7 | The attacker reads all 20 harmonics while the self-check reads three. | The self-check must read every harmonic examined. |
+| Y8 | Five more ways to say "found" raise false alarms, and a check that cries wolf is ignored. | Thresholds are set by a sweep over real files before merge. The rate is reported here. |
+| Y9 | The refused person has no remedy. | Exit 3 names the harmonics that failed. For speech, a high-pass above them and a new `check` may do: not measured, so it is tried before it is advised. |
+| Y10 | It is too slow to use: `--always` already takes 3.7 minutes for ten minutes of stereo. | Time and memory are measured on that file before merge. |
+
 ## Enforcement
 
 `code/crates/subrosa-enf/src/lib.rs`, module `tests`, run by `cargo test --workspace` in CI:

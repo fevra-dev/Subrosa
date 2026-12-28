@@ -1,0 +1,13 @@
+no hum (control)         seed 1 rc=- | 0%: z -0.5 (off  196 mHz) oracle  5.5 | 0.1%: z  1.5 (off  233 mHz) oracle  5.9 | 0.3%: z  1.7 (off  234 mHz) oracle  0.9 | 0.6%: z -0.0 (off  232 mHz) oracle -0.5
+no hum (control)         seed 2 rc=- | 0%: z  0.1 (off  257 mHz) oracle  6.7 | 0.1%: z -0.0 (off  306 mHz) oracle  9.9 | 0.3%: z  0.8 (off  260 mHz) oracle  3.8 | 0.6%: z  0.7 (off  287 mHz) oracle  1.6
+no hum (control)         seed 3 rc=- | 0%: z  0.5 (off  239 mHz) oracle  6.1 | 0.1%: z -0.1 (off  237 mHz) oracle  9.0 | 0.3%: z -0.1 (off  259 mHz) oracle  4.7 | 0.6%: z  1.8 (off  334 mHz) oracle  3.2
+X2 panned, plain scrub   seed 1 rc=0 | 0%: z  5.1 (off    3 mHz) oracle  5.5 | 0.1%: z  4.0 (off    9 mHz) oracle  5.9 | 0.3%: z  0.7 (off   18 mHz) oracle  0.9 | 0.6%: z -0.3 (off   32 mHz) oracle -0.5
+X2 panned, plain scrub   seed 2 rc=0 | 0%: z  5.9 (off    5 mHz) oracle  6.7 | 0.1%: z  6.8 (off    8 mHz) oracle  9.9 | 0.3%: z  3.4 (off   18 mHz) oracle  3.8 | 0.6%: z  1.7 (off   47 mHz) oracle  1.6
+X2 panned, plain scrub   seed 3 rc=0 | 0%: z  5.6 (off    4 mHz) oracle  6.1 | 0.1%: z  7.2 (off    9 mHz) oracle  9.0 | 0.3%: z  4.5 (off   19 mHz) oracle  4.7 | 0.6%: z  3.4 (off   46 mHz) oracle  3.2
+G10 .00025, no scrub     seed 1 rc=- | 0%: z  5.5 (off    2 mHz) oracle  5.5 | 0.1%: z  5.3 (off    3 mHz) oracle  5.9 | 0.3%: z  0.9 (off    5 mHz) oracle  0.9 | 0.6%: z -0.3 (off   18 mHz) oracle -0.5
+G10 .00025, no scrub     seed 2 rc=- | 0%: z  6.6 (off    3 mHz) oracle  6.7 | 0.1%: z  9.0 (off    3 mHz) oracle  9.9 | 0.3%: z  3.7 (off    6 mHz) oracle  3.8 | 0.6%: z  1.6 (off   10 mHz) oracle  1.6
+G10 .00025, no scrub     seed 3 rc=- | 0%: z  6.1 (off    3 mHz) oracle  6.1 | 0.1%: z  8.4 (off    3 mHz) oracle  9.0 | 0.3%: z  4.6 (off    5 mHz) oracle  4.7 | 0.6%: z  3.5 (off    9 mHz) oracle  3.2
+G10 .000125, no scrub    seed 1 rc=- | 0%: z  5.4 (off    3 mHz) oracle  5.5 | 0.1%: z  5.1 (off    6 mHz) oracle  5.9 | 0.3%: z  0.5 (off   20 mHz) oracle  0.9 | 0.6%: z  0.2 (off   65 mHz) oracle -0.5
+G10 .000125, no scrub    seed 2 rc=- | 0%: z  6.6 (off    4 mHz) oracle  6.7 | 0.1%: z  7.9 (off    6 mHz) oracle  9.9 | 0.3%: z  2.6 (off   18 mHz) oracle  3.8 | 0.6%: z  2.1 (off   46 mHz) oracle  1.6
+G10 .000125, no scrub    seed 3 rc=- | 0%: z  6.0 (off    3 mHz) oracle  6.1 | 0.1%: z  7.6 (off    6 mHz) oracle  9.0 | 0.3%: z  3.6 (off   24 mHz) oracle  4.7 | 0.6%: z  2.3 (off   61 mHz) oracle  3.2
+G10 .00025, --always     seed 1 rc=0 | 0%: z  5.5 (off    3 mHz) oracle  5.5 | 0.1%: z  5.3 (off    4 mHz) oracle  5.9 | 0.3%: z  1.0 (off    8 mHz) oracle  0.9 | 0.6%: z -0.5 (off   26 mHz) oracle -0.5

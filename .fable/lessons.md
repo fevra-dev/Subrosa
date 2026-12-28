@@ -1,5 +1,8 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## Tests can stop testing when the tool gets better
+On 2026-12-28 `--always` began to replace harmonics 11 to 20 everywhere. Two tests written that same morning checked other faults by looking at the 14th harmonic. They stayed green, and they would have stayed green with their faults put back, because the new bands now cleaned that spot anyway. We moved them above the 20th harmonic. One was still blind there: the 24th harmonic of 50 Hz is 1,200 Hz, which is also the 20th of 60 Hz. We only saw that because we broke the code again on purpose and the test did not notice. When a change makes a tool cover more, ask which tests looked at the place it now covers, put each old fault back once, and see that the right test fails.
+
 ## A second reviewer found what the first one did not
 On 2026-12-28 an independent reviewer attacked the finished files and found one real leak. After that was fixed, a code review found seven more faults, two of them leaks. The first reviewer looked at what came *out* of the tool, on recordings that person made up. The second read the *code* and asked of each number "what if it is larger than you think?": a supply 0.6 Hz off instead of 0.02, a hum that wanders 0.1 Hz, harmonic 58. Neither way covers the other. Testing outputs finds only what your recordings contain; reading finds the cases nobody recorded.
 

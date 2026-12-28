@@ -1,6 +1,6 @@
 # ADR-0013 — subrosa-enf: the mains-hum trace
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); independently reviewed 2026-12-27, verdict: changes required; the two blocking findings (X1 and X2) and the others are answered by the changes the operator approved that day, built 2026-12-27 and 28; the build independently reviewed 2026-12-28, verdict: merge after fixes, which are made (Z1 to Z6 below); two open choices (Y11, Y12) and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); independently reviewed 2026-12-27, verdict: changes required; the two blocking findings (X1 and X2) and the others are answered by the changes the operator approved that day, built 2026-12-27 and 28; the build independently reviewed 2026-12-28, verdict: merge after fixes, which are made (Z1 to Z6 below); seven faults from the code review of the same day fixed (C1 to C8); two open choices (Y11, Y12) and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (dependency diet), ADR-0002 (code layer: one primitive, `# Preconditions`, `deny_*` tests)
 
@@ -274,6 +274,24 @@ Tried without finding a leak after `--always`: AAC at 24 kbit/s (0 of 15; plain 
 
 **Open, for the operator (Y12): should `--always` also cover harmonics 11 to 20 of both grids when nothing is found there?** It would close Z2 and Z3 as far as the 20th harmonic. The wander is not known then, so the bands must be wide. Tried on a copy at half the usual width, it goes over the mark for sound in 18 of 18 files: the worst third of an octave changes 4.0 dB more than with `--always` as built in the median file, 7.6 dB at most (`r.log`). Whether it closes the leaks was not measured. Claude's advice: do it, because whoever uses `--always` wants the date hidden more than the sound kept.
 
+### Code review of the branch, 2026-12-28
+
+`/code-review high` at `5cdabba` reported eight faults. Each got a test on the unchanged code before anything was fixed. Seven were real and are fixed in `36a54b7`, each with a test seen failing first; one did not happen as described.
+
+| Finding | Before | Test |
+|---|---|---|
+| **C1: `--always` left harmonics 1 to 10 of a supply far from nominal,** such as a generator at 50.6 Hz, when they had not stood out. The fixed bands do not reach that far | 4.5 dB taken off harmonic 4, now over 25 | `deny_always_leaving_low_harmonics_of_a_supply_far_from_nominal` |
+| **C3: gaps between the narrow bands** of a supply that moved far: three notches, however wide the range | 12 dB with a range of 0.05 Hz either side, now over 25 | `deny_always_leaving_gaps_in_the_range_a_supply_moved_in` |
+| C2: `--harmonics 58` or more could crash the self-check, before the file was written | index out of bounds | `deny_failing_on_high_harmonics` |
+| C4: the library's `scrub` crashed when fewer than 20 harmonics were asked for | index out of bounds | `deny_replacing_harmonics_above_the_highest_asked_for` |
+| C5: at some phases of the hum the channel mix was mostly noise | 0.66 along the right mix at one phase of twelve, at least 0.996 at the others; now over 0.95 at all | `deny_the_mix_depending_on_the_phase_of_the_hum` |
+| C6: with `--harmonics` above 20 the search through all harmonics together stopped at the 20th, but the report named the higher number | hum on 21 to 40 not found | `deny_missing_quiet_hum_on_the_higher_harmonics_asked_for` |
+| C8: the written file took the input's mode and ignored the umask | 0777 under umask 077, now 0600 | `deny_opening_a_scrubbed_file_to_more_than_the_umask_allows` |
+
+**C7, not seen as described:** a soft note was said to steer the search to the wrong channel mix. On stereo with quiet hum under unequally panned sound, with a note at seven levels and three pannings, `check` missed none of 105 files (`review/note_mix.py`, `note_mix.log`). Varied: level and panning of the note. Not varied: its pitch, more channels, real music. A related case did happen: with the sound below 330 Hz panned differently from the rest, it missed the hum in 1 of 5. One mix for all harmonics cannot uncover both. **Not fixed**, and stated as a limit.
+
+The numbers under *Real files* and in Z1 to Z6 were measured before these fixes.
+
 ## Enforcement
 
 `code/crates/subrosa-enf/src/lib.rs`, module `tests`, run by `cargo test --workspace` in CI:
@@ -289,7 +307,7 @@ Tried without finding a leak after `--always`: AAC at 24 kbit/s (0 of 15; plain 
 | `deny_metadata_chunks_surviving_a_rewrite` | `LIST` and `bext` are dropped |
 | `float_and_24_bit_round_trip` | Encodings survive a rewrite |
 
-These are 8 of the 22 unit tests. The command itself is tested in `tests/cli.rs` (42 tests) and `tests/grid_log.rs` (9 tests that attack the output with a grid log, two of which record known leaks; and see Y5).
+These are 8 of the 28 unit tests. The command itself is tested in `tests/cli.rs` (43 tests) and `tests/grid_log.rs` (9 tests that attack the output with a grid log, two of which record known leaks; and see Y5).
 
 Also: `tools/validate.py` checks the crate's citations, its `deny_*` test and its declarations, and `cargo clippy -D warnings` must pass.
 

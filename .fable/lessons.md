@@ -1,5 +1,10 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A second reviewer found what the first one did not
+On 2026-12-28 an independent reviewer attacked the finished files and found one real leak. After that was fixed, a code review found seven more faults, two of them leaks. The first reviewer looked at what came *out* of the tool, on recordings that person made up. The second read the *code* and asked of each number "what if it is larger than you think?": a supply 0.6 Hz off instead of 0.02, a hum that wanders 0.1 Hz, harmonic 58. Neither way covers the other. Testing outputs finds only what your recordings contain; reading finds the cases nobody recorded.
+
+The same review was also wrong once, with an explanation that sounded just as good as the others. So we wrote a test for every claim before we changed anything. Seven failed, one did not. For that one we varied the conditions before we said no, and found a related limit that is real. A test that passes at first is a reason to try harder, not a reason to stop: the phase fault passed the first test and failed the second.
+
 ## Zero leaks, measured only where the tool always cleans
 On 2026-12-28 we were pleased with "`--always`: 0 of 24 real recordings could still be dated". A reviewer who had not built the tool saw at once what was wrong. We had added hum on harmonics 1 to 10, attacked harmonics 1 to 10, and `--always` replaces exactly harmonics 1 to 10. The number was true and could hardly have come out differently. With hum up to harmonic 20 and a little quieter, 5 of 10 files that passed could be dated. Why it was dangerous: it stood in bold in the documents that tell people whether to trust the tool. Before you believe a zero, write down which case would give something else, and check that this case was in the test. The control we did have (files without hum) proved that the attack does not invent hits. It could not prove that we were looking in the right place.
 

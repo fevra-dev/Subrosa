@@ -1,0 +1,141 @@
+fixed/hum check exit 1
+pan-fixed/hum s1 before lo:2.31/26/0 all:2.31/26/0 side:0.92/-1/150 best:2.04/20/0 k8
+    plain  exit 0 after lo:0.92/1/28 all:0.92/1/28 side:0.96/0/63 best:1.05/3/0 k5 wrong 0.95
+    always exit 0 after lo:0.82/-1/184 all:0.82/-1/184 side:0.95/1/45 best:0.91/-0/127 k1 wrong 0.95
+fixed/nohum check exit 0
+pan-fixed/nohum s1 before lo:0.92/2/9 all:0.92/2/9 side:0.92/-1/150 best:0.92/0/65 k1
+    plain  exit 0 after lo:0.92/2/9 all:0.92/2/9 side:0.92/-1/150 best:0.92/0/65 k1 wrong 1.03
+    always exit 0 after lo:0.93/0/76 all:0.93/0/76 side:0.91/-1/159 best:0.95/2/10 k3 wrong 1.02
+moving/hum check exit 1
+pan-moving/hum s1 before lo:2.04/23/0 all:2.04/23/0 side:0.93/-0/129 best:1.93/16/0 k8
+    plain  exit 0 after lo:0.94/3/3 all:0.94/3/3 side:0.92/-1/142 best:1.06/4/0 k4 wrong 0.97
+    always exit 0 after lo:0.95/2/14 all:0.95/2/14 side:0.95/0/65 best:0.95/1/34 k1 wrong 1.00
+moving/nohum check exit 0
+pan-moving/nohum s1 before lo:0.96/2/7 all:0.96/2/7 side:0.93/-0/129 best:0.99/2/3 k2
+    plain  exit 0 after lo:0.96/2/7 all:0.96/2/7 side:0.93/-0/129 best:0.99/2/3 k2 wrong 1.09
+    always exit 0 after lo:0.92/1/68 all:0.92/1/68 side:0.93/-0/136 best:0.96/3/1 k3 wrong 1.06
+fast/hum check exit 1
+pan-fast/hum s1 before lo:1.99/20/0 all:1.99/20/0 side:0.94/0/92 best:1.89/16/0 k8
+    plain  exit 3 after lo:1.88/20/0 all:1.88/20/0 side:0.94/0/90 best:1.89/16/0 k8 wrong 0.96
+    always exit 3 after lo:0.91/-0/112 all:0.91/-0/112 side:0.97/1/59 best:0.96/1/49 k1 wrong 1.08
+fast/nohum check exit 0
+pan-fast/nohum s1 before lo:0.91/0/87 all:0.91/0/87 side:0.94/0/92 best:0.96/2/12 k1
+    plain  exit 0 after lo:0.91/0/87 all:0.91/0/87 side:0.94/0/92 best:0.96/2/12 k1 wrong 1.14
+    always exit 0 after lo:1.02/3/0 all:1.02/3/0 side:0.94/0/100 best:1.06/4/0 k3 wrong 1.11
+reverb/hum check exit 1
+pan-reverb/hum s1 before lo:1.19/5/0 all:1.19/5/0 side:0.96/1/35 best:1.12/4/0 k6
+    plain  exit 4 after lo:1.17/4/0 all:1.17/4/0 side:0.94/1/38 best:1.12/4/0 k6 wrong 1.04
+    always exit 4 after lo:0.88/0/96 all:0.88/0/96 side:0.93/0/81 best:1.15/5/0 k3 wrong 1.15
+reverb/nohum check exit 4
+pan-reverb/nohum s1 before lo:0.93/2/16 all:0.93/2/16 side:0.96/1/35 best:0.91/0/73 k1
+    plain  exit 4 after lo:0.93/2/16 all:0.93/2/16 side:0.96/1/35 best:0.91/0/73 k1 wrong 1.04
+    always exit 4 after lo:0.97/1/15 all:0.97/1/15 side:0.95/1/50 best:0.99/3/1 k2 wrong 1.04
+movrev/hum check exit 1
+pan-movrev/hum s1 before lo:1.12/4/0 all:1.12/4/0 side:0.99/2/11 best:1.10/5/0 k6
+    plain  exit 4 after lo:1.08/4/0 all:1.08/4/0 side:0.98/2/13 best:1.10/4/0 k6 wrong 1.01
+    always exit 4 after lo:0.99/3/1 all:0.99/3/1 side:0.97/1/35 best:0.99/3/1 k2 wrong 0.95
+movrev/nohum check exit 4
+pan-movrev/nohum s1 before lo:0.95/2/8 all:0.95/2/8 side:0.99/2/11 best:0.92/1/24 k3
+    plain  exit 4 after lo:0.95/2/8 all:0.95/2/8 side:0.99/2/11 best:0.92/1/24 k3 wrong 1.06
+    always exit 4 after lo:0.98/2/5 all:0.98/2/5 side:0.94/-0/103 best:0.96/4/1 k10 wrong 1.07
+fixed/hum check exit 1
+pan-fixed/hum s2 before lo:1.65/16/0 all:1.65/16/0 side:0.93/0/79 best:1.78/16/0 k8
+    plain  exit 0 after lo:0.84/-1/140 all:0.84/-1/140 side:0.94/1/42 best:0.96/3/1 k7 wrong 0.98
+    always exit 0 after lo:0.81/-2/193 all:0.81/-2/193 side:0.92/-0/107 best:0.86/2/12 k5 wrong 0.94
+fixed/nohum check exit 0
+pan-fixed/nohum s2 before lo:0.92/1/44 all:0.92/1/44 side:0.93/0/79 best:0.96/2/6 k1
+    plain  exit 0 after lo:0.92/1/44 all:0.92/1/44 side:0.93/0/79 best:0.96/2/6 k1 wrong 1.13
+    always exit 0 after lo:0.84/-1/164 all:0.84/-1/164 side:0.92/-1/141 best:0.89/1/39 k3 wrong 1.06
+moving/hum check exit 1
+pan-moving/hum s2 before lo:1.59/14/0 all:1.59/14/0 side:0.96/1/51 best:1.67/13/0 k8
+    plain  exit 0 after lo:1.60/14/0 all:1.60/14/0 side:0.96/1/49 best:1.67/13/0 k8 wrong 1.03
+    always exit 0 after lo:1.01/4/0 all:1.01/4/0 side:0.96/1/49 best:0.99/4/1 k6 wrong 0.96
+moving/nohum check exit 0
+pan-moving/nohum s2 before lo:0.95/1/35 all:0.95/1/35 side:0.96/1/51 best:0.98/1/25 k1
+    plain  exit 0 after lo:0.95/1/35 all:0.95/1/35 side:0.96/1/51 best:0.98/1/25 k1 wrong 1.13
+    always exit 0 after lo:0.98/2/6 all:0.98/2/6 side:0.97/1/21 best:1.00/4/1 k6 wrong 0.97
+fast/hum check exit 1
+pan-fast/hum s2 before lo:1.48/12/0 all:1.48/12/0 side:0.96/1/39 best:1.62/13/0 k8
+    plain  exit 0 after lo:1.43/12/0 all:1.43/12/0 side:0.96/1/37 best:1.62/13/0 k8 wrong 1.00
+    always exit 0 after lo:0.97/2/4 all:0.97/2/4 side:0.95/1/43 best:0.97/3/3 k6 wrong 1.18
+fast/nohum check exit 0
+pan-fast/nohum s2 before lo:1.02/3/0 all:1.02/3/0 side:0.96/1/39 best:1.00/2/3 k1
+    plain  exit 0 after lo:1.02/3/0 all:1.02/3/0 side:0.96/1/39 best:1.00/2/3 k1 wrong 1.19
+    always exit 0 after lo:0.93/1/31 all:0.93/1/31 side:0.94/1/61 best:0.96/2/10 k5 wrong 0.98
+reverb/hum check exit 1
+pan-reverb/hum s2 before lo:1.18/5/0 all:1.18/5/0 side:0.97/1/15 best:1.35/9/0 k8
+    plain  exit 4 after lo:1.12/5/0 all:1.12/5/0 side:0.96/1/17 best:1.23/7/0 k8 wrong 1.17
+    always exit 4 after lo:0.94/1/36 all:0.94/1/36 side:0.95/1/24 best:1.01/4/0 k4 wrong 1.15
+reverb/nohum check exit 1
+pan-reverb/nohum s2 before lo:0.92/1/45 all:0.92/1/45 side:0.97/1/15 best:0.94/1/28 k1
+    plain  exit 4 after lo:0.92/1/33 all:0.92/1/33 side:0.96/1/24 best:0.94/1/27 k1 wrong 1.10
+    always exit 4 after lo:0.91/-0/104 all:0.91/-0/104 side:0.97/1/28 best:0.93/1/55 k1 wrong 1.01
+movrev/hum check exit 1
+pan-movrev/hum s2 before lo:1.07/4/0 all:1.07/4/0 side:0.96/1/32 best:1.18/8/0 k8
+    plain  exit 4 after lo:0.98/3/1 all:0.98/3/1 side:0.96/1/33 best:1.18/8/0 k8 wrong 1.23
+    always exit 4 after lo:0.91/1/47 all:0.91/1/47 side:0.99/2/4 best:0.92/1/17 k2 wrong 1.03
+movrev/nohum check exit 4
+pan-movrev/nohum s2 before lo:0.92/0/75 all:0.92/0/75 side:0.96/1/32 best:1.02/4/0 k5
+    plain  exit 4 after lo:0.92/0/75 all:0.92/0/75 side:0.96/1/32 best:1.02/4/0 k5 wrong 1.18
+    always exit 4 after lo:0.86/1/24 all:0.86/1/24 side:0.98/1/13 best:0.90/2/16 k8 wrong 0.98
+fixed/hum check exit 1
+pan-fixed/hum s3 before lo:1.88/19/0 all:1.88/19/0 side:0.93/-0/101 best:2.04/17/0 k7
+    plain  exit 0 after lo:0.90/1/34 all:0.90/1/34 side:0.97/2/12 best:1.01/4/0 k4 wrong 0.97
+    always exit 0 after lo:0.85/-1/151 all:0.85/-1/151 side:0.90/-1/176 best:0.93/2/6 k3 wrong 1.15
+moving/hum check exit 1
+pan-moving/hum s3 before lo:1.80/17/0 all:1.80/17/0 side:0.96/0/84 best:1.78/14/0 k8
+    plain  exit 3 after lo:1.80/18/0 all:1.80/18/0 side:0.96/0/71 best:1.78/14/0 k8 wrong 0.97
+    always exit 0 after lo:0.91/-0/106 all:0.91/-0/106 side:0.98/1/11 best:0.93/0/88 k1 wrong 1.05
+fast/hum check exit 1
+pan-fast/hum s3 before lo:1.79/15/0 all:1.79/15/0 side:0.94/0/80 best:1.72/13/0 k8
+    plain  exit 0 after lo:1.83/16/0 all:1.83/16/0 side:0.94/0/89 best:1.72/13/0 k8 wrong 0.95
+    always exit 0 after lo:0.85/-1/157 all:0.85/-1/157 side:0.95/1/29 best:0.91/0/99 k1 wrong 1.13
+reverb/hum check exit 1
+pan-reverb/hum s3 before lo:1.02/4/0 all:1.02/4/0 side:0.93/-1/137 best:1.36/7/0 k7
+    plain  exit 4 after lo:1.01/3/0 all:1.01/3/0 side:0.93/-0/134 best:1.35/7/0 k7 wrong 0.97
+    always exit 4 after lo:0.89/-0/133 all:0.89/-0/133 side:0.93/-1/150 best:0.97/2/6 k3 wrong 1.02
+movrev/hum check exit 1
+pan-movrev/hum s3 before lo:0.99/2/1 all:0.99/2/1 side:0.95/1/48 best:1.02/2/0 k1
+    plain  exit 4 after lo:0.98/2/2 all:0.98/2/2 side:0.95/1/49 best:0.99/3/1 k3 wrong 0.96
+    always exit 4 after lo:1.01/3/0 all:1.01/3/0 side:0.95/0/73 best:1.00/2/2 k2 wrong 1.07
+fixed/hum check exit 1
+pan-fixed/hum s4 before lo:1.86/21/0 all:1.86/21/0 side:0.94/-1/143 best:1.90/16/0 k7
+    plain  exit 0 after lo:0.86/-1/145 all:0.86/-1/145 side:0.93/1/52 best:0.86/2/18 k9 wrong 0.96
+    always exit 0 after lo:0.89/0/74 all:0.89/0/74 side:0.94/0/69 best:0.90/2/6 k8 wrong 0.97
+moving/hum check exit 1
+pan-moving/hum s4 before lo:1.73/18/0 all:1.73/18/0 side:0.94/-1/143 best:1.70/14/0 k8
+    plain  exit 0 after lo:1.71/18/0 all:1.71/18/0 side:0.94/-1/144 best:1.70/14/0 k8 wrong 1.02
+    always exit 0 after lo:0.95/2/9 all:0.95/2/9 side:0.93/-1/172 best:0.99/2/2 k3 wrong 1.01
+fast/hum check exit 1
+pan-fast/hum s4 before lo:1.59/14/0 all:1.59/14/0 side:0.95/0/77 best:1.63/12/0 k7
+    plain  exit 0 after lo:1.60/13/0 all:1.60/13/0 side:0.95/0/76 best:1.63/12/0 k7 wrong 0.99
+    always exit 3 after lo:0.94/1/38 all:0.94/1/38 side:0.98/2/11 best:0.97/2/9 k1 wrong 0.99
+reverb/hum check exit 1
+pan-reverb/hum s4 before lo:1.15/6/0 all:1.15/6/0 side:0.95/0/102 best:1.13/5/0 k4
+    plain  exit 4 after lo:0.98/3/1 all:0.98/3/1 side:0.96/1/61 best:1.13/5/0 k4 wrong 0.99
+    always exit 4 after lo:0.89/0/84 all:0.89/0/84 side:0.96/0/67 best:0.97/2/6 k1 wrong 1.08
+movrev/hum check exit 1
+pan-movrev/hum s4 before lo:1.10/5/0 all:1.10/5/0 side:0.96/1/59 best:1.10/4/0 k1
+    plain  exit 4 after lo:1.05/4/0 all:1.05/4/0 side:0.96/1/57 best:1.09/4/0 k4 wrong 1.03
+    always exit 4 after lo:0.87/-1/135 all:0.87/-1/135 side:0.92/-0/108 best:0.89/-1/154 k1 wrong 0.97
+== ('pan-fixed/hum', 'plain') exits {0: 4} datable before 4; exit 0: 4, of those datable 0, wrong log 0
+== ('pan-fixed/hum', 'always') exits {0: 4} datable before 4; exit 0: 4, of those datable 0, wrong log 0
+== ('pan-fixed/nohum', 'plain') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-fixed/nohum', 'always') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-moving/hum', 'plain') exits {0: 3, 3: 1} datable before 4; exit 0: 3, of those datable 2, wrong log 0
+== ('pan-moving/hum', 'always') exits {0: 4} datable before 4; exit 0: 4, of those datable 0, wrong log 0
+== ('pan-moving/nohum', 'plain') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-moving/nohum', 'always') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-fast/hum', 'plain') exits {3: 1, 0: 3} datable before 4; exit 0: 3, of those datable 3, wrong log 0
+== ('pan-fast/hum', 'always') exits {3: 2, 0: 2} datable before 4; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-fast/nohum', 'plain') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-fast/nohum', 'always') exits {0: 2} datable before 0; exit 0: 2, of those datable 0, wrong log 0
+== ('pan-reverb/hum', 'plain') exits {4: 4} datable before 2; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-reverb/hum', 'always') exits {4: 4} datable before 2; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-reverb/nohum', 'plain') exits {4: 2} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-reverb/nohum', 'always') exits {4: 2} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-movrev/hum', 'plain') exits {4: 4} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-movrev/hum', 'always') exits {4: 4} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-movrev/nohum', 'plain') exits {4: 2} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+== ('pan-movrev/nohum', 'always') exits {4: 2} datable before 0; exit 0: 0, of those datable 0, wrong log 0
+rc=0

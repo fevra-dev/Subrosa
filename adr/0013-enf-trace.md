@@ -1,6 +1,6 @@
 # ADR-0013 — subrosa-enf: the mains-hum trace
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); independently reviewed 2026-12-27, verdict: changes required; the two blocking findings (X1 and X2) and the others are answered by the changes the operator approved that day, built 2026-12-27 and 28; an independent review of those changes and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); independently reviewed 2026-12-27, verdict: changes required; the two blocking findings (X1 and X2) and the others are answered by the changes the operator approved that day, built 2026-12-27 and 28; the build independently reviewed 2026-12-28, verdict: merge after fixes, which are made (Z1 to Z6 below); two open choices (Y11, Y12) and operator sign-off are still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (dependency diet), ADR-0002 (code layer: one primitive, `# Preconditions`, `deny_*` tests)
 
@@ -220,9 +220,9 @@ Made by the author of the design, so an independent review is still owed after t
 | Y1 | A short file has too few copies to rank against, and passes by default. At 20 s the prototype had none and crashed. | `CouldNotCheck` below 12 copies. Test: a 20 s leaking file must exit 4. |
 | Y2 | On a grid that hardly moves, the copies look like the original, so the real trace does not come first. | Not borne out: 18 of 18 refused at 3 mHz. Kept as a test. |
 | Y3 | Nothing was found, so there is no trace to test the output with. | The blind search is the only cover. What it misses stays a stated limit (G10). |
-| Y4 | A second supply leaks while the first is tested. | One self-check per supply removed. |
+| Y4 | A second supply leaks while the first is tested. | One self-check per supply removed. It does not help when the second was never found: see Z2. |
 | Y5 | Squaring works because gain is a real number. A codec, clipping or a phase effect may not behave that way. | Measured 2026-12-28 on synthetic audio (`m_distort.py`, `m.log`); codecs and phase effects were not. **Two distortions leak with exit 0.** *Clipping* at 1.5 times the rms spreads loud hum onto more harmonics, some too quiet to notice: 5 of 8 files passed and 4 of those could be dated, on harmonics 10, 13 and 14. *Halving the sample rate without a filter* folds hum on harmonics 34 to 60 to places between the harmonics: 8 of 8 files that passed could be dated. Loud hum folded below 1,200 Hz as well was refused, 4 of 4, only because three of its lines (400, 700 and 1,000 Hz) are also multiples of 50 Hz. Rounding to 8 and to 4 bits left nothing on the harmonics in 16 of 16; one file had two weak hits (1.3 and 1.4) at folded places, and one of 8 undistorted files had one (1.3), which is about chance. Both leaks are known failures in `tests/grid_log.rs`, and stated in Limits. **Clipping is fixed in `--always` only.** Replacing all 20 harmonics once hum is found left nothing on them in 8 of 8 clipped files, but costs too much sound to be the default (`n_sound.py`, `n.log`; 15 files of music and speech that were scrubbed; limit set beforehand: 1 dB more change in any third-octave band). At half width all 15 were over it, by up to 10.8 dB in the worst band. At a twentieth, which also left nothing in 8 of 8, 7 were over it, by up to 7.0 dB. So plain `scrub` stays as it was, and `--always` got the bands of a twentieth (Decision 9; `o_always.py`, `o.log`). Against an attacker who undoes those notches, 2 of 39 clipped files scored above 1.3 and neither did so again when repeated; of 30 files that were not clipped, 2 did. Next to the old `--always` the worst band changed 0.6 dB more in the median file and 5.4 dB in the worst, and as many of 28 files passed (14), though not the same ones: one with drops of 60 dB and more is now refused every time. After a sudden drop of 40 dB it is refused as often as before (6 of 24), after 60 dB perhaps more often (12 of 24 against 7). Folded hum has no fix yet. |
-| Y6 | Sound that moves between channels, or reverb, gives no fixed mix to weigh. | Open. Only fixed panning was measured; stated as a limit. |
+| Y6 | Sound that moves between channels, or reverb, gives no fixed mix to weigh. | Measured by the reviewer of 2026-12-28 on speech over quiet hum. Moving sound: plain `scrub` exited 0 on 6 files, 5 of them datable; `--always` on 6, none. Fixed panning, the control: 0 of 4. Reverb: exit 4 every time, with or without hum. |
 | Y7 | The attacker reads all 20 harmonics while the self-check reads three. | Done: it reads every harmonic examined. |
 | Y8 | Five more ways to say "found" raise false alarms, and a check that cries wolf is ignored. | Measured, see *Real files*. `check` calls 15 of 60 real files *found* (14 before this work). **`--always` exits 3 on 11 of 60 files in which the true log could not find the hum afterwards: false alarms, as far as this attack can tell.** |
 | Y9 | The refused person has no remedy. | Exit 3 names the harmonics that failed. For speech, a high-pass above them and a new `check` may do: not measured, so it is not advised. The message names the harmonics and the likely reason. |
@@ -240,7 +240,7 @@ Made by the author of the design, so an independent review is still owed after t
 | `scrub --always` | **0 of 24** | 0 of 11 | 0 of 24 |
 
 - **Exit 0 from plain `scrub` says little about a recording with hum in it.** In 7 of the 10, `check` had found the hum and `scrub` had replaced the harmonics that stood out. The others were too quiet to stand out under the music and still dated the file. The self-check cannot see this: it tries the trace it extracted, which under loud music is a poor copy of the grid's. In the other 3 nothing was found at all.
-- **`--always` left none datable,** whatever its exit code. The limits: steady hum, the first ten harmonics, supplies within 0.2 Hz of nominal, one attack.
+- **`--always` left none datable,** whatever its exit code. **But the hum was on harmonics 1 to 10 only, the ones it always replaces, and the attack read only those.** It says nothing about hum that goes higher: see Z3 below. Also steady hum only, and one attack.
 - **`check`.** Nothing that `main` found because of added hum became *not found*.
 
 | `check` answers | found | not found | could not check |
@@ -254,6 +254,25 @@ Made by the author of the design, so an independent review is still owed after t
 - **Chance.** On hum-free, nearly mono noise `--always` exited 3 in 1 of 30 runs: the blind search took its fill for hum.
 
 **Open, for the operator (Y11): should plain `scrub` also replace narrow bands at the other harmonics of a supply it found, as `--always` does above the tenth?** Tried on a copy, not in the crate. It brings "exit 0 and still datable" down from 10 files to 3, the 3 in which nothing was found. It costs sound: over the mark set for Y5 (1 dB more in any third of an octave) in 7 of 17 files, median 0.9 dB, worst 5.9 dB. Until that is decided, the documents say that only `--always` is meant for hiding a date.
+
+### Independent review of the build, 2026-12-28
+
+A fresh reviewer attacked the branch at `3d30215` with an attack of their own: the true log against 200 wrong ones, on harmonics 1 to 20 singly and together, over 10 s, 30 s and the whole file. All audio was synthetic noise or computer speech. **Verdict: merge after fixes.** Scripts and logs: `.fable/grill-2026-12-27-enf/review/`.
+
+| Finding | Now |
+|---|---|
+| **Z1: `--always` took two supplies less than 0.2 Hz apart for one,** so neither got all its narrow bands. Exit 0 and datable on 9 of 11 files | **Fixed.** A supply is skipped only where another's bands really cover it. After the fix 0 of 11 (`dedupe_fixed.log`). Test: `deny_always_taking_two_supplies_for_one`, 0.7 dB taken off before, over 25 after |
+| **Z2: a loud supply hides a quiet one.** Loud 60.15 Hz beside quiet 60.00 Hz on 20 harmonics: `--always` exits 0 and 10 of 10 are datable (the same quiet hum alone: 5 of 10). Loud 50 Hz beside quiet 60 Hz: 4 of 8. Two sentences in the documents said this could not happen | Sentences corrected, limit stated. **Not fixed**, see Y12 |
+| **Z3: the 0 of 24 above could not have seen the main leak left.** Speech with hum on 20 harmonics, `--always`: at -30 and -35 dB none of 19 passed files is datable; at -40 dB 10 of 10 exit 0 and 5 are datable, the 5 in which nothing was found | Stated beside the number and in the user document. See Y12 |
+| Z4: plain `scrub` leaks when sound moves between the channels | Stated, see Y6 |
+| Z5: 300 Hz is a harmonic of both grids, and quiet hum there was once taken for 60 Hz instead of 50: exit 0 and datable in 1 of 67 files | Limit stated |
+| Z6: a second `data` chunk replaced the first in silence; chunk names were printed raw and could steer the terminal | Fixed: refused, and escaped. Tests: `deny_leaving_out_a_second_stretch_of_sound`, `deny_a_chunk_name_steering_the_terminal` |
+
+Also noted: the tests that attack distorted and loud files judge by the median of five, so they pass with two leaking; a refused output that is scrubbed again can pass (1 of 16), which is why the user document says to scrub the original.
+
+Tried without finding a leak after `--always`: AAC at 24 kbit/s (0 of 15; plain `scrub` 1 of 14), 28 to 35 s files, ten-minute files with loud hum, modulated hum. Not tried: music, MP3 and phone codecs, other sample rates than 4, 8 and 16 kHz.
+
+**Open, for the operator (Y12): should `--always` also cover harmonics 11 to 20 of both grids when nothing is found there?** It would close Z2 and Z3 as far as the 20th harmonic. The wander is not known then, so the bands must be wide. Tried on a copy at half the usual width, it goes over the mark for sound in 18 of 18 files: the worst third of an octave changes 4.0 dB more than with `--always` as built in the median file, 7.6 dB at most (`r.log`). Whether it closes the leaks was not measured. Claude's advice: do it, because whoever uses `--always` wants the date hidden more than the sound kept.
 
 ## Enforcement
 
@@ -270,7 +289,7 @@ Made by the author of the design, so an independent review is still owed after t
 | `deny_metadata_chunks_surviving_a_rewrite` | `LIST` and `bext` are dropped |
 | `float_and_24_bit_round_trip` | Encodings survive a rewrite |
 
-These are 8 of the 21 unit tests. The command itself is tested in `tests/cli.rs` (40 tests) and `tests/grid_log.rs` (9 tests that attack the output with a grid log, two of which record known leaks; and see Y5).
+These are 8 of the 22 unit tests. The command itself is tested in `tests/cli.rs` (42 tests) and `tests/grid_log.rs` (9 tests that attack the output with a grid log, two of which record known leaks; and see Y5).
 
 Also: `tools/validate.py` checks the crate's citations, its `deny_*` test and its declarations, and `cargo clippy -D warnings` must pass.
 

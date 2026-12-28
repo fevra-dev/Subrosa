@@ -39,6 +39,10 @@ Quick routing from use case to primitive. Load the relevant reference section fo
 | Add calibrated noise so individual data is protected but statistics are accurate | Differential Privacy | `references/primitives.md` |
 | Execute code in a hardware-isolated trusted environment | Trusted Execution Environment | `references/tee.md` |
 | Route communications so origin is unlinkable | Mixnet / Onion Routing | `references/comms.md` |
+| Let a small fixed group publish without anyone learning which member spoke | DC-net | `references/comms.md` |
+| Stop abuse without accounts or IP logs | Privacy Pass (blind-signed tokens) | `references/credentials.md` |
+| Show that a key directory is not lying to some users | Key Transparency | `references/comms.md` |
+| Make something readable only after a date | Timed Release | `references/primitives.md` |
 | AI agent infers patterns without seeing individual records | Federated Learning + DP | `references/primitives.md` |
 
 **Statutory payoff per primitive** — which obligations each one dissolves, discharges, or is outright mandated by (APP 2, BIPA § 15(c), DPDPA § 9, KR PIPA, HIPAA Safe Harbor): `references/regulatory-dissolution.md`.
@@ -327,7 +331,7 @@ Relevant to: pseudonymous DIDs, decentralized identity architecture,
 - `references/tee.md` — Trusted execution environments: Intel SGX, ARM TrustZone, Apple Secure Enclave, Solana Seed Vault, known side-channel vulnerabilities, attestation protocols
 - `references/comms.md` — Communications privacy: Tor/onion routing, mixnets, Signal Protocol, forward secrecy, the Noise Protocol Framework
 - `references/regulatory-dissolution.md` — The Statutory Dissolution Map: primitive → obligations dissolved/discharged across the 27-record taxonomy; the ARCH-MANDATES statutes; C1–C8 resolutions (incl. the AML-vs-anonymity collision); the record-cited ADR pattern
-- `references/lineage.md` — The Cypherpunk Lineage: fourteen canonical texts (Diffie–Hellman 1976 → Nakamoto 2008) plus the post-2008 continuation through Privacy Pools (2023), each mapped to the primitive it authorizes and its place in this suite
+- `references/lineage.md` — The Cypherpunk Lineage: fourteen canonical texts (Diffie–Hellman 1976 → Nakamoto 2008) the post-2008 continuation through Buterin (2025), and fifteen side-branch texts on deniability, traffic habits, key directories and what objects reveal, each mapped to the primitive it authorizes and its place in this suite
 
 ---
 

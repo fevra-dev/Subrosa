@@ -149,6 +149,11 @@ Some metadata cannot be removed without degrading the file:
 - PDF font embedding reveals which fonts were used (minor)
 - Certain proprietary formats re-embed metadata on save (flag explicitly)
 
+Some identifiers are in the content, so no metadata tool sees them. For source protection or a pseudonym, name each one that applies:
+- **Photos:** sensor noise links a picture to the individual camera (`references/image-metadata.md`)
+- **Colour laser prints and scans of them:** tracking dots link a page to the printer (`references/document-metadata.md`)
+- **Audio recorded near mains power:** hum can date the recording (`references/enf-trace.md`)
+
 State what residual metadata remains after cleaning and whether it poses material risk.
 
 ---

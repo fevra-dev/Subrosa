@@ -50,6 +50,33 @@ Privacy Pools is the hinge. The 1976–2008 canon proved privacy *constructible*
 
 Buterin's 2025 essay is the current mile-marker: the transparency-optimist case conceded in full, and a mainnet roadmap published to make shielded activity the default rather than the exception. What Hughes demanded of individuals in 1993 — *defend your own privacy* — the largest smart-contract ecosystem now schedules as infrastructure work. The ceiling is becoming the roadmap.
 
+## The side branches: where a promise breaks, or a niche need is met
+
+The two tables above follow the main line: each text removes a trusted party. These texts (added 2026-12-28) do something else. They cover what the main line leaves open: that you are talking at all, what you can later be shown to have said, who hands out the keys, and what a finished object gives away about its maker. Several are *negative* results. They earn their place because each one stops a design that sounds right.
+
+| Text | Author · Year | Contribution | Where it lives in Subrosa |
+|---|---|---|---|
+| **The Dining Cryptographers Problem** | Chaum · 1988 | Anonymity with no relay at all, and unconditional with one-time keys. The third Chaum channel, after mixes (1981) and blind signatures (1982) | `references/comms.md` §DC-nets |
+| **Time-Lock Puzzles and Timed-Release Crypto** | Rivest, Shamir & Wagner · 1996 | Secrecy with an end date, by sequential work or by shared trust; the second route credited to May | `references/primitives.md` §Timed Release, with the warning that it is the reverse of erasure |
+| **Rubberhose** (software and its notes) | Assange & Weinmann · from 1997 | Deniable storage: nobody can count the secrets on a disk | `skills/threat-model-privacy/references/mitigations.md` D-13, as a control to recommend *rarely* |
+| **Chaffing and Winnowing** | Rivest · 1998 | Confidentiality from authentication alone: a ban on encryption cannot define its target | `references/comms.md` §Hiding that you are talking at all |
+| **Statistical Disclosure Attacks** | Danezis · 2003 | Negative: a mix unlinks messages, not habits. Regular contacts surface from averages | `references/comms.md` §Mixnets; control CM-12 |
+| **Off-the-Record Communication, or, Why Not To Use PGP** | Borisov, Goldberg & Brewer · 2004 | The answer to Zimmermann 1991: a signature is evidence against its author. Authenticate to your partner, prove nothing to others | `references/comms.md` §Deniability |
+| **Anonymity Loves Company** | Dingledine & Mathewson · 2006 | The crowd is part of the mechanism, so usability is a security property and every option splits the crowd | `references/comms.md` §Mixnets |
+| **Digital Camera Identification from Sensor Pattern Noise** | Lukáš, Fridrich & Goljan · 2006 | Negative: a picture without metadata still names its camera | `skills/metadata-hygiene/references/image-metadata.md` §Sensor Noise |
+| **Defeating Encrypted and Deniable File Systems** | Czeskis, St. Hilaire, Koscher, Gribble, Kohno & Schneier · 2008 | Negative: the operating system tells on the hidden volume | `skills/threat-model-privacy/references/mitigations.md` D-13 |
+| **A Terminology for Talking about Privacy by Data Minimization** | Pfitzmann & Hansen · 2010 (v0.34) | One exact meaning each for anonymity, unlinkability, undetectability and unobservability | `references/comms.md` §Threat Model |
+| **The Parrot Is Dead** | Houmansadr, Brubaker & Shmatikov · 2013 | Negative: imitating a permitted protocol fails; run the real one | `references/comms.md` §Hiding that you are talking at all |
+| **CONIKS** | Melara, Blankstein, Bonneau, Felten & Freedman · 2015 | The key directory, the trusted party that end-to-end encryption quietly kept, made to leave proof when it lies | `references/comms.md` §Key transparency; control CM-10 |
+| **Forensic Analysis and Anonymisation of Printed Documents** | Richter, Escher, Schönfeld & Strufe · 2018 | Colour laser pages carry their printer's identity; reading and masking it | `skills/metadata-hygiene/references/document-metadata.md` §Printer Tracking Dots |
+| **Reducing Metadata Leakage from Encrypted Files and Communication with PURBs** | Nikitin, Barman, Lueks, Underwood, Hubaux & Ford · 2019 | The size of an encrypted file names it. Padding to few sizes costs at most 12% | `references/comms.md` §Length |
+| **Bugs in Our Pockets** | Abelson, Anderson, Diffie, Rivest, Schneier et al. · 2021 | Negative: scanning on the device is bulk interception that no protocol can answer | `references/comms.md` §Client-side scanning; control CM-11 |
+| **Privacy Pass** (RFC 9576, 9578) | Davidson, Iyengar, Wood; Celi, Valdez · 2024 | Chaum's 1982 blind signature as an internet standard, with its own warnings about collusion and exclusion | `references/credentials.md` §Privacy Pass |
+
+**What the negative results share:** the cryptography held every time. What failed was something beside it: a habit, an operating system, an imitation, a sensor, a printer. That is the reason this suite has `metadata-hygiene` and `opsec-review` next to `privacy-architecture`.
+
+**Looked at and left out:** Anderson's *Eternity Service* (1996), because it is about keeping documents available, not private; warrant canaries, because the bar here is a primitive and a canary is a legal signal; screen and cable emanations (van Eck 1985), because the suite has nothing that could act on them.
+
 ## The single principle
 
 Diffie–Hellman made the intermediary optional (1976). Chaum made the *channel* unlinkable (1981), then made anonymity constructive (1982) and total (1985); Goldwasser, Micali, and Rackoff proved the same year that verification need not transfer knowledge. May and Hughes gave it politics and a design test (1988, 1993). Zimmermann made it civil disobedience and demanded auditability (1991). Barlow set the boundary condition (1996); Lessig explained why code is the effective law (1999); Szabo named the enemy — the trusted third party (2001). Wei Dai (1998) and finally Nakamoto (2008) removed the last one.

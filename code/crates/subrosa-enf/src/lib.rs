@@ -38,9 +38,17 @@
 //!   longer be checked against grid logs. Removing the trace also removes a way
 //!   to prove the recording is genuine.
 //!
-//! **Known limit (ADR-0013, G10):** [`Verdict::NotFound`] means no hum stands out, not that there is
-//! none. Quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
-//! it alone. [`replace_always`] covers its first ten harmonics, not the ones above.
+//! **Known limits (ADR-0013): do not rely on this crate to protect a source yet.**
+//! [`Verdict::NotFound`] means no hum stands out, not that there is none.
+//! - X1: hum whose level is modulated (automatic gain control, a compressor) also carries the trace
+//!   in sidebands a few hertz either side of each harmonic. [`scrub`] and [`replace_always`] leave
+//!   them, and [`analyse`] does not see them.
+//! - X2: [`analyse`] examines each channel, their equal mix and each channel's difference from the
+//!   first, and no other combination. Hum under louder sound panned unequally, or in three or more
+//!   channels, can be missed, and [`scrub`] then leaves it. [`replace_always`] covers its first ten
+//!   harmonics.
+//! - G10: quieter hum can still be matched by someone who holds the grid's log, and [`scrub`] leaves
+//!   it alone. [`replace_always`] covers its first ten harmonics, not the ones above.
 //!
 //! There is deliberately **no** function to add a hum from another time or
 //! place: that would forge evidence (ADR-0013).
@@ -519,8 +527,9 @@ fn analyse_signal(x: &[f32], rate: u32, s: &Settings) -> Report {
     }
 }
 
-/// Every signal a listener could derive that may show hum: each channel, their mix (hum in phase)
-/// and each channel's difference from the first (shared content cancels, opposite hum adds).
+/// The signals examined for hum: each channel, their equal mix (hum in phase) and each channel's
+/// difference from the first (shared content cancels, opposite hum adds). A listener can derive
+/// others, and hum can hide in those (ADR-0013, X2).
 fn derived(channels: &[Vec<f32>]) -> Vec<Vec<f32>> {
     let mut out = channels.to_vec();
     if let [first, rest @ ..] = channels {

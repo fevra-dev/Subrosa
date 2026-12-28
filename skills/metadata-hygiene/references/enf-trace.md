@@ -2,7 +2,11 @@
 
 A signal inside the audio itself, not in its metadata, that can date a recording and narrow down where it was made. Stripping tags does nothing to it.
 
-> **Do not rely on `scrub` to protect a source yet.** Plain `scrub` removes only hum that stands out; quieter hum can still be matched against a grid log. `scrub --always` also covers quiet hum on the first ten harmonics, but not above them (ADR-0013, finding G10). It is unaudited and tested mainly on synthetic audio.
+> **Do not rely on `scrub` to protect a source yet, with or without `--always`.** It can exit 0 on a file that still carries the whole trace. It is unaudited and tested mainly on synthetic audio. Three known gaps (ADR-0013):
+>
+> - **Hum whose level is modulated,** by automatic gain control or a compressor for example, also puts the trace a few hertz either side of each harmonic. Neither `scrub` nor `scrub --always` removes it there, and the re-check does not see it (X1).
+> - **Hum masked by louder sound that is not equally loud in every channel,** or in a recording of three or more channels, can go unnoticed by `check` and plain `scrub`. `--always` removes it on the first ten harmonics only (X2).
+> - **Quiet hum** can still be matched against a grid log. Plain `scrub` leaves it alone, and `--always` covers the first ten harmonics only (G10).
 
 **Composable with:**
 - `av-metadata.md`: strip the container metadata too. A WAV's `bext` chunk holds the origination date and time, and `LIST/INFO` can hold a name.
@@ -54,7 +58,7 @@ The tool will not add a hum from a different time or place. Doing that would for
 subrosa-enf check interview.wav            # 0 none found, 1 found, 4 could not check
 ```
 
-It examines every channel, their mix and their differences, on both grids. It reports the harmonics that stand out and the extracted trace's wander, in millihertz. **Exit 4 is not a pass:** it means the clip was too short, or held a steady tone that could be hum or a musical note. That wander is what a match against grid logs would use.
+It examines every channel, their equal mix and each channel's difference from the first, on both grids. Other combinations of the channels are not examined, and hum can hide in them (see Limits). It reports the harmonics that stand out and the extracted trace's wander, in millihertz. **Exit 4 is not a pass:** it means the clip was too short, or held a steady tone that could be hum or a musical note. That wander is what a match against grid logs would use.
 
 **3. Scrub,** if you decided to remove it.
 
@@ -62,14 +66,14 @@ It examines every channel, their mix and their differences, on both grids. It re
 subrosa-enf scrub --always interview.wav interview-clean.wav
 ```
 
-- **`--always`** also replaces the first ten harmonics of 50 and 60 Hz when no hum is found. Use it when a source needs protecting. Leave it out to alter only recordings with audible hum lines. It is slow: about four minutes and 1.6 GB of memory for ten minutes of 44.1 kHz stereo.
+- **`--always`** also replaces the first ten harmonics of 50 and 60 Hz when no hum is found. It covers more than plain `scrub`, but is not enough to protect a source (see the warning at the top). Leave it out to alter only recordings with audible hum lines. It is slow: about four minutes and 1.6 GB of memory for ten minutes of 44.1 kHz stereo.
 
 - Otherwise it replaces only the harmonics found carrying hum, up to the 20th. The replacement is noise as loud as the sound beside them. The noise is random, so two runs differ slightly.
-- It re-checks the bytes it writes. It exits 3 if a trace remains and 4 if it could not check; in both cases treat the file as unscrubbed.
+- It re-checks the bytes it writes. It exits 3 if it still finds a trace and 4 if it could not check; in both cases treat the file as unscrubbed. Exit 0 means only that the same check found nothing.
 - It drops every WAV chunk except `fmt ` and `data`, which removes `LIST`, `bext`, `iXML` and similar chunks.
 - It never overwrites a file.
 
-**4. Verify.** Run `subrosa-enf check` on the output, then strip any other metadata (`av-metadata.md`), then listen.
+**4. Finish.** Strip any other metadata (`av-metadata.md`), then listen. Running `subrosa-enf check` on the output repeats the check `scrub` already made, with the same blind spots, so it is not independent proof.
 
 **5. Video:** handle the picture separately. This tool reads WAV audio only. Extract the audio, scrub it, and remux; the flicker in the picture remains.
 
@@ -77,6 +81,8 @@ subrosa-enf scrub --always interview.wav interview-clean.wav
 
 - **Music.** Sustained notes often end in exit 4, because a note and a hum harmonic can look alike. The tool then leaves the audio alone. It is meant for speech and field recordings.
 - **Digital silence.** Over a near-silent background, even a heavily attenuated hum stays trackable, because there is no noise to bury it in. The tool will keep reporting a trace, correctly. Re-record, or accept the risk.
+- **Modulated hum.** Anything that makes the hum louder and quieter a few times a second copies the trace to both sides of each harmonic, outside the band that is replaced and checked. In synthetic tests with the level varying 1.5 to 8 times a second, the trace was as readable after `scrub` and `scrub --always` as before, and both exited 0 (ADR-0013, X1).
+- **Stereo and multichannel.** Someone who subtracts the channels in the right proportion can uncover hum that no single channel, the equal mix or the plain difference shows. In synthetic tests `check` and plain `scrub` exited 0 on such files with the trace intact (ADR-0013, X2).
 - **Quiet hum.** "Not found" means no hum stands out. Hum below that can still date a recording for someone who holds the grid's log. `--always` covers its first ten harmonics; hum above them, as from buzzing equipment, stays (ADR-0013, G10).
 - **The edit may show.** Each hum line is replaced by a narrow band of steady noise. That is less obvious than a gap, but a close look may still reveal it, and with it the grid.
 - **Supplies more than 1 Hz off nominal,** such as some generators, are not searched for.

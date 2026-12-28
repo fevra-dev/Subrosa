@@ -14,7 +14,7 @@ conflicts = []
 [[package.metadata.subrosa.serves]]
 axis = "A3"
 principle = "P1"
-claim = "Finds the mains-hum trace an audio file carries, and removes it with notch filters on the grid frequency and its harmonics, so a published recording no longer carries an incidental time-and-grid signal."
+claim = "Finds mains hum that stands out in an audio file and replaces it with noise on the grid frequency and its harmonics, so a published recording carries less of an incidental time-and-grid signal. Quiet, modulated or unequally panned hum can remain (ADR-0013)."
 system_must = "Record on battery away from mains where the source needs protecting, strip container metadata and timestamps too, treat video separately (lighting flicker carries the same trace), keep the unscrubbed original under the same controls as the source, and accept that removing the trace also removes a way to prove the recording authentic."
 
 [lints]

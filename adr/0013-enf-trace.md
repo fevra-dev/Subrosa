@@ -1,6 +1,6 @@
 # ADR-0013 — subrosa-enf: the mains-hum trace
 
-**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
+**Status:** Proposed · **Date:** 2026-12-13 · **Self-grilled:** 2026-12-13 (5 findings below; independently grilled 2026-12-23, verdict: not ready; G1 to G7 and G9 fixed the same day, G8 reduced, G10 reduced (section below); independently reviewed 2026-12-27, verdict: changes required, two blocking findings open (X1 and X2, section below); operator sign-off is still owed before Accepted, per ADR-0000 rules 2 and 5)
 **Supersedes:** — · **Superseded-by:** —
 **Builds on:** ADR-0001 (dependency diet), ADR-0002 (code layer: one primitive, `# Preconditions`, `deny_*` tests)
 
@@ -136,6 +136,15 @@ The attack in `tests/grid_log.rs` now also combines all harmonics, so its scores
 
 The wider search first mistook music for hum, which only real files showed. On a random 60 of the operator's own WAV files (10 to 240 s, mostly music by the notes found), `check` answered *found* on 24, most of them on notes such as B3 and G3. With the agreement rule in Decision 2 it answers *found* on 6, all near 50 or 60 Hz or twice that, *could not check* on 29 and *not found* on 25. Whether those 6 truly carry hum was not established. `deny_mistaking_music_for_hum` pins the rule. On synthetic noise, 112 of 112 files were *not found* before that rule, which only makes *found* harder to reach.
 
+
+## Independent Review 2026-12-27
+
+**Verdict: changes required.** Two findings block acceptance. Both are open: no code has changed, and the Decision above still describes the code as built. Both were reproduced twice on synthetic audio, by matching the file against the true grid log and 200 wrong ones. The score is how many standard deviations the true log stands above the wrong ones; 30 hum-free files scored at most 1.49.
+
+1. **X1: hum whose level is modulated keeps its trace.** Automatic gain control or a compressor copies the trace into sidebands beside each harmonic, outside the band Decision 8 replaces and outside the band the detector examines. With the level varying 1.5 to 8 times a second, `scrub` and `scrub --always` exited 0 on 4 of 4 files and the score was unchanged, 6.9 to 8.6 before and 6.8 to 8.6 after.
+2. **X2: hum can hide in a mix that Decision 2 does not examine.** Decision 2 covers each channel, the equal mix and each channel's difference from the first. With louder sound panned unequally, the hum stands out only in a weighted difference; with three channels it can stand out only between the second and the third. `check` and plain `scrub` exited 0 on 9 of 9 files, which scored 5.6 to 7.7 afterwards. `--always` notches every channel alike, so it covers such hum on harmonics 1 to 10: the two three-channel files measured scored -1.2 and 1.0 after it. The stereo files were not scored after `--always`. "No mix of them brings the hum back" in Decision 2 therefore holds only for hum that was found.
+
+The limits are stated in the crate docs and in `enf-trace.md`. The fix changes Decisions 2, 8 and 9, so it needs the operator's approval first.
 
 ## Enforcement
 

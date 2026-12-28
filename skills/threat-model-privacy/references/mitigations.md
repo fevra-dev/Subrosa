@@ -38,6 +38,18 @@ This file expands on the asset-taxonomy.md mitigation section with deeper implem
 | D-09 | Periodic stalkerware check (if insider threat relevant) | M2 | MED | HIGH | Tools: Certo (iOS), Malwarebytes, manual review of installed apps |
 | D-10 | Travel device (clean device for border crossings) | M1 | HIGH | HIGH | Restore from encrypted backup after crossing |
 | D-11 | Remote wipe capability enabled | M3 | LOW | MED | Last resort if device stolen; minimize before crossing borders |
+| D-12 | Carry less instead of hiding it: remove data before a border or a search, restore later | M1 | MED | HIGH | Beats D-13. What is not on the device cannot be found, compelled, or lied about |
+| D-13 | Deniable (hidden) volume, only as described below | M1 | HIGH | LOW | Hides *how much* is encrypted, not *that* something is. Can raise the danger to the user |
+
+### D-13: what deniable storage does and does not do
+
+The idea is Rubberhose (Assange & Weinmann, with Dreyfus, from 1997; it never left alpha): several encrypted parts share one disk filled with random data, each with its own passphrase, and nothing shows how many there are. You can give up one passphrase and keep another. Today's form is the hidden volume in VeraCrypt, whose manual has a long list of precautions of its own (journaling file systems and SSD wear levelling can keep telltale copies).
+
+**Two ways it fails:**
+1. **The system around it tells.** Czeskis et al. (2008) defeated TrueCrypt 5.1a's hidden volumes without touching the cryptography: recent-file lists, shortcuts, and automatic backup copies outside the volume pointed at files inside it. Assume the same of any normal desktop system, unless the whole operating system runs inside the hidden part or leaves nothing behind.
+2. **It works against the user too.** If the other side knows the tool, you cannot prove there is *no* further passphrase. A person who has given up everything looks the same as one who has not. Against an adversary who uses violence, or a court that punishes refusal, that is a danger, not a protection.
+
+**Rule:** never recommend it to someone facing physical coercion (Archetype 5 at home, or a violent state) as a safeguard. Recommend D-12. Lying to officials about a hidden volume can be an offence; that needs a lawyer, not a tool.
 
 ---
 
@@ -54,6 +66,9 @@ This file expands on the asset-taxonomy.md mitigation section with deeper implem
 | CM-07 | Separate phone number (Google Voice, MySudo) for non-sensitive use | M1 | MED | MED | Reduces exposure of primary number |
 | CM-08 | Secure email (Proton Mail) for sensitive correspondence | M1 | LOW | MED | Zero-knowledge; encrypted at rest; Swiss jurisdiction |
 | CM-09 | Verify Signal Safety Numbers on first contact | M1 | LOW | HIGH | Prevents MITM; takes 30 seconds |
+| CM-10 | Turn on iMessage Contact Key Verification; act on key-change warnings in every messenger (WhatsApp checks its key directory by itself) | M2 | LOW | MED | Detects a false key, does not prevent it. Compare codes in person for high-risk contacts |
+| CM-11 | List what reads messages on the device itself: keyboards, assistants with screen access, scanners, backups | M1 | LOW | HIGH | End-to-end encryption does not cover the ends |
+| CM-12 | Contact a sensitive person on a fixed schedule, whether or not there is news | M1 | MED | MED | If messages only follow events, their timing tells the story, and over many rounds it leaks even through anonymity networks |
 
 ---
 

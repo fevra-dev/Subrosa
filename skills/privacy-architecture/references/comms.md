@@ -26,6 +26,15 @@ Before selecting a protocol, establish what must be hidden:
 | **Volume** | How much was communicated | Fixed-length padding |
 | **Future decryption (HNDL)** | Content recorded today, decrypted by a future quantum adversary | Hybrid PQ key agreement (ML-KEM + X25519) |
 
+**Use the standard words for the lower rows** (Pfitzmann & Hansen, v0.34, 2010), because each asks for a different mechanism:
+
+- **Unlinkability:** the attacker cannot tell whether two things (messages, actions, people) are related.
+- **Anonymity:** the attacker cannot sufficiently identify the person within a set of people, the *anonymity set*. No set, no anonymity.
+- **Undetectability:** the attacker cannot tell whether the message exists at all.
+- **Unobservability:** undetectable to everyone not involved, *and* anonymous even towards the others who are.
+
+A mixnet without cover traffic gives unlinkability, not undetectability: everyone still sees that you sent something. Write the word you mean in the requirement.
+
 Most protocols provide the first three. Forward secrecy is table stakes for modern security. The lower properties (sender/receiver anonymity, message existence) require architectural solutions beyond encryption.
 
 The global passive adversary is the *design baseline*, not an exotic case: IETF BCP 188 (RFC 7258, 2014) makes this normative — pervasive monitoring is an attack, and protocol designs must mitigate it. A comms threat model that treats bulk collection as unlikely is out of date by standards-body consensus, not just by cypherpunk conviction.
@@ -152,7 +161,94 @@ Eve   ──→┘  order               └──→ Frank
 - `Loopix` / `Sphinx`: academic state-of-the-art mixnet protocol
 - `Katzenpost`: Panoramix successor; research-grade
 
+**What a mixnet does not hide: habits.** The *statistical disclosure attack* (Danezis 2003) never traces a message. It notes who receives something in each round in which Alice sends, averages over many rounds, and her regular correspondents rise out of the crowd. The paper calls it "computationally cheap", and it relies on nothing about the mix except that it unlinks messages. So:
+- Persistent, regular contact over months is the exposure, not the single message. Estimate the number of rounds, not only the size of the crowd.
+- Our reading, not the paper's (it does not discuss cover traffic): send at a constant rate, with dummies when there is nothing to say, so that "Alice is sending" carries no information. Sending only when there is something to say is what feeds the attack.
+- Prefer a drop both sides visit on a fixed schedule over direct delivery.
+
+**The crowd is part of the mechanism.** "Anonymity loves company" (Dingledine & Mathewson 2006): new users make existing users safer even if they never talk to each other. Two consequences for design: a private network used by one organization identifies that organization, and every privacy option splits the crowd into smaller ones. Ship one good default instead of a settings page.
+
 **Relevant to:** High-sensitivity agent communications (inter-agent messaging in multi-agent fleets); low-bandwidth channel metadata hiding (cover traffic + mixnet for the submission layer).
+
+---
+
+## DC-nets: anonymity without a relay to trust
+
+**Concept (Chaum, 1988):** Each pair of participants shares a secret random bit per round. Everyone publishes the sum (XOR) of their shared bits, and the one who wants to speak flips theirs. The shared bits cancel in the total, so the message appears, and nothing shows who sent it. There is no relay to subpoena, compromise or watch.
+
+```
+A–B share 1, B–C share 0, A–C share 1. B wants to send 1.
+  A publishes 1⊕1 = 0      B publishes 1⊕0⊕1 = 0      C publishes 0⊕1 = 1
+  Total: 0⊕0⊕1 = 1  → a 1 was sent; every single announcement looks random
+```
+
+**Strength:** Unconditional with one-time shared keys: no computing power breaks it. With keys agreed by public-key cryptography it is only as strong as that cryptography, so it falls under "harvest now, decrypt later" below.
+
+**Limits, all from the paper itself:**
+- **Collusion follows the key graph.** Remove the keys the colluders know; you are anonymous only within the group you are still connected to. In a ring, your two neighbours can expose you. If everybody shares a key with everybody, it takes all the others.
+- **Anyone can jam it anonymously.** Chaum: "In a sense, this problem has no solution". Catching the jammer means opening disputed rounds. This is the main practical obstacle.
+- **Cost:** everyone transmits in every round, and two senders in one round collide and must retry.
+
+**Use when:** a small, fixed, known group (a board, a newsroom, a set of signers) must publish something without any member or operator learning who. Not for open membership or large groups; use a mixnet there.
+
+**Do not build your own for production.** Later designs mostly add ways to catch jammers (Franck & van de Graaf 2014).
+
+---
+
+## Hiding that you are talking at all
+
+| Approach | Text | What it teaches |
+|---|---|---|
+| Imitate a permitted protocol | *The Parrot Is Dead* (Houmansadr, Brubaker & Shmatikov 2013) | Fails. SkypeMorph, StegoTorus and CensorSpoofer, which imitate protocols such as Skype and HTTP, were recognized by a weak local observer from a single session. The authors call unobservability by imitation "fundamentally flawed": the censor needs a few discrepancies, the imitator must match everything, including errors |
+| Run the permitted protocol | the same paper's recommendation | Carry the data inside a real implementation of a real service, so there is no imitation to get wrong |
+| Hide the message in a stream that is not secret | *Chaffing and Winnowing* (Rivest 1998) | Send each bit twice, once with a valid authentication code and once, as its opposite, with an invalid one. Only the key holder can tell which is real. Nothing is encrypted |
+
+**Design rule:** when a requirement says "indistinguishable from normal traffic", ask *which program really produces this traffic?* If the answer is "ours, imitating it", reject the requirement or change the design.
+
+**What chaffing is for today:** the lesson, not the bandwidth. Rivest's point was political: a ban on encryption, or a duty to hand over decryption keys, does not reach confidentiality built from authentication alone. Do not deploy it to escape a legal duty without legal advice; the paper is an argument, not a defence.
+
+---
+
+## Deniability: proof for you, not for others
+
+*Off-the-Record Communication, or, Why Not To Use PGP* (Borisov, Goldberg & Brewer 2004) starts from ordinary talk: you know who is speaking, and nobody can prove afterwards what was said. A PGP signature does the opposite and leaves lasting proof of authorship.
+
+**How OTR does it:** messages carry a MAC, not a signature. Both sides hold the same MAC key, so Bob knows Alice wrote it, but could have made it himself. OTR then *publishes* used MAC keys, so anyone could have forged old messages.
+
+**What it does not do:**
+- It is cryptographic deniability only. Screenshots, server logs, a seized phone and a witness are still evidence.
+- One signature anywhere undoes it. If the application signs messages, exports a signed transcript, or keeps an attributable audit log, deniability is gone.
+
+**Conflict to raise early:** deniability and audit duties oppose each other. Decide per channel, and write it down (LINDDUN calls the threat *non-repudiation*; see `skills/threat-model-privacy/references/linddun-crosswalk.md`).
+
+---
+
+## Key transparency: is that really your contact's key?
+
+End-to-end encryption is only as good as the directory that hands out keys. A provider, or whoever compels it, can hand you a false key and read everything. Comparing safety numbers closes this, and few people do it.
+
+**CONIKS (Melara et al. 2015):** the provider regularly signs and publishes one tamper-evident structure holding all its name-to-key bindings. Your own device checks that the entry for *you* is right. A provider that shows different people different keys must sign two versions, which is lasting proof against it. Names in the directory stay hidden.
+
+**What it gives:** detection, not prevention. The false key works until somebody's device checks, and an alert that nobody acts on protects nobody.
+
+**State (checked 2026-12-28):** WhatsApp (Auditable Key Directory, 2023; runs without user action) and Apple iMessage (Contact Key Verification) have deployed it. The IETF architecture is still a draft (`draft-ietf-keytrans-architecture-13`, 3 December 2026), so do not cite it as a standard.
+
+**Use when:** you design any service that distributes other people's public keys. For a few high-risk contacts, compare safety numbers in person as well.
+
+---
+
+## When the endpoint is the wiretap: client-side scanning
+
+*Bugs in Our Pockets* (Abelson, Anderson, Bellovin, Benaloh, Blaze, Callas, Diffie, Landau, Neumann, Rivest, Schiller, Schneier, Teague & Troncoso 2021) answers the proposal to scan content on the device before it is encrypted. Its finding: this is "bulk intercept, albeit automated and distributed". It "neither guarantees efficacious crime prevention nor prevents surveillance".
+
+**Why it belongs in a design review:** no protocol in this file defends against it. The encryption works, and the text has already been read. The same holds for any component that sees plaintext on the device: a keyboard, a screen recorder, an AI assistant with screen access, an analytics SDK.
+
+**Ask of every client:**
+1. What reads content before encryption or after decryption, and where can it send anything?
+2. Who controls the list it matches against, and can the user see that the list changed?
+3. Can the purpose be widened by a server-side change, without a new release?
+
+If 3 is yes, treat the messages as readable by whoever controls that server.
 
 ---
 
@@ -187,6 +283,16 @@ Forward secrecy has a blind spot: it protects past traffic against *key* comprom
 
 - Chaum, D. (1981). "Untraceable electronic mail, return addresses, and digital pseudonyms." *Communications of the ACM 24(2).*
 - Chaum, D. (1985). "Security without identification." *Communications of the ACM 28(10).*
+- Chaum, D. (1988). "The dining cryptographers problem: Unconditional sender and recipient untraceability." *Journal of Cryptology 1(1).*
+- Rivest, R. (1998). "Chaffing and winnowing: Confidentiality without encryption." *people.csail.mit.edu/rivest/pubs/Riv98a.prepub.txt.*
+- Danezis, G. (2003). "Statistical disclosure attacks: Traffic confirmation in open environments." *IFIP SEC 2003.*
+- Borisov, N., Goldberg, I. & Brewer, E. (2004). "Off-the-record communication, or, why not to use PGP." *WPES 2004.*
+- Dingledine, R. & Mathewson, N. (2006). "Anonymity loves company: Usability and the network effect." *WEIS 2006.*
+- Pfitzmann, A. & Hansen, M. (2010). "A terminology for talking about privacy by data minimization." *v0.34.*
+- Houmansadr, A., Brubaker, C. & Shmatikov, V. (2013). "The parrot is dead: Observing unobservable network communications." *IEEE S&P 2013.*
+- Franck, C. & van de Graaf, J. (2014). "Dining cryptographers are practical." *arXiv:1402.2269.*
+- Melara, M., et al. (2015). "CONIKS: Bringing key transparency to end users." *USENIX Security 2015.*
+- Abelson, H., et al. (2021). "Bugs in our pockets: The risks of client-side scanning." *arXiv:2110.07450; Journal of Cybersecurity 10(1), 2024.*
 - Goldberg, I. (2000). "Privacy-enhancing technologies for the Internet." *PhD Thesis, UC Berkeley.*
 - Marlinspike, M. & Perrin, T. (2016). "The Double Ratchet algorithm." *signal.org/docs/specifications/doubleratchet.*
 - Marlinspike, M. & Perrin, T. (2016). "The X3DH key agreement protocol." *signal.org/docs/specifications/x3dh.*
@@ -265,7 +371,7 @@ Size: 2 messages, ~64 bytes total — fits in a single short frame.
 | Forward secrecy | Yes | Yes |
 | Mutual authentication | No | Yes |
 | Break-in recovery | No | Yes |
-| Protocol specification | Custom | IETF-reviewed |
+| Protocol specification | Custom | Public and versioned (noiseprotocol.org); not an IETF standard |
 | Implementation | Custom code | libnoise-c, snow (Rust), noise-protocol (Go) |
 | Handshake overhead | ~64 bytes | ~192 bytes |
 | Auditability | Low | High |

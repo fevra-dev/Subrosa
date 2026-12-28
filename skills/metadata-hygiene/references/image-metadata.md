@@ -148,3 +148,24 @@ Camera and lens serial numbers are a persistent identifier that links all photos
 A camera serial number uniquely identifies the device. If two "anonymous" photos share a serial number, they were taken by the same device — even if GPS, author, and all other fields are stripped.
 
 Strip: `exiftool -CameraSerialNumber= -BodySerialNumber= -LensSerialNumber= filename.jpg`
+
+---
+
+## The Camera's Own Fingerprint: Sensor Noise (PRNU)
+
+Stripping every tag leaves the picture itself. Each sensor's pixels differ slightly in how strongly they respond to light, and that pattern (photo response non-uniformity) is in every photo the camera takes. Lukáš, Fridrich & Goljan (2006) average it over many photos into what they call a "unique identification fingerprint" of the camera: the single device, not only the model.
+
+**How it is used:** average the noise of several photos from a known camera, then compare an unknown photo against that. So the attacker needs *other photos from the same camera*, and a public account under your own name supplies them.
+
+**What follows:**
+- **Never use one camera for two identities.** This is the reliable defence. A phone that posts family pictures is linked to every "anonymous" photo it takes.
+- `exiftool -all=` and `mat2` do not touch it. A clean metadata report says nothing about it.
+- Removal exists in research: Banerjee & Ross (2019) suppress the pattern against three identification methods, tested on 12 phone cameras. That is not a promise about other methods, and we know of no maintained tool to recommend.
+- Do not promise that resizing, cropping or recompression removes it. They may weaken it; we have not measured how much.
+
+**When it matters:** source protection, and pseudonyms facing an institutional adversary (Archetypes 6 and 7). For ordinary sharing, location and serial number come first.
+
+### References
+
+- Lukáš, J., Fridrich, J. & Goljan, M. (2006). "Digital camera identification from sensor pattern noise." *IEEE Transactions on Information Forensics and Security 1(2).*
+- Banerjee, S. & Ross, A. (2019). "Smartphone camera de-identification while preserving biometric utility." *BTAS 2019; arXiv:2009.08511.*

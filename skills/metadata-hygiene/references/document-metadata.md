@@ -263,6 +263,28 @@ Excel files may contain references to external files (`xl/externalLinks/`) — i
 
 ---
 
+## Paper: Printer Tracking Dots
+
+Stripping a file does nothing for the printout. Nearly all modern colour laser printers add a faint pattern of dots to every page, which can encode the printer's serial number and, on some models, the date and time (Richter, Escher, Schönfeld & Strufe 2018; EFF). A scan of that page can carry them too.
+
+**Assume every colour laser printer does this.** EFF stopped updating its printer list in 2017 and warns that models listed as clean may use other codes. "No yellow dots found" is not "no code". Inkjet and monochrome pages may have no dots, but absence is not shown by looking.
+
+**What helps, in order:**
+1. **Do not publish a print or a scan of one.** Retype the text, or export from the source file and strip that.
+2. If only paper exists, transcribe it. The image is evidence of its printer, the words are not. (The words can be marked too, if each recipient was given a slightly different version. No tool finds that; compare two copies if you can.)
+3. If the page image must be published: the DEDA toolkit reads and removes known patterns. Its own documentation says a scan is cleaned "(mostly)", and an unknown pattern may be missed.
+
+```bash
+pip3 install --user deda           # GPL tool, not part of this suite
+deda_parse_print scan.png          # read dots; lossless, 300 dpi
+deda_clean_document scan.png out.png
+```
+[documented in the DEDA README; not run by us]
+
+**Do not** rely on black-and-white scanning, photocopying or contrast changes: nothing we have read shows that they remove every code.
+
+---
+
 ## Quick Reference Commands
 
 ```bash

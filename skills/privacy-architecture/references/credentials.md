@@ -39,6 +39,24 @@ Chaum's 1982 blind signature scheme was the first cryptographic implementation o
 
 ---
 
+### Privacy Pass (RFC 9576 and 9578, 2024): blind signatures as an internet standard
+
+**What it does:** You pass a check once (a CAPTCHA, a login, a device check) and receive tokens. Later you spend a token at a site, which learns "this visitor passed a check" and cannot link it to the moment of issue. This is Chaum's 1982 construction with four named roles: Client, Attester (does the check), Issuer (signs), Origin (the site).
+
+| Token type | Built on | Who can verify |
+|---|---|---|
+| VOPRF (P-384, SHA-384) | oblivious pseudorandom function | only the holder of the issuer's private key |
+| Blind RSA (2048-bit) | Chaum's blind signature | anyone with the public key |
+
+**Use when:** rate limiting, abuse prevention or "has paid" checks would otherwise need an account, a cookie or an IP log. It is the ready-made answer to "we only keep the identifier to stop abuse".
+
+**Limits, from the RFC itself:**
+- **Roles that collude can link.** If one company is Attester, Issuer and Origin, the separation is on paper only. Ask who runs each.
+- **Every extra key or metadata value splits the crowd.** An issuer that gives one client its own key can recognize that client.
+- **It can shut people out.** A site may admit only clients that can pass the check, and RFC 9576 §5.1 and §5.2 name discriminatory treatment and centralization as risks. If the check is "has an approved device", the token is anonymous and the gate is not neutral.
+
+---
+
 ## BBS+ Signatures (BBS: Boneh–Boyen–Shacham 2004; the "+" multi-message extension: Au–Susilo–Mu 2006)
 
 **What it does:** Sign a vector of messages. The holder can later prove possession of a valid signature over a *subset* of messages without revealing the others, and without the verifier being able to link two presentations of the same credential.
@@ -194,6 +212,9 @@ Need to prove a claim about identity/credential?
 ├─ Anonymous e-cash / token
 │  └─ Blind signatures (Chaum) or ZK-based token (Zcash/Tornado pattern)
 │
+├─ Rate limit / abuse check without an account or IP log
+│  └─ Privacy Pass (RFC 9576/9578)
+│
 ├─ One-time anonymous authentication (no re-use)
 │  └─ Hash-based token: H(secret || nonce); nullifier prevents reuse
 │
@@ -207,6 +228,8 @@ Need to prove a claim about identity/credential?
 ## References
 
 - Chaum, D. (1982). "Blind signatures for untraceable payments." *Advances in Cryptology — CRYPTO 1982.*
+- Davidson, A., Iyengar, J. & Wood, C. (2024). "The Privacy Pass architecture." *RFC 9576, IETF.*
+- Celi, S., et al. (2024). "Privacy Pass issuance protocols." *RFC 9578, IETF.*
 - Chaum, D. (1985). "Security without identification: Transaction systems to make Big Brother obsolete." *Communications of the ACM 28(10).*
 - Camenisch, J. & Lysyanskaya, A. (2001). "An efficient system for non-transferable anonymous credentials with optional anonymity revocation." *EUROCRYPT 2001.*
 - Camenisch, J. & Lysyanskaya, A. (2002). "A signature scheme with efficient protocols." *SCN 2002.*

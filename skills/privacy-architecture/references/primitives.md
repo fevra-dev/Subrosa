@@ -253,8 +253,29 @@ Pr[M(D1) ∈ S] ≤ e^ε × Pr[M(D2) ∈ S]
 
 ---
 
+## Timed Release (Time-Lock)
+
+**What it does:** Encrypts something so that nobody, the sender included, can read it before a chosen time.
+
+**The text:** *Time-lock puzzles and timed-release Crypto* (Rivest, Shamir & Wagner 1996) names the two ways to do it, and credits Tim May with the second:
+
+| Way | How | Weakness |
+|---|---|---|
+| **Puzzle** | Opening it takes a long chain of squarings modulo n, which cannot be split over many computers | Measures *computing*, not time. Someone must start at once and keep going, and faster hardware opens it early. The 1999 puzzle LCS35 was meant to take about 35 years and was solved in 2019 |
+| **Trusted agents** | A group holds shares of the key and promises to release them at the date | You trust that not too many of them collude or disappear. Secret sharing spreads that trust |
+
+**Practical form of the second:** `tlock` (Gailly, Melissaris & Romailler 2023) encrypts to a future round of the drand randomness network, whose members jointly publish a signature each round; that signature is the key. Nobody has to compute, and nobody stores your data. Its security needs a threshold of members to stay honest, and it is **not** post-quantum.
+
+**Use when:** an embargo, a sealed bid, a disclosure deadline, or a "publish this if I do not check in" release must not depend on one keeper.
+
+**Do not use it for erasure or retention.** It is the reverse of crypto-erasure: it guarantees that data *becomes* readable. Once published, the ciphertext opens on that date whatever happens, and there is no recall. For personal data that conflicts with erasure rights (axis A7).
+
+---
+
 ## References
 
+- Rivest, R., Shamir, A. & Wagner, D. (1996). "Time-lock puzzles and timed-release Crypto." *MIT/LCS/TR-684.*
+- Gailly, N., Melissaris, K. & Romailler, Y. (2023). "tlock: Practical timelock encryption from threshold BLS." *IACR ePrint 2023/189.*
 - Shamir, A. (1979). "How to share a secret." *Communications of the ACM 22(11).*
 - Yao, A.C. (1986). "How to generate and exchange secrets." *FOCS 1986.* (Garbled circuits)
 - Ben-Or, M., Goldwasser, S. & Wigderson, A. (1988). "Completeness theorems for non-cryptographic fault-tolerant distributed computation." *STOC 1988.*

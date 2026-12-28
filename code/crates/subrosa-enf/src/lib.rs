@@ -80,6 +80,7 @@
 #![forbid(unsafe_code)]
 
 mod blind;
+pub mod own_trace;
 pub mod wav;
 mod weigh;
 
@@ -428,6 +429,15 @@ fn is_hum(hits: &[usize], f0: f64, nominal: f64) -> bool {
     }
 }
 
+/// The harmonics that fit, with the sound beside them, into audio of `rate` samples a second.
+fn usable_harmonics(rate: f64, s: &Settings) -> Vec<usize> {
+    let usable = |k: &usize| {
+        let kf = *k as f64;
+        kf * (60.0 + s.supply_hz) + 3.0 * kf.sqrt() < 0.38 * rate
+    };
+    (1..=s.harmonics.max(1)).take_while(usable).collect()
+}
+
 /// Spectra of windows of a signal, decimated to the band the harmonics need.
 struct Spectra {
     x: Vec<f64>,
@@ -446,11 +456,7 @@ impl Spectra {
         if w < 16 || x.len() < w {
             return Err(format!("shorter than one {} s window", s.window_s));
         }
-        let usable = |k: &usize| {
-            let kf = *k as f64;
-            kf * (60.0 + s.supply_hz) + 3.0 * kf.sqrt() < 0.38 * r
-        };
-        let ks: Vec<usize> = (1..=s.harmonics.max(1)).take_while(usable).collect();
+        let ks = usable_harmonics(r, s);
         if ks.is_empty() {
             return Err(format!("a {rate} Hz sample rate is too low"));
         }
@@ -763,6 +769,10 @@ pub struct Notched {
     pub centre_hz: f64,
     /// Harmonics found carrying hum and notched.
     pub harmonics: Vec<usize>,
+    /// The trace as it was before; `None` when the audio was too short to read one.
+    pub trace: Option<own_trace::Trace>,
+    /// The mix of the channels the trace was read from.
+    pub mix: Vec<f64>,
 }
 
 /// The operating system gave no random numbers, so nothing could be filled in safely.
@@ -793,7 +803,8 @@ const PASSES: usize = 6;
 /// from the operating system's secure generator: predictable noise could be subtracted again.
 ///
 /// Audio too short to measure gets the first three harmonics of both grids notched, unfilled. Call
-/// [`analyse`] on the result: only [`Verdict::NotFound`] means no trace stands out.
+/// [`analyse`] on the result, and [`still_readable`] for each [`Notched`]: only [`Verdict::NotFound`]
+/// from all of them means no trace stands out.
 pub fn scrub(
     channels: &mut [Vec<f32>],
     rate: u32,
@@ -824,6 +835,8 @@ pub fn scrub(
                 let line = Notched {
                     centre_hz: r.centre_hz,
                     harmonics,
+                    trace: read_trace(channels, rate, &r),
+                    mix: r.mix,
                 };
                 let mut track = r.track;
                 track.sort_by(f64::total_cmp);
@@ -837,6 +850,8 @@ pub fn scrub(
                     let line = Notched {
                         centre_hz,
                         harmonics: vec![1, 2, 3],
+                        trace: None,
+                        mix: Vec::new(),
                     };
                     for c in channels.iter_mut() {
                         let mut x: Vec<f64> = c.iter().map(|&v| v as f64).collect();
@@ -853,6 +868,53 @@ pub fn scrub(
         }
     }
     Ok(done)
+}
+
+/// The trace `r` found, to try on the scrubbed audio later. No single harmonic carries a
+/// [`Evidence::Drift`] trace clearly, so that one is taken from the search itself.
+fn read_trace(channels: &[Vec<f32>], rate: u32, r: &Report) -> Option<own_trace::Trace> {
+    match r.evidence {
+        Some(Evidence::Harmonics) => {
+            own_trace::Trace::from_harmonic(&mixed(channels, &r.mix), rate, r.centre_hz, r.best)
+        }
+        _ => Some(own_trace::Trace::from_track(
+            &r.track,
+            r.hop_s,
+            blind::WINDOW_S,
+            r.centre_hz,
+        )),
+    }
+}
+
+/// Whether the trace a scrub `removed` can still be read in its result, `channels`.
+///
+/// Matches it as someone holding the grid's log would, on the harmonics and in the sidebands that
+/// [`scrub`] leaves beside them, and compares it with copies of itself that are shifted, reversed or
+/// inverted. [`Verdict::Found`] means the real one fits best. Now and then that happens by chance.
+/// Audio under 30 s leaves too few copies and is [`Verdict::CouldNotCheck`].
+///
+/// Call it once for each [`Notched`], on the audio as it will be published.
+pub fn still_readable(
+    channels: &[Vec<f32>],
+    rate: u32,
+    removed: &Notched,
+    s: &Settings,
+) -> Verdict {
+    let Some(trace) = &removed.trace else {
+        return Verdict::CouldNotCheck("too short to test the result".into());
+    };
+    let mut signals = vec![mixed(channels, &removed.mix)];
+    if channels.len() > 1 {
+        signals.extend_from_slice(channels);
+    }
+    own_trace::judge(
+        &signals,
+        rate,
+        trace,
+        removed.centre_hz,
+        &removed.harmonics,
+        &usable_harmonics(rate as f64, s),
+    )
 }
 
 /// Highest harmonic replaced by [`replace_always`].
@@ -881,6 +943,8 @@ pub fn replace_always(
             harmonics: (1..=ALWAYS_HARMONICS)
                 .take_while(|&k| k as f64 * (centre_hz + 1.0) + 10.0 < 0.38 * rate as f64)
                 .collect(),
+            trace: None,
+            mix: Vec::new(),
         };
         let supplies = [centre_hz - 0.1, centre_hz, centre_hz + 0.1];
         replace_with_noise(channels, rate, &line, &supplies, &narrow)?;

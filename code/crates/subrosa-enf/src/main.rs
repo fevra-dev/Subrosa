@@ -8,7 +8,8 @@
 
 use std::{env, fs, io::Write, process::ExitCode};
 use subrosa_enf::{
-    analyse, replace_always, scrub, wav, Evidence, Report, Settings, Verdict, ALWAYS_HARMONICS,
+    analyse, replace_always, scrub, still_readable, wav, Evidence, Report, Settings, Verdict,
+    ALWAYS_HARMONICS,
 };
 
 const USAGE: &str = "usage:
@@ -89,7 +90,8 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
     }
     let mut a = read(input)?;
     print_report("before", &analyse(&a.channels, a.rate, s), s);
-    for n in scrub(&mut a.channels, a.rate, s).map_err(|e| e.to_string())? {
+    let removed = scrub(&mut a.channels, a.rate, s).map_err(|e| e.to_string())?;
+    for n in &removed {
         println!(
             "replaced harmonics {:?} of {:.2} Hz",
             n.harmonics, n.centre_hz
@@ -103,6 +105,19 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
     let written = wav::decode(&bytes).map_err(|e| e.to_string())?;
     let after = analyse(&written.channels, written.rate, s);
     print_report("after", &after, s);
+    let mut verdict = after.verdict;
+    for n in &removed {
+        let hum = format!("harmonics {:?} of {:.2} Hz", n.harmonics, n.centre_hz);
+        let readable = still_readable(&written.channels, written.rate, n, s);
+        match &readable {
+            Verdict::Found => println!(
+                "self-check: the trace removed from {hum} can still be read in the result; its level was probably being changed, or its frequency moved further than scrub reaches"
+            ),
+            Verdict::NotFound => println!("self-check: the trace removed from {hum} is gone"),
+            Verdict::CouldNotCheck(why) => println!("self-check: {hum}: COULD NOT CHECK: {why}"),
+        }
+        verdict = worst(verdict, readable);
+    }
     fs::File::create_new(output)
         .and_then(|mut f| f.write_all(&bytes))
         .map_err(|e| format!("{output}: {e}"))?;
@@ -110,7 +125,7 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
         println!("dropped metadata chunks: {}", a.dropped_chunks.join(", "));
     }
     println!("wrote {output}");
-    Ok(match after.verdict {
+    Ok(match verdict {
         Verdict::NotFound => 0,
         Verdict::Found => {
             eprintln!("WARNING: a trace is still in {output}; do not treat it as scrubbed");
@@ -121,6 +136,14 @@ fn scrub_file(input: &str, output: &str, always: bool, s: &Settings) -> Result<u
             COULD_NOT_CHECK
         }
     })
+}
+
+/// A trace that is there outweighs a check that could not be made, and that outweighs a pass.
+fn worst(a: Verdict, b: Verdict) -> Verdict {
+    match (a, b) {
+        (Verdict::Found, _) | (_, Verdict::Found) => Verdict::Found,
+        (Verdict::NotFound, other) | (other, _) => other,
+    }
 }
 
 fn main() -> ExitCode {

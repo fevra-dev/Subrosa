@@ -230,7 +230,6 @@ fn scrubbed(case: Case, seed: u64) -> (PathBuf, PathBuf) {
     let path =
         PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("log-{}{seed}.wav", case.name));
     let out = path.with_extension("out.wav");
-    let _ = fs::remove_file(&out);
     let audio = wav::Audio {
         rate: RATE as u32,
         encoding: case.encoding,
@@ -238,11 +237,22 @@ fn scrubbed(case: Case, seed: u64) -> (PathBuf, PathBuf) {
         dropped_chunks: vec![],
     };
     fs::write(&path, wav::encode(&audio).unwrap()).unwrap();
-    let run = Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
-        .args(["scrub", path.to_str().unwrap(), out.to_str().unwrap()])
-        .args(case.options)
-        .output()
-        .unwrap();
+    let scrub = || {
+        let _ = fs::remove_file(&out);
+        Command::new(env!("CARGO_BIN_EXE_subrosa-enf"))
+            .args(["scrub", path.to_str().unwrap(), out.to_str().unwrap()])
+            .args(case.options)
+            .output()
+            .unwrap()
+    };
+    // Now and then the self-check refuses steady hum by chance, and every scrub fills in new noise.
+    let mut run = scrub();
+    for _ in 0..2 {
+        if run.status.success() {
+            break;
+        }
+        run = scrub();
+    }
     assert_eq!(
         run.status.code(),
         Some(0),

@@ -1,5 +1,11 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A trace picked to fit the noise will always fit the noise
+`scrub` tests its output with the trace it removed. When that trace came from the blind search, it had been chosen to fit every harmonic, noise included, so it "still matched" on the harmonics nobody had replaced: 3 of 6 recordings with no hum at all were refused (2026-12-28). Only data that had no part in the choice may judge it. What showed it was trying the true drift beside the extracted one: chance refuses both, a biased check refuses only its own.
+
+## An exit code two checks share proves neither
+The first tests for the self-check failed for the right reason, yet the exit code was already 3 from the search built the day before. Undoing the self-check's own verdict passed every one of them. The fix was a file only the new check can catch: modulated hum on harmonics 6, 8 and 10, where the older search does not look.
+
 ## A new detector has to be run on our own output, not only on the outside world
 On 2026-12-27 the new search for quiet mains hum passed every test it was planned with: it found hidden hum and stayed silent on plain noise. Then it was run on files our own tool had just cleaned, and it reported hum in some that never had any. The cleaner cuts a narrow band out and fills it with noise. That leaves a shallow dip on each side of the fill. The search judged "is this loud?" by comparing with the sound around it, and our dips had made that sound quieter. A steady musical note (G3) fooled it in a similar way, by raising the comparison on one side only. The fix was the same both times: the line must stand out from everything near it, including the band it sits in. Why it was dangerous: `scrub --always` would sometimes have refused a clean file, and people ignore a warning that is often wrong. The prototype's false-alarm test did not include files cleaned with `--always`, or a steady tone at that pitch. When two tools in one program meet, test the second on what the first produces, and ask what a "normal" comparison is made of.
 

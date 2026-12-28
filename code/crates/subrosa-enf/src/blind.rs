@@ -12,7 +12,7 @@ const SUPPLIES: [Grid; 2] = [Grid::Hz50, Grid::Hz60];
 const NO_SUPPLY: [f64; 12] = [
     43.19, 44.43, 45.31, 46.37, 47.21, 48.27, 51.79, 52.83, 53.61, 54.47, 56.29, 57.13,
 ];
-const WINDOW_S: f64 = 8.0;
+pub(crate) const WINDOW_S: f64 = 8.0;
 /// Shorter audio gives too few windows to follow: noise alone scored 5.9 at 9 s, 3.6 at 16 s.
 const SHORTEST_S: f64 = 16.0;
 pub(crate) const HOP_S: f64 = 2.0;
@@ -148,28 +148,10 @@ fn add(sum: &mut [f64], v: &[f64], share: f64) {
 
 fn sideband_levels(x: &[f32], rate: u32) -> Option<Vec<Levels>> {
     let top = SIDEBAND_HARMONICS as f64 * 60.0 + SIDEBANDS_TO_HZ;
-    let (x, full_rate) = decimate(x, rate, top / 0.36);
-    if top > 0.38 * full_rate {
-        return None;
-    }
-    let seconds = x.len() as f64 / full_rate;
-    let n = x.len().next_power_of_two();
-    let (mut re, mut im) = (x, vec![0.0; n]);
-    re.resize(n, 0.0);
-    fft(&mut re, &mut im, &twiddles(n));
-    let whole = Whole {
-        re,
-        im,
-        rate: full_rate,
-        // The squared sidebands reach 32 Hz either side, so 64 samples a second hold them.
-        shrink: 1 << (full_rate / (4.0 * SIDEBANDS_TO_HZ)).log2() as u32,
-        seconds,
-    };
-    if whole.re.len() / whole.shrink < 2 {
-        return None;
-    }
-    let baseband_twiddles = twiddles(whole.re.len() / whole.shrink);
-    let window = (WINDOW_S * whole.baseband_rate()).round() as usize;
+    let whole = Whole::new(x, rate, top)?;
+    // The squared sidebands reach 32 Hz either side, so 64 samples a second hold them.
+    let shrink = whole.shrink_to(4.0 * SIDEBANDS_TO_HZ);
+    let window = (WINDOW_S * whole.rate / shrink as f64).round() as usize;
     let window_twiddles = twiddles((8 * window).next_power_of_two());
     let share = 1.0 / (SIDEBAND_HARMONICS as f64).sqrt();
     Some(
@@ -177,7 +159,7 @@ fn sideband_levels(x: &[f32], rate: u32) -> Option<Vec<Levels>> {
             .map(|f0| {
                 let mut sum = Levels::new();
                 for k in 1..=SIDEBAND_HARMONICS {
-                    let one = whole.squared_levels(f0, k, &baseband_twiddles, &window_twiddles);
+                    let one = squared_levels(&whole, f0, k, shrink, &window_twiddles);
                     sum.resize(one.len(), vec![0.0; drifts().count()]);
                     for (sum, one) in sum.iter_mut().zip(&one) {
                         add(sum, one, share);
@@ -190,76 +172,103 @@ fn sideband_levels(x: &[f32], rate: u32) -> Option<Vec<Levels>> {
 }
 
 /// The spectrum of a whole signal, from which narrow bands are cut.
-struct Whole {
+pub(crate) struct Whole {
     re: Vec<f64>,
     im: Vec<f64>,
-    rate: f64,
-    /// How many times slower than the signal a band is sampled.
-    shrink: usize,
-    seconds: f64,
+    /// Samples per second of the signal behind the spectrum.
+    pub rate: f64,
+    pub seconds: f64,
 }
 
 impl Whole {
-    fn baseband_rate(&self) -> f64 {
-        self.rate / self.shrink as f64
+    /// `None` when the rate is too low to hold sound up to `top_hz`, or there is next to no sound.
+    pub fn new(x: &[f32], rate: u32, top_hz: f64) -> Option<Self> {
+        let (mut re, rate) = decimate(x, rate, top_hz / 0.36);
+        if top_hz > 0.48 * rate || re.len() < rate as usize {
+            return None;
+        }
+        let seconds = re.len() as f64 / rate;
+        let n = re.len().next_power_of_two();
+        re.resize(n, 0.0);
+        let mut im = vec![0.0; n];
+        fft(&mut re, &mut im, &twiddles(n));
+        Some(Whole {
+            re,
+            im,
+            rate,
+            seconds,
+        })
     }
 
-    /// The sidebands of harmonic `k` of `f0`, squared. The second value is how far, in Hz, the
-    /// line of a supply at exactly `f0` lies from 0 Hz.
-    fn squared(&self, f0: f64, k: usize, twiddle: &[(f64, f64)]) -> (Vec<(f64, f64)>, f64) {
+    /// The largest power of two that leaves a band at least `rate` samples a second.
+    pub fn shrink_to(&self, rate: f64) -> usize {
+        1 << (self.rate / rate).log2() as u32
+    }
+
+    /// The sound between two distances, in Hz, either side of `centre_hz`, moved down to 0 Hz and
+    /// sampled `shrink` times slower. The second value is how far from 0 Hz the centre came to lie.
+    pub fn cut(
+        &self,
+        centre_hz: f64,
+        distances: [f64; 2],
+        shrink: usize,
+    ) -> (Vec<(f64, f64)>, f64) {
         let bin_hz = self.rate / self.re.len() as f64;
-        let centre = (k as f64 * f0 / bin_hz).round() as usize;
-        let n = 2 * twiddle.len();
-        let from = (SIDEBANDS_FROM_HZ * k as f64 / bin_hz).ceil() as usize;
-        let to = (SIDEBANDS_TO_HZ / bin_hz) as usize;
+        let centre = (centre_hz / bin_hz).round() as usize;
+        let n = self.re.len() / shrink;
+        let from = (distances[0] / bin_hz).ceil() as usize;
+        let to = (distances[1] / bin_hz) as usize;
         let (mut re, mut im) = (vec![0.0; n], vec![0.0; n]);
         for d in from..=to {
-            for (i, o) in [(centre + d, d), (centre - d, n - d)] {
+            for (i, o) in [(centre + d, d), (centre - d, (n - d) % n)] {
                 (re[o], im[o]) = (self.re[i], -self.im[i]);
             }
         }
         // A forward transform of the conjugate is the conjugate of the inverse transform.
-        fft(&mut re, &mut im, twiddle);
-        let samples = (self.seconds * self.baseband_rate()) as usize;
-        let square = |(a, b): (f64, f64)| (a * a - b * b, -2.0 * a * b);
-        let squared = re.into_iter().zip(im).map(square).take(samples).collect();
-        let off = 2.0 * (k as f64 * f0 - centre as f64 * bin_hz);
-        (squared, off)
+        fft(&mut re, &mut im, &twiddles(n));
+        let samples = (self.seconds * self.rate / shrink as f64) as usize;
+        let band = re.into_iter().zip(im).map(|(a, b)| (a, -b));
+        let off = centre_hz - centre as f64 * bin_hz;
+        (band.take(samples).collect(), off)
     }
+}
 
-    fn squared_levels(
-        &self,
-        f0: f64,
-        k: usize,
-        baseband: &[(f64, f64)],
-        twiddle: &[(f64, f64)],
-    ) -> Levels {
-        let (y, off) = self.squared(f0, k, baseband);
-        let rate = self.baseband_rate();
-        let window = (WINDOW_S * rate).round() as usize;
-        let n = 2 * twiddle.len();
-        let bin = |f: f64| (f * n as f64 / rate).round().rem_euclid(n as f64) as usize % n;
-        let half = (0.5 * SIDEBANDS_TO_HZ * n as f64 / rate) as usize;
-        let starts = (0..).map(|i| (i as f64 * HOP_S * rate).round() as usize);
-        starts
-            .take_while(|start| start + window <= y.len())
-            .map(|start| {
-                let (mut re, mut im) = (vec![0.0; n], vec![0.0; n]);
-                for (i, v) in y[start..start + window].iter().enumerate() {
-                    let hann = 0.5 - 0.5 * (2.0 * PI * i as f64 / (window - 1) as f64).cos();
-                    (re[i], im[i]) = (hann * v.0, hann * v.1);
-                }
-                fft(&mut re, &mut im, twiddle);
-                let power: Vec<f64> = re.iter().zip(&im).map(|(a, b)| a * a + b * b).collect();
-                // A tone at the edge of the band raises one side only.
-                let typical =
-                    median(power[..half].to_vec()).max(median(power[n - half..].to_vec()));
-                drifts()
-                    .map(|d| level(power[bin(off + 2.0 * k as f64 * d)], typical))
-                    .collect()
-            })
-            .collect()
-    }
+/// The level of the squared sidebands of harmonic `k` of `f0` at each drift.
+fn squared_levels(
+    whole: &Whole,
+    f0: f64,
+    k: usize,
+    shrink: usize,
+    twiddle: &[(f64, f64)],
+) -> Levels {
+    let kf = k as f64;
+    let distances = [SIDEBANDS_FROM_HZ * kf, SIDEBANDS_TO_HZ];
+    let (band, off) = whole.cut(kf * f0, distances, shrink);
+    let square = |(a, b): (f64, f64)| (a * a - b * b, 2.0 * a * b);
+    let y: Vec<(f64, f64)> = band.into_iter().map(square).collect();
+    let rate = whole.rate / shrink as f64;
+    let window = (WINDOW_S * rate).round() as usize;
+    let n = 2 * twiddle.len();
+    let bin = |f: f64| (f * n as f64 / rate).round().rem_euclid(n as f64) as usize % n;
+    let half = (0.5 * SIDEBANDS_TO_HZ * n as f64 / rate) as usize;
+    let starts = (0..).map(|i| (i as f64 * HOP_S * rate).round() as usize);
+    starts
+        .take_while(|start| start + window <= y.len())
+        .map(|start| {
+            let (mut re, mut im) = (vec![0.0; n], vec![0.0; n]);
+            for (i, v) in y[start..start + window].iter().enumerate() {
+                let hann = 0.5 - 0.5 * (2.0 * PI * i as f64 / (window - 1) as f64).cos();
+                (re[i], im[i]) = (hann * v.0, hann * v.1);
+            }
+            fft(&mut re, &mut im, twiddle);
+            let power: Vec<f64> = re.iter().zip(&im).map(|(a, b)| a * a + b * b).collect();
+            // A tone at the edge of the band raises one side only.
+            let typical = median(power[..half].to_vec()).max(median(power[n - half..].to_vec()));
+            drifts()
+                .map(|d| level(power[bin(2.0 * (off + kf * d))], typical))
+                .collect()
+        })
+        .collect()
 }
 
 /// How far `one` lies above the mean of `others`, in their standard deviations.

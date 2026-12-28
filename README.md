@@ -80,7 +80,7 @@ Subrosa's design principle — privacy must be structural, not procedural — ha
 
 The canon does not close in 2008. The post-Nakamoto continuation — Assange et al. (2012), RFC 7258's "pervasive monitoring is an attack" (2014), Rogaway's *Moral Character of Cryptographic Work* (2015), CryptoNote → Zerocash → Bulletproofs, Privacy Pools (2023), and Buterin's *Why I Support Privacy* (2025) — is mapped in the same text-by-text way, each work tied to the cryptographic primitive it authorizes and its place in the suite: `skills/privacy-architecture/references/lineage.md`. Narrative exposition: `skills/privacy-suite/SKILL.md` §The Intellectual Lineage. Per-primitive epigraphs anchor each architecture reference (Chaum 1982 → blind signatures; GMR 1985 / May 1988 → ZKPs; Nakamoto 2008 §10 → Web3 privacy; Szabo 2001 → the TEE-as-minimized-TTP framing; Diffie–Hellman 1976 → everything).
 
-A third table holds the side branches: fifteen texts on what the main line leaves open. Can anyone tell that you are talking (Chaum 1988, Danezis 2003, Houmansadr et al. 2013), prove what you said (OTR 2004), hand out a false key (CONIKS 2015), or trace a photo or a printed page to its device (Lukáš et al. 2006, Richter et al. 2018)? Several are negative results, kept because each one stops a design that sounds right.
+A third table holds the side branches: sixteen texts on what the main line leaves open. Can anyone tell that you are talking (Chaum 1988, Danezis 2003, Houmansadr et al. 2013), prove what you said (OTR 2004), hand out a false key (CONIKS 2015), or trace a photo or a printed page to its device (Lukáš et al. 2006, Richter et al. 2018)? Several are negative results, kept because each one stops a design that sounds right.
 
 ## The code layer
 

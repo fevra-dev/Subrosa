@@ -23,7 +23,7 @@ Before selecting a protocol, establish what must be hidden:
 | **Receiver anonymity** | Who received the message | Anonymous routing, PIR |
 | **Message existence** | That a message was sent at all | Cover traffic, steganography |
 | **Timing** | When the message was sent | Batching, delays, cover traffic |
-| **Volume** | How much was communicated | Fixed-length padding |
+| **Volume** | How much was communicated | One fixed size, or padding to few sizes (§Length) |
 | **Future decryption (HNDL)** | Content recorded today, decrypted by a future quantum adversary | Hybrid PQ key agreement (ML-KEM + X25519) |
 
 **Use the standard words for the lower rows** (Pfitzmann & Hansen, v0.34, 2010), because each asks for a different mechanism:
@@ -162,7 +162,15 @@ Eve   ──→┘  order               └──→ Frank
 - `Katzenpost`: Panoramix successor; research-grade
 
 **What a mixnet does not hide: habits.** The *statistical disclosure attack* (Danezis 2003) never traces a message. It notes who receives something in each round in which Alice sends, averages over many rounds, and her regular correspondents rise out of the crowd. The paper calls it "computationally cheap", and it relies on nothing about the mix except that it unlinks messages. So:
-- Persistent, regular contact over months is the exposure, not the single message. Estimate the number of rounds, not only the size of the crowd.
+- Persistent, regular contact over months is the exposure, not the single message. Estimate the number of rounds, not only the size of the crowd. In the paper's own simple model (Alice sends one message a round, everyone else picks recipients evenly) our simulation gives:
+
+  | Messages per round | Users | Alice's contacts | Rounds until about 3 in 4 contacts are found | Until nearly all |
+  |---|---|---|---|---|
+  | 100 | 1,000 | 5 | 52 | 115 |
+  | 1,000 | 10,000 | 5 | 80 | 116 |
+  | 100 | 1,000 | 20 | 454 | 1,021 |
+
+  One message a day to five people is a matter of months. Ten times the users and ten times the traffic hardly help. Real people do not write evenly, so take these as the order of magnitude (`.fable/canon-2026-12-28/contacts_and_sizes.py`).
 - Our reading, not the paper's (it does not discuss cover traffic): send at a constant rate, with dummies when there is nothing to say, so that "Alice is sending" carries no information. Sending only when there is something to say is what feeds the attack.
 - Prefer a drop both sides visit on a fixed schedule over direct delivery.
 
@@ -208,6 +216,29 @@ A–B share 1, B–C share 0, A–C share 1. B wants to send 1.
 **What chaffing is for today:** the lesson, not the bandwidth. Rivest's point was political: a ban on encryption, or a duty to hand over decryption keys, does not reach confidentiality built from authentication alone. Do not deploy it to escape a legal duty without legal advice; the paper is an argument, not a defence.
 
 ---
+
+## Length: what the size gives away
+
+Encryption hides the words, not how many there are. Nikitin, Barman, Lueks, Underwood, Hubaux & Ford (*Reducing Metadata Leakage from Encrypted Files and Communication with PURBs*, 2019) measured it: by size alone, 87% of 191,000 YouTube videos, 83% of 56,000 Ubuntu packages and 45% of 848,000 files from users' hard drives were the only one of their size. Padding to a small block (512 bytes, a Tor cell) changed almost nothing for most of them.
+
+**Choose in this order:**
+1. **Few possible messages** (yes or no, a vote, an alert, a status): make all of them exactly one size. Any difference is the message.
+2. **Short text:** one size that fits nearly all, and split what is longer. For lengths under 100 bytes the rule below still leaves 33 different sizes.
+3. **Files and everything large:** round the length up so that only the leading digits are left (the paper's *Padmé*). It costs at most 12%, about 3% on average in their data, and brought the share of unique sizes down to 3% for the videos and the packages and 8% for the files.
+
+```
+padme(L):                  # L is the length in bytes, 2 or more
+  E = floor(log2(L))
+  S = floor(log2(E)) + 1
+  mask = 2^(E - S) - 1
+  return (L + mask) AND NOT mask
+```
+
+**What it does not do:** it hides the size of one object, not how many there are or when they are sent. A folder of 40 padded files is still 40 files. Eight per cent of those files stayed unique.
+
+**Mistakes that undo it:** padding after encryption, where it can be seen and cut off, instead of inside; padding whose length the receiver does not authenticate; and compressing secret text together with text an attacker can choose, which puts the secret back into the size (the CRIME and BREACH attacks).
+
+**Relevant to:** backups, whistleblower uploads, agent messages with a fixed set of commands, and any encrypted API whose answers differ in size by case.
 
 ## Deniability: proof for you, not for others
 
@@ -292,6 +323,7 @@ Forward secrecy has a blind spot: it protects past traffic against *key* comprom
 - Houmansadr, A., Brubaker, C. & Shmatikov, V. (2013). "The parrot is dead: Observing unobservable network communications." *IEEE S&P 2013.*
 - Franck, C. & van de Graaf, J. (2014). "Dining cryptographers are practical." *arXiv:1402.2269.*
 - Melara, M., et al. (2015). "CONIKS: Bringing key transparency to end users." *USENIX Security 2015.*
+- Nikitin, K., et al. (2019). "Reducing metadata leakage from encrypted files and communication with PURBs." *arXiv:1806.03160v4.*
 - Abelson, H., et al. (2021). "Bugs in our pockets: The risks of client-side scanning." *arXiv:2110.07450; Journal of Cybersecurity 10(1), 2024.*
 - Goldberg, I. (2000). "Privacy-enhancing technologies for the Internet." *PhD Thesis, UC Berkeley.*
 - Marlinspike, M. & Perrin, T. (2016). "The Double Ratchet algorithm." *signal.org/docs/specifications/doubleratchet.*

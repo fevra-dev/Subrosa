@@ -69,6 +69,7 @@ The two tables above follow the main line: each text removes a trusted party. Th
 | **The Parrot Is Dead** | Houmansadr, Brubaker & Shmatikov · 2013 | Negative: imitating a permitted protocol fails; run the real one | `references/comms.md` §Hiding that you are talking at all |
 | **CONIKS** | Melara, Blankstein, Bonneau, Felten & Freedman · 2015 | The key directory, the trusted party that end-to-end encryption quietly kept, made to leave proof when it lies | `references/comms.md` §Key transparency; control CM-10 |
 | **Forensic Analysis and Anonymisation of Printed Documents** | Richter, Escher, Schönfeld & Strufe · 2018 | Colour laser pages carry their printer's identity; reading and masking it | `skills/metadata-hygiene/references/document-metadata.md` §Printer Tracking Dots |
+| **Reducing Metadata Leakage from Encrypted Files and Communication with PURBs** | Nikitin, Barman, Lueks, Underwood, Hubaux & Ford · 2019 | The size of an encrypted file names it. Padding to few sizes costs at most 12% | `references/comms.md` §Length |
 | **Bugs in Our Pockets** | Abelson, Anderson, Diffie, Rivest, Schneier et al. · 2021 | Negative: scanning on the device is bulk interception that no protocol can answer | `references/comms.md` §Client-side scanning; control CM-11 |
 | **Privacy Pass** (RFC 9576, 9578) | Davidson, Iyengar, Wood; Celi, Valdez · 2024 | Chaum's 1982 blind signature as an internet standard, with its own warnings about collusion and exclusion | `references/credentials.md` §Privacy Pass |
 

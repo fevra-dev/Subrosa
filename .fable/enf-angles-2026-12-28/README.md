@@ -49,9 +49,12 @@ The operator, on 20 s of one computer voice at 8 kHz, before seeing the ten-file
 Every word could be followed in all of them. So the scores (0.63, 0.76, 0.77, 0.74) rank the first one right and miss how unnatural the last one is.
 The harmony may come from the replaced bands, which sit at fixed pitches `[assumed]`.
 
-**Claude's proposal from this, not decided:** the third as the new `--always`, because it sounds better and reaches higher; the last as a
-separate, stronger choice for a recording that may run at the wrong speed. Not measured yet for the third: quiet hum on harmonics 1 to 10 of a
-supply at its nominal frequency, which is what `--always` handles today. It must do at least as well there.
+**Second listening, the same day,** after two faults were fixed (replaced sound 3 dB too quiet, and 11 dB of rumble at 45 to 65 Hz; the new versions
+were also 1.6 and 3 dB louder overall). Bands to 12 + random phase above 700 Hz: "harmony layer is quieter yup, not bad". Random phase on
+everything: "definitely better, still a little raspy/smoker like but not nearly as much as the last". So the harmony is reduced, not gone.
+
+**What came of it:** `adr/0018-enf-random-phase.md`, Proposed. The table under *Measured* above is the first version of the prototype; the
+final numbers are in the ADR, from `final.log`, `real.log`, `hostile.log`, `long.log`, `hole.log` and `where.log`.
 
 ## What would sink it, and the test for each
 

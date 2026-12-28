@@ -27,14 +27,47 @@ def comb(first, last):
     return 1 - gain
 
 
-def fill(x, rng, ms, last, low):
-    """Random phase inside the bands of harmonics 1 to `last`, and everywhere above `low`."""
+def quiet_fill(x, rng, ms, last, low):
+    """fill() as first tried, 3 dB too quiet: ten_files.log, off_nominal_and_chance.log and the first listening samples."""
     m = np.maximum(comb(1, last), ramp(F, low, 60))
     X, Y = np.fft.rfft(x), np.fft.rfft(cells(x, rng, ms, 0))
     return np.fft.irfft(X * (1 - m) + Y * m, R * S)
 
 
+def fill(x, rng, ms, last, low):
+    """Random phase inside the bands of harmonics 1 to `last`, and everywhere above `low`, as loud as the sound was.
+
+    Each cell is windowed twice, which costs 3 dB. At the edge of a band the old and the new sound add up in power."""
+    m = np.maximum(comb(1, last), ramp(F, low, 60))
+    X, Y = np.fft.rfft(x), np.fft.rfft(2 ** 0.5 * cells(x, rng, ms, 0))
+    return np.fft.irfft(X * (1 - m) + Y * np.sqrt(1 - (1 - m) ** 2), R * S)
+
+
+def replaced(x, rng, shares, ms=(64, 16)):
+    """`x` with parts of its spectrum, `shares[i]` of 0 to 1, redrawn in cells of `ms[i]`, all as loud as before."""
+    out, left = np.zeros(len(F), complex), np.ones(len(F))
+    for share, size in zip(shares, ms):
+        m = left * share
+        out += np.fft.rfft(2 ** 0.5 * cells(x, rng, size, 0)) * np.sqrt(left ** 2 - (left - m) ** 2)
+        left = left - m
+    return np.fft.irfft(out + np.fft.rfft(x) * left, R * S)
+
+
+def four(x, rng):
+    """Bands of harmonics 1 to 14, so that none of either grid is left out, and everything above 700 Hz. (Until hole.py it was 12, which
+    left 650 Hz open: final.log and the second listening samples.) A cell of 16 ms cannot tell 50 Hz from a voice at 100 Hz, and would
+    fill it with rumble that `check` takes for hum: hence 64 ms for harmonics 1 to 3."""
+    return replaced(x, rng, (comb(1, 3), np.maximum(comb(4, 14), ramp(F, 700, 60))))
+
+
+def five(x, rng):
+    """Everything, in cells of 64 ms below 190 Hz."""
+    return replaced(x, rng, (1 - ramp(F, 190, 40), np.ones(len(F))))
+
+
 IDEAS = {
+    "four": four,
+    "five": five,
     "nothing done": lambda x, g: x,
     "--always": lambda x, g: tool(x),
     "bands 1-20, cells 16 ms": lambda x, g: fill(x, g, 16, 20, 9e9),
@@ -44,7 +77,7 @@ IDEAS = {
     "bands 1-12 + all above 700, 16 ms": lambda x, g: fill(x, g, 16, 12, 700),
     "bands 1-12 + all above 700, 32 ms": lambda x, g: fill(x, g, 32, 12, 700),
     "bands 1-6 + all above 330, 32 ms": lambda x, g: fill(x, g, 32, 6, 330),
-    "everything, 16 ms": lambda x, g: cells(x, g, 16, 0),
+    "everything, 16 ms": lambda x, g: 2 ** 0.5 * cells(x, g, 16, 0),
     "everything, 32 ms": lambda x, g: cells(x, g, 32, 0),
     "everything, 64 ms": lambda x, g: cells(x, g, 64, 0),
 }

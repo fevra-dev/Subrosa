@@ -12,6 +12,8 @@ from whole import *
 
 IDEAS = {
     "nothing done": lambda x, g: x,
+    "four": four,
+    "five": five,
     "bands 1-20 + all above 1230, 16 ms": w.IDEAS["bands 1-20 + all above 1230, 16 ms"],
     "bands 1-12 + all above 700, 16 ms": w.IDEAS["bands 1-12 + all above 700, 16 ms"],
     "everything, 16 ms": w.IDEAS["everything, 16 ms"],

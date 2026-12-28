@@ -26,6 +26,7 @@ Every number appears once, in one of three lists. `tools/validate.py` checks tha
 - 0012 — The Breach Clock
 - 0013 — subrosa-enf: the mains-hum trace
 - 0014 — Model self-check: what AI models say about you, as evidence
+- 0018 — subrosa-enf: random phase, to hide hum without finding it
 
 ### Reserved (held by a written ADR)
 - 0003 — System-scoped primitives: lockbox, retain, auditlog (reserved by ADR-0002)
@@ -41,7 +42,7 @@ Every number appears once, in one of three lists. `tools/validate.py` checks tha
 - 0016 — Review MCP tool descriptions for hidden instructions (Ruflo #1375 pattern)
 - 0017 — Secret handling & zeroization (for the code layer, ADR-0002 Decision 5 already makes secrets a typed capability)
 
-Next free number: 0018
+Next free number: 0019
 
 ### Renumbering note (2026-12-13)
 The original index listed 0002, 0003 and 0004 as planned topics. Those numbers then went elsewhere: 0002 and 0004 to the ADRs written under them, and 0003 to the primitives ADR-0002 deferred. The written ADRs kept their numbers, because they are Accepted and widely cited. The three unwritten topics moved to the next free numbers instead: MCP auto-loading 0002 → 0015, MCP tool descriptions 0003 → 0016, and secret handling 0004 → 0017. No rule changed. Nothing cited those topics by their old numbers.

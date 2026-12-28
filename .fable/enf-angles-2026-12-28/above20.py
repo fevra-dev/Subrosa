@@ -10,7 +10,7 @@ speech. The attacker holds the grid's log among 200 wrong ones and tries every h
 from lib import *
 from speech_cost import estoi
 
-R, S, CUT = 8000, 60, 1230.0
+R, S, CUT = 8000, int(os.environ.get("ENF_SECONDS", 60)), 1230.0
 KS = range(21, 61)
 F = np.fft.rfftfreq(R * S, 1 / R)
 

@@ -1,0 +1,24 @@
+1 average of 10, four                                leaks 1 of 10 | median 1.05, most 1.36
+2 tone and hum in quiet floor, four                  leaks 0 of 10 | median 0.78, most 1.24
+2 the same without hum (control), four               leaks 0 of 20 | median 0.24, most 0.65
+2 tone and hum in speech, four                       leaks 0 of 10 | median 0.24, most 0.60
+1 average of 10, five                                leaks 0 of 10 | median 1.00, most 1.20
+2 tone and hum in quiet floor, five                  leaks 0 of 10 | median 0.56, most 1.22
+2 the same without hum (control), five               leaks 0 of 20 | median 0.32, most 0.52
+2 tone and hum in speech, five                       leaks 0 of 10 | median 0.25, most 0.55
+2 tone and hum in quiet floor, untouched             leaks 10 of 10 | median 2.64, most 3.15
+2 tone and hum in quiet floor, --always              leaks 0 of 10 | median 0.36, most 0.68
+3 hum left, tone right, same angle                   leaks 10 of 10 | median 3.45, most 3.88
+3 hum left, tone right, own angles                   leaks 0 of 10 | median 0.47, most 0.99
+5 rumble in dB, speech with hum, untouched           median +0.0, most +0.0
+4 check, speech with hum, untouched                  exit codes 0000000000
+5 rumble in dB, speech with hum, four                median +1.3, most +1.6
+4 check, speech with hum, four                       exit codes 0000000000
+5 rumble in dB, speech with hum, five                median +2.6, most +3.7
+4 check, speech with hum, five                       exit codes 0000000000
+5 rumble in dB, speech without hum, untouched        median +0.0, most +0.0
+4 check, speech without hum, untouched               exit codes 0000000000
+5 rumble in dB, speech without hum, four             median +1.2, most +1.9
+4 check, speech without hum, four                    exit codes 0000000000
+5 rumble in dB, speech without hum, five             median +2.5, most +3.7
+4 check, speech without hum, five                    exit codes 0000000000

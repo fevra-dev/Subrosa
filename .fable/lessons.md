@@ -1,5 +1,13 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## Testing sixty things at once hid the one that failed
+On 2026-12-28 a new way to hide hum passed every test with hum on harmonics 1 to 60. It had a hole all the same: 650 Hz was not treated at all. The leak there was real, but it was one harmonic in sixty, and too weak to show in the total. With hum on that harmonic alone, 7 of 10 files could be dated. When a tool has to cover a range, test each part of the range by itself, above all the places where one method stops and the next begins.
+
+We found the hole because another test had failed and we looked for a reason. The hole was a good reason, and we fixed it, and the other test failed exactly as before. Finding *a* fault is not the same as finding *the* fault. After a fix, run the test that made you look.
+
+## A check that cannot find the thing says "clean"
+The same method made our own `check` say "no hum found" for all 58 files it was tried on. That looked like success. But an attack that knew what to look for could still date three ten-minute files out of three, by a steady tone that beat with the hum. The check was looking for something the method had removed, not for what it had left. When a new method makes an old check go quiet, ask whether the check can still see anything at all.
+
 ## A true number that did not answer the question
 On 2026-12-28 the operator had to choose: should `--always` replace twice as many bands? We gave the cost as "4 dB in the worst third of an octave". That was true, and it was measured with care. But the choice was about voices, and nobody can hear what 4 dB in one band means for a voice. After the choice was made we measured how well speech could still be understood: 0.73 before, 0.63 after, where 1 is untouched. It does as much harm as steady noise about 8 dB below the voice, and most of that harm had been there all along without anyone noticing. Before you put a cost in front of someone who has to decide, ask what they will *notice*, and measure that. If you find it later, tell them, even when their choice stays the same.
 

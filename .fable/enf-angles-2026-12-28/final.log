@@ -1,0 +1,74 @@
+hum on harmonics 1 to 10 of 60.0 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  1.82   2.23 |  1.41 | 0.995 | 
+--always                              0 of 10 |  1.05   1.27 |  1.00 | 0.618 | 0000000000
+four                                  0 of 10 |  1.05   1.28 |  0.97 | 0.745 | 
+five                                  0 of 10 |  1.04   1.21 |  1.10 | 0.721 | 
+hum on harmonics 1 to 10 of 60.0 Hz, -34 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                          8 of 10 |  1.37   1.62 |  1.15 | 0.998 | 
+--always                              0 of 10 |  1.02   1.25 |  1.01 | 0.628 | 0000000000
+four                                  0 of 10 |  1.05   1.29 |  0.97 | 0.746 | 
+five                                  0 of 10 |  1.04   1.21 |  1.10 | 0.723 | 
+hum on harmonics 1 to 10 of 50.1 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  1.67   2.17 |  1.35 | 0.996 | 
+--always                              0 of 10 |  1.02   1.25 |  0.99 | 0.624 | 0000030000
+four                                  0 of 10 |  0.99   1.13 |  0.98 | 0.746 | 
+five                                  0 of 10 |  1.06   1.22 |  1.02 | 0.722 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  3.30   5.19 |  3.78 | 0.994 | 
+--always                             10 of 10 |  3.29   5.19 |  3.83 | 0.630 | 0000000000
+four                                  0 of 10 |  1.05   1.29 |  0.97 | 0.743 | 
+five                                  0 of 10 |  1.05   1.22 |  1.10 | 0.721 | 
+hum on harmonics 1 to 60 of 50.6 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  2.66   2.92 |  2.82 | 0.995 | 
+--always                             10 of 10 |  2.64   2.95 |  2.79 | 0.627 | 0000000000
+four                                  0 of 10 |  1.02   1.10 |  0.96 | 0.744 | 
+five                                  1 of 10 |  1.04   1.38 |  0.97 | 0.722 | 
+hum on harmonics 1 to 10 of 50.6 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  1.68   1.97 |  1.27 | 0.996 | 
+--always                             10 of 10 |  1.57   1.82 |  1.14 | 0.629 | 3433040434
+four                                  3 of 10 |  1.23   1.54 |  1.08 | 0.745 | 
+five                                  1 of 10 |  1.02   1.36 |  0.97 | 0.722 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -300 dB, 20 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                          0 of 20 |  1.03   1.25 |  0.99 | 1.000 | 
+four                                  0 of 20 |  1.01   1.29 |  1.02 | 0.750 | 
+five                                  0 of 20 |  1.04   1.21 |  1.10 | 0.724 | 
+pulses, -20 dB, 6 files
+  nothing done                         leaks 5 of 6 | lead median 1.73, most 2.09
+  four                                 leaks 0 of 6 | lead median 1.04, most 1.06
+  five                                 leaks 0 of 6 | lead median 1.03, most 1.06
+  bands 1-20 + all above 1230, 16 ms   leaks 0 of 6 | lead median 1.04, most 1.07
+  bands 1-12 + all above 700, 16 ms    leaks 0 of 6 | lead median 1.04, most 1.08
+  everything, 16 ms                    leaks 0 of 6 | lead median 1.05, most 1.10
+  everything, 32 ms                    leaks 0 of 6 | lead median 0.98, most 1.01
+  all above 1230, vocoder 16 bands     leaks 1 of 6 | lead median 1.23, most 1.35
+1 average of 10, four                                leaks 1 of 10 | median 1.05, most 1.36
+2 tone and hum in quiet floor, four                  leaks 0 of 10 | median 0.78, most 1.24
+2 the same without hum (control), four               leaks 0 of 20 | median 0.24, most 0.65
+2 tone and hum in speech, four                       leaks 0 of 10 | median 0.24, most 0.60
+1 average of 10, five                                leaks 0 of 10 | median 1.00, most 1.20
+2 tone and hum in quiet floor, five                  leaks 0 of 10 | median 0.56, most 1.22
+2 the same without hum (control), five               leaks 0 of 20 | median 0.32, most 0.52
+2 tone and hum in speech, five                       leaks 0 of 10 | median 0.25, most 0.55
+2 tone and hum in quiet floor, untouched             leaks 10 of 10 | median 2.64, most 3.15
+2 tone and hum in quiet floor, --always              leaks 0 of 10 | median 0.26, most 0.47
+3 hum left, tone right, same angle                   leaks 10 of 10 | median 3.45, most 3.88
+3 hum left, tone right, own angles                   leaks 0 of 10 | median 0.47, most 0.99
+5 rumble in dB, speech with hum, untouched           median +0.0, most +0.0
+4 check, speech with hum, untouched                  exit codes 0000000000
+5 rumble in dB, speech with hum, four                median +1.2, most +1.5
+4 check, speech with hum, four                       exit codes 0000000000
+5 rumble in dB, speech with hum, five                median +2.6, most +3.7
+4 check, speech with hum, five                       exit codes 0000000000
+5 rumble in dB, speech without hum, untouched        median +0.0, most +0.0
+4 check, speech without hum, untouched               exit codes 0000000000
+5 rumble in dB, speech without hum, four             median +1.1, most +1.8
+4 check, speech without hum, four                    exit codes 0000000000
+5 rumble in dB, speech without hum, five             median +2.5, most +3.7
+4 check, speech without hum, five                    exit codes 0000000000

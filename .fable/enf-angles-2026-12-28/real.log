@@ -1,0 +1,23 @@
+file  2, 2 channels: untouched 6.60 14, --always 6.60 44, four 1.03 44, five 1.21 00
+file  3, 1 channels: untouched 4.49 00, --always 4.24 00, four 1.03 00, five 1.03 00
+file  4, 1 channels: untouched 7.74 14, --always 7.74 00, four 0.92 00, five 1.10 00
+file  5, 1 channels: untouched 5.71 00, --always 5.71 00, four 1.12 00, five 1.06 00
+file  6, 2 channels: untouched 6.95 11, --always 6.95 41, four 1.34 01, five 1.11 00
+file  7, 2 channels: untouched 6.94 11, --always 6.93 11, four 1.35 11, five 1.15 00
+file  8, 2 channels: untouched 5.11 14, --always 5.11 41, four 1.13 01, five 1.09 00
+file  9, 2 channels: untouched 3.78 11, --always 3.79 00, four 1.05 00, five 1.07 00
+file 10, 1 channels: untouched 4.97 11, --always 5.04 10, four 1.18 00, five 1.09 00
+file 13, 2 channels: untouched 4.32 44, --always 4.34 04, four 1.04 00, five 1.07 00
+file 14, 2 channels: untouched 4.68 44, --always 4.68 00, four 1.13 10, five 1.12 00
+file 15, 2 channels: untouched 5.30 10, --always 5.29 01, four 1.01 11, five 1.13 00
+file 16, 2 channels: untouched 3.82 14, --always 3.83 04, four 1.32 11, five 1.03 00
+file 17, 2 channels: untouched 5.48 44, --always 5.48 00, four 1.11 00, five 0.98 00
+file 18, 2 channels: untouched 5.17 44, --always 5.12 44, four 1.10 44, five 1.02 00
+file 19, 1 channels: untouched 5.36 10, --always 5.63 00, four 1.00 00, five 1.30 00
+file 20, 2 channels: untouched 3.76 11, --always 3.75 44, four 1.07 00, five 1.05 00
+file 22, 2 channels: untouched 5.02 44, --always 5.02 44, four 1.11 01, five 1.28 00
+file 23, 2 channels: untouched 4.44 00, --always 4.44 00, four 1.31 11, five 1.33 00
+untouched  datable 19 of 19 | median 5.11, most 7.74 | a wrong log: 1 above 1.3, most 1.41 | check with hum 1010111114411441140, without 4040114114404440140
+--always   datable 19 of 19 | median 5.11, most 7.74 | a wrong log: 0 above 1.3, most 1.18 | check with hum 4000414010000040440, without 4000111004014040440
+four       datable 4 of 19 | median 1.11, most 1.35 | a wrong log: 0 above 1.3, most 1.21 | check with hum 4000010000111040001, without 4000111000011040011
+five       datable 1 of 19 | median 1.09, most 1.33 | a wrong log: 0 above 1.3, most 1.29 | check with hum 0000000000000000000, without 0000000000000000000

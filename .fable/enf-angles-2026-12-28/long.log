@@ -1,0 +1,22 @@
+1 untouched hum, untouched: 7.83 loudness of the cells, untouched: 2.09 tone with hum, untouched: 7.48 tone without hum, untouched: 0.30
+1 four hum, four: 0.99 loudness of the cells, four: 1.02 tone with hum, four: 2.79 tone without hum, four: 0.16
+1 five hum, five: 1.02 loudness of the cells, five: 1.12 tone with hum, five: 2.55 tone without hum, five: 0.31
+2 untouched hum, untouched: 7.80 loudness of the cells, untouched: 2.26 tone with hum, untouched: 6.22 tone without hum, untouched: 0.46
+2 four hum, four: 1.25 loudness of the cells, four: 1.36 tone with hum, four: 2.54 tone without hum, four: 0.17
+2 five hum, five: 1.01 loudness of the cells, five: 1.19 tone with hum, five: 2.09 tone without hum, five: 0.16
+3 untouched hum, untouched: 7.48 loudness of the cells, untouched: 2.41 tone with hum, untouched: 6.86 tone without hum, untouched: 0.20
+3 four hum, four: 1.09 loudness of the cells, four: 1.15 tone with hum, four: 1.81 tone without hum, four: 0.49
+3 five hum, five: 0.97 loudness of the cells, five: 1.11 tone with hum, five: 2.13 tone without hum, five: 0.24
+600 s, 3 files
+hum, untouched                       leaks 3 of 3 | median 7.80, most 7.83
+loudness of the cells, untouched     leaks 3 of 3 | median 2.26, most 2.41
+tone with hum, untouched             leaks 3 of 3 | median 6.86, most 7.48
+tone without hum, untouched          leaks 0 of 3 | median 0.30, most 0.46
+hum, four                            leaks 0 of 3 | median 1.09, most 1.25
+loudness of the cells, four          leaks 1 of 3 | median 1.15, most 1.36
+tone with hum, four                  leaks 3 of 3 | median 2.54, most 2.79
+tone without hum, four               leaks 0 of 3 | median 0.17, most 0.49
+hum, five                            leaks 0 of 3 | median 1.01, most 1.02
+loudness of the cells, five          leaks 0 of 3 | median 1.12, most 1.19
+tone with hum, five                  leaks 3 of 3 | median 2.13, most 2.55
+tone without hum, five               leaks 0 of 3 | median 0.24, most 0.31

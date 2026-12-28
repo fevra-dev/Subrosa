@@ -1,0 +1,34 @@
+hum on harmonics 1 to 10 of 50.6 Hz, -38 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                          1 of 10 |  1.07   1.53 |  1.01 | 0.999 | 
+--always                              0 of 10 |  1.08   1.29 |  1.02 | 0.630 | 0000030000
+bands 1-20 + all above 1230, 16 ms    0 of 10 |  1.07   1.18 |  1.01 | 0.766 | 
+bands 1-12 + all above 700, 16 ms     1 of 10 |  1.06   1.37 |  1.06 | 0.776 | 
+everything, 16 ms                     0 of 10 |  1.06   1.15 |  0.99 | 0.742 | 
+hum on harmonics 1 to 60 of 50.6 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  2.66   2.92 |  2.82 | 0.995 | 
+--always                             10 of 10 |  2.62   3.00 |  2.83 | 0.630 | 0000000000
+bands 1-20 + all above 1230, 16 ms    3 of 10 |  1.23   1.40 |  1.11 | 0.764 | 
+bands 1-12 + all above 700, 16 ms     0 of 10 |  1.01   1.28 |  1.02 | 0.774 | 
+everything, 16 ms                     0 of 10 |  1.06   1.14 |  0.99 | 0.739 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  3.30   5.19 |  3.78 | 0.994 | 
+--always                             10 of 10 |  3.30   5.20 |  3.77 | 0.621 | 0000000000
+bands 1-20 + all above 1230, 16 ms    0 of 10 |  1.01   1.26 |  0.99 | 0.763 | 
+bands 1-12 + all above 700, 16 ms     0 of 10 |  1.04   1.26 |  1.04 | 0.774 | 
+everything, 16 ms                     1 of 10 |  1.02   1.33 |  0.99 | 0.739 | 
+hum on harmonics 21 to 60, -40 dB, 10 files
+                                 leaks | lead median, most | all harmonics | flutter | ESTOI | exit
+nothing done                     10 of 10 |  3.89   5.50 |  4.86 |  1.41 | 0.993 | 
+--always                         10 of 10 |  3.89   5.50 |  4.86 |  1.41 | 0.625 | 0000000000
+random phase, 16 ms               0 of 10 |  0.96   1.20 |  0.96 |  1.07 | 0.958 | 
+noise vocoder, 16 bands, 16 Hz    0 of 10 |  1.04   1.10 |  0.98 |  1.06 | 0.920 | 
+pulses, -20 dB, 6 files
+  nothing done                         leaks 5 of 6 | lead median 1.73, most 2.09
+  bands 1-20 + all above 1230, 16 ms   leaks 0 of 6 | lead median 1.04, most 1.05
+  bands 1-12 + all above 700, 16 ms    leaks 0 of 6 | lead median 1.03, most 1.06
+  everything, 16 ms                    leaks 0 of 6 | lead median 1.04, most 1.06
+  everything, 32 ms                    leaks 0 of 6 | lead median 0.97, most 0.99
+  all above 1230, vocoder 16 bands     leaks 1 of 6 | lead median 1.23, most 1.43

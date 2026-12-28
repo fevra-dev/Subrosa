@@ -1,0 +1,11 @@
+hum on harmonics 1 to 10 of 50.6 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                         10 of 10 |  1.68   1.97 |  1.27 | 0.996 | 
+--always                              8 of 10 |  1.55   1.95 |  1.18 | 0.629 | 3400343404
+bands 1-12 + all above 700, 16 ms     9 of 10 |  1.52   1.75 |  1.23 | 0.776 | 
+everything, 16 ms                     0 of 10 |  1.01   1.26 |  1.03 | 0.738 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -300 dB, 20 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+nothing done                          0 of 20 |  1.03   1.25 |  0.99 | 1.000 | 
+bands 1-12 + all above 700, 16 ms     0 of 20 |  1.02   1.29 |  1.00 | 0.781 | 
+everything, 16 ms                     0 of 20 |  1.03   1.29 |  1.04 | 0.743 | 

@@ -16,10 +16,11 @@ const USAGE: &str = "usage:
   subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
 
 --always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
-because hum too quiet to notice can still date a recording. Use it to protect a source.
-Quiet hum above the 10th harmonic stays.
+because hum too quiet to notice can still date a recording. Quiet hum above the 10th
+harmonic stays, and so does the trace beside hum whose level is modulated.
+Do not rely on scrub to protect a source yet, with or without --always.
 
-exit codes: 0 no trace, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
+exit codes: 0 no trace found, 1 trace found, 2 error, 3 trace remains after scrub, 4 could not check
 
 Not a guarantee of anonymity: see the crate docs (Preconditions) and ADR-0013.";
 

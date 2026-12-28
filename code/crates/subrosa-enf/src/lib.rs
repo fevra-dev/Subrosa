@@ -80,8 +80,10 @@
 #![forbid(unsafe_code)]
 
 pub mod wav;
+mod weigh;
 
 use std::f64::consts::PI;
+use weigh::{Band, Weigher};
 
 /// Nominal mains frequency of a power grid.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -176,6 +178,9 @@ pub struct Report {
     pub track: Vec<f64>,
     /// Seconds between consecutive points of `track`.
     pub hop_s: f64,
+    /// The mix of the channels the trace stands out in most: one weight per channel, unit length.
+    /// Empty when nothing could be measured.
+    pub mix: Vec<f64>,
 }
 
 impl Report {
@@ -285,25 +290,40 @@ fn supplies(s: &Settings) -> Vec<(Grid, f64)> {
         .collect()
 }
 
+/// The bins that decide about harmonic `k` of a supply at `f0`.
+fn band(bin_hz: f64, bins: usize, f0: f64, k: usize, s: &Settings) -> Band {
+    let kf = k as f64;
+    let at = |f: f64| ((f / bin_hz).round() as usize).min(bins - 1);
+    let (near, far) = neighbourhood(k, s);
+    Band {
+        sweep: at(kf * (f0 - s.wander_hz))..=at(kf * (f0 + s.wander_hz)),
+        beside: [
+            at(kf * f0 - far)..=at(kf * f0 - near),
+            at(kf * f0 + near)..=at(kf * f0 + far),
+        ],
+    }
+}
+
 /// Peak of harmonic `k` of a supply at `f0`: (frequency scaled to the fundamental, dB above the
 /// strongest neighbour 1 to 3 Hz away, scaled up with `k`). Max against max, so noise scores below 0.
-fn peak(power: &[f64], bin_hz: f64, f0: f64, k: usize, s: &Settings) -> (f64, f64) {
+/// `power` covers [`Band::all`].
+fn peak(power: &[f64], band: &Band, bin_hz: f64, f0: f64, k: usize) -> (f64, f64) {
     let kf = k as f64;
-    let at = |f: f64| ((f / bin_hz).round() as usize).min(power.len() - 1);
-    let top = |a: f64, b: f64| {
-        (at(a)..=at(b)).fold(
-            (0, 0.0),
-            |m, i| if power[i] > m.1 { (i, power[i]) } else { m },
-        )
+    let first = *band.all().start();
+    let top = |bins: &std::ops::RangeInclusive<usize>| {
+        bins.clone().map(|b| b - first).fold((0, 0.0), |m, i| {
+            if power[i] > m.1 {
+                (i, power[i])
+            } else {
+                m
+            }
+        })
     };
-    let (i, p) = top(kf * (f0 - s.wander_hz), kf * (f0 + s.wander_hz));
+    let (i, p) = top(&band.sweep);
     if p == 0.0 {
         return (f0, 0.0); // digital silence: no peak, so no frequency to report
     }
-    let (near, far) = neighbourhood(k, s);
-    let noise = top(kf * f0 - far, kf * f0 - near)
-        .1
-        .max(top(kf * f0 + near, kf * f0 + far).1);
+    let noise = top(&band.beside[0]).1.max(top(&band.beside[1]).1);
     let off = if i > 0 && i + 1 < power.len() {
         let (a, b, c) = (power[i - 1], power[i], power[i + 1]);
         let d = a - 2.0 * b + c;
@@ -316,7 +336,7 @@ fn peak(power: &[f64], bin_hz: f64, f0: f64, k: usize, s: &Settings) -> (f64, f6
         0.0
     };
     (
-        (i as f64 + off) * bin_hz / kf,
+        ((first + i) as f64 + off) * bin_hz / kf,
         10.0 * ((p + 1e-30) / (noise + 1e-30)).log10(),
     )
 }
@@ -359,6 +379,7 @@ fn could_not_check(why: String, s: &Settings) -> Report {
         best: 1,
         track: Vec::new(),
         hop_s: s.hop_s,
+        mix: Vec::new(),
     }
 }
 
@@ -383,7 +404,7 @@ fn is_hum(hits: &[usize], f0: f64, nominal: f64) -> bool {
     }
 }
 
-/// Power spectra of windows of a signal, decimated to the band the harmonics need.
+/// Spectra of windows of a signal, decimated to the band the harmonics need.
 struct Spectra {
     x: Vec<f64>,
     rate: f64,
@@ -423,12 +444,6 @@ impl Spectra {
         })
     }
 
-    /// One power spectrum per window, a window every `hop_s` seconds.
-    fn windows(&self, hop_s: f64) -> impl Iterator<Item = Vec<f64>> + '_ {
-        self.transforms(hop_s)
-            .map(|bins| bins.iter().map(|(re, im)| re * re + im * im).collect())
-    }
-
     /// One complex spectrum per window, a window every `hop_s` seconds.
     fn transforms(&self, hop_s: f64) -> impl Iterator<Item = Vec<(f64, f64)>> + '_ {
         let hop = ((hop_s * self.rate).round() as usize).max(1);
@@ -452,21 +467,17 @@ fn neighbourhood(k: usize, s: &Settings) -> (f64, f64) {
     (kf.sqrt().max(kf * s.wander_hz * 1.05), 3.0 * kf.sqrt())
 }
 
-fn analyse_signal(x: &[f32], rate: u32, s: &Settings) -> Report {
-    let spectra = match Spectra::new(x, rate, s) {
-        Ok(v) => v,
-        Err(why) => return could_not_check(why, s),
-    };
-    let (ks, bin_hz) = (&spectra.ks, spectra.bin_hz);
-    let tried = supplies(s);
-    let mut peaks = vec![vec![Vec::new(); ks.len()]; tried.len()];
-    for power in spectra.windows(s.hop_s) {
-        for (rows, &(_, f0)) in peaks.iter_mut().zip(&tried) {
-            for (row, &k) in rows.iter_mut().zip(ks) {
-                row.push(peak(&power, bin_hz, f0, k, s));
-            }
-        }
-    }
+/// The verdict on one signal, from its peak in every window: a row for each supply tried and each of
+/// the harmonics `ks`. `mix_at` gives the signal's mix of the channels in the stretch that starts at
+/// a window of a row.
+fn judge(
+    peaks: &[Vec<(f64, f64)>],
+    tried: &[(Grid, f64)],
+    ks: &[usize],
+    mix_at: impl Fn(usize, usize) -> Vec<f64>,
+    s: &Settings,
+) -> Report {
+    let peaks: Vec<_> = peaks.chunks(ks.len()).collect();
     let mut best: Option<(usize, f64, usize)> = None;
     let mut lone = None;
     let mut scores = Vec::new();
@@ -524,37 +535,93 @@ fn analyse_signal(x: &[f32], rate: u32, s: &Settings) -> Report {
         best: ks[i],
         track,
         hop_s: s.hop_s,
+        mix: mix_at(c * ks.len() + i, scores[c][i].1),
     }
-}
-
-/// The signals examined for hum: each channel, their equal mix (hum in phase) and each channel's
-/// difference from the first (shared content cancels, opposite hum adds). A listener can derive
-/// others, and hum can hide in those (ADR-0013, X2).
-fn derived(channels: &[Vec<f32>]) -> Vec<Vec<f32>> {
-    let mut out = channels.to_vec();
-    if let [first, rest @ ..] = channels {
-        if !rest.is_empty() {
-            let mean =
-                |i: usize| channels.iter().map(|c| c[i]).sum::<f32>() / channels.len() as f32;
-            out.push((0..first.len()).map(mean).collect());
-        }
-        for c in rest {
-            out.push(first.iter().zip(c).map(|(a, b)| a - b).collect());
-        }
-    }
-    out
 }
 
 /// Look for a mains-hum trace in all channels of a recording, on both grids.
 ///
-/// Reports the strongest trace in any channel, their mix or their differences. If any of those
-/// could not be measured and none shows a trace, the answer is [`Verdict::CouldNotCheck`].
+/// Reports the strongest trace in any channel, or in the fixed mix of the channels where it stands
+/// out most. If one of those could be hum and none is clearly a trace, or if nothing could be
+/// measured, the answer is [`Verdict::CouldNotCheck`].
 pub fn analyse(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
     if channels.iter().any(|c| c.len() != channels[0].len()) {
         return could_not_check("channels of unequal length".into(), s);
     }
     if channels.iter().flatten().any(|v| !v.is_finite()) {
         return could_not_check("samples that are not finite numbers".into(), s);
+    }
+    let spectra = match channels
+        .iter()
+        .map(|c| Spectra::new(c, rate, s))
+        .collect::<Result<Vec<_>, _>>()
+    {
+        Ok(v) => v,
+        Err(why) => return could_not_check(why, s),
+    };
+    let Some(first) = spectra.first() else {
+        return could_not_check("no audio".into(), s);
+    };
+    let (ks, bin_hz, n) = (&first.ks, first.bin_hz, channels.len());
+    let tried = supplies(s);
+    let rows: Vec<(f64, usize)> = tried
+        .iter()
+        .flat_map(|t| ks.iter().map(|&k| (t.1, k)))
+        .collect();
+    let bands: Vec<Band> = rows
+        .iter()
+        .map(|&(f0, k)| band(bin_hz, first.twiddle.len(), f0, k, s))
+        .collect();
+    let peak_at = |row: usize, power: &[f64]| {
+        let (f0, k) = rows[row];
+        peak(power, &bands[row], bin_hz, f0, k)
+    };
+
+    let mut alone = vec![vec![Vec::new(); rows.len()]; n];
+    let mut weighed = vec![Vec::new(); rows.len()];
+    let mut mixes = vec![Vec::new(); rows.len()];
+    let mut keep = |window: Vec<weigh::Weighed>| {
+        for (row, w) in window.into_iter().enumerate() {
+            weighed[row].push(peak_at(row, &w.power));
+            mixes[row].extend(w.mix);
+        }
+    };
+    let mut weigher = Weigher::new(&bands);
+    let mut windows: Vec<_> = spectra.iter().map(|v| v.transforms(s.hop_s)).collect();
+    while let Some(window) = windows
+        .iter_mut()
+        .map(Iterator::next)
+        .collect::<Option<Vec<_>>>()
+    {
+        for (peaks, spectrum) in alone.iter_mut().zip(&window) {
+            for (row, band) in bands.iter().enumerate() {
+                let power: Vec<f64> = spectrum[band.all()]
+                    .iter()
+                    .map(|(re, im)| re * re + im * im)
+                    .collect();
+                peaks[row].push(peak_at(row, &power));
+            }
+        }
+        if n > 1 {
+            weigher.push(window).into_iter().for_each(&mut keep);
+        }
+    }
+    std::iter::from_fn(|| weigher.next_waiting()).for_each(&mut keep);
+
+    let mut reports: Vec<Report> = alone
+        .iter()
+        .enumerate()
+        .map(|(c, peaks)| {
+            let only = |_, _| (0..n).map(|i| f64::from(i == c)).collect();
+            judge(peaks, &tried, ks, only, s)
+        })
+        .collect();
+    if n > 1 {
+        let mix_at = |row: usize, start: usize| {
+            let end = (start + STRETCH) * n;
+            weigh::mean_mix(&mixes[row][start * n..end.min(mixes[row].len())], n)
+        };
+        reports.push(judge(&weighed, &tried, ks, mix_at, s));
     }
     let strength = |r: &Report| {
         let class = match r.verdict {
@@ -569,9 +636,8 @@ pub fn analyse(channels: &[Vec<f32>], rate: u32, s: &Settings) -> Report {
             .fold(f64::NEG_INFINITY, f64::max);
         (class, top)
     };
-    derived(channels)
-        .iter()
-        .map(|x| analyse_signal(x, rate, s))
+    reports
+        .into_iter()
         .reduce(|a, b| if strength(&b) > strength(&a) { b } else { a })
         .unwrap_or_else(|| could_not_check("no audio".into(), s))
 }
@@ -1048,6 +1114,26 @@ mod tests {
             let db = 10.0 * (band_power(&after[0], f) / band_power(&before[0], f)).log10();
             assert!(db.abs() < 0.5, "{f} Hz changed by {db:.2} dB");
         }
+    }
+
+    #[test]
+    fn the_mix_is_the_one_the_hum_stands_out_in() {
+        // The common sound is half as loud on the right, so left minus twice right is free of it.
+        // The hum's phase makes one full turn over the stretch that is scored.
+        let mut rng = Lcg(41);
+        let f0 = 50.0 + 1.0 / STRETCH as f64;
+        let (mut left, mut right) = (Vec::new(), Vec::new());
+        for i in 0..RATE as usize * SECS {
+            let common = 0.05 * rng.gauss();
+            let h = 0.0005 * (2.0 * PI * f0 * i as f64 / RATE as f64).sin();
+            left.push((common + h + 0.001 * rng.gauss()) as f32);
+            right.push((0.5 * common + h + 0.001 * rng.gauss()) as f32);
+        }
+        let r = analyse(&[left, right], RATE, &Settings::default());
+        assert_eq!(r.verdict, Verdict::Found, "{:?}", r.harmonics);
+        let along = (r.mix[0] - 2.0 * r.mix[1]) / 5f64.sqrt();
+        assert!(along.abs() > 0.999, "{:?}", r.mix);
+        assert_eq!(r.track.len(), SECS - 7, "one point for every 8 s window");
     }
 
     #[test]

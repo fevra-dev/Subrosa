@@ -174,6 +174,88 @@ fn deny_hum_hidden_under_content_common_to_both_channels() {
     );
 }
 
+/// `gain` times the common sound at 0.05 rms, `sign` times the hum, and this channel's own noise at
+/// 0.001 rms.
+fn panned(common: &[f64], gain: f64, h: &[f64], sign: f64, seed: u64) -> Vec<f32> {
+    let own = Rng(seed).noise(common.len() / RATE as usize);
+    (0..common.len())
+        .map(|i| (5.0 * gain * common[i] + sign * h[i] + 0.1 * own[i]) as f32)
+        .collect()
+}
+
+/// `a` plus `gain` times `b`: what a listener can derive from two channels.
+fn derived(a: &[f32], b: &[f32], gain: f32) -> Vec<f32> {
+    a.iter().zip(b).map(|(a, b)| a + gain * b).collect()
+}
+
+/// `check` finds hum that shows only in the signal `mix` derives, and `scrub` leaves none there.
+fn assert_hidden_hum_found_then_gone(
+    name: &str,
+    channels: Vec<Vec<f32>>,
+    mix: impl Fn(&[Vec<f32>]) -> Vec<f32>,
+) {
+    let path = write(name, channels, wav::Encoding::Float32);
+    let before = stands_out(&mix(&read(&path)), 50.0, 1);
+    assert!(before > 20.0, "{name}: no hum in the fixture: {before:.1}");
+    let (code, text) = check(&path);
+    assert_eq!(code, FOUND, "{name}: check missed the hum\n{text}");
+    let (code, text, out) = scrub(&path);
+    let after = mix(&read(&out));
+    for k in 1..=3 {
+        let left = stands_out(&after, 50.0, k);
+        assert!(
+            left < 3.0,
+            "{name}: harmonic {k} still stands out {left:.1} times, exit {code}\n{text}"
+        );
+    }
+}
+
+#[test]
+fn deny_hum_under_unequally_panned_sound_passing() {
+    // Left minus right still holds half the sound. Only left minus twice right is free of it.
+    let (common, h) = (Rng(30).noise(60), hum(60, 50.0, &[1, 2, 3], 0.0003));
+    let left = panned(&common, 1.0, &h, 1.0, 31);
+    let right = panned(&common, 0.5, &h, 1.0, 32);
+    let silent = vec![0.0; left.len()];
+    // A silent or repeated channel makes the channels' covariance singular.
+    for (name, channels) in [
+        ("panned", vec![left.clone(), right.clone()]),
+        ("panned-silent", vec![left.clone(), right.clone(), silent]),
+        ("panned-doubled", vec![left.clone(), right, left]),
+    ] {
+        assert_hidden_hum_found_then_gone(name, channels, |c| derived(&c[0], &c[1], -2.0));
+    }
+}
+
+#[test]
+fn deny_hum_between_the_second_and_third_channel_passing() {
+    let h = hum(60, 50.0, &[1, 2, 3], 0.0003);
+    let (other, common) = (Rng(33).noise(60), Rng(34).noise(60));
+    let channels = vec![
+        panned(&other, 1.0, &h, 0.0, 35),
+        panned(&common, 1.0, &h, 1.0, 36),
+        panned(&common, 1.0, &h, -1.0, 37),
+    ];
+    assert_hidden_hum_found_then_gone("three", channels, |c| derived(&c[1], &c[2], -1.0));
+}
+
+#[test]
+fn a_silent_or_doubled_channel_changes_nothing() {
+    for (hums, level, expected) in [("hum", 0.002, FOUND), ("none", 0.0, 0)] {
+        let x = mix(&Rng(38).noise(60), &hum(60, 50.0, &[1, 2, 3], level), 1.0);
+        let silent = vec![0.0; x.len()];
+        for (name, channels) in [
+            ("mono", vec![x.clone()]),
+            ("silent", vec![x.clone(), silent]),
+            ("doubled", vec![x.clone(), x]),
+        ] {
+            let path = write(&format!("{hums}-{name}"), channels, wav::Encoding::Float32);
+            let (code, text) = check(&path);
+            assert_eq!(code, expected, "{hums}, {name}\n{text}");
+        }
+    }
+}
+
 #[test]
 fn deny_hum_only_in_the_phone_band_passing() {
     let x = mix(&Rng(5).noise(40), &hum(40, 60.0, &[6, 8, 10], 0.02), 1.0);

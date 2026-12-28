@@ -254,12 +254,10 @@ fn assert_hidden_hum_found_then_gone(
 
 #[test]
 fn deny_hum_under_unequally_panned_sound_passing() {
-    // Left minus right still holds half the sound. Only left minus twice right is free of it.
     let (common, h) = (Rng(30).noise(60), hum(60, 50.0, &[1, 2, 3], 0.0003));
     let left = panned(&common, 1.0, &h, 1.0, 31);
     let right = panned(&common, 0.5, &h, 1.0, 32);
     let silent = vec![0.0; left.len()];
-    // A silent or repeated channel makes the channels' covariance singular.
     for (name, channels) in [
         ("panned", vec![left.clone(), right.clone()]),
         ("panned-silent", vec![left.clone(), right.clone(), silent]),
@@ -283,7 +281,6 @@ fn deny_hum_between_the_second_and_third_channel_passing() {
 
 #[test]
 fn deny_quiet_hum_on_many_harmonics_passing_check() {
-    // No harmonic stands out by itself. Together they drift as one supply.
     let every: Vec<usize> = (1..=20).collect();
     let x = mix(&Rng(40).noise(120), &hum(120, 50.0, &every, 0.000125), 1.0);
     let path = write("many", vec![x], wav::Encoding::Float32);
@@ -315,7 +312,6 @@ fn deny_quiet_hum_under_unequally_panned_sound_passing_check() {
 
 #[test]
 fn deny_sidebands_left_by_a_notch_passing_check() {
-    // Removing the steady part of a ridden hum is what a perfect notch does. The rest still drifts.
     let (gain, h) = (ride(120), hum(120, 50.0, &[1, 2, 3], 0.02));
     let steady = gain.iter().sum::<f64>() / gain.len() as f64;
     let noise = Rng(41).noise(120);
@@ -357,7 +353,6 @@ fn deny_modulated_hum_passing_a_scrub() {
 
 #[test]
 fn deny_modulated_hum_only_in_the_phone_band_passing_a_scrub() {
-    // `check` reads sidebands beside the first three harmonics only, so it finds nothing.
     let x = ridden(55, &hum(60, 50.0, &[6, 8, 10], 0.02));
     let path = write("ridden-phoneband", vec![x], wav::Encoding::Float32);
     let (code, text, out) = scrub(&path);
@@ -700,7 +695,6 @@ fn always_goes_above_the_tenth_harmonic_only_where_hum_was_found() {
 
 #[test]
 fn deny_narrow_bands_carrying_loud_noise_into_a_quiet_part() {
-    // It would stand out there at one supply's harmonics, as hum does.
     let half = 30 * RATE as usize;
     let mut x = mix(&Rng(26).noise(60), &hum(60, 60.0, &[1, 2, 3], 0.02), 1.0);
     x[half..].iter_mut().for_each(|v| *v *= 0.01);
@@ -829,7 +823,6 @@ fn deny_noise_that_comes_out_the_same_twice() {
 
 #[test]
 fn deny_cutting_off_loud_samples_in_silence() {
-    // Sound that already touches full scale: taking hum out moves some samples past it.
     let x = mix(&Rng(30).noise(20), &hum(20, 60.0, &[1, 2, 3], 0.002), 1.0);
     let x = x.iter().map(|v| (40.0 * v).clamp(-1.0, 1.0)).collect();
     let path = write("loud", vec![x], wav::Encoding::Int(16));

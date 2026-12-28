@@ -149,7 +149,6 @@ fn add(sum: &mut [f64], v: &[f64], share: f64) {
 fn sideband_levels(x: &[f32], rate: u32) -> Option<Vec<Levels>> {
     let top = SIDEBAND_HARMONICS as f64 * 60.0 + SIDEBANDS_TO_HZ;
     let whole = Whole::new(x, rate, top)?;
-    // The squared sidebands reach 32 Hz either side, so 64 samples a second hold them.
     let shrink = whole.shrink_to(4.0 * SIDEBANDS_TO_HZ);
     let window = (WINDOW_S * whole.rate / shrink as f64).round() as usize;
     let window_twiddles = twiddles((8 * window).next_power_of_two());
@@ -262,7 +261,6 @@ fn squared_levels(
             }
             fft(&mut re, &mut im, twiddle);
             let power: Vec<f64> = re.iter().zip(&im).map(|(a, b)| a * a + b * b).collect();
-            // A tone at the edge of the band raises one side only.
             let typical = median(power[..half].to_vec()).max(median(power[n - half..].to_vec()));
             drifts()
                 .map(|d| level(power[bin(2.0 * (off + kf * d))], typical))
@@ -350,8 +348,6 @@ mod tests {
 
     #[test]
     fn deny_taking_the_noise_scrub_fills_in_for_hum() {
-        // The fill is random, so the average decides. It was 6.1 when the line was compared with
-        // the sound beside the fill only, and noise alone averages about 1.
         let scores = (1..=4).map(|seed| {
             let mut x = [noise(seed, 60)];
             crate::replace_always(&mut x, RATE, &[], &Settings::default()).unwrap();
@@ -376,7 +372,6 @@ mod tests {
         assert!(line.score > 6.0, "the hum must be found: {:.1}", line.score);
         let chosen = carriers(&x, RATE, line.grid, &line.track);
         assert!([2, 4, 6].iter().all(|k| chosen.contains(k)), "{chosen:?}");
-        // The drift is chosen to fit the noise too, so about two of the 17 others come along.
         assert!(chosen.len() <= 7, "{chosen:?}");
     }
 

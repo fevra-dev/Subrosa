@@ -297,8 +297,8 @@ mod tests {
     /// Noise and hum on harmonics 1 and 2 of 50 Hz, and its drift every second.
     fn recording(seed: u64) -> (Vec<f32>, Vec<f64>) {
         let mut uniform = uniform(seed);
-        // The first numbers from neighbouring seeds are alike.
-        for _ in 0..20 {
+        const ALIKE_BETWEEN_SEEDS: usize = 20;
+        for _ in 0..ALIKE_BETWEEN_SEEDS {
             uniform();
         }
         let swings: Vec<(f64, f64)> = (0..6)
@@ -331,7 +331,6 @@ mod tests {
                 let trace = Trace::from_harmonic(&x, RATE, 50.0, k).unwrap();
                 assert_eq!(verdict(&x, &trace), Verdict::Found, "seed {seed}, {k}");
             }
-            // As the blind search reports it: every 2 s, from windows of 8 s.
             let track: Vec<f64> = (0..=26).map(|i| drift[2 * i + 4]).collect();
             let trace = Trace::from_track(&track, 2.0, 8.0, 50.0);
             assert_eq!(verdict(&x, &trace), Verdict::Found, "seed {seed}, track");
@@ -370,7 +369,6 @@ mod tests {
         assert!(matches!(none, Verdict::CouldNotCheck(_)), "{none:?}");
         let short = &x[..29 * RATE as usize];
         assert!(matches!(verdict(short, &trace), Verdict::CouldNotCheck(_)));
-        // Too short to read a trace from, so there is none to try.
         let (mut shorter, s) = ([x[..6 * RATE as usize].to_vec()], Settings::default());
         let removed = crate::scrub(&mut shorter, RATE, &s).unwrap();
         assert!(!removed.is_empty());

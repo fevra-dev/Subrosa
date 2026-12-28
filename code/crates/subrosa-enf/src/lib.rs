@@ -611,7 +611,6 @@ fn search_blind(channels: &[Vec<f32>], rate: u32, report: Report) -> Report {
         }
     }
     let [drift, sidebands] = lines;
-    // Drift first: it is the one `scrub` can remove.
     let found = drift
         .map(|line| (Evidence::Drift, line))
         .or(sidebands.map(|line| (Evidence::Sidebands, line)));
@@ -966,7 +965,6 @@ pub fn replace_always(
     }
     let narrower = Settings {
         notch_width_hz: NARROW * s.notch_width_hz,
-        // Sound that suddenly gets quieter must not leave loud noise behind: a narrow band of it looks like hum.
         window_s: s.window_s / 4.0,
         ..s.clone()
     };
@@ -1354,8 +1352,6 @@ mod tests {
 
     #[test]
     fn the_mix_is_the_one_the_hum_stands_out_in() {
-        // The common sound is half as loud on the right, so left minus twice right is free of it.
-        // The hum's phase makes one full turn over the stretch that is scored.
         let mut rng = Lcg(41);
         let f0 = 50.0 + 1.0 / STRETCH as f64;
         let (mut left, mut right) = (Vec::new(), Vec::new());

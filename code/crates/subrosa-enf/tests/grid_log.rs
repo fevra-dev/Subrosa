@@ -205,7 +205,6 @@ fn sideband_advantage(x: &[f32], truth: &Log, wander: f64, harmonics: usize) -> 
         let z = baseband(x, RATE, 60 * k, WIDE);
         let squared: Vec<(f64, f64)> = (0..z.len())
             .map(|i| {
-                // Without what lies within about 1 Hz of the harmonic: the scrub's own noise.
                 let near = &z[i.saturating_sub(WIDE / 2)..(i + WIDE / 2).min(z.len())];
                 let sum = near.iter().fold((0.0, 0.0), |s, v| (s.0 + v.0, s.1 + v.1));
                 let n = near.len() as f64;
@@ -244,7 +243,6 @@ fn folded_advantage(x: &[f32], rate: usize, truth: &Log, wander: f64, ks: &[usiz
 /// attacking, on each harmonic alone and on all of them together.
 fn advantage(x: &[f32], truth: &Log, wander: f64, harmonics: usize) -> f64 {
     let logs = candidates(truth, wander, BASE);
-    // The notches of a plain scrub, those of `--always`, and its narrow ones above the tenth harmonic.
     let shapes = [
         (notch_offsets(truth), 1.0),
         ([-0.1, 0.0, 0.1], 0.5),
@@ -488,9 +486,9 @@ fn on_every_harmonic(x: &[f32], truth: &Log) -> f64 {
 
 #[test]
 fn deny_dating_a_distorted_file_that_passed() {
-    // Six times louder, or nearly every sample would round to silence at 4 bits.
+    const LOUD_ENOUGH_FOR_4_BITS: f64 = 6.0;
     let to_4_bits = |x: Vec<f64>| {
-        let louder: Vec<f64> = x.iter().map(|v| 6.0 * v).collect();
+        let louder: Vec<f64> = x.iter().map(|v| LOUD_ENOUGH_FOR_4_BITS * v).collect();
         (rounded(&louder, 4), RATE)
     };
     let to_8_bits = |x: Vec<f64>| (rounded(&x, 8), RATE);

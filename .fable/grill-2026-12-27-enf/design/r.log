@@ -1,0 +1,473 @@
+# 2026-12-28. old = main (6247ade), new = 4e70274. real_sweep.py WORK 60 0 (in two halves). Counts and scores only.
+file  1 2ch 96000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file  1 2ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1D scrub 0
+file  1 2ch 96000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file  2 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file  2 2ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  2 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file  3 1ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file  3 1ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file  3 1ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file  4 1ch 96000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file  4 1ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file  4 1ch 96000 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  5 1ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file  5 1ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file  5 1ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file  6 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 1D scrub 0
+file  6 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 4
+file  6 2ch 44100 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 0
+file  7 2ch 96000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file  7 2ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  7 2ch 96000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  8 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file  8 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  8 2ch 44100 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file  9 2ch 96000 Hz as it is         | old check 1H scrub 0   | new check 1H scrub 0
+file  9 2ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file  9 2ch 96000 Hz hum 60 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 10 1ch 48000 Hz as it is         | old check 1H scrub 0   | new check 1H scrub 0
+file 10 1ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 10 1ch 48000 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 3Hs
+file 11 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 11 2ch 44100 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 11 2ch 44100 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 12 2ch 96000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 12 2ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 12 2ch 96000 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 13 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 13 2ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 13 2ch 48000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 14 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 14 2ch 48000 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 14 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 15 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 0- scrub 0
+file 15 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 0
+file 15 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 0
+file 16 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 16 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 16 2ch 44100 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 17 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 17 2ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 1D scrub 4
+file 17 2ch 48000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 18 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 18 2ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 18 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 19 1ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 19 1ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 1D scrub 0
+file 19 1ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 1D scrub 0
+file 20 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 1H scrub 4
+file 20 2ch 44100 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 1H scrub 4
+file 20 2ch 44100 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 1H scrub 4
+file 21 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 21 2ch 44100 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 21 2ch 44100 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 22 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 22 2ch 48000 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 22 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 23 2ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 23 2ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 23 2ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 24 2ch 96000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 24 2ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 3Hs
+file 24 2ch 96000 Hz hum 50 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 25 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 25 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 25 2ch 48000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 26 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 26 2ch 48000 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 26 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 27 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 27 2ch 44100 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 3Hs
+file 27 2ch 44100 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 28 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 28 2ch 44100 Hz hum 50 Hz -30 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 28 2ch 44100 Hz hum 50 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 29 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 29 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 29 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 4- scrub 4
+file 30 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 30 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 30 2ch 44100 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 31 2ch 48000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 31 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 31 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 32 2ch 96000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 32 2ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 32 2ch 96000 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 33 2ch 44100 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 33 2ch 44100 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 33 2ch 44100 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 34 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 34 2ch 44100 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 34 2ch 44100 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 35 1ch 96000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 35 1ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 35 1ch 96000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 36 2ch 48000 Hz as it is         | old check 1H scrub 4   | new check 4- scrub 4
+file 36 2ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1D scrub 4
+file 36 2ch 48000 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 4- scrub 4
+file 37 1ch 96000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 37 1ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 3Hs
+file 37 1ch 96000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 1D scrub 0
+file 38 2ch 48000 Hz as it is         | old check 1H scrub 0   | new check 0- scrub 0
+file 38 2ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 38 2ch 48000 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 0- scrub 0
+file 39 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 39 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 39 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 40 2ch 44100 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 40 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 40 2ch 44100 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 41 2ch 48000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 41 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 41 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 42 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 42 2ch 48000 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 42 2ch 48000 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 43 1ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 43 1ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 43 1ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 44 2ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 44 2ch 48000 Hz hum 50 Hz -30 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 44 2ch 48000 Hz hum 50 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 45 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 45 2ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 45 2ch 48000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 46 2ch 96000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 46 2ch 96000 Hz hum 50 Hz -30 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 46 2ch 96000 Hz hum 50 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 47 2ch 96000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 47 2ch 96000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 47 2ch 96000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 48 2ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 48 2ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 48 2ch 48000 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 49 2ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 49 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 49 2ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 50 1ch 96000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 50 1ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 50 1ch 96000 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 51 2ch 48000 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 51 2ch 48000 Hz hum 60 Hz -30 dB | old check 4- scrub 4   | new check 1D scrub 4
+file 51 2ch 48000 Hz hum 60 Hz -40 dB | old check 4- scrub 4   | new check 4- scrub 4
+file 52 1ch 96000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 52 1ch 96000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 52 1ch 96000 Hz hum 50 Hz -40 dB | old check 0- scrub 0   | new check 1D scrub 0
+file 53 2ch 48000 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 53 2ch 48000 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 53 2ch 48000 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 54 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 1H scrub 4
+file 54 2ch 44100 Hz hum 50 Hz -30 dB | old check 4- scrub 4   | new check 1H scrub 4
+file 54 2ch 44100 Hz hum 50 Hz -40 dB | old check 4- scrub 4   | new check 1H scrub 4
+file 55 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 55 2ch 44100 Hz hum 60 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 55 2ch 44100 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 56 2ch 44100 Hz as it is         | old check 4- scrub 4   | new check 4- scrub 4
+file 56 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 56 2ch 44100 Hz hum 50 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 3Hs
+file 57 2ch 44100 Hz as it is         | old check 1H scrub 4   | new check 1H scrub 4
+file 57 2ch 44100 Hz hum 60 Hz -30 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 57 2ch 44100 Hz hum 60 Hz -40 dB | old check 1H scrub 4   | new check 1H scrub 4
+file 58 1ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 58 1ch 48000 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 58 1ch 48000 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 0
+file 59 1ch 48000 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 59 1ch 48000 Hz hum 60 Hz -30 dB | old check 0- scrub 0   | new check 1D scrub 0
+file 59 1ch 48000 Hz hum 60 Hz -40 dB | old check 0- scrub 0   | new check 0- scrub 0
+file 60 2ch 44100 Hz as it is         | old check 0- scrub 0   | new check 0- scrub 0
+file 60 2ch 44100 Hz hum 50 Hz -30 dB | old check 1H scrub 0   | new check 1H scrub 3D
+file 60 2ch 44100 Hz hum 50 Hz -40 dB | old check 1H scrub 0   | new check 1H scrub 3Hs
+
+# real_dates.py WORK 60 0 -30 control: the attack on files without added hum
+file  1 no hum added | lead 0.87
+file  2 no hum added | lead 0.96
+file  3 no hum added | lead 0.78
+file  4 no hum added | lead 0.85
+file  5 no hum added | lead 0.74
+file  6 no hum added | lead 0.81
+file  7 no hum added | lead 0.70
+file  8 no hum added | lead 0.91
+file  9 no hum added | lead 0.68
+file 10 no hum added | lead 0.80
+file 11 no hum added | lead 0.77
+file 12 no hum added | lead 0.90
+file 13 no hum added | lead 0.77
+file 14 no hum added | lead 1.05
+file 15 no hum added | lead 0.76
+file 16 no hum added | lead 0.81
+file 17 no hum added | lead 0.80
+file 18 no hum added | lead 0.80
+file 19 no hum added | lead 0.61
+file 20 no hum added | lead 0.89
+file 21 no hum added | lead 0.86
+file 22 no hum added | lead 0.71
+file 23 no hum added | lead 0.67
+file 24 no hum added | lead 0.82
+file 25 no hum added | lead 0.80
+file 26 no hum added | lead 0.89
+file 27 no hum added | lead 0.64
+file 28 no hum added | lead 0.75
+file 29 no hum added | lead 0.73
+file 30 no hum added | lead 0.85
+file 31 no hum added | lead 0.79
+file 32 no hum added | lead 0.92
+file 33 no hum added | lead 0.81
+file 34 no hum added | lead 0.73
+file 35 no hum added | lead 0.70
+file 36 no hum added | lead 0.76
+file 37 no hum added | lead 0.69
+file 38 no hum added | lead 0.90
+file 39 no hum added | lead 0.72
+file 40 no hum added | lead 0.76
+file 41 no hum added | lead 0.66
+file 42 no hum added | lead 0.85
+file 43 no hum added | lead 0.64
+file 44 no hum added | lead 1.05
+file 45 no hum added | lead 0.69
+file 46 no hum added | lead 0.91
+file 47 no hum added | lead 0.87
+file 48 no hum added | lead 0.93
+file 49 no hum added | lead 0.70
+file 50 no hum added | lead 0.64
+file 51 no hum added | lead 0.82
+file 52 no hum added | lead 0.75
+file 53 no hum added | lead 1.00
+file 54 no hum added | lead 1.14
+file 55 no hum added | lead 0.85
+file 56 no hum added | lead 0.83
+file 57 no hum added | lead 0.68
+file 58 no hum added | lead 0.61
+file 59 no hum added | lead 0.79
+file 60 no hum added | lead 0.64
+
+# real_dates.py WORK 60 0 -30: plain scrub, 4e70274
+file  1 hum 60 Hz -30 dB | exit 3 | lead 1.78 -> 0.78
+file  2 hum 50 Hz -30 dB | exit 4 | lead 2.59 -> 2.39
+file  3 hum 60 Hz -30 dB | exit 4 | lead 2.43 -> 2.43
+file  4 hum 50 Hz -30 dB | exit 4 | lead 1.91 -> 1.26
+file  5 hum 60 Hz -30 dB | exit 0 | lead 1.81 -> 1.80
+file  6 hum 50 Hz -30 dB | exit 0 | lead 2.60 -> 0.68
+file  7 hum 60 Hz -30 dB | exit 4 | lead 2.74 -> 2.06
+file  8 hum 50 Hz -30 dB | exit 4 | lead 2.43 -> 0.77
+file  9 hum 60 Hz -30 dB | exit 0 | lead 1.44 -> 1.53
+file 10 hum 50 Hz -30 dB | exit 0 | lead 1.17 -> 0.75
+file 11 hum 60 Hz -30 dB | exit 0 | lead 2.44 -> 1.62
+file 12 hum 50 Hz -30 dB | exit 4 | lead 1.72 -> 1.40
+file 13 hum 60 Hz -30 dB | exit 4 | lead 2.66 -> 2.66
+file 14 hum 50 Hz -30 dB | exit 4 | lead 2.81 -> 2.81
+file 15 hum 60 Hz -30 dB | exit 0 | lead 1.91 -> 0.69
+file 16 hum 50 Hz -30 dB | exit 4 | lead 2.31 -> 1.32
+file 17 hum 60 Hz -30 dB | exit 4 | lead 1.72 -> 1.06
+file 18 hum 50 Hz -30 dB | exit 3 | lead 1.93 -> 1.87
+file 19 hum 60 Hz -30 dB | exit 0 | lead 1.50 -> 0.68
+file 20 hum 50 Hz -30 dB | exit 4 | lead 2.19 -> 2.19
+file 21 hum 60 Hz -30 dB | exit 4 | lead 2.57 -> 2.57
+file 22 hum 50 Hz -30 dB | exit 4 | lead 2.18 -> 2.18
+file 23 hum 60 Hz -30 dB | exit 4 | lead 2.23 -> 2.23
+file 24 hum 50 Hz -30 dB | exit 3 | lead 1.51 -> 1.00
+file 25 hum 60 Hz -30 dB | exit 0 | lead 2.50 -> 1.43
+file 26 hum 50 Hz -30 dB | exit 4 | lead 2.14 -> 2.14
+file 27 hum 60 Hz -30 dB | exit 3 | lead 1.54 -> 1.07
+file 28 hum 50 Hz -30 dB | exit 0 | lead 1.47 -> 1.47
+file 29 hum 60 Hz -30 dB | exit 4 | lead 2.01 -> 1.49
+file 30 hum 50 Hz -30 dB | exit 4 | lead 1.61 -> 1.52
+file 31 hum 60 Hz -30 dB | exit 3 | lead 2.43 -> 2.42
+file 32 hum 50 Hz -30 dB | exit 4 | lead 1.69 -> 1.70
+file 33 hum 60 Hz -30 dB | exit 4 | lead 2.07 -> 1.14
+file 34 hum 50 Hz -30 dB | exit 4 | lead 2.90 -> 2.90
+file 35 hum 60 Hz -30 dB | exit 4 | lead 3.10 -> 0.70
+file 36 hum 50 Hz -30 dB | exit 4 | lead 2.28 -> 1.39
+file 37 hum 60 Hz -30 dB | exit 0 | lead 2.77 -> 0.74
+file 38 hum 50 Hz -30 dB | exit 0 | lead 1.85 -> 1.79
+file 39 hum 60 Hz -30 dB | exit 4 | lead 2.30 -> 1.38
+file 40 hum 50 Hz -30 dB | exit 3 | lead 1.81 -> 1.54
+file 41 hum 60 Hz -30 dB | exit 4 | lead 2.22 -> 1.67
+file 42 hum 50 Hz -30 dB | exit 4 | lead 1.81 -> 1.81
+file 43 hum 60 Hz -30 dB | exit 4 | lead 2.30 -> 1.30
+file 44 hum 50 Hz -30 dB | exit 0 | lead 2.17 -> 2.17
+file 45 hum 60 Hz -30 dB | exit 4 | lead 1.92 -> 1.92
+file 46 hum 50 Hz -30 dB | exit 0 | lead 2.46 -> 2.46
+file 47 hum 60 Hz -30 dB | exit 3 | lead 2.66 -> 2.07
+file 48 hum 50 Hz -30 dB | exit 0 | lead 1.47 -> 0.93
+file 49 hum 60 Hz -30 dB | exit 0 | lead 2.59 -> 1.51
+file 50 hum 50 Hz -30 dB | exit 4 | lead 1.55 -> 1.22
+file 51 hum 60 Hz -30 dB | exit 4 | lead 2.92 -> 1.83
+file 52 hum 50 Hz -30 dB | exit 0 | lead 1.86 -> 1.28
+file 53 hum 60 Hz -30 dB | exit 4 | lead 2.39 -> 1.16
+file 54 hum 50 Hz -30 dB | exit 4 | lead 2.47 -> 2.05
+file 55 hum 60 Hz -30 dB | exit 0 | lead 2.52 -> 1.90
+file 56 hum 50 Hz -30 dB | exit 3 | lead 1.90 -> 1.44
+file 57 hum 60 Hz -30 dB | exit 3 | lead 2.06 -> 1.99
+file 58 hum 50 Hz -30 dB | exit 0 | lead 2.50 -> 1.30
+file 59 hum 60 Hz -30 dB | exit 0 | lead 1.52 -> 0.79
+file 60 hum 50 Hz -30 dB | exit 0 | lead 1.37 -> 0.86
+
+# real_dates.py WORK 60 0 -30 --always, 4e70274
+file  1 hum 60 Hz -30 dB | exit 0 | lead 1.78 -> 0.72
+file  2 hum 50 Hz -30 dB | exit 4 | lead 2.59 -> 0.65
+file  3 hum 60 Hz -30 dB | exit 0 | lead 2.43 -> 0.51
+file  4 hum 50 Hz -30 dB | exit 4 | lead 1.91 -> 0.91
+file  5 hum 60 Hz -30 dB | exit 0 | lead 1.81 -> 0.76
+file  6 hum 50 Hz -30 dB | exit 3 | lead 2.60 -> 0.79
+file  7 hum 60 Hz -30 dB | exit 0 | lead 2.74 -> 0.80
+file  8 hum 50 Hz -30 dB | exit 4 | lead 2.43 -> 0.78
+file  9 hum 60 Hz -30 dB | exit 0 | lead 1.44 -> 0.62
+file 10 hum 50 Hz -30 dB | exit 0 | lead 1.17 -> 0.70
+file 11 hum 60 Hz -30 dB | exit 0 | lead 2.44 -> 0.90
+file 12 hum 50 Hz -30 dB | exit 4 | lead 1.72 -> 0.88
+file 13 hum 60 Hz -30 dB | exit 4 | lead 2.66 -> 0.83
+file 14 hum 50 Hz -30 dB | exit 4 | lead 2.81 -> 0.83
+file 15 hum 60 Hz -30 dB | exit 3 | lead 1.91 -> 1.02
+file 16 hum 50 Hz -30 dB | exit 4 | lead 2.31 -> 0.84
+file 17 hum 60 Hz -30 dB | exit 4 | lead 1.72 -> 0.79
+file 18 hum 50 Hz -30 dB | exit 4 | lead 1.93 -> 0.91
+file 19 hum 60 Hz -30 dB | exit 0 | lead 1.50 -> 0.93
+file 20 hum 50 Hz -30 dB | exit 4 | lead 2.19 -> 0.76
+file 21 hum 60 Hz -30 dB | exit 4 | lead 2.57 -> 0.63
+file 22 hum 50 Hz -30 dB | exit 4 | lead 2.18 -> 0.88
+file 23 hum 60 Hz -30 dB | exit 0 | lead 2.23 -> 0.79
+file 24 hum 50 Hz -30 dB | exit 0 | lead 1.51 -> 0.90
+file 25 hum 60 Hz -30 dB | exit 0 | lead 2.50 -> 0.86
+file 26 hum 50 Hz -30 dB | exit 4 | lead 2.14 -> 0.80
+file 27 hum 60 Hz -30 dB | exit 0 | lead 1.54 -> 0.82
+file 28 hum 50 Hz -30 dB | exit 0 | lead 1.47 -> 0.88
+file 29 hum 60 Hz -30 dB | exit 3 | lead 2.01 -> 0.73
+file 30 hum 50 Hz -30 dB | exit 3 | lead 1.61 -> 0.99
+file 31 hum 60 Hz -30 dB | exit 4 | lead 2.43 -> 0.89
+file 32 hum 50 Hz -30 dB | exit 4 | lead 1.69 -> 0.79
+file 33 hum 60 Hz -30 dB | exit 4 | lead 2.07 -> 1.06
+file 34 hum 50 Hz -30 dB | exit 4 | lead 2.90 -> 0.91
+file 35 hum 60 Hz -30 dB | exit 4 | lead 3.10 -> 0.90
+file 36 hum 50 Hz -30 dB | exit 0 | lead 2.28 -> 0.94
+file 37 hum 60 Hz -30 dB | exit 0 | lead 2.77 -> 0.66
+file 38 hum 50 Hz -30 dB | exit 0 | lead 1.85 -> 0.80
+file 39 hum 60 Hz -30 dB | exit 3 | lead 2.30 -> 0.79
+file 40 hum 50 Hz -30 dB | exit 3 | lead 1.81 -> 0.83
+file 41 hum 60 Hz -30 dB | exit 3 | lead 2.22 -> 0.82
+file 42 hum 50 Hz -30 dB | exit 3 | lead 1.81 -> 0.78
+file 43 hum 60 Hz -30 dB | exit 4 | lead 2.30 -> 0.97
+file 44 hum 50 Hz -30 dB | exit 3 | lead 2.17 -> 0.86
+file 45 hum 60 Hz -30 dB | exit 4 | lead 1.92 -> 0.82
+file 46 hum 50 Hz -30 dB | exit 0 | lead 2.46 -> 0.78
+file 47 hum 60 Hz -30 dB | exit 0 | lead 2.66 -> 0.82
+file 48 hum 50 Hz -30 dB | exit 0 | lead 1.47 -> 0.95
+file 49 hum 60 Hz -30 dB | exit 0 | lead 2.59 -> 0.83
+file 50 hum 50 Hz -30 dB | exit 4 | lead 1.55 -> 0.62
+file 51 hum 60 Hz -30 dB | exit 3 | lead 2.92 -> 0.77
+file 52 hum 50 Hz -30 dB | exit 0 | lead 1.86 -> 0.70
+file 53 hum 60 Hz -30 dB | exit 4 | lead 2.39 -> 0.83
+file 54 hum 50 Hz -30 dB | exit 4 | lead 2.47 -> 0.84
+file 55 hum 60 Hz -30 dB | exit 0 | lead 2.52 -> 0.63
+file 56 hum 50 Hz -30 dB | exit 3 | lead 1.90 -> 0.88
+file 57 hum 60 Hz -30 dB | exit 4 | lead 2.06 -> 0.91
+file 58 hum 50 Hz -30 dB | exit 0 | lead 2.50 -> 0.70
+file 59 hum 60 Hz -30 dB | exit 0 | lead 1.52 -> 0.98
+file 60 hum 50 Hz -30 dB | exit 0 | lead 1.37 -> 0.72
+
+# the same with a trial copy, not in the crate: plain scrub also replaces narrow bands at the other harmonics, 1 to 20, of a supply it found
+file  1 hum 60 Hz -30 dB | exit 0 | lead 1.78 -> 0.70
+file  2 hum 50 Hz -30 dB | exit 4 | lead 2.59 -> 0.78
+file  3 hum 60 Hz -30 dB | exit 4 | lead 2.43 -> 2.43
+file  4 hum 50 Hz -30 dB | exit 4 | lead 1.91 -> 0.89
+file  5 hum 60 Hz -30 dB | exit 0 | lead 1.81 -> 0.76
+file  6 hum 50 Hz -30 dB | exit 3 | lead 2.60 -> 0.62
+file  7 hum 60 Hz -30 dB | exit 4 | lead 2.74 -> 0.86
+file  8 hum 50 Hz -30 dB | exit 4 | lead 2.43 -> 1.00
+file  9 hum 60 Hz -30 dB | exit 0 | lead 1.44 -> 1.00
+file 10 hum 50 Hz -30 dB | exit 3 | lead 1.17 -> 0.88
+file 11 hum 60 Hz -30 dB | exit 0 | lead 2.44 -> 0.77
+file 12 hum 50 Hz -30 dB | exit 4 | lead 1.72 -> 0.87
+file 13 hum 60 Hz -30 dB | exit 4 | lead 2.66 -> 2.66
+file 14 hum 50 Hz -30 dB | exit 4 | lead 2.81 -> 2.81
+file 15 hum 60 Hz -30 dB | exit 3 | lead 1.91 -> 1.00
+file 16 hum 50 Hz -30 dB | exit 4 | lead 2.31 -> 0.76
+file 17 hum 60 Hz -30 dB | exit 3 | lead 1.72 -> 0.81
+file 18 hum 50 Hz -30 dB | exit 4 | lead 1.93 -> 1.00
+file 19 hum 60 Hz -30 dB | exit 0 | lead 1.50 -> 0.71
+file 20 hum 50 Hz -30 dB | exit 4 | lead 2.19 -> 2.19
+file 21 hum 60 Hz -30 dB | exit 4 | lead 2.57 -> 2.57
+file 22 hum 50 Hz -30 dB | exit 4 | lead 2.18 -> 2.18
+file 23 hum 60 Hz -30 dB | exit 4 | lead 2.23 -> 2.23
+file 24 hum 50 Hz -30 dB | exit 0 | lead 1.51 -> 0.83
+file 25 hum 60 Hz -30 dB | exit 4 | lead 2.50 -> 0.90
+file 26 hum 50 Hz -30 dB | exit 4 | lead 2.14 -> 2.14
+file 27 hum 60 Hz -30 dB | exit 0 | lead 1.54 -> 0.90
+file 28 hum 50 Hz -30 dB | exit 0 | lead 1.47 -> 1.47
+file 29 hum 60 Hz -30 dB | exit 4 | lead 2.01 -> 0.65
+file 30 hum 50 Hz -30 dB | exit 3 | lead 1.61 -> 0.88
+file 31 hum 60 Hz -30 dB | exit 3 | lead 2.43 -> 2.39
+file 32 hum 50 Hz -30 dB | exit 3 | lead 1.69 -> 1.74
+file 33 hum 60 Hz -30 dB | exit 4 | lead 2.07 -> 0.69
+file 34 hum 50 Hz -30 dB | exit 4 | lead 2.90 -> 2.90
+file 35 hum 60 Hz -30 dB | exit 4 | lead 3.10 -> 0.73
+file 36 hum 50 Hz -30 dB | exit 3 | lead 2.28 -> 0.81
+file 37 hum 60 Hz -30 dB | exit 0 | lead 2.77 -> 0.83
+file 38 hum 50 Hz -30 dB | exit 4 | lead 1.85 -> 0.77
+file 39 hum 60 Hz -30 dB | exit 3 | lead 2.30 -> 0.80
+file 40 hum 50 Hz -30 dB | exit 3 | lead 1.81 -> 0.85
+file 41 hum 60 Hz -30 dB | exit 3 | lead 2.22 -> 0.70
+file 42 hum 50 Hz -30 dB | exit 4 | lead 1.81 -> 1.81
+file 43 hum 60 Hz -30 dB | exit 4 | lead 2.30 -> 0.90
+file 44 hum 50 Hz -30 dB | exit 0 | lead 2.17 -> 2.17
+file 45 hum 60 Hz -30 dB | exit 4 | lead 1.92 -> 1.92
+file 46 hum 50 Hz -30 dB | exit 0 | lead 2.46 -> 2.46
+file 47 hum 60 Hz -30 dB | exit 3 | lead 2.66 -> 0.79
+file 48 hum 50 Hz -30 dB | exit 3 | lead 1.47 -> 0.85
+file 49 hum 60 Hz -30 dB | exit 4 | lead 2.59 -> 0.88
+file 50 hum 50 Hz -30 dB | exit 3 | lead 1.55 -> 1.31
+file 51 hum 60 Hz -30 dB | exit 4 | lead 2.92 -> 1.27
+file 52 hum 50 Hz -30 dB | exit 0 | lead 1.86 -> 0.71
+file 53 hum 60 Hz -30 dB | exit 4 | lead 2.39 -> 0.72
+file 54 hum 50 Hz -30 dB | exit 4 | lead 2.47 -> 1.75
+file 55 hum 60 Hz -30 dB | exit 0 | lead 2.52 -> 0.78
+file 56 hum 50 Hz -30 dB | exit 4 | lead 1.90 -> 0.74
+file 57 hum 60 Hz -30 dB | exit 4 | lead 2.06 -> 1.41
+file 58 hum 50 Hz -30 dB | exit 0 | lead 2.50 -> 0.72
+file 59 hum 60 Hz -30 dB | exit 0 | lead 1.52 -> 0.68
+file 60 hum 50 Hz -30 dB | exit 3 | lead 1.37 -> 0.94
+
+# The trial's cost in sound: n_sound.py WORK 14 0.05
+file 1          rest as built exit 0 scrubbed yes | loudness +0.01 dB | bands: mean 0.72 most 3.57 | worst more than as built 0.00
+file 1          rest 0.05     exit 0 scrubbed yes | loudness -0.09 dB | bands: mean 3.06 most 5.89 | worst more than as built 5.89
+file 2          rest as built exit 4 scrubbed no  | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 2          rest 0.05     exit 4 scrubbed yes | loudness +0.04 dB | bands: mean 0.65 most 4.26 | worst more than as built 0.00
+file 3          rest as built exit 4 scrubbed yes | loudness -1.39 dB | bands: mean 2.53 most 6.68 | worst more than as built 0.00
+file 3          rest 0.05     exit 4 scrubbed yes | loudness -1.44 dB | bands: mean 2.59 most 6.90 | worst more than as built 0.53
+file 4          rest as built exit 4 scrubbed yes | loudness -0.02 dB | bands: mean 0.81 most 3.71 | worst more than as built 0.00
+file 4          rest 0.05     exit 4 scrubbed yes | loudness -0.03 dB | bands: mean 1.09 most 3.55 | worst more than as built 0.87
+file 5          rest as built exit 4 scrubbed yes | loudness -0.13 dB | bands: mean 0.51 most 2.53 | worst more than as built 0.00
+file 5          rest 0.05     exit 4 scrubbed yes | loudness -0.16 dB | bands: mean 0.65 most 2.38 | worst more than as built 0.35
+file 6          rest as built exit 4 scrubbed yes | loudness -0.22 dB | bands: mean 0.77 most 4.35 | worst more than as built 0.00
+file 6          rest 0.05     exit 4 scrubbed yes | loudness -0.22 dB | bands: mean 0.84 most 3.29 | worst more than as built 0.49
+file 7          rest as built exit 4 scrubbed yes | loudness -0.11 dB | bands: mean 0.25 most 1.53 | worst more than as built 0.00
+file 7          rest 0.05     exit 4 scrubbed yes | loudness -0.23 dB | bands: mean 0.52 most 1.64 | worst more than as built 0.87
+file 8          rest as built exit 0 scrubbed yes | loudness -0.33 dB | bands: mean 0.49 most 3.33 | worst more than as built 0.00
+file 8          rest 0.05     exit 0 scrubbed yes | loudness -0.34 dB | bands: mean 0.66 most 3.29 | worst more than as built 0.54
+file 9          rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.68 most 3.77 | worst more than as built 0.00
+file 9          rest 0.05     exit 0 scrubbed yes | loudness -0.04 dB | bands: mean 0.87 most 3.91 | worst more than as built 0.66
+file 10         rest as built exit 0 scrubbed yes | loudness -0.11 dB | bands: mean 0.52 most 3.33 | worst more than as built 0.00
+file 10         rest 0.05     exit 0 scrubbed yes | loudness -0.12 dB | bands: mean 0.64 most 3.09 | worst more than as built 0.50
+file 11         rest as built exit 0 scrubbed yes | loudness -0.06 dB | bands: mean 0.66 most 2.88 | worst more than as built 0.00
+file 11         rest 0.05     exit 3 scrubbed yes | loudness -0.11 dB | bands: mean 1.06 most 2.39 | worst more than as built 1.69
+file 12         rest as built exit 4 scrubbed yes | loudness -0.20 dB | bands: mean 0.55 most 2.23 | worst more than as built 0.00
+file 12         rest 0.05     exit 4 scrubbed yes | loudness -0.23 dB | bands: mean 0.66 most 2.09 | worst more than as built 0.42
+file 13         rest as built exit 0 scrubbed yes | loudness +0.01 dB | bands: mean 0.87 most 5.41 | worst more than as built 0.00
+file 13         rest 0.05     exit 0 scrubbed yes | loudness -0.04 dB | bands: mean 2.28 most 5.38 | worst more than as built 5.38
+file 14         rest as built exit 0 scrubbed yes | loudness -0.07 dB | bands: mean 0.25 most 1.15 | worst more than as built 0.00
+file 14         rest 0.05     exit 0 scrubbed yes | loudness -0.12 dB | bands: mean 0.34 most 1.06 | worst more than as built 0.20
+speech Samantha rest as built exit 0 scrubbed yes | loudness -0.00 dB | bands: mean 0.64 most 5.10 | worst more than as built 0.00
+speech Samantha rest 0.05     exit 0 scrubbed yes | loudness -0.08 dB | bands: mean 1.25 most 5.03 | worst more than as built 1.66
+speech Daniel   rest as built exit 0 scrubbed yes | loudness -0.01 dB | bands: mean 0.58 most 2.77 | worst more than as built 0.00
+speech Daniel   rest 0.05     exit 0 scrubbed yes | loudness -0.09 dB | bands: mean 0.95 most 2.87 | worst more than as built 1.63
+speech Karen    rest as built exit 0 scrubbed yes | loudness +0.01 dB | bands: mean 0.34 most 1.55 | worst more than as built 0.00
+speech Karen    rest 0.05     exit 0 scrubbed yes | loudness -0.06 dB | bands: mean 1.09 most 2.47 | worst more than as built 2.47
+speech Rishi    rest as built exit 0 scrubbed yes | loudness -0.00 dB | bands: mean 0.59 most 4.00 | worst more than as built 0.00
+speech Rishi    rest 0.05     exit 0 scrubbed yes | loudness -0.09 dB | bands: mean 0.95 most 3.56 | worst more than as built 1.11
+rest 0.05: 17 files; more loudness change: most 0.12 dB; worst band: median file 0.87, worst file 5.89 dB; files over the mark 7
+
+# ten minutes of 44.1 kHz stereo with hum, machine otherwise idle, /usr/bin/time -l, fe27922's code: seconds, peak resident memory
+scrub --always 295 s 1317 MB
+scrub 120 s 1297 MB
+check 9 s 420 MB

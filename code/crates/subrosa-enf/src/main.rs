@@ -17,6 +17,8 @@ const USAGE: &str = "usage:
   subrosa-enf scrub <in.wav> <out.wav> [--always] [--harmonics N]
 
 --harmonics looks further than the first 20 harmonics, but never above 0.38 of the sample rate.
+Use --always whenever the date or place must stay hidden: without it, 10 of 19 real
+recordings that passed could still be dated.
 --always also replaces the first 10 harmonics of 50 and 60 Hz when no hum is found,
 because hum too quiet to notice can still date a recording. If hum is found, it also
 replaces narrow bands at its harmonics up to the 20th (or N). It covers supplies within

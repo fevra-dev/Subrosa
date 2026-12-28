@@ -2,11 +2,11 @@
 
 A signal inside the audio itself, not in its metadata, that can date a recording and narrow down where it was made. Stripping tags does nothing to it.
 
-> **Do not rely on `scrub` to protect a source yet, with or without `--always`.** It can exit 0 on a file that still carries the whole trace. It is unaudited and tested mainly on synthetic audio. Three known gaps (ADR-0013):
+> **Do not rely on `scrub` to protect a source yet, with or without `--always`.** It is unaudited, tested mainly on synthetic audio, and its latest changes have not been reviewed by anyone but their author. It can still exit 0 on a file that can be dated. Known cases (ADR-0013):
 >
-> - **Hum whose level is modulated,** by automatic gain control or a compressor for example, also puts the trace a few hertz either side of each harmonic. Neither `scrub` nor `scrub --always` removes it there, and the re-check does not see it (X1).
-> - **Hum masked by louder sound that is not equally loud in every channel,** or in a recording of three or more channels, can go unnoticed by `check` and plain `scrub`. `--always` removes it on the first ten harmonics only (X2).
-> - **Quiet hum** can still be matched against a grid log. Plain `scrub` leaves it alone, and `--always` covers the first ten harmonics only (G10).
+> - **Plain `scrub` on music or speech over hum.** On 60 real recordings with quiet hum added, it exited 0 on 19, and 10 of those could still be dated: it replaces only the harmonics that stand out. `--always` left none of the 60 datable, but covers the first ten harmonics only, within 0.2 Hz of 50 or 60 Hz.
+> - **Quiet hum whose level is modulated,** by automatic gain control or a compressor for example, also puts the trace beside each harmonic, where nothing removes it. When the hum is loud, `scrub` notices and exits 3. When it is quiet, it mostly does not (X1).
+> - **Clipped recordings** after plain `scrub`, and **recordings resampled without a filter** after either (Y5).
 
 **Composable with:**
 - `av-metadata.md`: strip the container metadata too. A WAV's `bext` chunk holds the origination date and time, and `LIST/INFO` can hold a name.
@@ -57,10 +57,10 @@ The tool will not add a hum from a different time or place. Doing that would for
 **2. Check.**
 
 ```
-subrosa-enf check interview.wav            # 0 none found, 1 found, 4 could not check
+subrosa-enf check interview.wav            # 0 none found, 1 found, 2 error, 4 could not check
 ```
 
-It examines every channel, their equal mix and each channel's difference from the first, on both grids. Other combinations of the channels are not examined, and hum can hide in them (see Limits). It reports the harmonics that stand out and the extracted trace's wander, in millihertz. **Exit 4 is not a pass:** it means the clip was too short, or held a steady tone that could be hum or a musical note. That wander is what a match against grid logs would use.
+It examines every channel, and the mix of them in which hum stands out most, on both grids. If no harmonic stands out, it also follows one drifting line through all harmonics together, as someone without a grid log would. It reports the harmonics that stand out and the extracted trace's wander, in millihertz. **Exit 4 is not a pass:** it means the clip was too short, or held a steady tone that could be hum or a musical note. That wander is what a match against grid logs would use.
 
 **3. Scrub,** if you decided to remove it.
 
@@ -68,10 +68,13 @@ It examines every channel, their equal mix and each channel's difference from th
 subrosa-enf scrub --always interview.wav interview-clean.wav
 ```
 
-- **`--always`** also replaces the first ten harmonics of 50 and 60 Hz when no hum is found. When hum is found, it replaces narrow bands at the rest of its first 20 harmonics as well. It covers more than plain `scrub`, but is not enough to protect a source (see the warning at the top). Leave it out to alter only recordings with audible hum lines. It is slow: about four minutes and 1.6 GB of memory for ten minutes of 44.1 kHz stereo.
+- **`--always`** also replaces the first ten harmonics of 50 and 60 Hz when no hum is found. When hum is found, it replaces narrow bands at the rest of its first 20 harmonics as well. It covers more than plain `scrub`, but is not enough to protect a source (see the warning at the top). **If you scrub to hide when or where a recording was made, always use it.** Leave it out only when you want less hum and the date does not matter. It is slow: about five minutes and 1.3 GB of memory for ten minutes of 44.1 kHz stereo. On real recordings it exited 3 on 11 of 60 although the hum could no longer be read, so a refusal is not proof of a leak.
 
 - Otherwise it replaces only the harmonics found carrying hum, up to the 20th. The replacement is noise as loud as the sound beside them. The noise is random, so two runs differ slightly.
-- It re-checks the bytes it writes. It exits 3 if it still finds a trace and 4 if it could not check; in both cases treat the file as unscrubbed. Exit 0 means only that the same check found nothing.
+- It re-checks the bytes it writes, and tries the trace it took out on them, as someone holding the grid's log would. It exits 3 if a trace remains and 4 if it could not check; in both cases treat the file as unscrubbed. Exit 0 means only that these checks found nothing.
+- **After exit 3** you may scrub the original again, once, to a new name: steady hum is now and then refused by chance (in tests 6 of 40 files of 30 seconds, 3 of 80 of a minute, none of 40 of two minutes). If it exits 3 again, believe it. Repeating until it passes only hides the answer.
+- Clips under 30 seconds in which hum was found always end in exit 4: they are too short to try the trace on.
+- If the run is cut off, an empty output and a file ending in `.partial` can stay behind. Delete both.
 - It drops every WAV chunk except `fmt ` and `data`, which removes `LIST`, `bext`, `iXML` and similar chunks.
 - It never overwrites a file.
 
@@ -83,8 +86,10 @@ subrosa-enf scrub --always interview.wav interview-clean.wav
 
 - **Music.** Sustained notes often end in exit 4, because a note and a hum harmonic can look alike. The tool then leaves the audio alone. It is meant for speech and field recordings.
 - **Digital silence.** Over a near-silent background, even a heavily attenuated hum stays trackable, because there is no noise to bury it in. The tool will keep reporting a trace, correctly. Re-record, or accept the risk.
-- **Modulated hum.** Anything that makes the hum louder and quieter a few times a second copies the trace to both sides of each harmonic, outside the band that is replaced and checked. In synthetic tests with the level varying 1.5 to 8 times a second, the trace was as readable after `scrub` and `scrub --always` as before, and both exited 0 (ADR-0013, X1).
-- **Stereo and multichannel.** Someone who subtracts the channels in the right proportion can uncover hum that no single channel, the equal mix or the plain difference shows. In synthetic tests `check` and plain `scrub` exited 0 on such files with the trace intact (ADR-0013, X2).
+- **Modulated hum.** Anything that makes the hum louder and quieter a few times a second copies the trace to both sides of each harmonic, outside the band that is replaced. `scrub` cannot clean such a file; it refuses it. In synthetic tests with noise at 0.01, it refused all of 20 files with hum at 0.002 or louder, but only 2 of 20 at 0.001, and 4 of those could still be dated. `check` reads the sides of harmonics 1 to 3 only, so it can call a scrubbed file clean that `scrub` refused (ADR-0013, X1).
+- **Hum that wanders far.** Where the frequency moved by 0.15 Hz (rms), much more than on a large grid, 5 of 20 files kept a readable trace; `scrub` refused 5 of 20.
+- **Stereo and multichannel.** Hum under louder sound that is not equally loud in every channel is found, unless it is very quiet: in synthetic tests at 0.00008, not at 0.00004. Sound that moves between the channels was not tested (ADR-0013, X2 and Y6).
+- **Compressed originals.** What MP3, AAC or a phone codec does to the hum before you convert the file to WAV was not measured.
 - **Quiet hum.** "Not found" means no hum stands out. Hum below that can still date a recording for someone who holds the grid's log. `--always` covers its first ten harmonics; hum above them, as from buzzing equipment, stays unless some hum is loud enough to be found (ADR-0013, G10).
 - **Clipped recordings.** Clipping spreads loud hum onto more harmonics, some of them too quiet for plain `scrub` to notice. In synthetic tests 5 of 8 clipped files exited 0, and 4 of those could still be dated. Use `--always` for a clipped recording: after it they could not, up to the 20th harmonic (ADR-0013, Y5).
 - **Sudden near-silence.** Where the sound drops by 40 dB or more at once, as in gated or edited recordings, `scrub --always` often exits 3, probably because it takes its own noise for hum: 6 to 12 of 24 in synthetic tests. One real recording was refused every time. Treat such a file as not scrubbed.

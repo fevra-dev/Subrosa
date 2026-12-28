@@ -1,0 +1,26 @@
+# q_undo.py, 2026-12-28, the code committed as fe27922 and the hours before it
+control | rc 0 | compiled True | results ['20 passed; 0 failed', '39 passed; 0 failed'] | failed []
+exit 3 becomes 0 | rc 101 | compiled True | results ['20 passed; 0 failed', '33 passed; 6 failed'] | failed ['deny_a_clip_too_short_to_judge_passing', 'deny_a_modulated_channel_hiding_behind_a_steady_one', 'deny_modulated_hum_only_in_the_phone_band_passing_a_scrub', 'deny_modulated_hum_passing_a_scrub', 'deny_one_modulated_supply_hiding_behind_a_clean_one', 'deny_sidebands_left_by_a_notch_passing_check']
+notch at the centre only | rc 101 | compiled True | results ['19 passed; 1 failed', '38 passed; 1 failed'] | failed ['blind::tests::deny_taking_the_noise_scrub_fills_in_for_hum', 'steady_hum_still_passes']
+control | rc 0 | compiled True | results ['21 passed; 0 failed', '40 passed; 0 failed'] | failed []
+always without 50 | rc 101 | compiled True | results ['20 passed; 1 failed', '40 passed; 0 failed'] | failed ['tests::deny_always_missing_a_supply_or_taking_too_much']
+always without 60 | rc 101 | compiled True | results ['20 passed; 1 failed', '40 passed; 0 failed'] | failed ['tests::deny_always_missing_a_supply_or_taking_too_much']
+always at a tenth width | rc 101 | compiled True | results ['20 passed; 1 failed', '40 passed; 0 failed'] | failed ['tests::deny_always_missing_a_supply_or_taking_too_much']
+always at full width | rc 101 | compiled True | results ['20 passed; 1 failed', '40 passed; 0 failed'] | failed ['tests::deny_always_missing_a_supply_or_taking_too_much']
+re-check reads memory, not the file | rc 101 | compiled True | results ['21 passed; 0 failed', '39 passed; 1 failed'] | failed ['deny_judging_something_else_than_the_file_written']
+overwrite allowed | rc 101 | compiled True | results ['21 passed; 0 failed', '38 passed; 2 failed'] | failed ['deny_noise_that_stands_out_between_channels', 'deny_overwriting_an_existing_file']
+same noise twice | rc 101 | compiled True | results ['21 passed; 0 failed', '38 passed; 2 failed'] | failed ['deny_noise_that_comes_out_the_same_twice', 'deny_noise_that_stands_out_between_channels']
+no cleanup | rc 101 | compiled True | results ['21 passed; 0 failed', '39 passed; 1 failed'] | failed ['deny_a_failed_write_leaving_half_a_recording']
+written in place | rc 101 | compiled True | results ['21 passed; 0 failed', '39 passed; 1 failed'] | failed ['deny_half_a_recording_under_the_output_name_when_killed']
+no permissions | rc 101 | compiled True | results ['21 passed; 0 failed', '38 passed; 2 failed'] | failed ['deny_hum_under_unequally_panned_sound_passing', 'deny_opening_a_private_recording_to_others']
+
+# One part again, twice, with every test in place
+notch at the centre only | rc 101 | compiled True | results ['19 passed; 2 failed', '37 passed; 3 failed'] | failed ['blind::tests::deny_taking_the_noise_scrub_fills_in_for_hum', 'deny_hum_from_an_off_frequency_supply_passing', 'deny_hum_in_part_of_a_recording_passing', 'steady_hum_still_passes', 'tests::deny_always_missing_a_supply_or_taking_too_much']
+notch at the centre only | rc 101 | compiled True | results ['19 passed; 2 failed', '37 passed; 3 failed'] | failed ['blind::tests::deny_taking_the_noise_scrub_fills_in_for_hum', 'deny_hum_in_part_of_a_recording_passing', 'deny_out_of_phase_stereo_hiding_the_hum', 'steady_hum_still_passes', 'tests::deny_always_missing_a_supply_or_taking_too_much']
+
+# Before the tests for them were written, these passed unnoticed
+always without 50 | rc 0 | compiled True | results ['20 passed; 0 failed', '39 passed; 0 failed'] | failed []
+always without 60 | rc 0 | compiled True | results ['20 passed; 0 failed', '39 passed; 0 failed'] | failed []
+always at a tenth width | rc 0 | compiled True | results ['20 passed; 0 failed', '39 passed; 0 failed'] | failed []
+always at full width | rc 0 | compiled True | results ['21 passed; 0 failed', '39 passed; 0 failed'] | failed []
+re-check reads memory, not the file | rc 0 | compiled True | results ['21 passed; 0 failed', '39 passed; 0 failed'] | failed []

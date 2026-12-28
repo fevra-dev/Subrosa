@@ -1,5 +1,8 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## A defence tested only against an attacker who does not know about it proves nothing
+On 2026-12-27 a random wander in playback speed looked like it hid the mains-hum trace completely: every leak fell to the level of a file with no hum. The attack was the old one, which assumed normal speed. An attacker who expected the wander followed the hum through all its harmonics, read its frequency to within 24 mHz, and could date 10-minute files again (ADR-0013). Why it matters: the first result was a clean table and would have shipped as a fix for people protecting sources. Test every defence against someone who has read its source code, before believing the good result. The better attack then turned out to be a better detector than the one in the tool.
+
 ## A date is not evidence — fourteen of sixteen migrated records were wrong on their stamp
 Of the sixteen records migrated on 2026-11-12, fourteen had a change, a missing duty or an error their "Current as of" did not know about (only `ca-ab-bc-pipa` and `eu-dora` came through clean), including two stamped "verification pass": COPPA's Rule amendments called "proposed" three months after their compliance date, BIPA's per-scan damages two years after the legislature ended them, a Japanese amendment promulgated on the stamp day itself. None was a transcription error; each was a sweep that re-read what the record already said. Rule adopted (ADR-0004): currency is derived from dated, sourced checks, one per instrument and per watch; and every sweep must search for what it is *not* watching. Expect the remaining 14 prose records to be wrong at about the same rate.
 

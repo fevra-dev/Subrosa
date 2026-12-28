@@ -48,6 +48,8 @@ Removing it is a one-way choice for the published copy. Keep the original under 
 
 The tool will not add a hum from a different time or place. Doing that would forge evidence of when a recording was made (ADR-0013).
 
+**If only the words matter, publish a transcript.** It carries no audio, so it carries no hum. The words themselves can still identify someone (`opsec-review`).
+
 ## Procedure
 
 **1. Prevent it at capture,** when the source needs protecting: battery power only, away from wall wiring, power bricks, transformers and mains lighting. No scrub is as good as never capturing the trace.

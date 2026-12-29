@@ -1,0 +1,27 @@
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, beeps, 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 2 of 2 | most 2.90 | without hum 0.82
+  as it is       then four  leaks 1 of 2 | most 1.49 | without hum 0.62
+  scrub          then -     leaks 2 of 2 | most 2.15 | without hum 0.82
+  scrub          then four  leaks 1 of 2 | most 1.58 | without hum 1.33
+  untone         then -     leaks 0 of 2 | most 0.79 | without hum 0.64
+  untone         then four  leaks 0 of 2 | most 0.61 | without hum 0.81
+  scrub, untone  then -     leaks 0 of 2 | most 0.59 | without hum 0.76
+  scrub, untone  then four  leaks 0 of 2 | most 0.82 | without hum 0.77
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, sweep, 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 2 of 2 | most 8.06 | without hum 0.53
+  as it is       then four  leaks 2 of 2 | most 3.29 | without hum 0.67
+  scrub          then -     leaks 2 of 2 | most 5.83 | without hum 0.53
+  scrub          then four  leaks 2 of 2 | most 3.50 | without hum 0.60
+  untone         then -     leaks 0 of 2 | most 0.76 | without hum 0.68
+  untone         then four  leaks 0 of 2 | most 0.82 | without hum 0.60
+  scrub, untone  then -     leaks 0 of 2 | most 0.74 | without hum 0.74
+  scrub, untone  then four  leaks 0 of 2 | most 1.11 | without hum 0.92
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, wander, 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 2 of 2 | most 8.01 | without hum 0.82
+  as it is       then four  leaks 2 of 2 | most 4.17 | without hum 0.56
+  scrub          then -     leaks 2 of 2 | most 7.53 | without hum 0.82
+  scrub          then four  leaks 2 of 2 | most 3.86 | without hum 0.58
+  untone         then -     leaks 0 of 2 | most 0.65 | without hum 0.69
+  untone         then four  leaks 0 of 2 | most 0.83 | without hum 0.71
+  scrub, untone  then -     leaks 0 of 2 | most 0.62 | without hum 0.61
+  scrub, untone  then four  leaks 0 of 2 | most 0.97 | without hum 0.54

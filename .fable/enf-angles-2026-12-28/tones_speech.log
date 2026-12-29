@@ -1,0 +1,45 @@
+600 s, hum -40 dB, tone -20 dB at 1023 Hz, steady speech, 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 1 of 2 | most 1.40 | without hum 0.75
+  as it is       then four  leaks 0 of 2 | most 0.75 | without hum 0.66
+  scrub          then -     leaks 1 of 2 | most 1.40 | without hum 0.75
+  scrub          then four  leaks 0 of 2 | most 0.91 | without hum 1.04
+  untone         then -     leaks 0 of 2 | most 0.63 | without hum 0.63
+  untone         then four  leaks 0 of 2 | most 1.04 | without hum 0.59
+  scrub, untone  then -     leaks 0 of 2 | most 0.69 | without hum 0.62
+  scrub, untone  then four  leaks 0 of 2 | most 0.98 | without hum 1.00
+600 s, hum -40 dB, tone -35 dB at 1023 Hz, steady speech, 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 0 of 2 | most 1.23 | without hum 0.63
+  as it is       then four  leaks 0 of 2 | most 0.83 | without hum 0.79
+  scrub          then -     leaks 0 of 2 | most 1.23 | without hum 0.63
+  scrub          then four  leaks 0 of 2 | most 0.83 | without hum 1.03
+  untone         then -     leaks 0 of 2 | most 0.65 | without hum 0.62
+  untone         then four  leaks 0 of 2 | most 1.04 | without hum 0.58
+  scrub, untone  then -     leaks 0 of 2 | most 0.70 | without hum 0.63
+  scrub, untone  then four  leaks 0 of 2 | most 0.99 | without hum 0.99
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, steady speech, 2 files | exit codes of scrub, with and without hum in turn: [0, 0, 0, 0]
+  as it is       then -     leaks 0 of 2 | most 0.64 | without hum 0.64
+  as it is       then four  leaks 0 of 2 | most 0.87 | without hum 0.78
+  scrub          then -     leaks 0 of 2 | most 0.64 | without hum 0.64
+  scrub          then four  leaks 0 of 2 | most 0.93 | without hum 1.04
+  untone         then -     leaks 0 of 2 | most 0.65 | without hum 0.63
+  untone         then four  leaks 0 of 2 | most 1.04 | without hum 0.57
+  scrub, untone  then -     leaks 0 of 2 | most 0.68 | without hum 0.65
+  scrub, untone  then four  leaks 0 of 2 | most 1.01 | without hum 0.95
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, steady , 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 3, 4]
+  as it is       then -     leaks 2 of 2 | most 8.15 | without hum 0.75
+  as it is       then four  leaks 2 of 2 | most 3.77 | without hum 0.64
+  scrub          then -     leaks 2 of 2 | most 6.03 | without hum 0.75
+  scrub          then four  leaks 2 of 2 | most 3.58 | without hum 0.75
+  untone         then -     leaks 0 of 2 | most 1.18 | without hum 1.23
+  untone         then four  leaks 0 of 2 | most 0.75 | without hum 0.88
+  scrub, untone  then -     leaks 0 of 2 | most 0.90 | without hum 1.26
+  scrub, untone  then four  leaks 0 of 2 | most 0.62 | without hum 0.85
+600 s, hum -50 dB, tone -40 dB at 1023 Hz, beeps , 2 files | exit codes of scrub, with and without hum in turn: [4, 4, 4, 4]
+  as it is       then -     leaks 2 of 2 | most 2.90 | without hum 0.82
+  as it is       then four  leaks 1 of 2 | most 1.49 | without hum 0.70
+  scrub          then -     leaks 2 of 2 | most 2.90 | without hum 0.82
+  scrub          then four  leaks 2 of 2 | most 1.62 | without hum 1.33
+  untone         then -     leaks 0 of 2 | most 0.79 | without hum 0.69
+  untone         then four  leaks 0 of 2 | most 0.61 | without hum 0.81
+  scrub, untone  then -     leaks 0 of 2 | most 0.59 | without hum 0.76
+  scrub, untone  then four  leaks 0 of 2 | most 0.84 | without hum 0.77

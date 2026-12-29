@@ -18,7 +18,7 @@ for seed in range(1, int(sys.argv[1]) + 1):
     h *= 10 ** (-40 / 20) * clean.std() / h.std()
     tone = 0.1 * clean.std() * 2 ** 0.5 * np.sin(2 * np.pi * 1000 * np.arange(R * S) / R)
     quiet = 0.001 * g.standard_normal(R * S)
-    for name, way in (("untouched", lambda x, g: x), ("four", four), ("five", five)):
+    for name, way in (("untouched", lambda x, g: x), ("four", chain(four)), ("five", chain(five))):
         y = way(clean + h, g)
         lead = max(v[0] for k, v in attack(y[None], R, 50, C, ks=range(1, 61), segs=(30, None)).items() if k != "bestk")
         rows.setdefault(f"hum, {name}", []).append(lead)

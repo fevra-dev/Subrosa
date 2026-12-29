@@ -30,7 +30,7 @@ def check(x):
     return run("check", AUD + "/q.wav")[0]
 
 
-WAYS = {"untouched": lambda x, g: x, "--always": always, "four": each(four), "five": each(five)}
+WAYS = {"untouched": lambda x, g: x, "--always": always, "four": each(four), "five": each(five), "four, all steps": chain(four), "five, all steps": chain(five)}
 if __name__ == "__main__":
     rows = {name: [] for name in WAYS}
     for n, _, x, rate in real_sweep.material():
@@ -50,4 +50,4 @@ if __name__ == "__main__":
         print(f"file {n:2}, {len(x)} channels: " + ", ".join(f"{k} {v[-1][0]:.2f} {v[-1][1]}{v[-1][2]}" for k, v in rows.items()), flush=True)
     for name, v in rows.items():
         could = [r for r, before in zip(v, rows["untouched"]) if before[0] > 1.3]
-        print(f"{name:10} datable {sum(r[0] > 1.3 for r in could)} of {len(could)} | median {np.median([r[0] for r in v]):.2f}, most {max(r[0] for r in v):.2f} | a wrong log: {sum(r[3] > 1.3 for r in v)} above 1.3, most {max(r[3] for r in v):.2f} | check with hum {''.join(str(r[1]) for r in v)}, without {''.join(str(r[2]) for r in v)}")
+        print(f"{name:15} datable {sum(r[0] > 1.3 for r in could)} of {len(could)} | median {np.median([r[0] for r in v]):.2f}, most {max(r[0] for r in v):.2f} | a wrong log: {sum(r[3] > 1.3 for r in v)} above 1.3, most {max(r[3] for r in v):.2f} | check with hum {''.join(str(r[1]) for r in v)}, without {''.join(str(r[2]) for r in v)}")

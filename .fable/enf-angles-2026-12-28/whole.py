@@ -65,9 +65,58 @@ def five(x, rng):
     return replaced(x, rng, (1 - ramp(F, 190, 40), np.ones(len(F))))
 
 
+FRAME = 32768
+
+
+def untone(x, rng, over=8.0, frames=8):
+    """Replace with noise, as loud as the sound beside it, what stands `over` times (in power) above that sound for some `frames` seconds."""
+    n, hop = FRAME, FRAME // 4
+    w = np.sin(np.pi * (np.arange(n) + 0.5) / n)
+    y = np.pad(x, (n, 2 * n))
+    starts = range(0, len(y) - n + 1, hop)
+    Z = np.array([np.fft.rfft(y[i:i + n] * w) for i in starts], np.complex64)
+    P = np.abs(Z) ** 2
+    blocks = P[:, : n // 2].reshape(len(P), -1, 64)
+    centres = np.arange(blocks.shape[1]) * 64 + 31.5
+    level = np.log(np.median(blocks, 2) + 1e-20)
+    beside = np.exp([np.interp(np.arange(n // 2 + 1), centres, row) for row in level])
+    ratio = P / beside
+    total = np.cumsum(np.vstack([np.zeros(ratio.shape[1]), ratio]), 0)
+    at = np.arange(len(P))
+    a, b = np.clip(at - frames // 2, 0, None), np.clip(at + frames // 2, None, len(P))
+    stays = (total[b] - total[a]) / (b - a)[:, None] > over
+    lasting = np.zeros_like(stays)
+    for d in range(-frames // 2, frames // 2 + 1):
+        lasting |= np.roll(stays, d, 0)
+    for d in (-1, 1):
+        lasting |= np.roll(lasting, d, 1)
+    noise = (rng.standard_normal(Z.shape) + 1j * rng.standard_normal(Z.shape)) * np.sqrt(beside / np.log(2) / 2)
+    Z = np.where(lasting, noise, Z)
+    out = np.zeros(len(y))
+    for i, z in zip(starts, Z):
+        out[i:i + n] += np.fft.irfft(z, n) * w / 2
+    return out[n:n + len(x)], lasting.mean()
+
+
+def plain(x):
+    """What `scrub` makes of it without options: loud hum found and replaced. One channel or several."""
+    code, _, y = scrub(np.atleast_2d(x), R, tag="plain")
+    return (x if y is None else y.reshape(x.shape)), code
+
+
+def chain(way):
+    """The steps in order: `scrub`, then tones that stay, then random phase."""
+    def steps(x, g):
+        y = plain(x)[0]
+        return np.array([way(untone(c, g)[0], g) for c in np.atleast_2d(y)]).reshape(x.shape)
+    return steps
+
+
 IDEAS = {
     "four": four,
     "five": five,
+    "four, all steps": chain(four),
+    "five, all steps": chain(five),
     "nothing done": lambda x, g: x,
     "--always": lambda x, g: tool(x),
     "bands 1-20, cells 16 ms": lambda x, g: fill(x, g, 16, 20, 9e9),

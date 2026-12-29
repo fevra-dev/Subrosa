@@ -1,0 +1,9 @@
+pulses, -20 dB, 6 files
+  nothing done                         leaks 5 of 6 | lead median 1.73, most 2.09
+  four, all steps                      leaks 0 of 6 | lead median 0.98, most 1.00
+  five, all steps                      leaks 0 of 6 | lead median 0.98, most 1.00
+  bands 1-20 + all above 1230, 16 ms   leaks 0 of 6 | lead median 1.04, most 1.07
+  bands 1-12 + all above 700, 16 ms    leaks 0 of 6 | lead median 1.05, most 1.06
+  everything, 16 ms                    leaks 0 of 6 | lead median 1.04, most 1.06
+  everything, 32 ms                    leaks 0 of 6 | lead median 1.00, most 1.03
+  all above 1230, vocoder 16 bands     leaks 2 of 6 | lead median 1.21, most 1.47

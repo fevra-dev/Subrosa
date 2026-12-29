@@ -11,7 +11,7 @@ Each has a control that must succeed or stay quiet. A lead above 1.3 is a leak.
 import whole as w
 from whole import *
 
-FOUR, FIVE = four, five
+FOUR, FIVE = chain(four), chain(five)
 TONE_K = 20
 
 

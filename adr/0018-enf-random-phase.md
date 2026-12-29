@@ -1,9 +1,27 @@
 # ADR-0018 — subrosa-enf: random phase, to hide hum without finding it
 
-**Status:** Proposed · **Date:** 2026-12-28 · **Self-grilled:** 2026-12-28 (R1 to R10 below, by the author). Owed before Accepted: an independent grill (ADR-0000 rule 5) and the operator's sign-off
+**Status:** Proposed · **Date:** 2026-12-28 · **Self-grilled:** 2026-12-28 (R1 to R10 below, by the author) · **Independently grilled:** 2026-12-29, verdict **broken** (I1 to I5 below). **Not to be accepted or built as it stands**
 **Supersedes:** ADR-0013 Decision 9, once Accepted · **Superseded-by:** —
 
 Nothing in the crate changes until the operator approves this. All numbers come from a Python prototype in `.fable/enf-angles-2026-12-28/`.
+
+## Independent grill, 2026-12-29: broken
+
+A reviewer with no part in the design dated files from both options. Ten minutes of computer speech unless stated; "wrong" is the most a wrong log reached in the true log's place. Scripts and logs: `independent-grill/` in the prototype's folder. The author read the attack and reran I2 on file 1: 1.90 against 0.98.
+
+| | How it breaks | True log | Wrong |
+|---|---|---|---|
+| **I1** | **Buzz whose harmonics peak together,** as from a dimmer, at -30 dB. The loudness of the cells is added up across all bands, and pauses count more. Cells of 32 ms weaken the beat but keep it | `--any-supply`, half an hour: 2.06 and 2.62, 2 of 2. Ten minutes: 3 of 5, and `--always` 0 of 2 | 1.02; 1.40 |
+| **I2** | **Digital silence switches the 32 ms cells off.** With over a tenth of the file silent, all other sound counts as loud | 1.72 to 1.98, 5 of 5 | 1.01 |
+| **I3** | **At 44.1 kHz, Decision 4 gives cells of 23 ms in pauses,** the length R2 rejects. Simulated at 8 kHz | 1.61 to 1.76, 5 of 5 | 1.22 |
+| **I4** | **A quiet steady tone under speech** passes the tone remover, which measures "beside" with the speech in it. Read in the pauses, hum at -34 dB | One tone: 3 of 5 (2.82). Three tones: 3 of 5, and `--always` 2 of 3 (2.13) | 1.13 |
+| **I5** | **Several scrubs of one recording:** the loudness of the cells is averaged, not the sound as in R5. Eight scrubs, buzz as in I1 | `--any-supply` 5 of 5 (2.35), `--always` 2 of 2 (1.95) | 1.40 |
+
+I2 and I3 are faults in a rule and could be mended. **I1, I4 and I5 share one cause that cannot be mended with the length of the cells: the method keeps the loudness of every cell, and the loudness carries the hum.**
+
+One scrub of hum whose harmonics do not peak together, at -40 dB, stood: 0 of 5. Not tried, and not to be read as safe: stereo, hum or tones that come and go, a voice loud in one band while hum lies open in another, real voices, real files at 44.1 kHz.
+
+What the grill found wrong in this record, besides the lines corrected below: "beside" in Decision 6 is not defined; no test guards the 32 ms cells, and `tests/grid_log.rs` uses files of two minutes, too short for this leak; the tone test does not ask for speech; and replacing all of ADR-0013 Decision 9 would also drop its rule for the other harmonics of a supply that was found (Y5).
 
 ## Context
 
@@ -34,7 +52,7 @@ The date is in the *phase* of the hum: how far it has run ahead of or behind a p
 
 ## Considered Options
 
-- **Random phase in cells: chosen.** The only idea tried that hides hum at any frequency and leaves speech easy to follow.
+- **Random phase in cells: chosen.** The only idea tried that weakens hum at any frequency and leaves speech easy to follow.
 - **Wider or more fixed bands:** rejected. Wide enough for a wander of 0.2 Hz, those of both grids together cover everything from about 1,500 Hz (calculated), and up to the 20th harmonic they already cost speech more than random phase.
 - **Search higher (`--always --harmonics 60`):** rejected. Hum too quiet to find stays: 2 of 2 files leaked.
 - **A steady noise floor above 1,230 Hz:** rejected. Still leaked 20 dB above the quietest sound, at ESTOI 0.69.
@@ -64,11 +82,11 @@ Prototype at 8 kHz, all steps, computer speech of 60 s unless it says otherwise.
 - Logs: `pauses_*.log`; the two columns before them and ESTOI of today's `--always` from `chain_*.log` and `long.log`. Other logs are of earlier designs, and say so or are named in the README.
 - **Random phase alone was not enough.** Without the first two steps, and with cells of 16 ms, 4 and 1 of the 19 real recordings crossed the line, by a little.
 - **By ear** (the operator, one computer voice): the new `--always` "not bad", with a faint "harmony layer" left, and with the final cells "fine"; `--any-supply`, heard with cells of 16 ms only, "still a little raspy/smoker like". The words could be followed in both. Today's `--always` is "pretty distracting".
-- `check` on 20 results of computer speech from each: right every time. On the 19 real files without added hum it said *found* 5 times on the untouched files, 4 after today's `--always`, 4 after the new one and 0 after `--any-supply`.
+- `check` on 20 results of computer speech from each: no false alarm. It also found nothing in the untouched files with hum, so this says nothing about what it can find. On the 19 real files without added hum it said *found* 5 times on the untouched files, 4 after today's `--always`, 4 after the new one and 0 after `--any-supply`.
 
 ## Consequences
 
-- Hides quiet hum at any harmonic, which nothing in the crate does today, and speech is easier to follow than after today's `--always`.
+- Makes quiet hum at any harmonic much harder to date, which nothing in the crate does today, but does not hide it (I1 to I5). Speech is easier to follow than after today's `--always`.
 - One pass over the file replaces some 200 filter runs per channel, so it should be much faster than 6.4 minutes for ten minutes of stereo `[assumed]`.
 - Stereo is lost where the phase is redrawn, and music is spoiled. Today's `--always` spoils both less. Whoever cleans music has plain `scrub` only, which is not for hiding a date.
 - Removing tones cost a voice nothing measurable (ESTOI 1.000 against the untouched voice, five files). **In music it is brutal:** on the 19 real recordings, mostly music, the difference it made held 4 to 83% of the energy, 42% in the middle one (`taken.log`).
@@ -80,11 +98,11 @@ The author's own grill. The attacks are in `hostile.py`, `aware.py` and `long.py
 
 | | How it breaks | Answer |
 |---|---|---|
-| **R1** | **A steady tone within some 60 Hz of a harmonic** (the whine of a camera or computer, a test tone, a held synth note) beats with the hum, slowly, and the loudness of the cells keeps that beat. Random phase alone, ten minutes in quiet sound: datable in 5 of 7 settings of hum, tone and pitch, up to 5.19. The quieter tone was worse than the loud one | **Decision 6, step 2.** 0 of 7 settings, two files each, up to 0.88; without hum up to 0.81. Also closed for beeps, a tone that slides and one that wavers (1.11), under speech (1.01), and for `--any-supply` in the four settings tried (1.06). That was with cells of 16 ms; with the final cells, three settings for each option, up to 0.84. Plain `scrub` alone is not enough: up to 3.91, when it cannot find the hum. `tones*.log` |
-| **R2** | **Neighbouring harmonics make the loudness of the cells beat** at 50 or 100 Hz, and an attacker who knows the method can look for that. It grows with length. Ten minutes, cells of 16 ms: the true log beat every wrong one in 9 of 9 files, by a little (1.05 to 1.22, `longer_four.log`), and with hum 10 dB louder it passed 1.3 in 4 of 4 (1.67) | **Decision 4: 32 ms in pauses.** With the louder hum, four files, attacker with cells of 16, 24 and 32 ms: true log 1.03, wrong logs 1.07 at most (`between_24.log`). **Half an hour,** hum as in the table: cells of 16 ms leak in 3 of 3 files (1.65), the final cells in 0 of 3 (1.10; wrong logs 1.05; `halfhour.log`, without step 1). Longer was not run |
+| **R1** | **A steady tone within some 60 Hz of a harmonic** (the whine of a camera or computer, a test tone, a held synth note) beats with the hum, slowly, and the loudness of the cells keeps that beat. Random phase alone, ten minutes in quiet sound: datable in 5 of 7 settings of hum, tone and pitch, up to 5.19. The quieter tone was worse than the loud one | **Decision 6, step 2.** 0 of 7 settings, two files each, up to 0.88; without hum up to 0.81. Also closed for beeps, a tone that slides and one that wavers (1.11), under speech (1.01, but the attack mostly failed on the untouched sound too, so this showed nothing; see I4), and for `--any-supply` in the four settings tried (1.06). That was with cells of 16 ms; with the final cells, three settings for each option, up to 0.84. Plain `scrub` alone is not enough: up to 3.91, when it cannot find the hum. `tones*.log` |
+| **R2** | **Neighbouring harmonics make the loudness of the cells beat** at 50 or 100 Hz, and an attacker who knows the method can look for that. It grows with length. Ten minutes, cells of 16 ms: the true log beat every wrong one in 9 of 9 files, by a little (1.05 to 1.22, `longer_four.log`), and with hum 10 dB louder it passed 1.3 in 4 of 4 (1.67) | **Decision 4: 32 ms in pauses.** With the louder hum, four files, attacker with cells of 16, 24 and 32 ms: true log 1.03, wrong logs 1.07 at most (`between_24.log`), and 1.14 against 1.00 in an earlier run of one of them (`between.log`). All of these with the layout of `--any-supply`. Not enough: I1, I2, I3. **Half an hour,** hum as in the table: cells of 16 ms leak in 3 of 3 files (1.65), the final cells in 0 of 3 (1.10; wrong logs 1.05; `halfhour.log`, without step 1). Longer was not run |
 | R3 | One random angle for all channels keeps the angle between them: hum in one and a tone in the other dated 10 of 10 | Decision 5: own angles, 0 of 10 |
 | R4 | A supply off nominal with hum only on low harmonics falls between the bands: 3 of 10 after the new `--always` (1.44). **Not closed there** | `--any-supply`. The user has to know that a tape may run fast, so the guide must ask that question |
-| R5 | Averaging many scrubs of one recording brings back what is the same in all of them. Ten scrubs: 0 of 10 (1.25) and 0 of 10 (1.27) | The angles are new every time. Random phase alone gave 1 of 10 (1.36) |
+| R5 | Averaging many scrubs of one recording brings back what is the same in all of them. Ten scrubs: 0 of 10 (1.25) and 0 of 10 (1.27) | The angles are new every time. Random phase alone gave 1 of 10 (1.36). Only the sound was averaged here, not its loudness: I5 |
 | R6 | **`check` cannot see what is left.** After random phase alone it called files clean that a tone still dated. Its silence is no evidence | The output must say that it cannot judge this, as `check` says of quiet hum today |
 | R7 | A raspy voice sounds disguised. It is not: pitch, rhythm and choice of words stay | The guide says so beside the option |
 | R8 | The result shows that it was treated, and how | Accepted, as in ADR-0013, Decision 7 |

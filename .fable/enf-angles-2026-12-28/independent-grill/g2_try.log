@@ -1,0 +1,5 @@
+600s four hum -40 tone -35 1023 speech file 1 with hum     untouched 4.82 | scrubbed true 0.82 (n256p1) wrong 0.67 0.65 0.56 | scrub exit 4, untone took 0.0003 | 68s
+600s four hum -40 tone -35 1023 speech file 1 no hum       untouched 0.75 | scrubbed true 0.84 (n128p2) wrong 0.42 0.47 0.46 | scrub exit 4, untone took 0.0003 | 130s
+600s four hum -40 tone -35 1023 speech file 1 hum, no tone untouched 0.55 | scrubbed true 0.27 (n128p1) wrong 0.58 0.57 0.72 | scrub exit 0, untone took 0.0001 | 187s
+600s four hum -50 tone -50 comb:216.6667 quiet file 1 with hum     untouched 4.82 | scrubbed true 0.89 (n128p1) wrong 0.75 0.67 0.86 | scrub exit 4, untone took 0.0065 | 91s
+600s four hum -50 tone -50 comb:216.6667 quiet file 1 no hum       untouched 0.83 | scrubbed true 0.70 (n256p2) wrong 0.89 0.80 0.80 | scrub exit 4, untone took 0.0033 | 153s

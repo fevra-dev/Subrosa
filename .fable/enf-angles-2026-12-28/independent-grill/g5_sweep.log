@@ -1,0 +1,4 @@
+600s five hum -40 tone -44 1010,1477,2010 speech file 1 with hum     untouched 3.63 | scrubbed true 1.15 (n256p2) wrong 0.75 0.72 0.55 | scrub exit 0, untone took 0.0003 | 77s
+600s five hum -40 tone -48 1010,1477,2010 speech file 1 with hum     untouched 2.75 | scrubbed true 1.24 (n256p2) wrong 0.75 0.72 0.60 | scrub exit 0, untone took 0.0002 | 113s
+600s five hum -34 tone -44 1010,1477,2010 speech file 1 with hum     untouched 4.94 | scrubbed true 1.90 (n256p2) wrong 0.75 0.70 0.54 | scrub exit 0, untone took 0.0015 | 73s
+600s five hum -34 tone -48 1010,1477,2010 speech file 1 with hum     untouched 3.94 | scrubbed true 1.80 (n256p2) wrong 0.75 0.70 0.54 | scrub exit 0, untone took 0.0014 | 61s

@@ -1,5 +1,8 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## Five fixes in a row can mean the idea is wrong
+On 28 and 29 December 2026 we built a way to hide mains hum: scramble the timing of the sound, keep how loud each short slice is. Each round of tests found a leak, and each time we fixed it: wider bands, tones removed first, longer slices. Every fix worked against the test that had asked for it. Then a reviewer who had not built it broke it in five ways in about two hours. Three of the five had one cause: the loudness we kept still carries the hum. Our own notes had said so on the first day ("the loudness of the cells still carries the hum ... so it is modest"), and we had been patching around that sentence ever since. When fixes keep coming, write down what they have in common and test that. And get the outside reviewer in after the second fix, not after the fifth.
+
 ## The attacker has to know what the defender knows
 On 2026-12-28 we were hiding mains hum by cutting sound into short slices and scrambling each one. Slices of 16 ms leaked, and 24 ms seemed to fix it. But our attack only ever cut the sound into slices of 16 and 32 ms. When it also tried 24, the leak was back, almost as large as before. The first result was not a property of the fix. It was a gap in the attack, in exactly the place where we had just moved the defence. Each time a design changes, ask what a person who has read the new design would try, and give the test that first.
 

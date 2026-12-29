@@ -1,0 +1,16 @@
+600s -40dB file 2 untouched                        true 3.19 | wrong 0.82 1.21 0.90 | n128h32p1m2hi | 16ms share 0.00 | 21s
+600s -40dB file 2 normal                           true 1.00 | wrong 0.98 1.24 0.95 | n128h64p1tot | 16ms share 0.76 | 59s
+600s -40dB file 2 12% digital silence              true 1.78 | wrong 0.98 0.96 1.01 | n128h64p1m1hi | 16ms share 0.88 | 65s
+600s -40dB file 2 44.1k rounding 11.6/23.2/46.4    true 1.73 | wrong 0.96 1.22 0.95 | n184h92p1m1hi | 16ms share 0.76 | 70s
+600s -40dB file 3 untouched                        true 2.81 | wrong 0.86 0.92 0.95 | n128h32p1m2 | 16ms share 0.00 | 21s
+600s -40dB file 3 normal                           true 1.03 | wrong 0.98 0.99 0.95 | n128h64p1m1hi | 16ms share 0.77 | 64s
+600s -40dB file 3 12% digital silence              true 1.72 | wrong 0.96 0.98 0.92 | n128h64p1m1 | 16ms share 0.88 | 62s
+600s -40dB file 3 44.1k rounding 11.6/23.2/46.4    true 1.65 | wrong 0.99 0.97 0.94 | n184h92p1m1hi | 16ms share 0.77 | 79s
+600s -40dB file 4 untouched                        true 3.07 | wrong 0.91 0.87 0.87 | n128h32p1m2hi | 16ms share 0.00 | 25s
+600s -40dB file 4 normal                           true 1.09 | wrong 0.98 0.98 0.99 | n128h32p1m1 | 16ms share 0.76 | 78s
+600s -40dB file 4 12% digital silence              true 1.98 | wrong 0.93 1.00 0.89 | n128h32p1m1hi | 16ms share 0.88 | 76s
+600s -40dB file 4 44.1k rounding 11.6/23.2/46.4    true 1.73 | wrong 0.97 1.01 0.96 | n184h92p1m1hi | 16ms share 0.76 | 75s
+600s -40dB file 5 untouched                        true 2.82 | wrong 0.78 1.07 1.05 | n128h32p1m2hi | 16ms share 0.00 | 20s
+600s -40dB file 5 normal                           true 1.00 | wrong 0.93 0.99 1.03 | n256h64p1m1 | 16ms share 0.77 | 71s
+600s -40dB file 5 12% digital silence              true 1.82 | wrong 1.00 0.95 0.99 | n128h64p1m1hi | 16ms share 0.88 | 61s
+600s -40dB file 5 44.1k rounding 11.6/23.2/46.4    true 1.61 | wrong 0.97 1.01 0.99 | n184h92p1m1hi | 16ms share 0.77 | 74s

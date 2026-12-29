@@ -1,0 +1,44 @@
+1 untouched  1.69 0.97 0.94
+1 today --always 3 1.54 0.94 0.98
+1 new --always 3 1.04 0.95 0.97
+1 any-supply  0.97 1.20 0.99
+2 untouched  1.60 1.00 0.93
+2 today --always 3 1.07 1.10 0.93
+2 new --always 0 1.01 0.96 1.01
+2 any-supply  0.99 0.95 1.00
+3 untouched  1.47 1.06 0.99
+3 today --always 0 0.95 0.94 0.95
+3 new --always 3 0.98 0.97 0.96
+3 any-supply  0.92 0.97 0.94
+4 untouched  1.67 0.95 1.01
+4 today --always 3 1.10 0.94 0.98
+4 new --always 0 0.95 0.92 1.00
+4 any-supply  0.97 0.99 0.97
+5 untouched  1.58 1.01 0.97
+5 today --always 0 0.97 0.97 0.94
+5 new --always 0 0.92 0.97 0.98
+5 any-supply  0.92 0.93 0.92
+6 untouched  1.86 1.27 0.94
+6 today --always 0 0.99 0.97 0.92
+6 new --always 3 0.97 1.02 0.93
+6 any-supply  0.93 0.90 1.04
+7 untouched  1.80 0.96 0.93
+7 today --always 0 0.94 0.90 0.94
+7 new --always 0 0.93 0.93 0.97
+7 any-supply  0.96 1.19 0.94
+8 untouched  1.33 0.99 0.91
+8 today --always 0 0.98 0.98 0.92
+8 new --always 0 0.97 0.97 1.04
+8 any-supply  0.91 0.89 1.08
+9 untouched  1.62 0.98 0.99
+9 today --always 0 0.96 1.09 1.00
+9 new --always 0 1.02 0.98 0.98
+9 any-supply  0.95 0.97 0.94
+10 untouched  1.34 0.97 0.96
+10 today --always 0 0.98 0.93 0.97
+10 new --always 0 1.14 0.95 1.07
+10 any-supply  0.93 0.95 1.03
+60s loud -20 faint -45 untouched       true leaks 10 of 10, median 1.61 most 1.86 | wrong most 1.27
+60s loud -20 faint -45 today --always  true leaks 1 of 10, median 0.98 most 1.54 | wrong most 1.10
+60s loud -20 faint -45 new --always    true leaks 0 of 10, median 0.97 most 1.14 | wrong most 1.07
+60s loud -20 faint -45 any-supply      true leaks 0 of 10, median 0.94 most 0.99 | wrong most 1.20

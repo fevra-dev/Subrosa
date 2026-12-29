@@ -1,0 +1,8 @@
+600s four -30dB pulses file 1 untouched              true 4.01 (n128h32p1m2c) wrong 0.98 0.91 0.92 | 30s
+  plain scrub: exit 0, 105s
+600s four -30dB pulses file 1 one scrub              true 1.14 (n256h128p2m1) wrong 1.02 1.03 0.95 | 253s
+600s four -30dB pulses file 1 8 scrubs               true 1.87 (n128h64p2m1c) wrong 0.99 1.22 1.18 | 301s
+600s four -30dB pulses file 2 untouched              true 3.84 (n128h32p1m2c) wrong 0.84 1.15 0.99 | 32s
+  plain scrub: exit 0, 92s
+600s four -30dB pulses file 2 one scrub              true 1.27 (n256h128p2m1c) wrong 1.12 1.40 0.99 | 211s
+600s four -30dB pulses file 2 8 scrubs               true 1.95 (n256h64p1m1c) wrong 0.94 1.40 0.95 | 256s

@@ -1,0 +1,16 @@
+600s five -40dB random file 1 untouched              true 3.20 (n128h32p2m2hi) wrong 0.88 0.93 0.93 | 32s
+  plain scrub: exit 0, 63s
+600s five -40dB random file 1 one scrub              true 1.06 (n256h128p2m1hi) wrong 0.99 1.03 0.98 | 182s
+600s five -40dB random file 1 8 scrubs               true 1.31 (n128h32p2m1hi) wrong 0.95 0.99 0.93 | 227s
+600s five -40dB random file 2 untouched              true 3.27 (n128h32p2m2hi) wrong 0.87 1.21 0.90 | 34s
+  plain scrub: exit 0, 69s
+600s five -40dB random file 2 one scrub              true 1.02 (n256h128p2m1hi) wrong 0.98 1.24 0.95 | 182s
+600s five -40dB random file 2 8 scrubs               true 1.24 (n128h64p2m1) wrong 0.93 1.28 0.99 | 224s
+600s five -30dB pulses file 1 untouched              true 4.01 (n128h32p1m2c) wrong 0.98 0.91 0.92 | 42s
+  plain scrub: exit 0, 100s
+600s five -30dB pulses file 1 one scrub              true 1.25 (n256h128p2m1) wrong 1.05 0.98 0.97 | 212s
+600s five -30dB pulses file 1 8 scrubs               true 1.89 (n128h32p1m1c) wrong 0.95 0.99 0.97 | 257s
+600s five -30dB pulses file 2 untouched              true 3.84 (n128h32p1m2c) wrong 0.84 1.15 0.99 | 31s
+  plain scrub: exit 0, 92s
+600s five -30dB pulses file 2 one scrub              true 1.27 (n256h128p2m1) wrong 1.32 1.37 0.96 | 210s
+600s five -30dB pulses file 2 8 scrubs               true 2.35 (n128h32p1m1c) wrong 0.93 1.40 0.97 | 263s

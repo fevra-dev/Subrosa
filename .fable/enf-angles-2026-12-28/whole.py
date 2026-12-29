@@ -43,17 +43,26 @@ def fill(x, rng, ms, last, low):
     return np.fft.irfft(X * (1 - m) + Y * np.sqrt(1 - (1 - m) ** 2), R * S)
 
 
-CELLS = (64, int(os.environ.get("ENF_CELL_MS", 32)))
+CELLS = (64, os.environ.get("ENF_CELL_MS", "pauses"))
+
+
+def pauses(x, rng):
+    """Cells of 16 ms while the sound is loud, which sounds best, and of 32 ms where it is less than 15 dB above its quietest tenth."""
+    w = np.hanning(R // 20)
+    db = 10 * np.log10(np.convolve(x ** 2, w / w.sum(), "same") + 1e-12)
+    loud = np.clip((db - np.quantile(db, 0.1) - 12) / 6, 0, 1)
+    return cells(x, rng, 16, 0) * np.sqrt(loud) + cells(x, rng, 32, 0) * np.sqrt(1 - loud)
 
 
 def replaced(x, rng, shares, ms=CELLS):
     """`x` with parts of its spectrum, `shares[i]` of 0 to 1, redrawn in cells of `ms[i]`, all as loud as before.
 
-    Cells of 16 ms, used until loudness.log, let neighbouring harmonics shake their loudness, which dates a long recording."""
+    Cells of 16 ms everywhere, used until loudness.log, let neighbouring harmonics shake their loudness, which dates a long recording."""
     out, left = np.zeros(len(F), complex), np.ones(len(F))
     for share, size in zip(shares, ms):
         m = left * share
-        out += np.fft.rfft(2 ** 0.5 * cells(x, rng, size, 0)) * np.sqrt(left ** 2 - (left - m) ** 2)
+        drawn = pauses(x, rng) if size == "pauses" else cells(x, rng, int(size), 0)
+        out += np.fft.rfft(2 ** 0.5 * drawn) * np.sqrt(left ** 2 - (left - m) ** 2)
         left = left - m
     return np.fft.irfft(out + np.fft.rfft(x) * left, R * S)
 

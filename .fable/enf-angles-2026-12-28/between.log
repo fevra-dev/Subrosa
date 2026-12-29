@@ -1,0 +1,21 @@
+1 16           true log 1.53 | wrong log 0.94 | ESTOI 0.717
+1 16 moved 10  true log 0.94 | wrong log 0.95 | ESTOI 0.695
+1 24           true log 1.04 | wrong log 0.97 | ESTOI 0.733
+1 pauses 32    true log 0.94 | wrong log 0.94 | ESTOI 0.716
+1 32           true log 0.96 | wrong log 0.94 | ESTOI 0.726
+2 16           true log 1.67 | wrong log 0.94 | ESTOI 0.681
+2 16 moved 10  true log 0.97 | wrong log 0.98 | ESTOI 0.646
+2 24           true log 1.09 | wrong log 0.99 | ESTOI 0.688
+2 pauses 32    true log 1.04 | wrong log 0.95 | ESTOI 0.672
+2 32           true log 0.98 | wrong log 0.98 | ESTOI 0.673
+3 16           true log 1.60 | wrong log 0.96 | ESTOI 0.683
+3 16 moved 10  true log 0.97 | wrong log 0.96 | ESTOI 0.646
+3 24           true log 1.02 | wrong log 0.99 | ESTOI 0.687
+3 pauses 32    true log 1.14 | wrong log 1.00 | ESTOI 0.676
+3 32           true log 0.96 | wrong log 0.95 | ESTOI 0.673
+4 16           true log 1.62 | wrong log 0.94 | ESTOI 0.712
+4 16 moved 10  true log 0.96 | wrong log 1.02 | ESTOI 0.687
+4 24           true log 0.99 | wrong log 0.96 | ESTOI 0.732
+4 pauses 32    true log 0.99 | wrong log 0.98 | ESTOI 0.714
+4 32           true log 0.96 | wrong log 0.99 | ESTOI 0.726
+(the attacker tried cells of 16 and 32 ms here, not 24: see between_24.log)

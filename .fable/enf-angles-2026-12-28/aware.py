@@ -40,7 +40,7 @@ def beats(v, t, C, f0):
 
 def attack_cells(y, C, f0):
     best = 0
-    for ms in (16, 32):
+    for ms in (16, 24, 32):
         n = R * ms // 1000
         for hop in (n // 2, n // 8):
             Z = np.lib.stride_tricks.sliding_window_view(np.pad(y, n), n)[::hop] * np.sin(np.pi * (np.arange(n) + 0.5) / n)

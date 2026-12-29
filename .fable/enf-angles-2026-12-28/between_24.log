@@ -1,0 +1,8 @@
+1 24           true log 1.31 | wrong log 0.96 | ESTOI 0.737
+1 pauses 32    true log 0.97 | wrong log 1.03 | ESTOI 0.715
+2 24           true log 1.29 | wrong log 0.92 | ESTOI 0.686
+2 pauses 32    true log 1.03 | wrong log 0.97 | ESTOI 0.671
+3 24           true log 1.31 | wrong log 1.00 | ESTOI 0.693
+3 pauses 32    true log 1.00 | wrong log 1.07 | ESTOI 0.673
+4 24           true log 1.25 | wrong log 0.96 | ESTOI 0.729
+4 pauses 32    true log 0.96 | wrong log 0.99 | ESTOI 0.716

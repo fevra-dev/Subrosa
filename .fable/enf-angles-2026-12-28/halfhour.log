@@ -1,0 +1,5 @@
+1800 s, file 1, cells of 16 ms   true log 1.49 | wrong logs 0.95 0.92
+1800 s, file 1, 32 ms in pauses  true log 0.97 | wrong logs 0.95 1.02
+1800 s, file 2, cells of 16 ms   true log 1.64 | wrong logs 1.09 0.96
+1800 s, file 2, 32 ms in pauses  true log 1.10 | wrong logs 1.04 0.97
+1800 s, file 3, cells of 16 ms   true log 1.65 | wrong logs 0.92 1.02

@@ -1,0 +1,22 @@
+file  2, 2 channels: untouched 6.60 14, four, all steps 1.32 00, five, all steps 1.07 00
+file  3, 1 channels: untouched 4.49 00, four, all steps 1.05 00, five, all steps 1.06 00
+file  4, 1 channels: untouched 7.74 14, four, all steps 1.02 00, five, all steps 0.96 00
+file  5, 1 channels: untouched 5.71 00, four, all steps 1.16 00, five, all steps 0.95 00
+file  6, 2 channels: untouched 6.95 11, four, all steps 1.10 00, five, all steps 1.04 00
+file  7, 2 channels: untouched 6.94 11, four, all steps 1.15 00, five, all steps 1.19 00
+file  8, 2 channels: untouched 5.11 14, four, all steps 1.03 41, five, all steps 1.02 00
+file  9, 2 channels: untouched 3.78 11, four, all steps 1.26 00, five, all steps 1.05 00
+file 10, 1 channels: untouched 4.97 11, four, all steps 1.00 00, five, all steps 1.00 00
+file 13, 2 channels: untouched 4.32 44, four, all steps 1.26 00, five, all steps 1.10 00
+file 14, 2 channels: untouched 4.68 44, four, all steps 1.08 00, five, all steps 1.16 00
+file 15, 2 channels: untouched 5.30 10, four, all steps 1.06 11, five, all steps 1.01 00
+file 16, 2 channels: untouched 3.82 14, four, all steps 1.22 10, five, all steps 1.02 00
+file 17, 2 channels: untouched 5.48 44, four, all steps 1.12 00, five, all steps 1.01 00
+file 18, 2 channels: untouched 5.17 44, four, all steps 1.07 00, five, all steps 1.11 00
+file 19, 1 channels: untouched 5.36 10, four, all steps 0.95 00, five, all steps 1.05 00
+file 20, 2 channels: untouched 3.76 11, four, all steps 1.09 01, five, all steps 1.07 00
+file 22, 2 channels: untouched 5.02 44, four, all steps 1.20 01, five, all steps 1.15 00
+file 23, 2 channels: untouched 4.44 00, four, all steps 1.13 00, five, all steps 1.08 00
+untouched       datable 19 of 19 | median 5.11, most 7.74 | a wrong log: 1 above 1.3, most 1.41 | check with hum 1010111114411441140, without 4040114114404440140
+four, all steps datable 1 of 19 | median 1.10, most 1.32 | a wrong log: 1 above 1.3, most 1.33 | check with hum 0000004000011000000, without 0000001000010000110
+five, all steps datable 0 of 19 | median 1.05, most 1.19 | a wrong log: 1 above 1.3, most 1.38 | check with hum 0000000000000000000, without 0000000000000000000

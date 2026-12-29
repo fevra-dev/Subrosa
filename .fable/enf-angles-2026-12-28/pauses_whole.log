@@ -1,0 +1,24 @@
+hum on harmonics 1 to 10 of 60.0 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       0 of 10 |  1.02   1.07 |  0.97 | 0.718 | 
+five, all steps                       0 of 10 |  1.02   1.14 |  1.00 | 0.709 | 
+hum on harmonics 1 to 10 of 50.1 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       0 of 10 |  0.99   1.15 |  1.00 | 0.731 | 
+five, all steps                       0 of 10 |  1.06   1.16 |  0.99 | 0.708 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       0 of 10 |  1.03   1.09 |  0.97 | 0.736 | 
+five, all steps                       0 of 10 |  0.99   1.24 |  1.00 | 0.716 | 
+hum on harmonics 1 to 60 of 50.6 Hz, -40 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       0 of 10 |  1.05   1.19 |  0.98 | 0.736 | 
+five, all steps                       0 of 10 |  1.03   1.25 |  0.99 | 0.716 | 
+hum on harmonics 1 to 10 of 50.6 Hz, -28 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       3 of 10 |  1.16   1.44 |  1.08 | 0.735 | 
+five, all steps                       0 of 10 |  1.04   1.29 |  0.99 | 0.714 | 
+hum on harmonics 1 to 60 of 60.0 Hz, -300 dB, 10 files
+                                     leaks | lead median, most | all harmonics | ESTOI | exit
+four, all steps                       0 of 10 |  1.03   1.10 |  0.97 | 0.738 | 
+five, all steps                       0 of 10 |  0.99   1.23 |  1.00 | 0.717 | 

@@ -1,6 +1,6 @@
 # ADR-0018 — subrosa-enf: random phase, to hide hum without finding it
 
-**Status:** Proposed · **Date:** 2026-12-28 · **Self-grilled:** 2026-12-28 (R1 to R10 below, by the author) · **Independently grilled:** 2026-12-29, verdict **broken** (I1 to I5 below). **Not to be accepted or built as it stands**
+**Status:** Proposed, parked by the operator on 2026-12-29 · **Date:** 2026-12-28 · **Self-grilled:** 2026-12-28 (R1 to R10 below, by the author) · **Independently grilled:** 2026-12-29, verdict **broken** (I1 to I5 below). **Not to be accepted or built as it stands**. What it taught goes into the speech rebuild ("Later" in ADR-0013): do not keep the loudness of the original cell by cell
 **Supersedes:** ADR-0013 Decision 9, once Accepted · **Superseded-by:** —
 
 Nothing in the crate changes until the operator approves this. All numbers come from a Python prototype in `.fable/enf-angles-2026-12-28/`.

@@ -21,7 +21,7 @@ The date is in the *phase* of the hum: how far it has run ahead of or behind a p
 2. **`scrub --always` uses it instead of noise,** in the bands of harmonics 1 to 14 of both grids and on everything above 700 Hz. Between those bands the voice stays as it was. The bands must reach the 700 Hz: with 12 of them, 650 Hz was open, and hum there alone dated 7 of 10 files (`hole.log`; with 14, 0 of 10).
 3. **A new option, `--any-supply`, uses it on everything.** It is for a recording that may run at the wrong speed, or whose supply is unknown. It makes a voice sound unnatural, and the help says so.
 4. **How long a cell is** decides both the sound and the leak. In time, rounded to a power of two samples at the file's own rate:
-   - **About 16 ms while the sound is loud.** The operator preferred this length by ear.
+   - **About 16 ms while the sound is loud.** The operator preferred this length by ear, and found it with the longer pauses below "fine" (2026-12-29).
    - **About 32 ms in pauses,** where the sound is less than 15 dB above its quietest tenth, with a soft change between the two. That is where hum lies open, and cells of 16 ms or 24 ms there let a long recording leak (R2).
    - **About 64 ms below 190 Hz** (in `--always`: for harmonics 1 to 3). A cell of 16 ms cannot tell 50 Hz from a voice at 100 Hz: it filled 45 to 65 Hz with 11 dB of rumble, which `check` took for hum in 6 of 8 files. With 64 ms it added 1 dB, and `check` was right in 8 of 8.
 5. **Every channel gets its own angles.** The stereo image is lost where the phase is redrawn. One angle for all channels would keep it, but leaks (R3).
@@ -57,12 +57,13 @@ Prototype at 8 kHz, all steps, computer speech of 60 s unless it says otherwise.
 | **Harmonics 1 to 10 of 50.6 Hz** | 10 of 10 | 10 of 10 | **3 of 10 (1.44)** | 0 of 10 (1.29) |
 | **19 real recordings**, mostly music, harmonics 1 to 60 | 19 of 19 | 19 of 19 | 1 of 19 (1.32) | 0 of 19 (1.19) |
 | The same with a wrong log for the true one: what chance gives | 1 of 19 (1.41) | 0 of 19 (1.25) | 1 of 19 (1.33) | 1 of 19 (1.38) |
-| Ten minutes, harmonics 1 to 60 of 50 Hz | 3 of 3 (7.8) | not run | 0 of 3 (1.04), three more files are running | 0 of 6 (1.18) |
+| Ten minutes, harmonics 1 to 60 of 50 Hz | 3 of 3 (7.8) | not run | 0 of 6 (1.18) | 0 of 6 (1.18) |
+| Ten minutes, the attack on loudness (R2); wrong logs reached 1.08 | 3 of 3 (2.4) | not run | 0 of 6 (1.04) | 0 of 6 (1.07) |
 | ESTOI, 1 is untouched | | 0.63 | 0.74 | 0.72 |
 
 - Logs: `pauses_*.log`; the two columns before them and ESTOI of today's `--always` from `chain_*.log` and `long.log`. Other logs are of earlier designs, and say so or are named in the README.
 - **Random phase alone was not enough.** Without the first two steps, and with cells of 16 ms, 4 and 1 of the 19 real recordings crossed the line, by a little.
-- **By ear** (the operator, one computer voice): the new `--always` "not bad", with a faint "harmony layer" left; `--any-supply` "still a little raspy/smoker like". The words could be followed in both. Today's `--always` is "pretty distracting".
+- **By ear** (the operator, one computer voice): the new `--always` "not bad", with a faint "harmony layer" left, and with the final cells "fine"; `--any-supply`, heard with cells of 16 ms only, "still a little raspy/smoker like". The words could be followed in both. Today's `--always` is "pretty distracting".
 - `check` on 20 results of computer speech from each: right every time. On the 19 real files without added hum it said *found* 5 times on the untouched files, 4 after today's `--always`, 4 after the new one and 0 after `--any-supply`.
 
 ## Consequences
@@ -80,7 +81,7 @@ The author's own grill. The attacks are in `hostile.py`, `aware.py` and `long.py
 | | How it breaks | Answer |
 |---|---|---|
 | **R1** | **A steady tone within some 60 Hz of a harmonic** (the whine of a camera or computer, a test tone, a held synth note) beats with the hum, slowly, and the loudness of the cells keeps that beat. Random phase alone, ten minutes in quiet sound: datable in 5 of 7 settings of hum, tone and pitch, up to 5.19. The quieter tone was worse than the loud one | **Decision 6, step 2.** 0 of 7 settings, two files each, up to 0.88; without hum up to 0.81. Also closed for beeps, a tone that slides and one that wavers (1.11), under speech (1.01), and for `--any-supply` in the four settings tried (1.06). That was with cells of 16 ms; with the final cells, three settings for each option, up to 0.84. Plain `scrub` alone is not enough: up to 3.91, when it cannot find the hum. `tones*.log` |
-| **R2** | **Neighbouring harmonics make the loudness of the cells beat** at 50 or 100 Hz, and an attacker who knows the method can look for that. It grows with length. Ten minutes, cells of 16 ms: the true log beat every wrong one in 9 of 9 files, by a little (1.05 to 1.22, `longer_four.log`), and with hum 10 dB louder it passed 1.3 in 4 of 4 (1.67) | **Decision 4: 32 ms in pauses.** With the louder hum, four files, attacker with cells of 16, 24 and 32 ms: true log 1.03, wrong logs 1.07 at most (`between_24.log`). **Half an hour,** hum as in the table: cells of 16 ms leak in 2 of 2 files (1.64), the final cells in 0 of 2 (1.10; wrong logs 1.04), a third is running (`halfhour.log`) |
+| **R2** | **Neighbouring harmonics make the loudness of the cells beat** at 50 or 100 Hz, and an attacker who knows the method can look for that. It grows with length. Ten minutes, cells of 16 ms: the true log beat every wrong one in 9 of 9 files, by a little (1.05 to 1.22, `longer_four.log`), and with hum 10 dB louder it passed 1.3 in 4 of 4 (1.67) | **Decision 4: 32 ms in pauses.** With the louder hum, four files, attacker with cells of 16, 24 and 32 ms: true log 1.03, wrong logs 1.07 at most (`between_24.log`). **Half an hour,** hum as in the table: cells of 16 ms leak in 3 of 3 files (1.65), the final cells in 0 of 3 (1.10; wrong logs 1.05; `halfhour.log`, without step 1). Longer was not run |
 | R3 | One random angle for all channels keeps the angle between them: hum in one and a tone in the other dated 10 of 10 | Decision 5: own angles, 0 of 10 |
 | R4 | A supply off nominal with hum only on low harmonics falls between the bands: 3 of 10 after the new `--always` (1.44). **Not closed there** | `--any-supply`. The user has to know that a tape may run fast, so the guide must ask that question |
 | R5 | Averaging many scrubs of one recording brings back what is the same in all of them. Ten scrubs: 0 of 10 (1.25) and 0 of 10 (1.27) | The angles are new every time. Random phase alone gave 1 of 10 (1.36) |

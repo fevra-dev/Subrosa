@@ -53,13 +53,26 @@ The harmony may come from the replaced bands, which sit at fixed pitches `[assum
 were also 1.6 and 3 dB louder overall). Bands to 12 + random phase above 700 Hz: "harmony layer is quieter yup, not bad". Random phase on
 everything: "definitely better, still a little raspy/smoker like but not nearly as much as the last". So the harmony is reduced, not gone.
 
-**What came of it:** `adr/0018-enf-random-phase.md`, Proposed. The table under *Measured* above is the first version of the prototype; the
-final numbers are in the ADR, from `final.log`, `real.log`, `hostile.log`, `long.log`, `hole.log` and `where.log`.
+**Third, 2026-12-28 and 29:** of cells of 16 and 32 ms everywhere, in both versions, "4, slices of 16 ms is best to me". Of 16 ms in speech with 32 ms
+in pauses, against 16 ms everywhere: "fine".
 
-## What would sink it, and the test for each
+## What came of it
 
-1. **It sounds unacceptable.** Heard on one computer voice, see above. Not on a real one.
-2. **The loudness of the cells still carries the hum.** Only 5 of 6 untouched files fell to the attack that looks for it, so it is modest. Wanted:
-   an attack made by someone else, very loud buzz, hum with no speech, ten-minute files.
-3. **A steady tone beats with hum beside it** slowly enough to pass through. Not tried.
-4. **Recorded speech and music.** Not tried. Music would lose its attacks and its tone.
+`adr/0018-enf-random-phase.md`, Proposed. "Four" there is the new `--always`, "five" is `--any-supply`. The table under *Measured* above is the first
+version of the prototype; the design changed four times after it, each time because of a test:
+
+| Design | What was wrong with it | Shown by |
+|---|---|---|
+| first, bands to the 12th harmonic | 3 dB too quiet; rumble at 45 to 65 Hz | the operator's ear, then `harmony.log` |
+| both corrected | 650 Hz was open | `final.log`, `hole.log` |
+| bands to the 14th harmonic | a steady tone gives the hum away; step 1 was missing | `real.log`, `hostile.log`, `long.log`, `where.log`, `tones*.log` |
+| `scrub` and tones first | the loudness of cells of 16 ms dates long recordings | `chain_*.log`, `longer_*.log`, `loudness.log` |
+| cells of 24 ms, 32 ms, or 16 ms at random moments | 24 ms leaks to an attacker with 24 ms; the others sound worse or score lower | `between.log`, `between_24.log` |
+| **16 ms in speech, 32 ms in pauses** | **the final one** | `pauses_*.log`, `halfhour.log` |
+
+`ENF_CELL_MS=16` or `32` brings the earlier cells back. `run13.sh` and `run15.sh` made the `chain_` and `pauses_` logs.
+
+## Not tried
+
+A real voice by ear; recordings over half an hour; sample rates other than 8 kHz; two tones close together, or one that comes and goes over minutes;
+hum that comes and goes; an attack made by someone else.

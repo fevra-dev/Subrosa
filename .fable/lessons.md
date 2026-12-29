@@ -1,5 +1,11 @@
 # Subrosa Regulatory Normalization — Lessons
 
+## The attacker has to know what the defender knows
+On 2026-12-28 we were hiding mains hum by cutting sound into short slices and scrambling each one. Slices of 16 ms leaked, and 24 ms seemed to fix it. But our attack only ever cut the sound into slices of 16 and 32 ms. When it also tried 24, the leak was back, almost as large as before. The first result was not a property of the fix. It was a gap in the attack, in exactly the place where we had just moved the defence. Each time a design changes, ask what a person who has read the new design would try, and give the test that first.
+
+## A small leak needs a long recording
+The same leak could not be seen in one minute of sound, was a hint in ten minutes, and dated three recordings of three at half an hour. An attacker who adds up a faint signal gets more of it with every minute; the noise around it does not grow as fast. We had tested one-minute files for days because they are quick. Test at the length people will really use. And when a score is below the line, do not stop there: compare it with the score of a wrong answer. Ours was below the line in nine files of nine, and above every wrong answer in nine files of nine. That is a leak.
+
 ## Testing sixty things at once hid the one that failed
 On 2026-12-28 a new way to hide hum passed every test with hum on harmonics 1 to 60. It had a hole all the same: 650 Hz was not treated at all. The leak there was real, but it was one harmonic in sixty, and too weak to show in the total. With hum on that harmonic alone, 7 of 10 files could be dated. When a tool has to cover a range, test each part of the range by itself, above all the places where one method stops and the next begins.
 

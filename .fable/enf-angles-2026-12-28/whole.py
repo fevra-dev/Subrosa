@@ -43,8 +43,13 @@ def fill(x, rng, ms, last, low):
     return np.fft.irfft(X * (1 - m) + Y * np.sqrt(1 - (1 - m) ** 2), R * S)
 
 
-def replaced(x, rng, shares, ms=(64, 16)):
-    """`x` with parts of its spectrum, `shares[i]` of 0 to 1, redrawn in cells of `ms[i]`, all as loud as before."""
+CELLS = (64, int(os.environ.get("ENF_CELL_MS", 32)))
+
+
+def replaced(x, rng, shares, ms=CELLS):
+    """`x` with parts of its spectrum, `shares[i]` of 0 to 1, redrawn in cells of `ms[i]`, all as loud as before.
+
+    Cells of 16 ms, used until loudness.log, let neighbouring harmonics shake their loudness, which dates a long recording."""
     out, left = np.zeros(len(F), complex), np.ones(len(F))
     for share, size in zip(shares, ms):
         m = left * share

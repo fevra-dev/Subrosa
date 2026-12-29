@@ -1,6 +1,6 @@
 """Real recordings, mostly music: is hum on harmonics 1 to 60 hidden, and does `check` call the results clean?
 
-    /usr/local/bin/python3 real.py FILES
+    /usr/local/bin/python3 real.py FILES [WAY ...]
 
 Copy real_sweep.py beside this too. The files are the operator's, read only, up to 60 s from the middle, brought to 8 kHz, every channel redrawn
 with its own angles. Hum of 50 or 60 Hz, 35 dB below the recording, equal in all channels. The attacker tries each channel, sum and
@@ -12,7 +12,7 @@ from scipy.signal import resample_poly
 
 from whole import *
 
-FILES = int(sys.argv[1])
+FILES, CHOSEN = int(sys.argv[1]), sys.argv[2:]
 sys.argv = ["real_sweep.py", AUD, sys.argv[1], "0"]
 import real_sweep  # noqa: E402
 
@@ -31,6 +31,7 @@ def check(x):
 
 
 WAYS = {"untouched": lambda x, g: x, "--always": always, "four": each(four), "five": each(five), "four, all steps": chain(four), "five, all steps": chain(five)}
+WAYS = {name: WAYS[name] for name in ["untouched", *CHOSEN]} if CHOSEN else WAYS
 if __name__ == "__main__":
     rows = {name: [] for name in WAYS}
     for n, _, x, rate in real_sweep.material():

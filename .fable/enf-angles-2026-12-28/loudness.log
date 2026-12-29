@@ -1,0 +1,20 @@
+1 16 0 1.535 0.943 0.717
+1 16 5 1.220 0.959 0.711
+1 16 10 0.986 0.989 0.692
+1 32 0 1.055 0.967 0.727
+1 32 10 0.966 0.946 0.706
+2 16 0 1.672 0.936 0.681
+2 16 5 1.203 0.991 0.668
+2 16 10 0.958 0.945 0.644
+2 32 0 0.955 1.010 0.672
+2 32 10 1.081 0.970 0.649
+3 16 0 1.595 0.963 0.683
+3 16 5 1.287 0.979 0.671
+3 16 10 0.966 0.989 0.646
+3 32 0 0.938 0.943 0.673
+3 32 10 0.953 0.949 0.651
+cells of 16 ms, moved by up to  0 ms: true log median 1.60, most 1.67 | wrong log most 0.96 | ESTOI 0.683
+cells of 16 ms, moved by up to  5 ms: true log median 1.22, most 1.29 | wrong log most 0.99 | ESTOI 0.671
+cells of 16 ms, moved by up to 10 ms: true log median 0.97, most 0.99 | wrong log most 0.99 | ESTOI 0.646
+cells of 32 ms, moved by up to  0 ms: true log median 0.95, most 1.06 | wrong log most 1.01 | ESTOI 0.673
+cells of 32 ms, moved by up to 10 ms: true log median 0.97, most 1.08 | wrong log most 0.97 | ESTOI 0.651
